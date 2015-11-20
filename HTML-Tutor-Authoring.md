@@ -6,7 +6,7 @@ Since you will be creating web pages that will at some point connect to, and liv
 
 We are assuming you would like to create an intelligent tutor using only HTML, meaning an HTML page with some associated CSS styles and some JavaScript. The documentation in this page will help you create such a tutor and show you how you can deploy the tutor on a variety of Learner Management Systems (LMSs). Before we begin let's take a look at the two main ways you might want to think about your tutor in HTML.
 
-[img1]: https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcS0FOUUJpc2RvbFk
+<img src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcS0FOUUJpc2RvbFk" align="left" width="475" >
 
 You might want to consider which tutor you would like to create beforehand. One is not better than the other but we've noticed that certain layouts are better for certain designs. For example, if you intend to deploy on mobile platforms then we would suggestion you use a tutor that scales with the page. These tend to be more basic tutors where it is quite obvious how the content will be scaled and positioned by something like Bootstrap. For more complicated tutors where you want more control over the visual layout and navigation flow we would suggest you use a fixed layout tutor as seen in option 2. 
 
@@ -105,7 +105,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 
 If you cut and paste the above tutor HTML into an .html file and open that file with your favorite browser you should see the tutor shown below:
 
-[[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYccklRODVsMnZEc0E,375px)]]
+<img src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYccklRODVsMnZEc0E" width="375">
 
 You can also mix and match fixed sized tutors with dynamic tutors, documented further down in a separate section. All of our components honor any CSS width and height parameters set in HTML. For example you can create a fixed sized tutor, but within the tutor area you can keep things scalable to fit the tutor size. Take a look at the code below, which demonstrates how you can setup a control panel in the bottom of your tutor using a table:
 
@@ -162,7 +162,7 @@ Main Component Area
 
 As you can see from the screenshot below you end up with an optimal layout giving you the maximum area in the top center to place any problem specific components.
 
-[[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM3ZiUGsydzVTUnc,375px)]]
+<img src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM3ZiUGsydzVTUnc" width="375">
 
 = Manually Creating a Fraction Tutor Step by Step =
 
