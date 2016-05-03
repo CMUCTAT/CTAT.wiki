@@ -1,0 +1,31 @@
+# CTATDragNDrop
+
+The basic CTATDragNDrop component is designed to support bucket sorting style tasks. Generally, you will use two or more CTATDragNDrop components to provide this basic interaction. For example, in the initial state a bunch of  objects will be in a source CTATDragNDrop and the user is asked to drag items into sink or destination buckets (more CTATDragNDrop components) based on some sort of criteria. In toy example below, the user is asked to put the blue circle into the sink bucket.
+
+## Code
+```html
+<div id="source" class="CTATDragNDrop" name="DragNDropGroup">
+  <div id="dndcircle" style="width:48px;height:48px;">
+    <svg width="48" height="48">
+       <circle cx="24" cy="24" r="20" stroke="darkblue" fill="blue" stroke-width="2px"/></svg>
+    </div>
+  <div id="dndtext">Square</div>
+  <img id="dndimg" src="CTAT-icon.svg"/>
+  <!-- Additional non-interactive items -->
+</div>
+```
+
+## Running Example
+[CTATDragNDrop Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATDragNDrop.html)
+
+## Attributes and Settings
++ `id`: *Required.* The name of the component, must be a valid html id name.
++ `class`: *Required.*  The class list, must include CTATDragNDrop. 
++ `name`: *Optional, but recomended*  CTATDragNDrops will reject drops unless the origin CTATDragNDrop has the same `name` attribute.
++ `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
++ `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component.
++ `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
++ `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
++ `data-ctat-max-cardinalidy`: An integer. Default is infinity. If this component contains this number or more children, then it will reject any attempts to drop more objects into it.
+
+To add children to a CTATDragNDrop, simply add them as child entities in the html code. You should put an `id` attribute on any of the children of the CTATDragNDrop as the `id`s are used to indicate to the tutoring service which items were dropped into the CTATDragNDrop. Just about any non-interactive html entity can be used as a child of the CTATDragNDrop.
