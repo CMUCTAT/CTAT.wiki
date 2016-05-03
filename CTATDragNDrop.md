@@ -7,8 +7,10 @@ The basic CTATDragNDrop component is designed to support bucket sorting style ta
 <div id="source" class="CTATDragNDrop" name="DragNDropGroup">
   <div id="dndcircle" style="width:48px;height:48px;">
     <svg width="48" height="48">
-       <circle cx="24" cy="24" r="20" stroke="darkblue" fill="blue" stroke-width="2px"/></svg>
-    </div>
+       <circle cx="24" cy="24" r="20" stroke="darkblue"
+              fill="blue" stroke-width="2px"/>
+    </svg>
+  </div>
   <div id="dndtext">Square</div>
   <img id="dndimg" src="CTAT-icon.svg"/>
   <!-- Additional non-interactive items -->
