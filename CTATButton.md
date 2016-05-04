@@ -19,4 +19,7 @@ TBD
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 
-To add a label, insert text inside the \<div\>. In the example above, the label would be "Click Me".
+To add a label, insert text inside the \<div\>. In the example above, the label would be "Click Me". To make an image button, simply insert an \<img\> tag in the \<div\>, for example:
+````html
+<div id="img_button" class="CTATButton"><img src="CTAT-icon.svg"/></div>
+````
