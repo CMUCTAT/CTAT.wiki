@@ -1,0 +1,22 @@
+# CTATButton
+
+A simple button component.
+
+## Code
+
+````html
+<div id="button" class="CTATButton">Click Me</div>
+````
+
+## Running Example
+TBD
+
+## Attributes and Settings
++ `id`: *Required.* The name of the component, must be a valid html id name.
++ `class`: *Required.*  The class list, must include CTATButton.
++ `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
++ `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component.
++ `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
++ `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
+
+To add a label, insert text inside the \<div\>. In the example above, the label would be "Click Me".
