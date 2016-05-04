@@ -1,0 +1,25 @@
+# CTATAudioButton
+
+The CTATAudioButton is meant to deliver an audio clip to the user. The reason to use this instead of just including the clip on your page is that this button works with our tutoring service and logging facilities.
+
+## Code
+
+```html
+<div id="audiobutton" class="CTATAudioButton"
+   data-ctat-src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcTXZFc2hHZUx5VW8">Listen</div>
+```
+
+## Running Example
+TBD
+
+## Attributes and Settings
+
++ `id`: *Required.* The name of the component, must be a valid html id name.
++ `class`: *Required.*  The class list, must include CTATAudioButton. 
++ `data-ctat-src`: *Required.*  The url of the audio file.
++ `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
++ `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component.
++ `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
++ `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
+
+To set the label, add text or an <img> text to the content of the <div>. For example, the label on the example button above will be "Listen".
