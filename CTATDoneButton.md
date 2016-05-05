@@ -4,7 +4,7 @@ This is a special component and should always be included in a CTAT tutor. It is
 
 ## Code
 ````html
-<div id="done" class="CTATDoneButton">Done</div>
+<div id="done" class="CTATDoneButton"></div>
 ````
 
 ## Running Example
@@ -15,4 +15,4 @@ TBD
 + `class`: *Required.*  The class list, must include CTATDoneButton.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 
-The label text can be modified by changing the text in the Language Pack.
+The label text can be modified by changing the text in the Language Pack. Do not add anything to the content of the CTATDoneButton \<div\>.
