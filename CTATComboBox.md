@@ -1,4 +1,5 @@
 # CTATComboBox
+A basic component which has users select one of several possible options. Note that not all options are visible unless the user clicks on the component to select one. This is often used in Cloze tasks.
 
 ## Code
 ````html
@@ -22,3 +23,5 @@ TBD
 + `data-ctat-size`: The number of items to show in the pop-up window. The default is determined by the browser.
 
 To add options, add new child `<option>my text</option>` items. It is recommended that only plain text is used in the options.
+
+To use this component inline with text, add `display:inline-block;` to the style attribute.
