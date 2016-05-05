@@ -1,6 +1,6 @@
 # CTATJumble
 
-A CTAT component that has users order a set of items. Typical uses include arranging words to make a valid sentence or ordering a set of number in assending order.
+A CTAT component that has users order a set of items. Typical uses include arranging words to make a valid sentence or ordering a set of number in ascending order. To rearrange items in the jumble, users click and hold on an item, move it over another item, and release. This will swap the position of the two items.
 
 ## Code Example
 ```html
