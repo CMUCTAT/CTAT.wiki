@@ -15,4 +15,4 @@ TBD
 + `class`: *Required.*  The class list, must include CTATDoneButton.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 
-The label text can be modified by changing the text in the \<div\>, in the above example the text will be "Done". 
+The label text can be modified by changing the text in the Language Pack.
