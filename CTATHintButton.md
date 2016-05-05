@@ -12,6 +12,6 @@ TBD
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
-+ `class`: *Required.*  The class list, must include CTATHintButton.
++ `class`: *Required.*  The class list, must include `CTATHintButton`.
 
 The label text can be modified by changing the text in the Language Pack. Do not add anything to the content of the CTATHintButton \<div\> entity.
