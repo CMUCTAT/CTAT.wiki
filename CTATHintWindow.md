@@ -1,5 +1,5 @@
 # CTATHintWindow
-A special component used to provide text feedback to users from the tutoring service.
+A special component used to provide text feedback to users from the tutoring service. This is a component that should be included in every tutor.
 
 ## Code
 ````html
