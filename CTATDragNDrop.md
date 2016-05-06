@@ -37,3 +37,7 @@ To add children to a CTATDragNDrop, simply add them as child entities in the htm
 |:-----------:|:-----:|:------|
 | Add         | id (String) | Move the specified item with the specified id to the selected CTATDragNDrop |
 | SetChildren | list;of;ids (String) | Move the items specified in a list of ; deliminated ids to the selected CTATDragNDrop |
+
+When CTATDragNDrop is configured with `data-ctat-tutor="true"`, it will emit a SAI every time an item is dropped into it where the Action is Add and the Input is the id of the item dropped.
+
+When a [[CTATSubmitButton]] is used with a CTATDragNDrop, it will emit a SAI where the action is SetChildren and the Input is the list of the ids of the children sorted into alphabetical order.
