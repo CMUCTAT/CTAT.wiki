@@ -31,3 +31,9 @@ The basic CTATDragNDrop component is designed to support bucket sorting style ta
 + `data-ctat-max-cardinalidy`: An integer. Default is infinity. If this component contains this number or more children, then it will reject any attempts to drop more objects into it.
 
 To add children to a CTATDragNDrop, simply add them as child entities in the html code. You should put an `id` attribute on any of the children of the CTATDragNDrop as the `id`s are used to indicate to the tutoring service which items were dropped into the CTATDragNDrop. Just about any non-interactive html entity can be used as a child of the CTATDragNDrop. In the example above, `dndcircle`, `dndtext`, and `dndimg` are the children that users will be able to drag to another CTATDragNDrop component with a `name="DragNDropGroup"` attribute.
+
+## Action-Input
+| Action      | Input | Notes |
+|:-----------:|:-----:|:------|
+| Add         | id (String) | Move the specified item with the specified id to the selected CTATDragNDrop |
+| SetChildren | list;of;ids (String) | Move the items specified in a list of ; deliminated ids to the selected CTATDragNDrop |
