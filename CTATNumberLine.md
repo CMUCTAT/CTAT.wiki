@@ -4,7 +4,8 @@ This component shows a user manipulable number line and supports various types o
 ## Code
 User can add a single point to the number line between 0 and 10:
 ````html
-<div id="number_line" class="CTATNumberLine" data-ctat-minimum="0" data-ctat-maximum="10"></div>
+<div id="number_line" class="CTATNumberLine"
+     data-ctat-minimum="0" data-ctat-maximum="10"></div>
 ````
 
 ## Running Example
@@ -24,13 +25,13 @@ TBD
 + `data-ctat-denominator`: 1/value will determine the size of the space between each denominator tick mark. Default is "0". A value of "0" will disable them.
 + `data-ctat-max-points`: The maximum number of points that the user can enter. Currently locked at "1".
 + `data-ctat-point-size`: The radius of the dots representing points on the number line in pixels. Default is "7".
-+ `data-ctat-snap`: If this is "true", then the user can only add points where there are tick marks and the user's point cursor will snap to the closest tick mark to the cursor when the cursor is over the CTATNumberLine. If it is "false" the user's point cursor will be on the number line at the closest point to the cursor.
++ `data-ctat-snap`: If this is "true", then the user can only add points where there are tick marks and the user's point cursor will snap to the closest tick mark to the cursor when the cursor is over the CTATNumberLine. If it is "false" the user's point cursor will be on the number line at the closest point to the cursor. Default is "false".
 + `data-ctat-rotation`: The number of degrees to rotate the number line. Default is "0".
-+ `data-ctat-ctrl-max`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the maximum value of the number line.
-+ `data-ctat-ctrl-min`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the minimum value of the number line.
-+ `data-ctat-ctrl-large-tick`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the large tick mark step value.
-+ `data-ctat-ctrl-small-tick`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the small tick mark step value.
-+ `data-ctat-ctrl-denominator`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the denominator tick mark step value.
++ `data-ctat-ctrl-max`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the maximum value of the number line. Default is "".
++ `data-ctat-ctrl-min`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the minimum value of the number line. Default is "".
++ `data-ctat-ctrl-large-tick`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the large tick mark step value. Default is "".
++ `data-ctat-ctrl-small-tick`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the small tick mark step value. Default is "".
++ `data-ctat-ctrl-denominator`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the denominator tick mark step value. Default is "".
 
 Valid CTAT controller components include [[CTATControllerButton]], [[CTATTextInput]], and [[CTATNumericStepper]].
 
