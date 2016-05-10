@@ -9,7 +9,7 @@ User can add a single point to the number line between 0 and 10:
 ````
 
 ## Running Example
-TBD
+[CTATNumberLine Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATNumberLine.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
@@ -26,7 +26,7 @@ TBD
 + `data-ctat-max-points`: The maximum number of points that the user can enter. Default is "1". A value of "0" will disable entry of points.
 + `data-ctat-point-size`: The radius of the dots representing points on the number line in pixels. Default is "7".
 + `data-ctat-snap`: If this is "true", then the user can only add points where there are tick marks and the user's point cursor will snap to the closest tick mark to the cursor when the cursor is over the CTATNumberLine. If it is "false" the user's point cursor will be on the number line at the closest point to the cursor. Default is "false".
-+ `data-ctat-rotation`: The number of degrees to rotate the number line. Default is "0".
++ `data-ctat-rotation`: The number of degrees to rotate the number line clockwise around the midpoint. Default is "0".
 + `data-ctat-ctrl-max`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the maximum value of the number line. Default is "".
 + `data-ctat-ctrl-min`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the minimum value of the number line. Default is "".
 + `data-ctat-ctrl-large-tick`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the large tick mark step value. Default is "".
