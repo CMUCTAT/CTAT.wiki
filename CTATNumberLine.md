@@ -23,7 +23,7 @@ TBD
 + `data-ctat-large-tick-step`: The size of the space between each large tick mark. Default is "1". A value of "0" will disable them.
 + `data-ctat-small-tick-step`: The size of the space between each small tick mark. Default is "1/2". A value of "0" will disable them.
 + `data-ctat-denominator`: 1/value will determine the size of the space between each denominator tick mark. Default is "0". A value of "0" will disable them.
-+ `data-ctat-max-points`: The maximum number of points that the user can enter. Currently locked at "1".
++ `data-ctat-max-points`: The maximum number of points that the user can enter. Default is "1". A value of "0" will disable entry of points.
 + `data-ctat-point-size`: The radius of the dots representing points on the number line in pixels. Default is "7".
 + `data-ctat-snap`: If this is "true", then the user can only add points where there are tick marks and the user's point cursor will snap to the closest tick mark to the cursor when the cursor is over the CTATNumberLine. If it is "false" the user's point cursor will be on the number line at the closest point to the cursor. Default is "false".
 + `data-ctat-rotation`: The number of degrees to rotate the number line. Default is "0".
