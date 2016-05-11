@@ -1,0 +1,27 @@
+# CTATNumericStepper
+
+A number only text input.
+
+## Code
+````html
+<div id="numericStepper" class="CTATNumericStepper"
+     value="1" min="0" max="10" step="0.5"></div>
+````
+
+## Running Example
+TBD
+
+## Attributes and Settings
++ `id`: *Required.* The name of the component, must be a valid html id name.
++ `class`: *Required.*  The class list, must include `CTATDragNDrop`. 
++ `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
++ `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component. This attribute is ignored if `data-ctat-tutor="false"`.
++ `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
++ `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
++ `value`: the initial value of the component.
++ `max`: the maximum value that can be entered.
++ `min`: the minimum value that can be entered.
++ `step`: the amount to change the value with each click of the arrow buttons.
+
+## Action-Input
++ `Update` - The value of the component, a number.
