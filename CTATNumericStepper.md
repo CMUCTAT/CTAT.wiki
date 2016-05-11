@@ -25,3 +25,6 @@ TBD
 
 ## Action-Input
 + `Update` - The value of the component, a number.
++ `set_maximum` - The maximum value, a number.
++ `set_minimum` - The minimum value, a number.
++ `set_step` - The step value, a number.
