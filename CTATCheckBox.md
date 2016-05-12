@@ -19,3 +19,9 @@ TBD
 + `data-ctat-label-placement`: one of "left", "bottom", "top", or "right". Default is "right". The label designated by the contents of this \<div\> is placed in the corresponding position relative to the check box.
 
 To add a label, insert text inside the \<div\>. In the example above, the label would be "CTAT Rocks!"
+
+## Action-Input
++ `UpdateCheckBox` - The selection will be the `name` of the group. The input will be a list of ; separated items sorted by `id` of the form "\<checkbox-value\>: [true|false]" where \<checkbox-value\> is the text displayed in the label for the check box and it is `true` if the box is checked.
++ `SetSelected` - [true|false]
++ `setLablePlacement` - [left|bottom|top|right] (default is "right")
++ `setText` - a string. Sets the label text for the check box.
