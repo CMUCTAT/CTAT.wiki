@@ -609,6 +609,14 @@ through the process of packaging your tutor for a specific LMS. Please
 consult the platform specific notes below for any information that will
 help you once you've produced an LMS package with the wizard.
 
+== Local Deployment (e.g. Apache or other webserver)
+
+Most of the time you will want to use an LMS to run your tutor since it provides grading and better student tracking. But sometimes it might be useful to run a tutor by itself in a browser. In those cases you can execute your tutor from a browser served by a webserver. 
+
+**WARNING!** It is very important to run your tutor from a an address in your browser that starts with http:// or https:// **You can not run a tutor by with something like: file://tutor.html** This will cause security violations when the tutor tries to load a BRD file.
+
+![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcdUMyZWYydEh4cnc)
+
 == SCORM (Moodle, Blackboard)
 
 Currently we support SCORM 1.2, which is compatible with most platforms
