@@ -281,7 +281,9 @@ Parameters of all text input components
 Standard Components
 -------------------
 
-### Audio Button [CTATAudioButton](CTATAudioButton)
+### [CTATAudioButton](CTATAudioButton)
+
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commaudiobutton-as3.png)
 
 Quick Example:
 
@@ -289,264 +291,109 @@ Quick Example:
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commaudiobutton-as3.png)
 
-Example:
-
-Parameters:
-
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Border Roundness || css || || Font
-Bold || css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Font Face || css || || Text Align || css || ||
-Text Color || css || || Sound File || data-ctat-src || || Label Text ||
-*missing* ||
-
-[=\#tutorComponent **Tutor Component:**] In HTML the values for
-data-ctat-tutor and data-ctat-show-feedback are or and used in
-combination are equivalent to , , and . If data-ctat-tutor=false, then
-the data-ctat-show-feedback is ignored.
-
-### Button
+### [CTATButton](CTATButton)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commbutton-html.png)
 
-Example:
+Quick Example:
 
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Font Bold || css || || Font Face ||
-css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Border Roundness || css || || Label Text || [\#labelButton] ||
-[=\#labelButton **Labeling Buttons:**] In HTML, put the initial text in
-the
+`<div id="button" class="CTATButton">Click Me</div>`
 
-### Image Button
-
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commimagebutton.png)
-
-Example:
-
-Parameters:
-
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Border Roundness || css || || Font
-Bold || css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Label Text || [\#labelButton] || || Normal Image || || || Hover Image ||
-|| || Click Image || || || Disabled Image || || || Load image from || ||
-|| Scaling || || [=\#labelButton **Labeling Buttons:**] In HTML, put the
-initial text in the
-
-### Drag N Drop
+### [CTATDragNDrop](CTATDragNDrop)
 
 ![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcMmJsaTVGNGEwSDg)
 
-For basic usage, create the CTATDragNDrop as you would normally for any
-other component: make a div and assign it the CTATDragNDrop class. To
-put things in the CTATDragNDrop, just add them as children to that div.
-div's work best as children, but any non-interactive html should work.
-Use the name attribute to associate groups of CTATDragNDrops as they
-will only accept items from other CTATDragNDrops with the same name
-attribute. Like many of the other complex components (CTATPieChart,
-CTATFractionBar, CTATJumble, and CTATNumberLine), using a CTATSubmit
-button is advised. When using a CTATSubmit button, it is recommended to
-add data-ctat-tutor="false" on all of the target components.
+Quick Example
 
-Basic Example to setup the source area:
+`<div id="source" name="dndtest" class="CTATDragNDrop">`
+ `<div id="dndtext1">Drag Me</div>`
+ `<div id="dndtext2">Drag Me Too</div>`
+`</div>`
 
-Basic example to setup the sink or target area:
-
-In the example above the tutor will grade the sink div area whenever an
-item is dragged into it. If you would rather provide a submit button
-allowing users to choose when they evaluate the sink area then configure
-the divs as such:
-
-Setup of the source area for a submit button:
-
-Setup the sink or target area for a submit button:
-
-Now you can add a submit button component and tell it which of the drag
-and drop areas need to be graded when clicked:
-
-Full Example
-
-Parameters:
-
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Font Bold || css || || Font Face ||
-css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Border Padding || css || || Cell Padding || css || || Children || **add
-as child entities** || || Group Name || name || || Background Color ||
-css || || Background Transparency || css || || Border Roundness || css
-|| || Draw Border || css || || Label Text || *unsupported*, use css/html
-|| || Max Number of Children|| data-ctat-max-cardinality ||
-
-### Done Button
+### [CTATDoneButton](CTATDoneButton)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commdonebutton-as3.png)
 
-Example:
+Quick Example:
 
-Parameters:
+`<div id="done" class="CTATDoneButton">Done</div>`
 
-||=Parameter=||=HTML=|| || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Font Bold || css || || Font Face ||
-css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Border Roundness || css || || Label Text || [\#labelButton] ||
-[=\#labelButton **Labeling Buttons:**] In HTML, put the initial text in
-the
+### [CTATGroupingComponent](CTATGroupingComponent)
 
-### Grouping Component
+Quick Example:
 
-Example:
+`<div id="groupA" class="CTATGroupingComponent">Done</div>`
 
-### Hint Button
+### [CTATHintButton](CTATHintButton)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commhintbutton-as3.png)
 
-Example:
+Quick Example:
 
-Parameters:
+`<div id="hint" class="CTATHintButton">Hint</div>`
 
-||=Parameter=||=HTML=|| || Label Text || [\#labelDone] || [=\#labelDone
-**Labeling Done Button:**] Use Language Pack to change this label.
-
-### Hint Window
+### [CTATHintWindow](CTATHintWindow)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commhintwindow-as3.png)
 
-Example:
+Quick Example:
 
-Parameters:
+`<div id="hintwindow" class="CTATHintWindow">`
+`</div>`
 
-||=Parameter=||=HTML=|| || Font Bold || css || || Font Face || css || ||
-Font Italic || css || || Font Size || css || || Font Underlined || css
-|| || Text Align || css || || Text Color || css || || Next Label ||
-[\#labelDone] || || Previous Label || [\#labelDone] || || Background
-Color || css || || Border Color || css || [=\#labelDone **Labeling Done
-Button:**] Use Language Pack to change this label.
-
-### Number Line
+### [CTATNumberLine](CTATNumberLine)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commnumberline-as3.png)
 
-Example:
+Quick Example:
 
-Parameters:
+`<div id="numberline" class="CTATNumberLine">`
+`</div>`
 
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Font Bold || css || || Font Face ||
-css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Tickmark Step (Large) || *missing*, set with SAI || || Tickmark Step
-(Small) || *missing*, set with SAI || || Controllers for Denominator ||
-*missing* || || Controllers for Large Tickmarks || *missing* || ||
-Controllers for Max || *missing* || || Controllers for Min || *missing*
-|| || Controllers for Small Tickmarks || *missing* || || Maximum ||
-data-ctat-maximum || || Minimum || data-ctat-minimum || || Disable on
-Correct, Entry Limit || data-ctat-max-points (work-in-progress) || ||
-Background Color || css || || Background Transparency || css || ||
-Border Roundness || css || || Draw Border || css || || Label Text ||
-*unsupported*, use css/html || || Show Base || css || || Point Size ||
-data-ctat-point-size [\#nlPoint] || || \~\~Small Tickmark Size\~\~ ||
-*missing*, width: css || || \~\~Small Tickmark Color\~\~ || css || ||
-Show Small Tickmark Labels || css || || \~\~Large Tickmark Size\~\~ ||
-*missing*, width: css || || \~\~Large Tickmark Color\~\~ || css || ||
-Show Large Tickmark Labels || css || || \~\~Denominator Tickmark
-Color\~\~ || *missing*, width:css || || \~\~Denominator Tickmark
-Color\~\~ || css || || Snap to Tickmarks || data-ctat-snap || ||
-Orientation (degrees) || data-ctat-rotation ||
+### [CTATScrollPaneComponent](CTATScrollPaneComponent)
 
-### ScrollPane Component
+Quick Example:
 
-Example:
+`<div id="scrollpane" class="CTATScrollPaneComponent">`
+`</div>`
 
-### Skill Window
+### [CTATSkillWindow](CTATSkillWindow)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commskillwindow-as3.png)
 
-Example:
+Quick Example:
 
-Parameters:
+`<div id="skillwindow" class="CTATSkillWindow">`
+`</div>`
 
-||=Parameter=||=HTML=|| || Font Bold || css || || Font Face || css || ||
-Font Italic || css || || Font Size || css || || Font Underlined || css
-|| || Text Color || css || || Border Roundness || css || || Threshold
-Vertical Bar || css? || || Skill Bar Border Color || css? || || Skill
-Bar Color || css || || Skill Mastery Color || css || || Skill Bar Width
-|| css || || Show Scroll Bar || css ||
-
-### Table
+### [CTATHintWindow](CTATHintWindow)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commtable-as3.png)
 
-Example:
+Quick Example:
 
-Parameters:
+`<div id="table" class="CTATTable" data-num-rows="3" data-num-cols="2">`
+`</div>`
 
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Number of Rows || data-num-rows || ||
-Number of Columns || data-num-cols ||
-
-### Text Area
+### [CTATTextArea](CTATTextArea)
 
 ![Image of Yaktocat]http://ctat.pact.cs.cmu.edu/images/commtextarea-as3.png)
 
-Example:
+Quick Example:
 
-Parameters:
+`<div id="textarea" class="CTATTextArea">`
+`</div>`
 
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Font Bold || css || || Font Face ||
-css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Background Color || css || || Background Transparency || css || ||
-Disabled Background Color || css || || Disabled Text Color || css || ||
-Show Border || css || || Tab on Enter || data-ctat-tab-on-enter || ||
-Display HTML text || (use CTATTextField to display HTML) || || Border
-Style || css || || Solid Border Color || css || || Max Characters ||
-maxlength || || Rows || rows || || Columns || cols || || Restrict Values
-|| || || Show Scrollbars || css || || Padding (pixels) || css || || Text
-|| (use CTATTextField to display non-editable text) || || Border
-Roundness || css ||
-
-### Text Input
+### [CTATTextInput](CTATTextInput)
 
 ![Image of Yaktocat]http://ctat.pact.cs.cmu.edu/images/commtextinput-as3.png)
 
-Example:
+Quick Example:
 
-Parameters:
+`<div id="textinput" class="CTATTextInput">`
+`</div>`
 
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Font Bold || css || || Font Face ||
-css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Background Color || css || || Background Transparency || css || ||
-Disabled Background Color || css || || Disabled Text Color || css || ||
-Display HTML text || (use CTATTextField to display HTML) || || Show
-Border || css || || Padding (pixels) || css || || Text || (use
-CTATTextField to display non-editable text) || || Border Roundness ||
-css ||
-
-### Text Field
+### [CTATTextField](CTATTextField)
 
 Note: this is the component to use for Tutor controlled text that should
 be static for a student. It is also the text component that can display
@@ -554,18 +401,19 @@ HTML. Yes, it does understand all of the various tutoring options, but
 they are unlikely to be used as the text itself is not modifyable by
 students by default, but there is a way to make it editable via css.
 
-### Video Player
+Quick Example
+
+`<div id="textfield" class="CTATTextField">`
+`</div>`
+
+### [CTATVideo](CTATVideo)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commvideo-as3.png)
 
-Example:
+Quick Example:
 
-Parameters:
-
-||=Parameter=||=HTML=|| || Show Controls || data-showcontrols || ||
-AutoPlay || data-autoplay || || Scaling || *not implemented yet* || ||
-Captions URL || *not implemented yet* || || Video URL || src || ||
-Border Roundness || css ||
+`<div id="videoplayer" class="CTATVideo" src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYceWtUUE9LTUtWZ28">`
+`</div>`
 
 ### Check Boxes and Radio Buttons
 
