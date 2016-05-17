@@ -131,7 +131,7 @@ our reserved CTAT class names assigned to it.
 Let's look at a very basic fixed size tutor and see what is involved in
 writing such a tutor. Here is the most basic tutor you could build:
 
-`<html>
+```<html>
 <head>
 
 <link rel="stylesheet" type="text/css" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css">
@@ -164,7 +164,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </div>
 
 </body>
-</html>`
+</html>```
 
 (You can get the BRD file used in this example here:
 [ctat-manual-tutor-creation-example-01.brd](http://ctat.pact.cs.cmu.edu/html5releases/examples/templates/ctat-manual-tutor-creation-example-01.brd).
