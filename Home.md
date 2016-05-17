@@ -43,7 +43,7 @@ related section] below.
 
 ![Image of Yaktocat](https://octodex.github.com/images/yaktocat.png)
 
-[[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcVUxFNjNvQWxGVDQ|alt=CTAT Tutor Overview]]
+![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcVUxFNjNvQWxGVDQ)
 
 Overall Tutor Building Workflow
 ===============================
