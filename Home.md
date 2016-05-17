@@ -415,142 +415,68 @@ Quick Example:
 `<div id="videoplayer" class="CTATVideo" src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYceWtUUE9LTUtWZ28">`
 `</div>`
 
-### Check Boxes and Radio Buttons
+### [CTATCheckBox](CTATCheckBox)
+### [CTATRadioButton](CTATRadioButton)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commcheckbox-as3.png)
 
-By default all CTATCheckBoxes will be in *checkBoxGroup* and all
-CTATRadioButtons will be in *radioButtonGroup*. To change the group, set
-the **name** attribute of the defining
+`<div>RadioButtons:`
+  `<div id="rb1" class="CTATRadioButton" name="rbGroup" style="margin:5px; display: inline-block;">Nope</div>`
+  `<div id="rb2" class="CTATRadioButton" name="rbGroup" style="margin:5px; display: inline-block;">Yes</div>`
+  `<div id="rb3" class="CTATRadioButton" name="rbGroup" style="margin:5px; display: inline-block;">Never</div>`
+`</div>`
 
-<div>
-. For example:
-
-It is a really good idea to set the *name* attribute as it is used as
-the Selection in the SAI.
-
-Parameters (Checkbox):
-
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Font Bold || css || || Font Face ||
-css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Label Text || [\#labelCheck] || || Label Placement
-(Right/Left/Bottom/Top) ||data-ctat-label-placement || || Group Name ||
-name || [=\#labelCheck **Labeling Check Boxes:**] In HTML, put the
-initial text in the
-
-Parameters (Radio Button):
-
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Font Bold || css || || Font Face ||
-css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Label Text || [\#labelRadio] || || Label Placement
-(Right/Left/Bottom/Top) || data-ctat-label-placement || || Group Name
-||name || [=\#labelRadio **Labeling Radio Boxes:**] In HTML, put the
-initial text in the
-
-### Combo Box
+### [CTATComboBox](CTATComboBox)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commcombobox-as3.png)
 
-Use the <option> tag to list options. Example:
+Use the <option> tag to list options. Quick Example:
 
-Parameters:
+`<div id="combo" class="CTATComboBox" style="margin:5px; display: inline-block;">`
+  `<option>----</option>`
+  `<option>select</option>`
+  `<option>do not select</option>`
+`</div>`
 
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Font Bold || css || || Font Face ||
-css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Labels || [\#labelCombo] || || Number of Visible Rows || data-ctat-size
-|| || Evaluate First Item || *missing* || || Label Divider Character ||
-[\#labelCombo] || [=\#ComboSize **Combobox width:**] The size of the
-popped up window is controlled by the browser/OS and can not be
-modified.
-
-[=\#labelCombo **Labeling Combo Boxes:**] In HTML, put the initial text
-in the
-
-### Fraction Bar and Pie Chart
+### [CTATFractionBar](CTATFractionBar)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commfractionbar-as3.png)
 
+Quick Example:
+
+`<div id="fb" class="CTATFractionBar" data-ctat-value="1/3+1/3+(0*1/3)" style="margin:5px; display: inline-block;"></div>`
+
+### [CTATPieChart](CTATPieChart)
+
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commpiechart-as3.png)
 
-To set the initial value of these components use the **data-ctat-value**
-attribute:
+Quick Example:
 
-Parameters:
+`<div id="pc" class="CTATPieChart" data-ctat-value="1/3+1/3+(0*1/3)" style="margin:5px; display: inline-block;"></div>`
 
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Font Bold || css || || Font Face ||
-css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Controllers for Denominator || data-ctat-ctrl-denominator || ||
-Controllers for Numerator || data-ctat-ctrl-numerator || || Controllers
-for Partitions || data-ctat-ctrl-partition || || Border Padding || css
-|| || Color || css || || Color Alpha || css || || Deselected Color ||
-css || || Deselected Alpha || css || || Explode Distance ||
-data-ctat-explode || || Value || data-ctat-value || || Background Color
-|| css || || Background Transparency || css || || Border Roundness ||
-css || || Draw Border || css || || Label Text || *unsupported*, use
-css/html || || Show Base || css || || Piece Border Thickness || css ||
-|| Piece Border Color || css || || Drop Shadow Distance ||
-data-ctat-shadow-distance ||
-
-### Submit Button
+### [CTATSubmitButton](CTATSubmitButton)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commsubmitimagebutton-as3.png)
 
-Use **data-ctat-target** attribute to specify what it is submitting:
+Quick Example:
 
-In the case of grouped check/radio buttons, use the **name**.
+`<div id="fb_submit" class="CTATSubmitButton" data-ctat-target="fb" style="display:inline-block;">Submit Fraction Bar</div>`
 
-Parameters:
-
-||=Parameter=||=HTML=|| || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Font Bold || css || || Font Face ||
-css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Target Component || data-ctat-target || || Border Roundness || css || ||
-Label Text || [\#labelSubmitButton] || [=\#labelSubmitButton **Labeling
-Submit Buttons:**] In HTML, put the initial text in the
-
-### Jumble
+### [CTATJumble](CTATJumble)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commjumble-as3.png)
 
+Quick Example:
+
+`<div id="jumble" class="CTATJumble" style="margin:5px; display: inline-block;">`
+  `<div id="item1">a</div>`
+  `<div id="item2">brown</div>`
+  `<div id="item3">quick</div>`
+  `<div id="item4">fox</div>`
+`</div>`
+
 Note: this component is still in development as the interaction in HTML
 is a bit different than in Flash.
-
-Simply add child
-
-<div>
-'s to be arranged:
-
-||=Parameter=||=HTML=|| || Tutor Component || data-ctat-tutor,
-data-ctat-show-feedback [\#tutorComponent] || || Show Hint Highlight ||
-data-ctat-show-hint-highlight || || Disable On Correct ||
-data-ctat-disable-on-correct || || Font Bold || css || || Font Face ||
-css || || Font Italic || css || || Font Size || css || || Font
-Underlined || css || || Text Align || css || || Text Color || css || ||
-Border Padding || css || || Cell Padding || css || || Jumble Alignment
-|| css || || Jumble Orientation || css || || Jumble Text Items || **Just
-add child div's** (must have id attribute) || || Animation Speed ||
-**invalid**[\#JumbleAnimation] || || Background Color || css || ||
-Background Transparency || css || || Disabled Background Color || css ||
-|| Border Roundness || css || || Draw Border || css || || Label Text ||
-*unsupported*, use css/html || || Show Insertion Marker || css ||
 
 Working With Logging
 ====================
