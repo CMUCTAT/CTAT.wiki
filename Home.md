@@ -188,6 +188,45 @@ provided by paper and pencil test results. Below is a more complete
 example of a fixed position tutor with a Done button, Hint button and
 Hint window:
 
+```
+<html>
+<head>
+
+<link rel="stylesheet" type="text/css" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css">
+
+<style>
+html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
+</style>
+
+<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
+<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctatloader.js"></script>
+
+<script>
+ var myVars = 
+ {
+    question_file: "ctat-manual-tutor-creation-example-01.brd",
+    tutoring_service_communication: "javascript"
+ };	
+
+ function ctatOnload ()
+ {
+   initTutor(myVars);
+ }
+</script>
+</head>
+<body>
+
+<div id="container" style="margin: 0px; padding: 0px; text-align:center; border: 1px solid black;">
+	<div id="done-button" class="CTATDoneButton" style="position: absolute; top:300; left: 425;"></div>
+	<div id="hint-button" class="CTATHintButton" style="position: absolute; top:380; left: 425;"></div>
+	<div id="HintWindow" class="CTATHintWindow" style="position: absolute; top:300; left: 5; width: 400px; height: 145px;"></div>	
+</div>
+
+</body>
+</html>
+```
+
 (You can get the BRD file used in this example here:
 [ctat-manual-tutor-creation-example-01.brd](http://ctat.pact.cs.cmu.edu/html5releases/examples/templates/ctat-manual-tutor-creation-example-01.brd).
 Simply place it in the same directory as you've created the html file)
@@ -195,6 +234,58 @@ Simply place it in the same directory as you've created the html file)
 If you cut and paste the above tutor HTML into an .html file and open
 that file with your favorite browser you should see the tutor shown
 below:
+
+```
+<html>
+<head>
+
+<link rel="stylesheet" type="text/css" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css">
+
+<style>
+html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
+</style>
+
+<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
+<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctatloader.js"></script>
+
+<script>
+ var myVars = 
+ {
+    question_file: "ctat-manual-tutor-creation-example-01.brd",
+    tutoring_service_communication: "javascript"
+ };	
+
+ function ctatOnload ()
+ {
+   initTutor(myVars);
+ }
+</script>
+</head>
+<body>
+
+<div id="container" style="display: table; width:550; height:450px; border: 1px solid black; border-spacing: 2px;">
+	<div style="display: table-row; height:100%;">
+	Main Component Area
+	</div>
+	<div style="display: table-row; height: 125px;">
+	  <div style="display: table-cell; border: 0px solid black; vertical-align: middle;">
+		<div id="HintWindow" class="CTATHintWindow" style="width: 100%; height: 100%"></div>	
+	  </div>
+	  <div style="display: table-cell; width: 60px;">
+		<div style="border: 0px solid black; margin-bottom: 2px;">
+			<div id="hint-button" class="CTATHintButton"></div>
+		</div>
+		<div style="border: 0px solid black;">
+			<div id="done-button" class="CTATDoneButton"></div>	
+		</div>
+	  </div>
+	</div> 
+</div>
+
+</body>
+</html>
+```
 
 ![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYccklRODVsMnZEc0E)
 
@@ -225,24 +316,47 @@ This is how to create a basic CTAT Tutor using HTML.
 
 ` 1. required external libraries: jQuery:`
 
+`<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>`
+
 ` 1. A link to our CSS file:`
+
+`<link rel="stylesheet" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css"/>`
 
 ` 1. A link to our JS library: (ctat.min.js is the result of 'grunt ctat' and includes everything)`
 
+`<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>`
+
 ` 1. For a stand alone html tutor, follow the Javascript example below. This is the minimum you need to get a tutor started. You can either use the JQuery usage shown here or place the initTutor call in an onLoad.`
 
-` 1. Somewhere in the `
+```
+<script>
+ var myVars = 
+ {
+    question_file: "ctat-manual-tutor-creation-example-01.brd",
+    tutoring_service_communication: "javascript"
+ };	
 
-<body>
-, there will need to be a container
+ function ctatOnload ()
+ {
+   initTutor(myVars);
+ }
+</script>
+```
 
-<div>
-like this:
+` 1. Somewhere in the `<body>`, there will need to be a container `<div>` like this:
 
-`   `` `\
-`   The CTAT code will automatically add a canvas inside the container div for drawing purposes. If the author so desires this`\
-`   canvas can be specified manually and will be used by the tutor as long as the id is set to "main-canvas"`\
-`   `
+```
+<div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 400;">
+</div>
+```
+
+`   The CTAT code will automatically add a canvas inside the container div for drawing purposes. If the author so desires this canvas can be specified manually and will be used by the tutor as long as the id is set to "main-canvas"`
+
+```
+<div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 400;">
+  <canvas id="main-canvas" width="800" height="700">Your browser does not support CTAT. Please update or use another browser.</canvas>
+</div>
+```
 
 ?1. Adding CTAT components:
 
