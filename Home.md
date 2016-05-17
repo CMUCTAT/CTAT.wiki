@@ -76,7 +76,7 @@ We recommend a good text editor, such as:
 -   [Notepad++](https://notepad-plus-plus.org/)
 -   [Sublime](https://www.sublimetext.com/)
 -   [Emacs](https://www.gnu.org/software/emacs/)
--   [1](http://eclipse.org) has a good HTML editor
+-   [Eclipse](http://eclipse.org) has a good HTML editor
 
 Throughout our set of examples we provide links to our Javascript
 libraries and CSS file. However if you like you can download the latest
@@ -118,6 +118,8 @@ divs configured as CTAT components by our Javascript library. To tell
 the library that a div is really a tutorable component you would do
 something like this:
 
+`<div id="done-button" class="CTATDoneButton"></div>`
+
 The id gives the component a unique name, which you will be using in the
 behavior recorder and which forms what we call the selection part of the
 SAI (More on SAIs in a different section). All you need besides a unique
@@ -128,6 +130,41 @@ our reserved CTAT class names assigned to it.
 
 Let's look at a very basic fixed size tutor and see what is involved in
 writing such a tutor. Here is the most basic tutor you could build:
+
+`<html>
+<head>
+
+<link rel="stylesheet" type="text/css" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css">
+
+<style>
+html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
+</style>
+
+<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
+<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctatloader.js"></script>
+
+<script>
+ var myVars = 
+ {
+    question_file: "ctat-manual-tutor-creation-example-01.brd",
+    tutoring_service_communication: "javascript"
+ };	
+
+ function ctatOnload ()
+ {
+   initTutor(myVars);
+ }
+</script>
+</head>
+<body>
+
+<div id="container" style="margin: 0px; padding: 0px; text-align:center; border: 1px solid black;">
+	<div id="done-button" class="CTATDoneButton" style="position: absolute; top:0; left: 0; right: 0; bottom: 0; margin: auto;"></div>
+</div>
+
+</body>
+</html>`
 
 (You can get the BRD file used in this example here:
 [ctat-manual-tutor-creation-example-01.brd](http://ctat.pact.cs.cmu.edu/html5releases/examples/templates/ctat-manual-tutor-creation-example-01.brd).
