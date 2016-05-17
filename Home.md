@@ -1,5 +1,3 @@
-[PageOutline(1-3,Contents,inline)](PageOutline(1-3,Contents,inline) "wikilink")
-
 How a Tutor Works
 =================
 
