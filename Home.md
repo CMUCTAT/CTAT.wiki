@@ -1000,5 +1000,5 @@ correct order. To do this, simply define your own
 call **CTATTutor.initTutor(configuration)** when you have finished
 generating all of your CTAT components. For example:
 
-API (API API)
+API [API](API)
 ===
