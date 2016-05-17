@@ -4,7 +4,7 @@ How a Tutor Works
 To get started with tutoring and tutor authoring you need a little bit
 of information on how we actually run a tutor and what a tutor is.
 
-From Wikipedia: _An intelligent tutoring system (ITS) is a computer system that aims to provide immediate and customized instruction or feedback to learners, usually without intervention from a human teacher. _
+From Wikipedia: _ An intelligent tutoring system (ITS) is a computer system that aims to provide immediate and customized instruction or feedback to learners, usually without intervention from a human teacher. _
 
 Following the definition above you can split a tutor's functionality
 into the user interface the student interacts with and the software that
