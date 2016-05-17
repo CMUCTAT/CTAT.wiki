@@ -41,7 +41,7 @@ strain on the browser. If you wish to setup a system that uses a
 tutoring service then please follow the instructions in the [\#ts
 related section] below.
 
-[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcVUxFNjNvQWxGVDQ,475px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcVUxFNjNvQWxGVDQ,475px) "wikilink")
+[[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcVUxFNjNvQWxGVDQ|alt=CTAT Tutor Overview]]
 
 Overall Tutor Building Workflow
 ===============================
