@@ -281,7 +281,11 @@ Parameters of all text input components
 Standard Components
 -------------------
 
-### Audio Button
+### Audio Button [CTATAudioButton](CTATAudioButton)
+
+Quick Example:
+
+`<div id="audiobutton" class="CTATAudioButton" data-ctat-src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcTXZFc2hHZUx5VW8">Listen</div>`
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commaudiobutton-as3.png)
 
