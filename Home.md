@@ -41,8 +41,6 @@ strain on the browser. If you wish to setup a system that uses a
 tutoring service then please follow the instructions in the [\#ts
 related section] below.
 
-![Image of Yaktocat](https://octodex.github.com/images/yaktocat.png)
-
 ![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcVUxFNjNvQWxGVDQ)
 
 Overall Tutor Building Workflow
@@ -61,14 +59,12 @@ Overall Tutor Building Workflow
 -   You can modify tutor behavior with the Demonstrate function of the
     Behavior Recorder
 
-[=\#wizard]
-
 The best way to create a new HTML5 tutor is to use our wizard. This will
 create a folder with all the files you need and a basic tutor that has
 everything properly configured. You can access the wizard from within
 the Behavior Recorder like such:
 
-[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcdWxBY05PZjZxRUU,475px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcdWxBY05PZjZxRUU,475px) "wikilink")
+![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcdWxBY05PZjZxRUU)
 
 What you need to get started
 ============================
@@ -106,7 +102,7 @@ tutor and show you how you can deploy the tutor on a variety of Learner
 Management Systems (LMSs). Before we begin let's take a look at the two
 main ways you might want to think about your tutor in HTML.
 
-[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcS0FOUUJpc2RvbFk,475px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcS0FOUUJpc2RvbFk,475px) "wikilink")
+![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcS0FOUUJpc2RvbFk)
 
 You might want to consider which tutor you would like to create
 beforehand. One is not better than the other but we've noticed that
@@ -149,7 +145,7 @@ built. Please note that we use some CSS to have the Done button centered
 in the interface. You might want to use a different way of laying out
 your components.
 
-[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcWFJyNlM1SzFhTjg,375px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcWFJyNlM1SzFhTjg,375px) "wikilink")
+![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcWFJyNlM1SzFhTjg)
 
 Remember that so far we have been building a tutor using a fixed
 absolute layout. This might not be the best way to design your tutor but
@@ -166,7 +162,7 @@ If you cut and paste the above tutor HTML into an .html file and open
 that file with your favorite browser you should see the tutor shown
 below:
 
-[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYccklRODVsMnZEc0E,375px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYccklRODVsMnZEc0E,375px) "wikilink")
+![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYccklRODVsMnZEc0E)
 
 You can also mix and match fixed sized tutors with dynamic tutors,
 documented further down in a separate section. All of our components
@@ -184,7 +180,7 @@ As you can see from the screenshot below you end up with an optimal
 layout giving you the maximum area in the top center to place any
 problem specific components.
 
-[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM3ZiUGsydzVTUnc,375px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM3ZiUGsydzVTUnc,375px) "wikilink")
+![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM3ZiUGsydzVTUnc)
 
 Manually Creating a Fraction Tutor Step by Step
 ===============================================
@@ -292,7 +288,7 @@ Standard Components
 
 ### Audio Button
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commaudiobutton-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commaudiobutton-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commaudiobutton-as3.png)
 
 Example:
 
@@ -314,7 +310,7 @@ the data-ctat-show-feedback is ignored.
 
 ### Button
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commbutton-html.png)](Image(http://ctat.pact.cs.cmu.edu/images/commbutton-html.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commbutton-html.png)
 
 Example:
 
@@ -330,7 +326,7 @@ the
 
 ### Image Button
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commimagebutton.png)](Image(http://ctat.pact.cs.cmu.edu/images/commimagebutton.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commimagebutton.png)
 
 Example:
 
@@ -349,7 +345,7 @@ initial text in the
 
 ### Drag N Drop
 
-[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcMmJsaTVGNGEwSDg,300px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcMmJsaTVGNGEwSDg,300px) "wikilink")
+![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcMmJsaTVGNGEwSDg)
 
 For basic usage, create the CTATDragNDrop as you would normally for any
 other component: make a div and assign it the CTATDragNDrop class. To
@@ -396,7 +392,7 @@ css || || Background Transparency || css || || Border Roundness || css
 
 ### Done Button
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commdonebutton-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commdonebutton-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commdonebutton-as3.png)
 
 Example:
 
@@ -416,7 +412,7 @@ Example:
 
 ### Hint Button
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commhintbutton-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commhintbutton-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commhintbutton-as3.png)
 
 Example:
 
@@ -427,7 +423,7 @@ Parameters:
 
 ### Hint Window
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commhintwindow-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commhintwindow-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commhintwindow-as3.png)
 
 Example:
 
@@ -442,7 +438,7 @@ Button:**] Use Language Pack to change this label.
 
 ### Number Line
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commnumberline-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commnumberline-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commnumberline-as3.png)
 
 Example:
 
@@ -479,7 +475,7 @@ Example:
 
 ### Skill Window
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commskillwindow-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commskillwindow-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commskillwindow-as3.png)
 
 Example:
 
@@ -494,7 +490,7 @@ Bar Color || css || || Skill Mastery Color || css || || Skill Bar Width
 
 ### Table
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commtable-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commtable-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commtable-as3.png)
 
 Example:
 
@@ -508,7 +504,7 @@ Number of Columns || data-num-cols ||
 
 ### Text Area
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commtextarea-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commtextarea-as3.png) "wikilink")
+![Image of Yaktocat]http://ctat.pact.cs.cmu.edu/images/commtextarea-as3.png)
 
 Example:
 
@@ -532,7 +528,7 @@ Roundness || css ||
 
 ### Text Input
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commtextinput-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commtextinput-as3.png) "wikilink")
+![Image of Yaktocat]http://ctat.pact.cs.cmu.edu/images/commtextinput-as3.png)
 
 Example:
 
@@ -561,7 +557,7 @@ students by default, but there is a way to make it editable via css.
 
 ### Video Player
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commvideo-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commvideo-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commvideo-as3.png)
 
 Example:
 
@@ -574,7 +570,7 @@ Border Roundness || css ||
 
 ### Check Boxes and Radio Buttons
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commcheckbox-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commcheckbox-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commcheckbox-as3.png)
 
 By default all CTATCheckBoxes will be in *checkBoxGroup* and all
 CTATRadioButtons will be in *radioButtonGroup*. To change the group, set
@@ -614,7 +610,7 @@ initial text in the
 
 ### Combo Box
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commcombobox-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commcombobox-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commcombobox-as3.png)
 
 Use the <option> tag to list options. Example:
 
@@ -637,9 +633,9 @@ in the
 
 ### Fraction Bar and Pie Chart
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commfractionbar-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commfractionbar-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commfractionbar-as3.png)
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commpiechart-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commpiechart-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commpiechart-as3.png)
 
 To set the initial value of these components use the **data-ctat-value**
 attribute:
@@ -666,7 +662,7 @@ data-ctat-shadow-distance ||
 
 ### Submit Button
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commsubmitimagebutton-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commsubmitimagebutton-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commsubmitimagebutton-as3.png)
 
 Use **data-ctat-target** attribute to specify what it is submitting:
 
@@ -685,7 +681,7 @@ Submit Buttons:**] In HTML, put the initial text in the
 
 ### Jumble
 
-[Image(http://ctat.pact.cs.cmu.edu/images/commjumble-as3.png)](Image(http://ctat.pact.cs.cmu.edu/images/commjumble-as3.png) "wikilink")
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commjumble-as3.png)
 
 Note: this component is still in development as the interaction in HTML
 is a bit different than in Flash.
@@ -758,7 +754,7 @@ into account if you want to deploy to one of the listed LMSs:
     tutor through your own webserver. In every other case the BRD file
     name will be provided by the LMS you're running on.
 
-[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcaDFJY2JKRU92SkE,475px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcaDFJY2JKRU92SkE,475px) "wikilink")
+![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcaDFJY2JKRU92SkE)
 
 We highly encourage you to use the Export feature available in the
 Behavior Recorder. This will bring up a wizard that will guide you
@@ -842,7 +838,7 @@ be used to complete problem-solving steps, make changes to the student
 interface such as hiding or showing a widget, or perform other actions
 that you specify.
 
-![CTAT Tutor Overview](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcVUxFNjNvQWxGVDQ)
+![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcVUxFNjNvQWxGVDQ)
 
 By default, demonstrated steps are stored in the behavior graph as
 correct steps that a student should perform when using the tutor. Steps
