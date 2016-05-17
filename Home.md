@@ -5,12 +5,11 @@ How a Tutor Works
 
 To get started with tutoring and tutor authoring you need a little bit
 of information on how we actually run a tutor and what a tutor is.
-[BR](BR "wikilink")
 
 *' From Wikipedia*': ''An intelligent tutoring system (ITS) is a
 computer system that aims to provide immediate and customized
 instruction or feedback to learners, usually without intervention from a
-human teacher. '' [BR](BR "wikilink")
+human teacher. '' 
 
 Following the definition above you can split a tutor's functionality
 into the user interface the student interacts with and the software that
@@ -190,7 +189,7 @@ Manually Creating a Fraction Tutor Step by Step
 
 This is how to create a basic CTAT Tutor using HTML.
 
-​1. Start a .html document. 1. Include the following:
+?1. Start a .html document. 1. Include the following:
 
 ` 1. required external libraries: jQuery:`
 
@@ -213,7 +212,7 @@ like this:
 `   canvas can be specified manually and will be used by the tutor as long as the id is set to "main-canvas"`\
 `   `
 
-​1. Adding CTAT components:
+?1. Adding CTAT components:
 
 ` 1. Add a `
 
@@ -841,9 +840,7 @@ be used to complete problem-solving steps, make changes to the student
 interface such as hiding or showing a widget, or perform other actions
 that you specify.
 
-![CTAT Tutor Overview](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcRHViMGdFUXBrS0k,500px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcRHViMGdFUXBrS0k)
-
-[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcRHViMGdFUXBrS0k,500px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcRHViMGdFUXBrS0k,500px) "wikilink")
+![CTAT Tutor Overview](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcVUxFNjNvQWxGVDQ)
 
 By default, demonstrated steps are stored in the behavior graph as
 correct steps that a student should perform when using the tutor. Steps
