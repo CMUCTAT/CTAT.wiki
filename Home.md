@@ -4,10 +4,7 @@ How a Tutor Works
 To get started with tutoring and tutor authoring you need a little bit
 of information on how we actually run a tutor and what a tutor is.
 
-*' From Wikipedia*': ''An intelligent tutoring system (ITS) is a
-computer system that aims to provide immediate and customized
-instruction or feedback to learners, usually without intervention from a
-human teacher. '' 
+From Wikipedia: _An intelligent tutoring system (ITS) is a computer system that aims to provide immediate and customized instruction or feedback to learners, usually without intervention from a human teacher. _
 
 Following the definition above you can split a tutor's functionality
 into the user interface the student interacts with and the software that
@@ -39,7 +36,7 @@ strain on the browser. If you wish to setup a system that uses a
 tutoring service then please follow the instructions in the [\#ts
 related section] below.
 
-![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcVUxFNjNvQWxGVDQ)
+![CTAT Tutor Overview](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcVUxFNjNvQWxGVDQ)
 
 Overall Tutor Building Workflow
 ===============================
