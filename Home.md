@@ -503,13 +503,6 @@ Quick Example:
 `<div id="numberline" class="CTATNumberLine">`
 `</div>`
 
-### [CTATScrollPaneComponent](CTATScrollPaneComponent)
-
-Quick Example:
-
-`<div id="scrollpane" class="CTATScrollPaneComponent">`
-`</div>`
-
 ### [CTATSkillWindow](CTATSkillWindow)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commskillwindow-as3.png)
