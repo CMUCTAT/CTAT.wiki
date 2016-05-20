@@ -12,7 +12,8 @@ A basic component which has users select one of several possible options. Note t
 
 Alternately, options can be specified in an attribute:
 ````html
-<div id="comboA" class="CTATComboBox" data-ctat-labels="----,option 1,option 2"></div>
+<div id="comboA" class="CTATComboBox"
+     data-ctat-labels="----,option 1,option 2"></div>
 ````
 
 ## Running Example
