@@ -10,8 +10,13 @@ A basic component which has users select one of several possible options. Note t
 </div>
 ````
 
+Alternately, options can be specified in an attribute:
+````html
+<div id="comboA" class="CTATComboBox" data-ctat-labels="----,option 1,option 2"></div>
+````
+
 ## Running Example
-TBD
+[CTATComboBox Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATComboBox.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
@@ -21,7 +26,9 @@ TBD
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 + `data-ctat-size`: The number of items to show in the pop-up window. The default is determined by the browser.
++ `data-ctat-labels`: A string of labels to use as options, default separator is `,`  Default is an empty string.
++ `data-ctat-split-on`: The separator used for `data-ctat-labels`. Default is `,`
 
-To add options, add new child `<option>my text</option>` items. It is recommended that only plain text is used in the options.
+To add options, add new child `<option>my text</option>` items or set the `data-ctat-labels` attribute. It is recommended that only plain text is used in the options.  Both methods can be used together and if both are specified, the options in `data-ctat-labels` will be appended after any `<option>text</option>` entities.
 
 To use this component inline with text, add `display:inline-block;` to the style attribute.
