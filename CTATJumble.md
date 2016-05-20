@@ -26,3 +26,30 @@ A CTAT component that has users order a set of items. Typical uses include arran
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 
 To add children to a CTATJumble, simply add them as child entities in the html code. Each item must have a unique `id` attribute.
+
+## Style
+````css
+.CTATJumble { /* general jumble component styling, (eg) the bounding box */
+	border: 1px solid #CCCCCC;
+	border-radius: 5px;
+	display: flex;
+}
+.CTATJumble--item { /* for each individual item in the jumble */
+	user-select: none;
+	-moz-user-select: none;
+	-khtml-user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+	padding: 0.5ch;
+	cursor: default;
+}
+.CTATJumble--item[draggable="true"] { /* for items that are being dragged */
+	-khtml-user-drag: element;
+	-webkit-user-drag: element;
+	cursor: move;
+}
+.CTATJumble--item--over { /* for items that are under the dragged item and
+	would be moved by dropping the item */
+	border: 1px dashed blue;
+}
+````
