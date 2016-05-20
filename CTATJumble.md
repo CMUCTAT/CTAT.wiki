@@ -27,6 +27,11 @@ A CTAT component that has users order a set of items. Typical uses include arran
 
 To add children to a CTATJumble, simply add them as child entities in the html code. Each item must have a unique `id` attribute.
 
+## Action-Input
+| Action | Input | Notes |
+|:--:|:--:|:--|
+| SetOrder | list;of;ids (String) | Set the order of the listed items in the listed order |
+
 ## Style
 ````css
 .CTATJumble { /* general jumble component styling, (eg) the bounding box */
