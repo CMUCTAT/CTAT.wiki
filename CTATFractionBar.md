@@ -1,6 +1,8 @@
 # CTATFractionBar
 
-## Attributes
+## Code
+
+## Attributes and Settings
 
 ## Running Example
 TBD
