@@ -961,61 +961,60 @@ the parameters as it sees fit.
 In total we currently have the following configurable parameters
 available:
 
-||**Parameter Name**||**Default Value**||**Description**||**Overwritten
-by LMS?**|| ||admit\_code||"ies"|| ||yes||
-||authenticity\_token||"none"||||yes||
-||auth\_token||"none"||Description||yes||
-||BehaviorRecorderMode||"AuthorTimeTutoring"||Description||yes||
-||class\_name||""||Description||yes||
-||curriculum\_service\_url||""||Description||yes||
-||dataset\_level\_name||""||Description||yes||
-||dataset\_level\_name1||'Unit1'||Description||yes||
-||dataset\_level\_type1||'unit'||Description||yes||
-||dataset\_level\_type||"ProblemSet"||Description||yes||
-||dataset\_name||"FlashLoggingTest\_xxx"||Description||yes||
-||expire\_logout\_url||"none"||Description||yes||
-||info||""||Description||yes||
-||instructor\_name||"none"||Description||yes||
-||instrumentation\_log||"off"||Description||yes||
-||lcId||"none"||Description||yes|| ||Logging||"None"||'ClientToService'
-, 'ClientToLogServer' , 'ServiceToLogServer' , 'ServiceToDisk' ,
-'ServiceToDiskAndLogServer'||yes||
-||log\_service\_url||"<http://pslc-qa.andrew.cmu.edu/log/server>"||Description||yes||
-||log\_to\_disk\_directory||'.'||Description||yes||
-||keyboard||'disabled'||Description||yes||
-||problem\_name||"xxx"||Description||yes||
-||problem\_position||"none"||Description||yes||
-||problem\_started\_url||"none"||Description||yes||
-||problem\_state\_status||"empty"||'empty', 'complete', or
-'incomplete'||yes|| ||question\_file||""||Description||yes||
-||refresh\_session\_url||"none"||Description||yes||
-||remoteSocketPort||"80"||Description||yes||
-||remoteSocketURL||"<http://localhost>"||Description||yes||
-||restore\_problem\_url||"none"||Description||yes||
-||reuse\_swf||"false"||Description||yes||
-||run\_problem\_url||"none"||Description||yes||
-||school\_name||"none"||Description||yes||
-||SessionLog||"true"||Description||yes||
-||session\_id||"none"||Description||yes||
-||session\_timeout||"none"||Description||yes||
-||skills||""||Description||yes|| ||source\_id||"PACT\_CTAT\_HTML5"||
-"PACT\_CTAT\_HTML5" or 'HTML5'FLASH\_PSEUDO\_TUTOR' or
-'CTAT\_JAVA\_TUTOR'|| yes||
-||student\_interface||"none"||Description||yes||
-||student\_problem\_id||"none"||Description||yes||
-||study\_condition\_name||""||Description||yes||
-||study\_condition\_type||""||Description||yes||
-||study\_condition\_description||""||Description||yes||
-||study\_name||"Study1"||Description||yes||
-||target\_frame||"none"||Description||yes||
-||TutorShopDeliveryMethod||"sendandload"||Description||yes||
-||tutoring\_service\_communication||'javascript'||'socket' ,
-'javascript' , 'http' , 'https' , 'applet' , 'websocket'||yes||
-||user\_guid||"qa-test"||Description||yes||
-||DeliverUsingOLI||false||Description||yes||
-||ssl||"off"||Description||yes|| ||sui||""||Description||yes||
-||centerTutor||false||Description||yes||
-||previewMode||false||Description||yes||
+**Parameter Name** | **Default Value** |  **Description**   | **Overwritten by LMS?**
+------------------------ | -------------------- | --------------------- | ---------------------------
+admit\_code | "ies" | | yes
+authenticity\_token | "none" | | yes
+auth\_token | "none" | Description |yes
+BehaviorRecorderMode|"AuthorTimeTutoring"|Description|yes
+class\_name|""|Description|yes
+curriculum\_service\_url|""|Description|yes
+dataset\_level\_name|""|Description|yes
+dataset\_level\_name1|'Unit1'|Description|yes
+dataset\_level\_type1|'unit'|Description|yes
+dataset\_level\_type|"ProblemSet"|Description|yes
+dataset\_name|"FlashLoggingTest\_xxx"|Description|yes
+expire\_logout\_url|"none"|Description|yes
+info|""|Description|yes
+instructor\_name|"none"|Description|yes
+instrumentation\_log|"off"|Description|yes
+lcId|"none"|Description|yes
+Logging|"None"|'ClientToService', 'ClientToLogServer', 'ServiceToLogServer', 'ServiceToDisk', 'ServiceToDiskAndLogServer'|yes
+log\_service\_url|"<http://pslc-qa.andrew.cmu.edu/log/server>"|Description|yes
+log\_to\_disk\_directory|'.'|Description|yes
+keyboard|'disabled'|Description|yes
+problem\_name|"xxx"|Description|yes
+problem\_position|"none"|Description|yes
+problem\_started\_url|"none"|Description|yes
+problem\_state\_status|"empty"|'empty', 'complete', or 'incomplete'|yes
+question\_file|""|Description|yes
+refresh\_session\_url|"none"|Description|yes
+remoteSocketPort|"80"|Description|yes
+remoteSocketURL|"<http://localhost>"|Description|yes
+restore\_problem\_url|"none"|Description|yes
+reuse\_swf|"false"|Description|yes
+run\_problem\_url|"none"|Description|yes
+school\_name|"none"|Description|yes
+SessionLog|"true"|Description|yes
+session\_id|"none"|Description|yes
+session\_timeout|"none"|Description|yes
+skills|""|Description|yes
+source\_id|"PACT\_CTAT\_HTML5"|"PACT\_CTAT\_HTML5" or 'HTML5'FLASH\_PSEUDO\_TUTOR' or 'CTAT\_JAVA\_TUTOR'|yes
+student\_interface|"none"|Description|yes
+student\_problem\_id|"none"|Description|yes
+study\_condition\_name|""|Description|yes
+study\_condition\_type|""|Description|yes
+study\_condition\_description|""|Description|yes
+study\_name|"Study1"|Description|yes
+target\_frame|"none"|Description|yes
+TutorShopDeliveryMethod|"sendandload"|Description|yes
+tutoring\_service\_communication|'javascript'|'socket', 'javascript', 'http', 'https', 'applet', 'websocket'|yes
+user\_guid|"qa-test"|Description|yes
+DeliverUsingOLI|false|Description|yes
+ssl|"off"|Description|yes
+sui|""|Description|yes
+centerTutor|false|Description|yes
+previewMode|false|Description|yes
 
 ##Embedding a BRD File
 
