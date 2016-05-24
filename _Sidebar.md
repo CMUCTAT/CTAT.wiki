@@ -1,9 +1,9 @@
 # CTAT Documentation
-## Getting Started
+### Getting Started
 + [[How a Tutor Works|Home]]
 + [[API]]
 
-## Component Documentation
+### Component Documentation
 + [[CTATAudioButton]]
 + [[CTATButton]]
 + [[CTATCheckBox]]
