@@ -730,12 +730,7 @@ Integration with OLI can be quite elaborate if you start from a fresh
 new curriculum. The documentation for this process is therefore quite
 substantial and we provide a full version in its own location. For
 information on how to import the generated tutor package please navigate
-to the official
-[<https://docs.google.com/document/d/12TFKL_atZnD___E0mRrGmK1RASxYm9LN6hQR0iOI7Uo/edit>\#
-OLI deployment documentation]. For information on how the CTAT team
-directly imports tutors please click
-[Here](http://pact-cvs.pact.cs.cmu.edu:8052/trac-ctat/wiki/OLI) to
-navigate to the OLI deployment documentation.
+to the official [OLI deployment documentation](https://docs.google.com/document/d/12TFKL_atZnD___E0mRrGmK1RASxYm9LN6hQR0iOI7Uo/edit). For information on how the CTAT team directly imports tutors please click [Here](http://pact-cvs.pact.cs.cmu.edu:8052/trac-ctat/wiki/OLI) to navigate to the OLI deployment documentation.
 
 == OpenEdX (XBlock)
 
@@ -1050,6 +1045,12 @@ correct order. To do this, simply define your own
 **initTutor(configuration)** in the global environment and make sure to
 call **CTATTutor.initTutor(configuration)** when you have finished
 generating all of your CTAT components. For example:
-
-API [API](API)
-===
+```javascript
+<script>
+function initTutor(configuration) {
+  $.get('my_interface_information.xml').done(function(data) {
+      // process 'data' which causes some new CTAT Components to be generated...
+      CTATTutor.initTutor(configuration);
+  });
+}
+</script>```
