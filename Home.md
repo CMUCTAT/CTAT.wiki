@@ -18,7 +18,7 @@ record the best possible way to solve a problem using your interface.
 The output of this process is an HTML file (with additional css, js, etc
 if required) and a BRD file (Behavior Recorder Diagram). To run the
 tutor for a student you would either import the BRD and HTML file to a
-Learning Management System (LMS, See the section on LMSs below) or simply <a href="#configuration">
+Learning Management System (See the <a href="#lms">section on LMSs below</a>) or simply <a href="#configuration">
 configure</a> the html with the name of your BRD file and run it directly
 from a web server.
 
@@ -753,7 +753,7 @@ be used to complete problem-solving steps, make changes to the student
 interface such as hiding or showing a widget, or perform other actions
 that you specify.
 
-[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcRHViMGdFUXBrS0k,500px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcRHViMGdFUXBrS0k,500px) "wikilink")
+![Image](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcRHViMGdFUXBrS0k)
 
 By default, demonstrated steps are stored in the behavior graph as
 correct steps that a student should perform when using the tutor. Steps
@@ -777,7 +777,7 @@ the tutor itself—a tutor-performed action.
 
 -   To the right of Actor, select **Tutor (unevaluated)**
 
-[Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM1hubnp0aHFrQVk,475px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM1hubnp0aHFrQVk,475px) "wikilink")
+![Image](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM1hubnp0aHFrQVk)
 
 Note: A tutor-performed action (TPA) can be evaluated or unevaluated. An
 evaluated TPA is graded (as if the student performed the step), while an
