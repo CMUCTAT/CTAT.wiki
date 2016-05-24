@@ -1,5 +1,4 @@
-How a Tutor Works
-=================
+# How a Tutor Works
 
 To get started with tutoring and tutor authoring you need a little bit
 of information on how we actually run a tutor and what a tutor is.
@@ -9,15 +8,17 @@ From Wikipedia: *An intelligent tutoring system (ITS) is a computer system that 
 Following the definition above you can split a tutor's functionality
 into the user interface the student interacts with and the software that
 generates the customized instruction and feedback. We call that last
-part the tutoring engine.
+part the **tutoring engine**.
 
-When you build a tutor you create an HTML page that is the tutor
-interface and you use our CTAT Behavior Recorder to demonstrate and
+## The Macro-view of Tutor Development and Deployment
+
+A tutor is built by creating an HTML page that contains the tutor
+interface, then using our CTAT Behavior Recorder to demonstrate and
 record the best possible way to solve a problem using your interface.
 The output of this process is an HTML file (with additional css, js, etc
-if you need it) and a BRD file (Behavior Recorder Diagram). To run the
-tutor for a student you would either give the BRD and HTML file to an
-LMS (See the section on LMSs below) or simply [\#configuration
+if required) and a BRD file (Behavior Recorder Diagram). To run the
+tutor for a student you would either import the BRD and HTML file to a
+Learning Management System (LMS, See the section on LMSs below) or simply [\#configuration
 configure] the html with the name of your BRD file and run it directly
 from a web server.
 
@@ -38,8 +39,7 @@ related section] below.
 
 ![CTAT Tutor Overview](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcVUxFNjNvQWxGVDQ)
 
-Overall Tutor Building Workflow
-===============================
+#Overall Tutor Building Workflow
 
 -   Download and install [CTAT](http://ctat.pact.cs.cmu.edu/) and start
     CTATforFlash.
@@ -61,8 +61,7 @@ the Behavior Recorder like such:
 
 ![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcdWxBY05PZjZxRUU)
 
-What you need to get started
-============================
+#What you need to get started
 
 All you should need to build HTML5 tutors with CTAT are the installed
 authoring tools, a good text editor and this documentation. For those
@@ -87,8 +86,7 @@ version here and include them manually:
 -   [ctat.min.js](http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js)
 -   [ctatloader.js](http://ctat.pact.cs.cmu.edu/html5releases/latest/ctatloader.js)
 
-Manually Creating an HTML Tutor
-===============================
+#Manually Creating an HTML Tutor
 
 We are assuming you would like to create an intelligent tutor using only
 HTML, meaning an HTML page with some associated CSS styles and some
@@ -307,8 +305,7 @@ problem specific components.
 
 ![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM3ZiUGsydzVTUnc)
 
-Manually Creating a Fraction Tutor Step by Step
-===============================================
+#Manually Creating a Fraction Tutor Step by Step
 
 This is how to create a basic CTAT Tutor using HTML.
 
@@ -384,11 +381,9 @@ list. For example:
 something like the following: 1. A Done button should also be included
 in most tutors:
 
-Component Specific Notes
-========================
+#Component Specific Notes
 
-Parameters of all tutorable components
---------------------------------------
+##Parameters of all tutorable components
 
 -   **Show Hint Highlight**, Whether or not the component becomes
     highlighted when a hint is displayed that corresponds to the
@@ -413,8 +408,7 @@ Parameters of all tutorable components
     feedback, the component will never lock regardless of this
     parameter's setting.
 
-Parameters of all components with visible text
-----------------------------------------------
+##Parameters of all components with visible text
 
 -   Font Bold
 -   Font Face
@@ -424,15 +418,13 @@ Parameters of all components with visible text
 -   Text Align, Options are Left, Right, Center, and Justified
 -   Text Color
 
-Parameters of all text input components
----------------------------------------
+##Parameters of all text input components
 
 -   Background Color
 -   Disabled Background Color
 -   Disabled Text Color
 
-Standard Components
--------------------
+##Standard Components
 
 ### [CTATAudioButton](CTATAudioButton)
 
@@ -624,8 +616,7 @@ Quick Example:
 Note: this component is still in development as the interaction in HTML
 is a bit different than in Flash.
 
-Working With Logging
-====================
+#Working With Logging
 
 If you are building tutors you most likely want to be able to find out
 how well your students are doing. CTAT tutors are equipped with a
@@ -644,8 +635,7 @@ manually drive the logging library please consult the [Logging
 Documentation](http://pact-cvs.pact.cs.cmu.edu:8052/trac-ctat/wiki/Logging%20and%20Standalone%20JavaScript%20Logging%20Library)
 page.
 
-Deploying Your Tutor
-====================
+#Deploying Your Tutor
 
 When providing your tutor to one of the many existing Learner Management
 Systems (LMSs), you will be providing the exact same page as you've
@@ -749,11 +739,9 @@ navigate to the OLI deployment documentation.
 
 == OpenEdX (XBlock)
 
-Advanced Topics
-===============
+#Advanced Topics
 
-Dynamic Interfaces
-------------------
+##Dynamic Interfaces
 
 Steps in a behavior graph can be either student-performed (steps the
 student should perform) or tutor-performed (steps that the tutor itself
@@ -814,33 +802,33 @@ common methods and their arguments:
 
 -   **SetVisible** ()
 
-`  * Argument`\
-`    * `<String>` true/false`\
-`  * Description, Show or hide the widget named by the selection`
+`  * Argument`\
+`    * `<String>` true/false`\
+`  * Description, Show or hide the widget named by the selection`
 
 -   **lock** ()
 
-`  * Argument`\
-`    * none`\
-`  * Description, Disable a component for input. This is reversible by calling unlock.`
+`  * Argument`\
+`    * none`\
+`  * Description, Disable a component for input. This is reversible by calling unlock.`
 
 -   **unlock** ()
 
-`  * Argument`\
-`    * none`\
-`  * Description, Enable a component for input. This is reversible by calling lock.`
+`  * Argument`\
+`    * none`\
+`  * Description, Enable a component for input. This is reversible by calling lock.`
 
 -   **highlight** ()
 
-`  * Argument`\
-`    * none`\
-`  * Description, Show a yellow glowing highlight halo around the component. This is the same method as used by the tutoring engine to show to a user that a certain step should be taken.  `
+`  * Argument`\
+`    * none`\
+`  * Description, Show a yellow glowing highlight halo around the component. This is the same method as used by the tutoring engine to show to a user that a certain step should be taken.  `
 
 -   **unhighlight** ()
 
-`  * Argument`\
-`    * none`\
-`  * Description, Remove a previously set highlight glow.`
+`  * Argument`\
+`    * none`\
+`  * Description, Remove a previously set highlight glow.`
 
 You can use the TPA methodology to simulate a remote procedure call. In
 other words you can call your own functions directly from the graph. In
@@ -854,8 +842,7 @@ for the corresponding JavaScript example below:
 
 [Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM1hubnp0aHFrQVk,475px)](Image(https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM1hubnp0aHFrQVk,475px) "wikilink")
 
-CORS Headers
-------------
+##CORS Headers
 
 At some point you might want to enable CORS headers in your Apache
 installation. This ensures that your tutors can load assets from your
@@ -887,8 +874,7 @@ for more freedom and functionality than purely same-origin requests, but
 is more secure than simply allowing all cross-origin requests. It is a
 recommended standard of the W3C.
 
-Adding Internationalization Support
------------------------------------
+##Adding Internationalization Support
 
 We provide a means for authors and LMS developers to add support for
 alternative languages. Currently we provide a means for users to
@@ -900,8 +886,7 @@ Please make sure this is added before the link tag that loads the
 ctat.min.js library. For example, this would be a proper way to include
 such a language pack file:
 
-Problem to Problem Navigation
------------------------------
+##Problem to Problem Navigation
 
 Our API allows you to assign what we call a 'done processor'. It's a
 function that gets called when the problem is finished. We consider a
@@ -941,8 +926,7 @@ tutor on request.
 
 [=\#ts]
 
-Using a Tutoring Service
-------------------------
+##Using a Tutoring Service
 
 Most users will prefer using what we call the onboard tracer, which is a
 javascript implementation of our original Java based tracer code. For
@@ -966,8 +950,7 @@ configuration.
 
 [=\#configuration]
 
-Tutor Configuration
--------------------
+##Tutor Configuration
 
 In the previous tutor examples and fragments you've seen how you can set
 some of the settings that determine how a tutor starts up and how it
@@ -1041,8 +1024,7 @@ by LMS?**|| ||admit\_code||"ies"|| ||yes||
 ||centerTutor||false||Description||yes||
 ||previewMode||false||Description||yes||
 
-Embedding a BRD File
---------------------
+##Embedding a BRD File
 
 If necessary you can now include a BRD file directly into an html tutor
 page.
@@ -1055,8 +1037,7 @@ page.
 -   Configure the question\_file parameter with the complete string you
     just created, like so:
 
-Dynamically Generating CTATComponents
--------------------------------------
+##Dynamically Generating CTATComponents
 
 The current assumption is that all of the CTAT components needed for
 your interface are already in the DOM when **initTutor()** is called. If
