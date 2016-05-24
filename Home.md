@@ -1053,4 +1053,5 @@ function initTutor(configuration) {
       CTATTutor.initTutor(configuration);
   });
 }
-</script>```
+</script>
+```
