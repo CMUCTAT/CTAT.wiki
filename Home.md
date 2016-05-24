@@ -18,8 +18,8 @@ record the best possible way to solve a problem using your interface.
 The output of this process is an HTML file (with additional css, js, etc
 if required) and a BRD file (Behavior Recorder Diagram). To run the
 tutor for a student you would either import the BRD and HTML file to a
-Learning Management System (LMS, See the section on LMSs below) or simply [\#configuration
-configure] the html with the name of your BRD file and run it directly
+Learning Management System (LMS, See the section on LMSs below) or simply <a href="#configuration">
+configure</a> the html with the name of your BRD file and run it directly
 from a web server.
 
 Once you have a finished and configured HTML file you need to decide how
@@ -948,9 +948,7 @@ you see two port specifications. The one you will want to configure is
 the -h port, since that is what you will use in your Javascript tutor
 configuration.
 
-[=\#configuration]
-
-##Tutor Configuration
+##<a name="configuration"></a>Tutor Configuration
 
 In the previous tutor examples and fragments you've seen how you can set
 some of the settings that determine how a tutor starts up and how it
