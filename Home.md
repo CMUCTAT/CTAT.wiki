@@ -1004,61 +1004,61 @@ communicate with the example tracer code. There are many available
 configuration parameters you can use to test and run your tutor in your
 own webserver. Please be advised though that when you run via an LMS
 (such as Moodle, EdX, Blackboard, etc) it is the LMS that will overwrite
-the parameters as it sees fit. *Note that, in the following table, only those parameters marked with :small_orange_diamond: will **not** be overwritten by the LMS.*
+the parameters as it sees fit. *Note that, in the following table, only those parameters marked with :small_orange_diamond: will not be overwritten by the LMS. All other parameters will be overwritten.*
 
 In total we currently have the following configurable parameters
 available:
 
 **Parameter Name** | **Default Value** |  **Description**   
 ------------------------ | -------------------- | --------------------- 
-admit\_code | "ies" | 
-authenticity\_token | "none" | 
-auth\_token | "none" | Description 
-BehaviorRecorderMode|"AuthorTimeTutoring"|Description
-class\_name|""|Description
-curriculum\_service\_url|""|Description
-dataset\_level\_name|""|Description
+admit\_code | "ies" | Description
+authenticity\_token | "none" | Description
+auth\_token | "none" | A unique authorization token.
+BehaviorRecorderMode|"AuthorTimeTutoring"|The mode of the Flash tutor. Possible values are: AuthorTime (for connecting to the Behavior Recorder) and AuthorTimeTutoring (for connecting to a Tutoring Service).
+class\_name|""|Name of the class
+curriculum\_service\_url|""|'[host]/process_problem_set/[parameters]' or '[host]/process_student_assignment/[parameters]'. Command that processes the problem summaries
+dataset\_level\_name|""|**Required for logging.** Can specify multiple nested levels. Example: dataset_level_name1=Fractions dataset_level_type1=Unit
 dataset\_level\_name1|'Unit1'|Description
 dataset\_level\_type1|'unit'|Description
-dataset\_level\_type|"ProblemSet"|Description
-dataset\_name|"FlashLoggingTest\_xxx"|Description
-expire\_logout\_url|"none"|Description
-info|""|Description
-instructor\_name|"none"|Description
-instrumentation\_log|"off"|Description
+dataset\_level\_type|"ProblemSet"|**Required for logging.** Can specify multiple nested levels. Example: dataset_level_name2=FractionAddition dataset_level_type2=Section
+dataset\_name|"FlashLoggingTest\_xxx"|**Required for logging.** Appears in DataShop as the name of the dataset
+expire\_logout\_url|"none"|'[host]/admin/logout?type=expire'. Command that logs the user out on session expiration.
+info|""|html containing the problem caption.
+instructor\_name|"none"|Name of the instructor
+instrumentation\_log|"off"|Debugging parameter. 'off', 'on' or 'verbose'
 lcId|"none"|Description
 Logging|"None"|'ClientToService', 'ClientToLogServer', 'ServiceToLogServer', 'ServiceToDisk', 'ServiceToDiskAndLogServer'
-log\_service\_url|"<http://pslc-qa.andrew.cmu.edu/log/server>"|Description
-log\_to\_disk\_directory|'.'|Description
+log\_service\_url|"<http://pslc-qa.andrew.cmu.edu/log/server>"|The URL of a web service for logging. **Required for ClientToLogServer logging.** The default value is the URL of the Pittsburgh Science of Learning Center (PSLC) QA logging server, which should be used for testing. When logging for a PSLC study, log to the LearnLab production machine: http://learnlab.web.cmu.edu/log/server
+log\_to\_disk\_directory|'.'|The path name for the directory in which disk logging files will be stored. If the value is a relative path, it is relative to the value of the Projects dir preference at LauncherServer startup.
 keyboard|'disabled'|Description
-problem\_name|"xxx"|Description
+problem\_name|"xxx"|The name of the problem.
 problem\_position|"none"|Description
 problem\_started\_url|"none"|Description
 problem\_state\_status|"empty"|'empty', 'complete', or 'incomplete'
 question\_file|""|The path to the behavior graph to load. Can be a relative path (if the BRD is located on the same machine as the Tutoring Service), in which case the path is relative to the Tutoring Service, or a full URL—the BRD does not need to be located on the same machine running the Tutoring Service.
-refresh\_session\_url|"none"|Description
-remoteSocketPort|"80"|Description
-remoteSocketURL|"<http://localhost>"|Description
-restore\_problem\_url|"none"|Description
-reuse\_swf|"false"|Description
-run\_problem\_url|"none"|Description
-school\_name|"none"|Description
-SessionLog|"true"|Description
-session\_id|"none"|Description
-session\_timeout|"none"|Description
-skills|""|Description
+refresh\_session\_url|"none"|'[host]/admin/refresh_session'
+remoteSocketPort|"80"|The port on which the Tutoring Service is listening.
+remoteSocketURL|"<http://localhost>"|The host name of the machine running the Tutoring Service. If remoteSocketURL is not set in FlashVars, the tutor will use the property from the CommShell.
+restore\_problem\_url|"none"|'[host]/restore_student_assignment/[parameters]'
+reuse\_swf|"false"|'true' or 'false'. Should we reuse the SWF from problem to problem?
+run\_problem\_url|"none"|'[host]/run_student_assignment/[parameters]' or '[host]/run_problem_set/[parameters]'. Command that starts the next tutor. Location from which to receive the next problem (as HTML) if the Flash SWF is not being reused.
+school\_name|"none"|School where these data will be collected.
+SessionLog|"true"|'true' or 'false'. Determines whether or not to send a session log message at the beginning of a session. If true, Flash should send the session log, not the LMS.
+session\_id|"none"|Generated by the learner management system (LMS) and used in all log messages.
+session\_timeout|"none"|number of seconds to wait before the session times out
+skills|""|XML containing the set of skills of interest for the current tutor
 source\_id|"PACT\_CTAT\_HTML5"|"PACT\_CTAT\_HTML5" or 'HTML5'FLASH\_PSEUDO\_TUTOR' or 'CTAT\_JAVA\_TUTOR'
-student\_interface|"none"|Description
+student\_interface|"none"|current tutor's full .swf path. Used for loading assets given a relative path, and for reuse_swf.
 student\_problem\_id|"none"|Description
-study\_condition\_name|""|Description
-study\_condition\_type|""|Description
-study\_condition\_description|""|Description
+study\_condition\_name|""|Name to identify the study condition; can specify multiple conditions that apply to these data (e.g., study_condition_name1=mycondition).
+study\_condition\_type|""|Type of study condition; can specify multiple conditions that apply to these data.
+study\_condition\_description|""|A description of the study condition; can specify multiple conditions that apply to these data.
 study\_name|"Study1"|Description
-target\_frame|"none"|Description
+target\_frame|"none"|name of html frame where tutor is runname of html frame where tutor is run
 TutorShopDeliveryMethod|"sendandload"|Description
 tutoring\_service\_communication|'javascript'|'socket', 'javascript', 'http', 'https', 'applet', 'websocket'
 user\_guid|"qa-test"|Description
-DeliverUsingOLI|false|Description
+DeliverUsingOLI|false|If delivering the tutor outside of the OLI course delivery system, set this to false and specify values for the following parameters: user\_guid, session\_id, auth\_token, container\_id, source\_id and external\_object\_id. If DeliverUsingOLI is false, you are responsible for authentication and providing values for the above parameters.
 ssl|"off"|Description
 sui|""|Description
 centerTutor|false|Description
