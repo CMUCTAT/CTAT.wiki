@@ -95,7 +95,7 @@ tutor and show you how you can deploy the tutor on a variety of Learner
 Management Systems (LMSs). Before we begin let's take a look at the two
 main ways you might want to think about your tutor in HTML.
 
-![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcS0FOUUJpc2RvbFk)
+![Full Page vs. Fixed-Size Tutors](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcS0FOUUJpc2RvbFk)
 
 You might want to consider which tutor you would like to create
 beforehand. One is not better than the other but we've noticed that
@@ -129,7 +129,7 @@ our reserved CTAT class names assigned to it.
 Let's look at a very basic fixed size tutor and see what is involved in
 writing such a tutor. Here is the most basic tutor you could build:
 
-```
+```html
 <html>
 <head>
 
@@ -177,7 +177,7 @@ built. Please note that we use some CSS to have the Done button centered
 in the interface. You might want to use a different way of laying out
 your components.
 
-![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcWFJyNlM1SzFhTjg)
+![Image of Interface with Done Button](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcWFJyNlM1SzFhTjg)
 
 Remember that so far we have been building a tutor using a fixed
 absolute layout. This might not be the best way to design your tutor but
@@ -186,7 +186,7 @@ provided by paper and pencil test results. Below is a more complete
 example of a fixed position tutor with a Done button, Hint button and
 Hint window:
 
-```
+```html
 <html>
 <head>
 
@@ -232,6 +232,15 @@ Simply place it in the same directory as you've created the html file)
 If you cut and paste the above tutor HTML into an .html file and open
 that file with your favorite browser you should see the tutor shown
 below:
+![Image of an interface with a Hint Window and Done Button](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYccklRODVsMnZEc0E)
+
+You can also mix and match fixed sized tutors with dynamic tutors,
+documented further down in a separate section. All of our components
+honor any CSS width and height parameters set in HTML. For example you
+can create a fixed sized tutor, but within the tutor area you can keep
+things scalable to fit the tutor size. Take a look at the code below,
+which demonstrates how you can setup a control panel in the bottom of
+your tutor using a table:
 
 ```
 <html>
@@ -285,16 +294,6 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </html>
 ```
 
-![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYccklRODVsMnZEc0E)
-
-You can also mix and match fixed sized tutors with dynamic tutors,
-documented further down in a separate section. All of our components
-honor any CSS width and height parameters set in HTML. For example you
-can create a fixed sized tutor, but within the tutor area you can keep
-things scalable to fit the tutor size. Take a look at the code below,
-which demonstrates how you can setup a control panel in the bottom of
-your tutor using a table:
-
 (You can get the BRD file used in this example here:
 [ctat-manual-tutor-creation-example-01.brd](http://ctat.pact.cs.cmu.edu/html5releases/examples/templates/ctat-manual-tutor-creation-example-01.brd).
 Simply place it in the same directory as you've created the html file)
@@ -309,38 +308,35 @@ problem specific components.
 
 This is how to create a basic CTAT Tutor using HTML.
 
-?1. Start a .html document. 1. Include the following:
+1. Start a .html document. 
+2. Include the following:
+ * required external libraries: jQuery: ```
+        <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+        ```
+ *  A link to our CSS file:        ```
+        <link rel="stylesheet"         href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css"/>
+        ```
+ * A link to our JS library: (ctat.min.js is the result of 'grunt ctat' and includes everything)        ```
+        <script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
+        ```
+ * For a stand alone html tutor, follow the Javascript example below. This is the minimum you need to get a tutor started. You can either use the JQuery usage shown here or place the initTutor call in an onLoad.
 
-` 1. required external libraries: jQuery:`
+        ```javascript
+        <script>
+         var myVars = 
+         {
+            question_file: "ctat-manual-tutor-creation-example-01.brd",
+            tutoring_service_communication: "javascript"
+         };	
+        
+         function ctatOnload ()
+         {
+           initTutor(myVars);
+         }
+        </script>
+        ```
 
-`<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>`
-
-` 1. A link to our CSS file:`
-
-`<link rel="stylesheet" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css"/>`
-
-` 1. A link to our JS library: (ctat.min.js is the result of 'grunt ctat' and includes everything)`
-
-`<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>`
-
-` 1. For a stand alone html tutor, follow the Javascript example below. This is the minimum you need to get a tutor started. You can either use the JQuery usage shown here or place the initTutor call in an onLoad.`
-
-```
-<script>
- var myVars = 
- {
-    question_file: "ctat-manual-tutor-creation-example-01.brd",
-    tutoring_service_communication: "javascript"
- };	
-
- function ctatOnload ()
- {
-   initTutor(myVars);
- }
-</script>
-```
-
-` 1. Somewhere in the `<body>`, there will need to be a container `<div>` like this:
+` 1. Somewhere in the <body>, there will need to be a container `<div>` like this:
 
 ```
 <div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 400;">
@@ -942,12 +938,64 @@ Our Java code can work with both Flash and HTML5 tutors, which is why
 you see two port specifications. The one you will want to configure is
 the -h port, since that is what you will use in your Javascript tutor
 configuration.
+```html
+<html>
+<head>
+<link rel="stylesheet" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css"/>
+
+<style>
+html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
+</style>
+
+<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
+
+<script>
+
+ var myVars = 
+ {
+   question_file: "ctat-manual-tutor-creation-example-01.brd",
+   tutoring_service_communication: "http",
+   remoteSocketURL: 'http://localhost',
+   remoteSocketPort: '8081'
+ };	
+
+ function ctatOnload ()
+ {
+   initTutor(myVars);
+ }
+
+</script>
+</head>
+<body>
+
+<div id="container" style="margin: 0px; padding: 0px; text-align:center; border: 1px solid black;">
+	<div id="done-button" class="CTATDoneButton" style="position: absolute; top:0; left: 0; right: 0; bottom: 0; margin: auto;"></div>
+</div>
+
+</body>
+</html>
+```
 
 ##<a name="configuration"></a>Tutor Configuration
 
 In the previous tutor examples and fragments you've seen how you can set
 some of the settings that determine how a tutor starts up and how it
 should behave. The relevant part in your page to do so would look like:
+```javascript
+<script>
+ var myVars = 
+ {
+    question_file: "ctat-manual-tutor-creation-example-01.brd",
+    tutoring_service_communication: "javascript"
+ };	
+
+ function ctatOnload ()
+ {
+   initTutor(myVars);
+ }
+</script>
+```
 
 You can configure the tutor by providing values for predefined
 configuration parameters. In the example above we use two of them to
@@ -956,65 +1004,65 @@ communicate with the example tracer code. There are many available
 configuration parameters you can use to test and run your tutor in your
 own webserver. Please be advised though that when you run via an LMS
 (such as Moodle, EdX, Blackboard, etc) it is the LMS that will overwrite
-the parameters as it sees fit.
+the parameters as it sees fit. *Note that, in the following table, only those parameters marked with :small_orange_diamond: will **not** be overwritten by the LMS.*
 
 In total we currently have the following configurable parameters
 available:
 
-**Parameter Name** | **Default Value** |  **Description**   | **Overwritten by LMS?**
------------------------- | -------------------- | --------------------- | ---------------------------
-admit\_code | "ies" | | yes
-authenticity\_token | "none" | | yes
-auth\_token | "none" | Description |yes
-BehaviorRecorderMode|"AuthorTimeTutoring"|Description|yes
-class\_name|""|Description|yes
-curriculum\_service\_url|""|Description|yes
-dataset\_level\_name|""|Description|yes
-dataset\_level\_name1|'Unit1'|Description|yes
-dataset\_level\_type1|'unit'|Description|yes
-dataset\_level\_type|"ProblemSet"|Description|yes
-dataset\_name|"FlashLoggingTest\_xxx"|Description|yes
-expire\_logout\_url|"none"|Description|yes
-info|""|Description|yes
-instructor\_name|"none"|Description|yes
-instrumentation\_log|"off"|Description|yes
-lcId|"none"|Description|yes
-Logging|"None"|'ClientToService', 'ClientToLogServer', 'ServiceToLogServer', 'ServiceToDisk', 'ServiceToDiskAndLogServer'|yes
-log\_service\_url|"<http://pslc-qa.andrew.cmu.edu/log/server>"|Description|yes
-log\_to\_disk\_directory|'.'|Description|yes
-keyboard|'disabled'|Description|yes
-problem\_name|"xxx"|Description|yes
-problem\_position|"none"|Description|yes
-problem\_started\_url|"none"|Description|yes
-problem\_state\_status|"empty"|'empty', 'complete', or 'incomplete'|yes
-question\_file|""|Description|yes
-refresh\_session\_url|"none"|Description|yes
-remoteSocketPort|"80"|Description|yes
-remoteSocketURL|"<http://localhost>"|Description|yes
-restore\_problem\_url|"none"|Description|yes
-reuse\_swf|"false"|Description|yes
-run\_problem\_url|"none"|Description|yes
-school\_name|"none"|Description|yes
-SessionLog|"true"|Description|yes
-session\_id|"none"|Description|yes
-session\_timeout|"none"|Description|yes
-skills|""|Description|yes
-source\_id|"PACT\_CTAT\_HTML5"|"PACT\_CTAT\_HTML5" or 'HTML5'FLASH\_PSEUDO\_TUTOR' or 'CTAT\_JAVA\_TUTOR'|yes
-student\_interface|"none"|Description|yes
-student\_problem\_id|"none"|Description|yes
-study\_condition\_name|""|Description|yes
-study\_condition\_type|""|Description|yes
-study\_condition\_description|""|Description|yes
-study\_name|"Study1"|Description|yes
-target\_frame|"none"|Description|yes
-TutorShopDeliveryMethod|"sendandload"|Description|yes
-tutoring\_service\_communication|'javascript'|'socket', 'javascript', 'http', 'https', 'applet', 'websocket'|yes
-user\_guid|"qa-test"|Description|yes
-DeliverUsingOLI|false|Description|yes
-ssl|"off"|Description|yes
-sui|""|Description|yes
-centerTutor|false|Description|yes
-previewMode|false|Description|yes
+**Parameter Name** | **Default Value** |  **Description**   
+------------------------ | -------------------- | --------------------- 
+admit\_code | "ies" | 
+authenticity\_token | "none" | 
+auth\_token | "none" | Description 
+BehaviorRecorderMode|"AuthorTimeTutoring"|Description
+class\_name|""|Description
+curriculum\_service\_url|""|Description
+dataset\_level\_name|""|Description
+dataset\_level\_name1|'Unit1'|Description
+dataset\_level\_type1|'unit'|Description
+dataset\_level\_type|"ProblemSet"|Description
+dataset\_name|"FlashLoggingTest\_xxx"|Description
+expire\_logout\_url|"none"|Description
+info|""|Description
+instructor\_name|"none"|Description
+instrumentation\_log|"off"|Description
+lcId|"none"|Description
+Logging|"None"|'ClientToService', 'ClientToLogServer', 'ServiceToLogServer', 'ServiceToDisk', 'ServiceToDiskAndLogServer'
+log\_service\_url|"<http://pslc-qa.andrew.cmu.edu/log/server>"|Description
+log\_to\_disk\_directory|'.'|Description
+keyboard|'disabled'|Description
+problem\_name|"xxx"|Description
+problem\_position|"none"|Description
+problem\_started\_url|"none"|Description
+problem\_state\_status|"empty"|'empty', 'complete', or 'incomplete'
+question\_file|""|The path to the behavior graph to load. Can be a relative path (if the BRD is located on the same machine as the Tutoring Service), in which case the path is relative to the Tutoring Service, or a full URL—the BRD does not need to be located on the same machine running the Tutoring Service.
+refresh\_session\_url|"none"|Description
+remoteSocketPort|"80"|Description
+remoteSocketURL|"<http://localhost>"|Description
+restore\_problem\_url|"none"|Description
+reuse\_swf|"false"|Description
+run\_problem\_url|"none"|Description
+school\_name|"none"|Description
+SessionLog|"true"|Description
+session\_id|"none"|Description
+session\_timeout|"none"|Description
+skills|""|Description
+source\_id|"PACT\_CTAT\_HTML5"|"PACT\_CTAT\_HTML5" or 'HTML5'FLASH\_PSEUDO\_TUTOR' or 'CTAT\_JAVA\_TUTOR'
+student\_interface|"none"|Description
+student\_problem\_id|"none"|Description
+study\_condition\_name|""|Description
+study\_condition\_type|""|Description
+study\_condition\_description|""|Description
+study\_name|"Study1"|Description
+target\_frame|"none"|Description
+TutorShopDeliveryMethod|"sendandload"|Description
+tutoring\_service\_communication|'javascript'|'socket', 'javascript', 'http', 'https', 'applet', 'websocket'
+user\_guid|"qa-test"|Description
+DeliverUsingOLI|false|Description
+ssl|"off"|Description
+sui|""|Description
+centerTutor|false|Description
+previewMode|false|Description
 
 ##Embedding a BRD File
 
