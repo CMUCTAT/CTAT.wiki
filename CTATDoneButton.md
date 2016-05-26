@@ -16,3 +16,7 @@ TBD
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 
 The label text can be modified by changing the text in the Language Pack. Do not add anything to the content of the CTATDoneButton \<div\>.
+
+## Action-Input
+| Action | Input | Notes |
+|:--:|:--:|:--|
