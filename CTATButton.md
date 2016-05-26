@@ -1,6 +1,6 @@
 # CTATButton
 
-A simple button component.
+A simple button component. This is the preferred button component and should be used in most cases as its underlying entity is a button which interacts better with assistive technology. If you require a more general clickable item, you can use [[CTATImageButton]].
 
 ## Code
 
