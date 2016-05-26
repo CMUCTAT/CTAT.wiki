@@ -12,6 +12,7 @@
 + [[CTATDragNDrop]]
 + [[CTATFractionBar]]
 + [[CTATHintButton]]
++ [[CTATImageButton]]
 + [[CTATJumble]]
 + [[CTATNumberLine]]
 + [[CTATNumericStepper]]
