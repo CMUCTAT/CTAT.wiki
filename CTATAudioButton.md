@@ -6,7 +6,7 @@ The CTATAudioButton is meant to deliver an audio clip to the user. The reason to
 
 ```html
 <div id="audiobutton" class="CTATAudioButton"
-   data-ctat-src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcTXZFc2hHZUx5VW8">Listen</div>
+   data-ctat-src="audio.mp3">Listen</div>
 ```
 
 ## Running Example
