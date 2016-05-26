@@ -9,7 +9,8 @@ A simple button component.
 ````
 
 ## Running Example
-TBD
+[CTATButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATButton.html)
+
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
