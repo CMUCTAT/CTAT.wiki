@@ -1,11 +1,11 @@
 # CTATImageButton
 
-A button-like component. It is up to you to provide much of the styling and content for this component. It is essentially a very generic clickable CTAT component.
+A button-like component. It is up to you to provide much of the styling and content for this component. It is essentially a very generic clickable CTAT component. It is recommended that [[CTATButton]] is used in most situations as it can be styled to show images or other non-text content and it interacts better with assistive technology.
 
 ## Code
 
 ````html
-<div id="button" class="CTATImageButton">Click Me</div>
+<div id="button" class="CTATImageButton"><img src="skindata/CTAT-icon.svg"></div>
 ````
 
 ## Running Example
@@ -20,11 +20,12 @@ A button-like component. It is up to you to provide much of the styling and cont
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 + `value`: A value to be used as the input of the SAI the button produces when it is clicked. Default is "-1". In most cases, you will not need to change this. It becomes useful when using the button in conjunction with a component that has `data-ctat-ctrl-*` attributes.
++ `data-ctat-image-default`: Sets the default background image. Default is "".
++ `data-ctat-image-clicked`: Sets the background image for when the button is clicked. Default is "".
++ `data-ctat-image-hover`: Sets the background image for when a user mouses over the component. Default is "".
++ `data-ctat-image-disabled`: Sets the background image for when the component is disabled. Default is "".
 
-To add a label, insert text inside the \<div\>. In the example above, the label would be "Click Me". To make an image button, simply insert an \<img\> tag in the \<div\>, for example:
-````html
-<div id="img_button" class="CTATButton"><img src="CTAT-icon.svg"/></div>
-````
+It is important to note that if you use `data-ctat-image-*` attributes, it is important to explicitly set the dimensions of the component as background images do not report dimensions.
 
 ## Action-Input
 | Action | Input | Notes |
