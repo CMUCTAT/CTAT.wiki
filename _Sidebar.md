@@ -11,6 +11,7 @@
 + [[CTATDoneButton]]
 + [[CTATDragNDrop]]
 + [[CTATFractionBar]]
++ [[CTATGroupingComponent]]
 + [[CTATHintButton]]
 + [[CTATImageButton]]
 + [[CTATJumble]]
