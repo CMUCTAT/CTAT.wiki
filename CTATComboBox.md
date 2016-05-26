@@ -32,4 +32,9 @@ Alternately, options can be specified in an attribute:
 
 To add options, add new child `<option>my text</option>` items or set the `data-ctat-labels` attribute. It is recommended that only plain text is used in the options.  Both methods can be used together and if both are specified, the options in `data-ctat-labels` will be appended after any `<option>text</option>` entities.
 
-To use this component inline with text, add `display:inline-block;` to the style attribute.
+## Action-Input
+| Action | Input | Notes |
+|:--:|:--:|:--|
+
+## Style
+To use this component inline with text, add `display:inline-block;` to the style attribute or via CSS.
