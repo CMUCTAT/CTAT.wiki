@@ -25,7 +25,12 @@ A button-like component. It is up to you to provide much of the styling and cont
 + `data-ctat-image-hover`: Sets the background image for when a user mouses over the component. Default is "".
 + `data-ctat-image-disabled`: Sets the background image for when the component is disabled. Default is "".
 
+The preferred method of setting the background images for CTATImageButtons is to use the css style classes:
+`#button_id` (for default), `#button_id.CTAT-button--hover`, `#button_id.CTAT-button--clicked`, and `#button_id:disabled` as these will produce smoother interaction. The `data-ctat-image-*` attributes should only be used if you need to change the images from the BRD.
+
 It is important to note that if you use `data-ctat-image-*` attributes, it is important to explicitly set the dimensions of the component as background images do not report dimensions.
+
+Additionally, be aware that the `data-ctat-image-*` attributes will take precedence over all other background image styling.
 
 ## Action-Input
 | Action | Input | Notes |
