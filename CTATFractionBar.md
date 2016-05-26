@@ -3,7 +3,8 @@
 ## Code
 
 ## Running Example
-TBD
+[CTATFractionBar Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATFractionBar.html)
+
 
 ## Attributes and Settings
 
