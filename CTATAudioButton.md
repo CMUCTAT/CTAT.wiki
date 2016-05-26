@@ -23,3 +23,6 @@ TBD
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 
 To set the label, add text or an \<img\> text to the content of the \<div\>. For example, the label on the example button above will be "Listen".
+
+## Styling
+See [[CTATButton]] for more information on how to style this button.
