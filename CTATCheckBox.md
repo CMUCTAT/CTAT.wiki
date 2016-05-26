@@ -1,5 +1,7 @@
 # CTATCheckBox
 
+A basic check box, used for a boolean component or grouped together for a multi-selection multiple choice exercise.
+
 ## Code
 ````html
 <div id="cb1" name="checkBoxGroup" class="CTATCheckBox">CTAT Rocks!</div>
