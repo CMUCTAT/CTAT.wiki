@@ -24,5 +24,5 @@ TBD
 
 To set the label, add text or an \<img\> text to the content of the \<div\>. For example, the label on the example button above will be "Listen".
 
-## Styling
+## Style
 See [[CTATButton]] for more information on how to style this button.
