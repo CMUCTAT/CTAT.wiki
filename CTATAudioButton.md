@@ -24,5 +24,9 @@ The CTATAudioButton is meant to deliver an audio clip to the user. The reason to
 
 To set the label, add text or an \<img\> text to the content of the \<div\>. For example, the label on the example button above will be "Listen".
 
+## Action-Input
+| Action | Input | Notes |
+|:--:|:--:|:--|
+
 ## Style
 See [[CTATButton]] for more information on how to style this button.
