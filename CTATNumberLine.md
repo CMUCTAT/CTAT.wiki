@@ -33,19 +33,20 @@ User can add a single point to the number line between 0 and 10:
 + `data-ctat-ctrl-small-tick`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the small tick mark step value. Default is "".
 + `data-ctat-ctrl-denominator`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the denominator tick mark step value. Default is "".
 
-Valid CTAT controller components include [[CTATControllerButton]], [[CTATTextInput]], and [[CTATNumericStepper]].
+Valid CTAT controller components include [[CTATButton]], [[CTATImageButton]], [[CTATTextInput]], and [[CTATNumericStepper]].
 
 ## Action-Input
-+ AddPoint
-+ Points
-+ set_minimum
-+ set_maximum
-+ set_max_user_entries
-+ set_large_step
-+ set_small_step
-+ set_denominator
-+ set_precision
-+ set_max_user_entries
+| Action | Input | Notes |
+|:--:|:--:|:--|
+| AddPoint | a number or fraction | |
+| Points | a list of numbers or fractions | separated by ;'s |
+| set_minimum | a number or fraction | Change the minimum to the given value. |
+| set_maximum | a number or fraction | Change the maximum to the given value. |
+| set_max_user_entries | an integer | Change the value of `data-ctat-max-points` to the given value. Useful for manipulating the enable state of number line while no locking the controller components. |
+| set_large_step | a number or fraction | |
+| set_small_step | a number or fraction | |
+| set_denominator | a number | |
+| set_precision | an integer ||
 
 ## Styling
 Here is a list of the default styles included in CTAT.css that govern various aspects of the look of the number line. 
