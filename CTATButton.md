@@ -30,3 +30,5 @@ To add a label, insert text inside the \<div\>. In the example above, the label 
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | ButtonPressed | value (String) | The input value is "-1" unless the `value` attribute is set. |
+
+## Style
