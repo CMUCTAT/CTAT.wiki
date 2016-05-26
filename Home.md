@@ -306,20 +306,20 @@ problem specific components.
 
 #Manually Creating a Fraction Tutor Step by Step
 
-This is how to create a basic CTAT Tutor using HTML.
+This is how to create a basic CTAT Tutor using HTML. 
 
-1. Start a .html document. 
+1. Start a .html document. If you are not sure how to do this, check out [this tutorial](http://www.w3schools.com/html/html_basic.asp).
 2. Include the following:
- * required external libraries: jQuery: ```
+    * required external libraries (jQuery):  ```
         <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
         ```
- *  A link to our CSS file:        ```
-        <link rel="stylesheet"         href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css"/>
+    * A link to our CSS file:        ```
+        <link rel="stylesheet" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css"/>
         ```
- * A link to our JS library: (ctat.min.js is the result of 'grunt ctat' and includes everything)        ```
+    * A link to our JS library: (ctat.min.js is the result of 'grunt ctat' and includes everything)        ```
         <script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
         ```
- * For a stand alone html tutor, follow the Javascript example below. This is the minimum you need to get a tutor started. You can either use the JQuery usage shown here or place the initTutor call in an onLoad.
+    * For a stand alone html tutor, follow the Javascript example below. This is the minimum you need to get a tutor started. You can either use the JQuery usage shown here or place the initTutor call in an onLoad.     
 
         ```javascript
         <script>
@@ -328,54 +328,60 @@ This is how to create a basic CTAT Tutor using HTML.
             question_file: "ctat-manual-tutor-creation-example-01.brd",
             tutoring_service_communication: "javascript"
          };	
-        
+
          function ctatOnload ()
          {
            initTutor(myVars);
          }
         </script>
         ```
+      
+    * Somewhere in the `<body>`, there will need to be a container `<div>` like this:
 
-` 1. Somewhere in the <body>, there will need to be a container `<div>` like this:
+        ```
+        <div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 400;">
+        </div>
+        ```
 
-```
-<div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 400;">
-</div>
-```
+        The CTAT code will automatically add a canvas inside the container div for drawing purposes. If the author so desires this canvas can be specified manually and will be used by the tutor as long as the id is set to "main-canvas"
 
-`   The CTAT code will automatically add a canvas inside the container div for drawing purposes. If the author so desires this canvas can be specified manually and will be used by the tutor as long as the id is set to "main-canvas"`
+        ```
+        <div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 400;">
+          <canvas id="main-canvas" width="800" height="700">Your browser does not support CTAT. Please update or use another browser.</canvas>
+        </div>
+        ```
 
-```
-<div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 400;">
-  <canvas id="main-canvas" width="800" height="700">Your browser does not support CTAT. Please update or use another browser.</canvas>
-</div>
-```
+3. Adding CTAT components:
 
-?1. Adding CTAT components:
+    * Add a `<div>` component with a unique id and one of our component name in the class list. For example: ```<div id="my_button" class="CTATButton">My Button</div>```
 
-` 1. Add a `
+    * Component parameters can be changed with additional attributes on the div with a data-ctat- prefix.  For example to make #my_button untutored: 
+    ```<div id="my_button" class="CTATButton" data-ctat-tutor="false">My Button</div>```
 
-<div>
-component with a unique id and one of our component name in the class
-list. For example:
+        * Supported parameters:
+            * data-ctat-tutor="true|false"
+            * data-ctat-show-feedback="true|false"
+            * data-ctat-disable-on-correct="true|false"
+            * data-ctat-show-hint-highlight="true|false"
 
-` 1. Component parameters can be changed with additional attributes on the div with a data-ctat- prefix.  For example to make #my_button untutored:`
+4. Changing look:
+    * positioning can be handled in the style parameter of defining `<div>` :
+    ```<div id="my_button" class="CTATButton" style="margin:5px; display: inline-block;">My Button</div>```
 
-`   * Supported parameters:`\
-`     * data-ctat-tutor="true|false"`\
-`     * data-ctat-show-feedback="true|false"`\
-`     * data-ctat-disable-on-correct="true|false"`\
-`     * data-ctat-show-hint-highlight="true|false"`\
-` 1. Changing look:`\
-`   1. positioning can be handled in the style parameter of defining `
+    * Look and feel parameters should be set using css.  For example: 
+    `<style type="text/css">` 
+    `.CTATRadioButton { width: auto; }` 
+    `#my_button { background-color: pink; }` 
+    `</style>`
 
-<div>
+5. Do not forget to add a hint button and a hint window, for example something like the following:  
+`<div id="hint-box" style="height: 157px; padding: 5px;">` 
+`      <div id="hint-button" class="CTATHintButton" style="margin: 0 5px 5px 5px; display: inline-block"></div>` 
+`      <div id="HintWindow" class="CTATHintWindow" style="display: inline-block; width: 400px;"></div>` 
+`</div>`
 
-`   1. Look and feel parameters should be set using css.  For example:`
-
- 1. Do not forget to add a hint button and a hint window, for example
-something like the following: 1. A Done button should also be included
-in most tutors:
+6. A Done button should also be included in most tutors: 
+`<div id="done-button" class="CTATDoneButton"></div>`
 
 #Component Specific Notes
 
