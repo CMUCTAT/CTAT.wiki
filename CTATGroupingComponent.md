@@ -1,0 +1,32 @@
+# CTATGroupingComponent
+
+Sometimes you might want to control several components at once. For example you might want to hide or show a row of text input boxes through the graph. You can accomplish this through the grouping component. Through it you can call TPAs on a number of components at the same time.
+
+## Code
+
+````html
+<div id="group" class="CTATGroupingComponent">
+</div>
+````
+
+## Running Example
+[CTATGroupingComponentExample](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATGroupingComponent.html)
+
+## Attributes and Settings
++ `id`: *Required.* The name of the component, must be a valid html id name.
++ `class`: *Required.*  The class list, must include CTATButton.
++ `data-ctat-scroll-to-highlighted`: `true` or `false`. Default is `false`. Set this parameter to true if you want the tutor to ensure any highlighted components is scrolled into the visible area of the grouping div.
++ `data-ctat-use-componentlist`: *Required.* `true` or `false`. Default is `true`.
++ `data-ctat-componentlist`: .
++ `data-ctat-target-div`: .
+
+## TPA Accessible Methods
+| Action | Input | Notes |
+|:--:|:--:|:--|
+| SetVisible | value (Boolean) | Use this to hide or show all the sub components |
+| lock | value (Boolean) | Use this to completely lock or unlock all components inside the group |
+| size | value (Boolean) | Depending on the setting of data-ctat-use-componentlist either the containing div will be resized or every component inside the container will be resized |
+| move | value (Boolean) | Depending on the setting of data-ctat-use-componentlist either the containing div will be move or every component inside the container will be moved |
+
+
+## Style
