@@ -27,6 +27,7 @@ Sometimes you might want to control several components at once. For example you 
 | lock | value (Boolean) | Use this to completely lock or unlock all components inside the group |
 | size | value (Boolean) | Depending on the setting of data-ctat-use-componentlist either the containing div will be resized or every component inside the container will be resized |
 | move | value (Boolean) | Depending on the setting of data-ctat-use-componentlist either the containing div will be move or every component inside the container will be moved |
-
+| highlight | value (Boolean) | Depending on the setting of data-ctat-use-componentlist either the containing div will be highlighted or every component inside the container will be highlighted|
+| unhighlight | value (Boolean) | Depending on the setting of data-ctat-use-componentlist either the containing div will be unhighlighted or every component inside the container will be unhighlighted |
 
 ## Style
