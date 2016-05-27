@@ -21,6 +21,7 @@
 + [[CTATRadioButton]]
 + [[CTATSkillWindow]]
 + [[CTATSubmitButton]]
++ [[CTATTable]]
 + [[CTATTextArea]]
 + [[CTATTextField]]
 + [[CTATTextInput]]
