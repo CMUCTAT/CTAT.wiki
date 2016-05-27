@@ -26,3 +26,4 @@
 + [[CTATTextArea]]
 + [[CTATTextField]]
 + [[CTATTextInput]]
++ [[CTATVideo]]
