@@ -13,6 +13,7 @@
 + [[CTATFractionBar]]
 + [[CTATGroupingComponent]]
 + [[CTATHintButton]]
++ [[CTATHintWindow]]
 + [[CTATImageButton]]
 + [[CTATJumble]]
 + [[CTATNumberLine]]
