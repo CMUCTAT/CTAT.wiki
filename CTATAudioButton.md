@@ -16,7 +16,7 @@ The CTATAudioButton is meant to deliver an audio clip to the user. The reason to
 
 + `id`: *Required.* The name of the component, must be a valid html id name.
 + `class`: *Required.*  The class list, must include `CTATAudioButton`. 
-+ `data-ctat-src`: *Required.*  The url of the audio file.
++ `data-ctat-src`: *Required.*  The url of the audio file. It is suggested that mp3 files are used as they are the most supported.
 + `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
 + `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component. This attribute is ignored if `data-ctat-tutor="false"`.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
@@ -27,9 +27,10 @@ To set the label, add text or an \<img\> text to the content of the \<div\>. For
 ## Action-Input
 | Action | Input | Notes |
 |:--:|:--:|:--|
-| play | | |
-| pause | | |
-| playClip | url | |
+| play | | Starts playing the audio file specified in `data-ctat-src`. |
+| pause | | Pauses playback. |
+| playClip | url | simply plays the file from the url using the audio button. This does not change `data-ctat-src` so subsequent play actions will start the original audio file. |
+| setSource | url | sets `data-ctat-src` to the given url. |
 
 ## Style
 See [[CTATButton]] for more information on how to style this button.
