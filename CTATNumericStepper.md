@@ -28,3 +28,12 @@ TBD
 + `set_maximum` - The maximum value, a number.
 + `set_minimum` - The minimum value, a number.
 + `set_step` - The step value, a number.
+
+## Styling
+In Chrome, the up and down buttons are not visible unless the user mouses over the component. To make them always visible in Chrome for CTATNumericSteppers add the following CSS code:
+````css
+.CTAT-numeric-stepper::-webkit-inner-spin-button,
+.CTAT-numeric-stepper::-webkit-outer-spin-button {
+   opacity: 1;
+}
+````
