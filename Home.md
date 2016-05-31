@@ -310,17 +310,15 @@ This is how to create a basic CTAT Tutor using HTML.
 
 1. Start a .html document. If you are not sure how to do this, check out [this tutorial](http://www.w3schools.com/html/html_basic.asp).
 2. Include the following:
-    * required external libraries (jQuery):  
-    ``` <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-        ```
-        
-    * A link to our CSS file:       
-     ```
-        <link rel="stylesheet" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css"/>
-        ```
+    * required external libraries (jQuery):
+    ` <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>`
+             
+    * A link to our CSS file: 
+`<link rel="stylesheet" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css"/>`   
+
     * A link to our JS library: (ctat.min.js is the result of 'grunt ctat' and includes everything) 
-    ```     <script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
-        ```
+`<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>`
+  
     * For a stand alone html tutor, follow the Javascript example below. This is the minimum you need to get a tutor started. You can either use the JQuery usage shown here or place the initTutor call in an onLoad.     
 
         ```javascript
@@ -337,7 +335,7 @@ This is how to create a basic CTAT Tutor using HTML.
          }
         </script>
         ```
-           
+      
     * Somewhere in the `<body>`, there will need to be a container `<div>` like this:
 
         ```
