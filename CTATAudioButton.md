@@ -27,6 +27,9 @@ To set the label, add text or an \<img\> text to the content of the \<div\>. For
 ## Action-Input
 | Action | Input | Notes |
 |:--:|:--:|:--|
+| play | | |
+| pause | | |
+| playClip | url | |
 
 ## Style
 See [[CTATButton]] for more information on how to style this button.
