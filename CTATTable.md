@@ -23,6 +23,9 @@ the header row.
 + `data-ctat-can-expand`: `true` or `false`. Default is `false`. "True" will cause the cell dimensions to remain 
 constant when a new row or column is added, meaning the overall table dimensions will increase. "False" will cause
 the overall table dimensions to remain constant and the cell dimensions to decrease. 
++ `data-ctat-font-size`: An integer from 1-4, inclusive, which specifies the height of table cell contents relative
+to the height of the cell.  A value of 3, for example, means table cells are three times the height of their contents.
+Default value is 2.
 
 ## Action-Input
 | Action | Input | Notes |
