@@ -427,27 +427,28 @@ This is how to create a basic CTAT Tutor using HTML.
 -   Disabled Text Color
 
 ##Standard Components
+For detailed usage information, click the component name. 
 
-### [CTATAudioButton](CTATAudioButton)
+### [CTATAudioButton](https://github.com/CMUCTAT/CTAT/wiki/CTATAudioButton)
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commaudiobutton-as3.png)
+![Image of CTAT Audio Button](http://ctat.pact.cs.cmu.edu/images/commaudiobutton-as3.png)
 
 Quick Example:
 
 `<div id="audiobutton" class="CTATAudioButton" data-ctat-src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcTXZFc2hHZUx5VW8">Listen</div>`
 
 
-### [CTATButton](CTATButton)
+### [CTATButton](https://github.com/CMUCTAT/CTAT/wiki/CTATButton)
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commbutton-html.png)
+![Image of CTAT Button](http://ctat.pact.cs.cmu.edu/images/commbutton-html.png)
 
 Quick Example:
 
 `<div id="button" class="CTATButton">Click Me</div>`
 
-### [CTATDragNDrop](CTATDragNDrop)
+### [CTATDragNDrop](https://github.com/CMUCTAT/CTAT/wiki/CTATDragNDrop)
 
-![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcMmJsaTVGNGEwSDg)
+![Image of Drag n Drop](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcMmJsaTVGNGEwSDg)
 
 Quick Example
 
@@ -456,21 +457,21 @@ Quick Example
  `<div id="dndtext2">Drag Me Too</div>`
 `</div>`
 
-### [CTATDoneButton](CTATDoneButton)
+### [CTATDoneButton](https://github.com/CMUCTAT/CTAT/wiki/CTATDoneButton)
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commdonebutton-as3.png)
+![Image of CTAT Done Button](http://ctat.pact.cs.cmu.edu/images/commdonebutton-as3.png)
 
 Quick Example:
 
 `<div id="done" class="CTATDoneButton">Done</div>`
 
-### [CTATGroupingComponent](CTATGroupingComponent)
+### [CTATGroupingComponent](https://github.com/CMUCTAT/CTAT/wiki/CTATGroupingComponent)
 
 Quick Example:
 
 `<div id="groupA" class="CTATGroupingComponent">Done</div>`
 
-### [CTATHintButton](CTATHintButton)
+### [CTATHintButton](https://github.com/CMUCTAT/CTAT/wiki/CTATHintButton)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commhintbutton-as3.png)
 
@@ -478,7 +479,7 @@ Quick Example:
 
 `<div id="hint" class="CTATHintButton">Hint</div>`
 
-### [CTATHintWindow](CTATHintWindow)
+### [CTATHintWindow](https://github.com/CMUCTAT/CTAT/wiki/CTATHintWindow)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commhintwindow-as3.png)
 
@@ -487,7 +488,7 @@ Quick Example:
 `<div id="hintwindow" class="CTATHintWindow">`
 `</div>`
 
-### [CTATNumberLine](CTATNumberLine)
+### [CTATNumberLine](https://github.com/CMUCTAT/CTAT/wiki/CTATNumberLine)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commnumberline-as3.png)
 
@@ -496,7 +497,7 @@ Quick Example:
 `<div id="numberline" class="CTATNumberLine">`
 `</div>`
 
-### [CTATSkillWindow](CTATSkillWindow)
+### [CTATSkillWindow](https://github.com/CMUCTAT/CTAT/wiki/CTATSkillWindow)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commskillwindow-as3.png)
 
@@ -505,7 +506,7 @@ Quick Example:
 `<div id="skillwindow" class="CTATSkillWindow">`
 `</div>`
 
-### [CTATHintWindow](CTATHintWindow)
+### [CTATTable](https://github.com/CMUCTAT/CTAT/wiki/CTATTable)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commtable-as3.png)
 
@@ -514,25 +515,25 @@ Quick Example:
 `<div id="table" class="CTATTable" data-num-rows="3" data-num-cols="2">`
 `</div>`
 
-### [CTATTextArea](CTATTextArea)
+### [CTATTextArea](https://github.com/CMUCTAT/CTAT/wiki/CTATTextArea)
 
-![Image of Yaktocat]http://ctat.pact.cs.cmu.edu/images/commtextarea-as3.png)
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commtextarea-as3.png)
 
 Quick Example:
 
 `<div id="textarea" class="CTATTextArea">`
 `</div>`
 
-### [CTATTextInput](CTATTextInput)
+### [CTATTextInput](https://github.com/CMUCTAT/CTAT/wiki/CTATTextInput)
 
-![Image of Yaktocat]http://ctat.pact.cs.cmu.edu/images/commtextinput-as3.png)
+![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commtextinput-as3.png)
 
 Quick Example:
 
 `<div id="textinput" class="CTATTextInput">`
 `</div>`
 
-### [CTATTextField](CTATTextField)
+### [CTATTextField](https://github.com/CMUCTAT/CTAT/wiki/CTATTextField)
 
 Note: this is the component to use for Tutor controlled text that should
 be static for a student. It is also the text component that can display
@@ -545,7 +546,7 @@ Quick Example
 `<div id="textfield" class="CTATTextField">`
 `</div>`
 
-### [CTATVideo](CTATVideo)
+### [CTATVideo](https://github.com/CMUCTAT/CTAT/wiki/CTATVideo)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commvideo-as3.png)
 
@@ -554,30 +555,33 @@ Quick Example:
 `<div id="videoplayer" class="CTATVideo" src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYceWtUUE9LTUtWZ28">`
 `</div>`
 
-### [CTATCheckBox](CTATCheckBox)
-### [CTATRadioButton](CTATRadioButton)
+### [CTATCheckBox](https://github.com/CMUCTAT/CTAT/wiki/CTATCheckBox) and  [CTATRadioButton](https://github.com/CMUCTAT/CTAT/wiki/CTATRadioButton)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commcheckbox-as3.png)
 
-`<div>RadioButtons:`
-  `<div id="rb1" class="CTATRadioButton" name="rbGroup" style="margin:5px; display: inline-block;">Nope</div>`
-  `<div id="rb2" class="CTATRadioButton" name="rbGroup" style="margin:5px; display: inline-block;">Yes</div>`
-  `<div id="rb3" class="CTATRadioButton" name="rbGroup" style="margin:5px; display: inline-block;">Never</div>`
-`</div>`
+```
+<div>RadioButtons:
+  <div id="rb1" class="CTATRadioButton" name="rbGroup" style="margin:5px; display: inline-block;">Nope</div>
+  <div id="rb2" class="CTATRadioButton" name="rbGroup" style="margin:5px; display: inline-block;">Yes</div>
+  <div id="rb3" class="CTATRadioButton" name="rbGroup" style="margin:5px; display: inline-block;">Never</div>
+</div>
+```
 
-### [CTATComboBox](CTATComboBox)
+### [CTATComboBox](https://github.com/CMUCTAT/CTAT/wiki/CTATComboBox)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commcombobox-as3.png)
 
 Use the <option> tag to list options. Quick Example:
 
-`<div id="combo" class="CTATComboBox" style="margin:5px; display: inline-block;">`
-  `<option>----</option>`
-  `<option>select</option>`
-  `<option>do not select</option>`
-`</div>`
+```
+<div id="combo" class="CTATComboBox" style="margin:5px; display: inline-block;">
+  <option>----</option>
+  <option>select</option>
+  <option>do not select</option>
+</div>
+```
 
-### [CTATFractionBar](CTATFractionBar)
+### [CTATFractionBar](https://github.com/CMUCTAT/CTAT/wiki/CTATFractionBar)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commfractionbar-as3.png)
 
@@ -585,7 +589,7 @@ Quick Example:
 
 `<div id="fb" class="CTATFractionBar" data-ctat-value="1/3+1/3+(0*1/3)" style="margin:5px; display: inline-block;"></div>`
 
-### [CTATPieChart](CTATPieChart)
+### [CTATPieChart](https://github.com/CMUCTAT/CTAT/wiki/CTATPieChart)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commpiechart-as3.png)
 
@@ -593,7 +597,7 @@ Quick Example:
 
 `<div id="pc" class="CTATPieChart" data-ctat-value="1/3+1/3+(0*1/3)" style="margin:5px; display: inline-block;"></div>`
 
-### [CTATSubmitButton](CTATSubmitButton)
+### [CTATSubmitButton](https://github.com/CMUCTAT/CTAT/wiki/CTATSubmitButton)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commsubmitimagebutton-as3.png)
 
@@ -601,21 +605,22 @@ Quick Example:
 
 `<div id="fb_submit" class="CTATSubmitButton" data-ctat-target="fb" style="display:inline-block;">Submit Fraction Bar</div>`
 
-### [CTATJumble](CTATJumble)
+### [CTATJumble](https://github.com/CMUCTAT/CTAT/wiki/CTATJumble)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commjumble-as3.png)
 
 Quick Example:
 
-`<div id="jumble" class="CTATJumble" style="margin:5px; display: inline-block;">`
-  `<div id="item1">a</div>`
-  `<div id="item2">brown</div>`
-  `<div id="item3">quick</div>`
-  `<div id="item4">fox</div>`
-`</div>`
+```
+<div id="jumble" class="CTATJumble" style="margin:5px; display: inline-block;">
+  <div id="item1">a</div>
+  <div id="item2">brown</div>
+  <div id="item3">quick</div>
+  <div id="item4">fox</div>
+</div>
+```
 
-Note: this component is still in development as the interaction in HTML
-is a bit different than in Flash.
+Note: this component is still in development as the interaction in HTML is a bit different than in Flash.
 
 #Working With Logging
 
