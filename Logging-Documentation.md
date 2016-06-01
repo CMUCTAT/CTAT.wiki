@@ -1,0 +1,297 @@
+#Overview
+
+We get a lot of requests for our ActionScript logging library from developers of educational materials who want to log to DataShop or some other system that accepts student activity data. To this end we're providing documentation here on how our JavaScript logging library can be included in any HTML-based tutoring system and how it can be configured to log to a variety of log services.
+
+**Purpose**: the logging library allows you to inform a log server of the activities and tutor evaluations of a student interacting with an intelligent tutor.
+
+The logging library is geared towards tutors that communicate interactions using Selection-Action-Input triples (SAIs), each of which can be though of as a Subject-Verb-Object sentence describing a student's interaction. The library is meant to log both the student's interactions (encoded as SAIs) and the tutor's responses about SAIs, as well as other interactions with the tutor interface.
+
+Each student/tutor session consists of a session start, one or more sets of student-to-tutor/tutor-to-student message pairs and a session end. Please see the diagram below that illustrates the most basic series of logging steps:
+
+E.g. for most student/tutor interaction you will be using the code to document the following state transitions:
+
+![Logging states](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcNjZSNUMyUkJGdkU)
+
+The actions in steps 2 and 3 form a pair linked together by a Transaction ID. We log interactions this way so that later log analysis can match up a student's action with the
+proper tutor response or evaluation. Therefore the execution diagram above can be thought of as a series of student-action/tutor-evaluation transactions. 
+
+![Image](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcYlZ4YWtQLVhHMWM)
+
+In the diagram Attempt marks the event that a student acted on an interface to generate an SAI. For example if a student typed in "Hello World" into text input area "textinput1" the interface will generate an SAI with S("textinput1"),A("UpdateTextField"),I("Hello World").
+
+#Basic Usage Example: Initializing the library
+
+Initialization (Default CTAT Version):
+
+```html
+<html>
+<head>
+<script src="http://augustus.pslc.cs.cmu.edu/html5/ctatjslib/ctat-tutor.min.js"></script>
+
+<script>
+
+	var loggingLibrary=new CTATLoggingLibrary ();
+	loggingLibrary.setLoggingURL ("https://pslc-qa.andrew.cmu.edu/log/server");
+	loggingLibrary.setLogClassName ("22-512");
+	loggingLibrary.setInstructor ("Miss Wormwood");
+	loggingLibrary.setSchool ("CMU");
+	loggingLibrary.setPeriod ("1st");
+	loggingLibrary.setDescription ("CTAT Logging Test");
+	loggingLibrary.setUserID ("calvin");
+	loggingLibrary.setProblemName ("AHardFractionsProblem");
+	loggingLibrary.setUseSessionLog (true);
+	loggingLibrary.setDatasetName ("HTML5LoggingTest");
+	loggingLibrary.setDatasetLevelName ("Unit1");
+	loggingLibrary.setDatasetLevelType ("unit");
+		
+	function testLogging ()
+	{
+		useDebugging=true;
+		
+		loggingLibrary.start ();
+	}
+
+</script>
+
+<body>
+    <button type="button" onClick="testLogging ()">Start Log Session</button> 
+</body>
+</html>
+```
+
+When this JavaScript code completes 1 or 2 XML messages will have been sent to the log service, depending on the configuration settings of the library instance. By default you would see the following two messages:
+
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?><log_session_start timezone="undefined" date_time="2015/09/09 13:40:49.323" auth_token="" session_id="ctat_session_d2d49363-a08a-dfd8-6afa-9101b1dcbc6c" user_guid="calvin" class_id="" treatment_id="" assignment_id="" info_type="tutor_message.dtd"/>
+```
+
+
+```xml
+<?xml version:"1.0" encoding="UTF-8"?>
+<log_action auth_token="s=cbe1bc160a2d8e4a67e350e073bc4c39&u=calvin&h=913b9333a84f2082478223caea39f10e" session_id="ctat_session_73c47bf7-edfb-05f4-8851-ba71280e3d4f" action_id="EVALUATE_QUESTION" user_guid="calvin" date_time="2015/09/09 15:41:00.332" timezone="America/New_York" source_id="CTATTutor" external_object_id="" info_type="tutor_message.dtd">
+  <?xml version="1.0" encoding="UTF-8"?>
+  <tutor_related_message_sequence version_number="4">
+    <context_message context_message_id="9fb401fb-a7ca-5557-a38b-5f344d56d925" name="START_PROBLEM">
+      <class>
+        <name>22-512</name>
+        <school>CMU</school>
+        <period>1st</period>
+        <description>CTAT Logging Test</description>
+        <instructor>Miss Wormwood</instructor>
+      </class>
+      <dataset>
+        <name>HTML5LoggingTest</name>
+        <problem tutorFlag="tutor">
+          <name>AHardFractionsProblem</name>
+          <context>undefined</context>
+        </problem>
+      </dataset>
+    </context_message>
+  </tutor_related_message_sequence>
+</log_action>
+```
+
+#Logging a Student's Attempt
+
+```
+var transactionID=loggingLibrary.logInterfaceAttempt ("textinput1","UpdateTextField","Hello World");
+```
+
+Which is equivalent to:
+
+```
+var transactionID=loggingLibrary.logInterfaceAttemptSAI (new CTATSAI ("textinput1","UpdateTextField","Hello World"));
+```
+
+
+```xml
+<?xml version:"1.0" encoding="UTF-8"?>
+<log_action auth_token="s=cbe1bc160a2d8e4a67e350e073bc4c39&u=calvin&h=913b9333a84f2082478223caea39f10e" session_id="ctat_session_73c47bf7-edfb-05f4-8851-ba71280e3d4f" action_id="EVALUATE_QUESTION" user_guid="calvin" date_time="2015/09/09 15:41:01.632" timezone="America/New_York" source_id="CTATTutor" external_object_id="" info_type="tutor_message.dtd">
+  <?xml version="1.0" encoding="UTF-8"?>
+  <tutor_related_message_sequence version_number="4">
+    <tool_message context_message_id="9fb401fb-a7ca-5557-a38b-5f344d56d925">
+      <semantic_event transaction_id="af560eca-c709-ffef-8973-c7d3b47a1f65" name="ATTEMPT"/>
+      <event_descriptor>
+        <selection>textinput1</selection>
+        <action>UpdateTextField</action>
+        <input>
+          <![CDATA[Hello World]]>
+      </input>
+      </event_descriptor>
+    </tool_message>
+  </tutor_related_message_sequence>
+</log_action>
+```
+
+#Logging a Tutor's Evaluation
+
+The value for the logResponse function's transactionID argument is the that returned by the logInterfaceSAI() call for the student action above.
+
+```
+loggingLibrary.logResponse (transactionID,"textinput1","UpdateTextField","Hello World","RESULT","CORRECT","You got it!");
+```
+Which is equivalent to calling:
+
+```
+loggingLibrary.logResponseSAI (transactionID,new CTATSAI ("textinput1","UpdateTextField","Hello World"),"RESULT","CORRECT","You got it!");
+```
+
+```xml
+<?xml version:"1.0" encoding="UTF-8"?>
+<log_action auth_token="s=cbe1bc160a2d8e4a67e350e073bc4c39&u=calvin&h=913b9333a84f2082478223caea39f10e" session_id="ctat_session_73c47bf7-edfb-05f4-8851-ba71280e3d4f" action_id="EVALUATE_QUESTION" user_guid="calvin" date_time="2015/09/09 15:41:01.632" timezone="America/New_York" source_id="CTATTutor" external_object_id="" info_type="tutor_message.dtd">
+  <?xml version="1.0" encoding="UTF-8"?>
+  <tutor_related_message_sequence version_number="4">
+    <tutor_message context_message_id="9fb401fb-a7ca-5557-a38b-5f344d56d925">
+      <semantic_event transaction_id="af560eca-c709-ffef-8973-c7d3b47a1f65" name="RESULT"/>
+      <event_descriptor>
+        <selection>textinput1</selection>
+        <action>UpdateTextField</action>
+        <input>
+          <![CDATA[Hello World]]>
+        </input>
+      </event_descriptor>
+      <action_evaluation >CORRECT</action_evaluation>
+      <tutor_advice>
+        <![CDATA[You got it!]]>
+      </tutor_advice>
+    </tutor_message>
+  </tutor_related_message_sequence>
+</log_action>
+```
+
+#Notes
+
+Every logging message consists of two parts, the envelope and the payload. Both
+parts are XML messages with the payload URL-encoded within the envelope XML, as per the DataShop's [Guide to the Tutor Message Format]([https://pslcdatashop.web.cmu.edu/dtd/guide/):
+
+![Logging Message](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYccXYwMWRIVEdBcTQ)
+
+For example, if the XML below constitutes the content part of a log message, like so:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<tutor_related_message_sequence version_number="4">
+  <context_message context_message_id="9fb401fb-a7ca-5557-a38b-5f344d56d925" name="START_PROBLEM">
+    <class>
+      <name>22-512</name>
+      <school>CMU</school>
+      <period>1st</period>
+      <description>CTAT Logging Test</description>
+      <instructor>Miss Wormwood</instructor>
+    </class>
+    <dataset>
+      <name>HTML5LoggingTest</name>
+      <problem tutorFlag="tutor">
+        <name>AHardFractionsProblem</name>
+        <context>undefined</context>
+      </problem>
+    </dataset>
+  </context_message>
+</tutor_related_message_sequence>
+```
+
+Then you will see the final message look like the XML message below. Note the URL encoded payload (content) inside the **log_action** envelope.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<log_action auth_token="" session_id="ctat_session_73c47bf7-edfb-05f4-8851-ba71280e3d4f" action_id="EVALUATE_QUESTION" user_guid="calvin" date_time="2015/09/09 15:41:01.632" timezone="undefined" source_id="tutor" external_object_id="" info_type="tutor_message.dtd">
+
+%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%3Ctutor_related_message_sequence%20version_number%3D%224%22%3E%3Ccontext_message%20context_message_id%3D%22%22%20name%3D%22START_PROBLEM%22%3E%3Cclass%3E%3Cname%3E22-512%3C%2Fname%3E%3Cschool%3ECMU%3C%2Fschool%3E%3Cperiod%3E1st%3C%2Fperiod%3E%3Cdescription%3ECTAT%20Logging%20Test%3C%2Fdescription%3E%3Cinstructor%3EMiss%20Wormwood%3C%2Finstructor%3E%3C%2Fclass%3E%3Cdataset%3E%3Cname%3EHTML5LoggingTest%3C%2Fname%3E%3Cproblem%20%20tutorFlag%3D%22tutor%22%3E%3Cname%3EAHardFractionsProblem%3C%2Fname%3E%3Ccontext%3Eundefined%3C%2Fcontext%3E%3C%2Fproblem%3E%3C%2Fdataset%3E%3C%2Fcontext_message%3E%3C%2Ftutor_related_message_sequence%3E
+
+</log_action>
+```
+
+----
+
+#API
+
+Interaction Methods
+
+* **start ()** 
+   * Arguments: 
+     * **None**
+   * Returns:
+     * **String** -  the generated session id
+   * Description: Convenience function, is functionally identical to calling the following sequence: generateSession (); logSessionStart (); startProblem (); 
+
+* **generateSession**
+   * Arguments: 
+     * **None**
+   * Returns:
+     * **String** -  the generated session id
+   * Description: 
+
+* **logSessionStart**
+   * Arguments: 
+     * **None**
+   * Returns:
+     * **String** -  the generated session id
+   * Description: 
+
+* **startProblem**
+   * Arguments: 
+     * **None**
+   * Returns:
+     * **None**
+   * Description: 
+
+* **logInterfaceAttempt**
+   * Arguments: 
+     * **String** - Selection 
+     * **String** - Action 
+     * **String** - Input 
+   * Returns:
+     * **String** - transactionID 
+   * Description: 
+
+* **logInterfaceAttemptSAI**
+   * Arguments:
+     * **CTATSAI** - a CTAT SAI Object
+   * Returns:
+     * **String** - transactionID 
+   * Description: 
+
+* **logResponse** 
+   * Arguments: 
+     * **String** - transactionID
+     * **String** - Selection 
+     * **String** - Action 
+     * **String** - Input 
+     * **String** - semanticName 
+     * **String** - anEvaluation 
+     * **String** - anAdvice 
+   * Returns:
+     * **None**
+   * Description: 
+
+* **logResponseSAI**
+   * Arguments 
+     * **String** - transactionID
+     * **CTATSAI** - a CTAT SAI Object
+     * **String** - semanticName 
+     * **String** - anEvaluation 
+     * **String** - anAdvice 
+   * Returns
+     * **None**
+   * Description: 
+
+Setters/Getters
+
+* **setLoggingURL** (```<STRING>```);
+* **setLogClassName** (```<STRING>```);
+* **setInstructor** (```<STRING>```);
+* **setSchool** (```<STRING>```);
+* **setPeriod** (```<STRING>```);
+* **setDescription** (```<STRING>```);
+* **setUserID** (```<STRING>```);
+* **setProblemName** (```<STRING>```);
+* **setUseSessionLog** (```<BOOLEAN>```);
+* **setDatasetName** (```<STRING>```);
+* **setDatasetLevelName** (```<STRING>```);
+* **setDatasetLevelType** (```<STRING>```);
+
+#References
+
+* The Logging Library implements the [DataShop message specification](http://pslcdatashop.web.cmu.edu/dtd/).
+* Our library implements both the DataShop specification as well as the delivery envelope originally developed by the [Open Learning Initiative (OLI)](http://oli.cmu.edu/).
