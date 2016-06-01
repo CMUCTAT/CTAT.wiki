@@ -7,7 +7,7 @@
    style="width:150px; height:120px;"></div>
 ```
 ## Running Example
-TBD
+[CTAT Table Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATTable.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
