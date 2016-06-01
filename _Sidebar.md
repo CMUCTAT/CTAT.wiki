@@ -27,3 +27,6 @@
 + [[CTATTextField]]
 + [[CTATTextInput]]
 + [[CTATVideo]]
+
+###Additional Documentation
++ [[Logging Documentation]]
