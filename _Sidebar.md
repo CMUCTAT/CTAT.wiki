@@ -3,6 +3,7 @@
 + [[Intro]]
 + [[Building A Tutor]]
 + [[Logging And Deployment]]
++ [[Component Overview]]
 + [[How a Tutor Works|Home]]
 + [[API]]
 
