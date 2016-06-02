@@ -2,6 +2,7 @@
 ### Getting Started
 + [[Intro]]
 + [[Building A Tutor]]
++ [[Logging And Deployment]]
 + [[How a Tutor Works|Home]]
 + [[API]]
 
