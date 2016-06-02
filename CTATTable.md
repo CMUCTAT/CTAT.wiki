@@ -33,3 +33,46 @@ Default value is 2.
 | addRow | N/A | Adds a new row to the bottom of the table |
 | addColumn| N/A | Adds a new column to the right side of the table |
 ## Styling
+```
+table.CTAT-gen-component {
+	width: 100%;
+	height: 100%;
+	border: 0px;
+	border-spacing: 0px;
+	border-collapse: separate;
+}
+th.CTAT-gen-component, td.CTAT-gen-component {
+	border: 1px solid black;
+	padding: 0px;
+	margin: 0px;
+	background-color: white;
+}
+.CTATTable
+{
+	display: table;
+}
+.CTATTableTitle
+{
+	display: table-caption;
+	text-align: center;
+	font-weight: bold;
+	font-size: larger;
+}
+.CTATTableHeading
+{
+	display: table-row;
+	font-weight: bold;
+	text-align: center;
+}
+.CTATTableRow
+{
+	display: table-row;
+}
+.CTATTableCell
+{
+	display: table-cell;
+	border: solid;
+	border-width: thin;
+	padding-left: 5px;
+	padding-right: 5px;
+}
