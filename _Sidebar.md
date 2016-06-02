@@ -1,6 +1,7 @@
 # CTAT Documentation
 ### Getting Started
-+ [[Intro|Home]]
++ [[Home|Home]]
++ [[Intro]]
 + [[Building A Tutor]]
 + [[Logging And Deployment]]
 + [[Component Overview]]
