@@ -33,7 +33,7 @@ Default value is 2.
 | addRow | N/A | Adds a new row to the bottom of the table |
 | addColumn| N/A | Adds a new column to the right side of the table |
 ## Styling
-```
+```css
 table.CTAT-gen-component {
 	width: 100%;
 	height: 100%;
