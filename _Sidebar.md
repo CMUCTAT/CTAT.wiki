@@ -1,6 +1,7 @@
 # CTAT Documentation
 ### Getting Started
 + [[Intro]]
++ [[Building A Tutor]]
 + [[How a Tutor Works|Home]]
 + [[API]]
 
