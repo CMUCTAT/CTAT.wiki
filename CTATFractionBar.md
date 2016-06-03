@@ -36,3 +36,9 @@ Valid CTAT controller components include [[CTATButton]], [[CTATImageButton]], [[
 | set_number_pieces | an integer | Set the number of pieces without changing the number of pieces selected. |
 
 ## Styling
+To show fraction labels on the pieces add the following CSS:
+````css
+#my_number_line .CTAT-fraction-bar--label {
+	display: initial;
+}
+````
