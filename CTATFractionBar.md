@@ -19,11 +19,18 @@ A component for visualizing and manipulating fractions. This displays a rectangu
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 + `data-ctat-value`: A string representation of fractions. Default is "1/2+1/4+(0*1/8)".
++ `data-ctat-ctrl-denominator`:
++ `data-ctat-ctrl-numerator`:
++ `data-ctat-ctrl-partition`:
++ `data-ctat-fraction-labels`:
 
 The format of the value attribute and the Input of `SetPieces` uses an algebraic style notation were fractions are represented by `numerator`/`denominator`. Multiplying by zero (eg) `(0*1/8)` will add an unselected piece of the given fraction size. Multiple pieces can be displayed by using a `+` between each fraction. 
 
 ## Action-Input
 | Action | Input | Notes |
 |:--:|:--:|:--|
-| SetPieces | a fraction string | See above for the format of this string | 
+| SetPieces | a fraction string | See above for the format of this string |
+| AddPiece | a fraction string | |
+| set_denominator | ||
+| set_number_pieces | ||
 ## Styling
