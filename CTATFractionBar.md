@@ -22,7 +22,6 @@ A component for visualizing and manipulating fractions. This displays a rectangu
 + `data-ctat-ctrl-denominator`: a ; separated list of CTAT controller components which control the number of pieces without changing the value represented.
 + `data-ctat-ctrl-numerator`: a ; separated list of CTAT controller components which control the number of selected pieces.
 + `data-ctat-ctrl-partition`: a ; separated list of CTAT controller components which control the number of pieces without changing the number of selected pieces.
-+ `data-ctat-fraction-labels`: **Not implimented**
 
 The format of the value attribute and the Input of `SetPieces` uses an algebraic style notation were fractions are represented by `numerator`/`denominator`. Multiplying by zero (eg) `(0*1/8)` will add an unselected piece of the given fraction size. Multiple pieces can be displayed by using a `+` between each fraction. 
 
