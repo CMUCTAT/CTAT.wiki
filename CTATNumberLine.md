@@ -43,10 +43,10 @@ Valid CTAT controller components include [[CTATButton]], [[CTATImageButton]], [[
 | set_minimum | a number or fraction | Change the minimum to the given value. |
 | set_maximum | a number or fraction | Change the maximum to the given value. |
 | set_max_user_entries | an integer | Change the value of `data-ctat-max-points` to the given value. Useful for manipulating the enable state of number line while no locking the controller components. |
-| set_large_step | a number or fraction | |
-| set_small_step | a number or fraction | |
-| set_denominator | a number | |
-| set_precision | an integer ||
+| set_large_step | a number or fraction | Change the value of `data-ctat-large-tick-step` |
+| set_small_step | a number or fraction | Change the value of `data-ctat-small-tick-step` |
+| set_denominator | a number | Change the value of `data-ctat-denominator` |
+| set_precision | an integer | Set the number of decimal places to print numbers (see [Number.prototype.toPrecision()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toPrecision) for more information on appropriate values). |
 
 ## Styling
 Here is a list of the default styles included in CTAT.css that govern various aspects of the look of the number line. 
