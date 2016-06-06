@@ -234,7 +234,7 @@ myScrim.scrimUp('The scrim is up');
 
 * **waitScrimUp** ()
    * **Arguments**:
-      * `<None>` Any Javascript object or variable
+      * `<String>` Any Javascript object or variable
    * **Returns**:
       * `<None>`
    * **Description**: Pulls up the wait scrim displaying a pre-defined message. Please see the language pack section on how to configure that message
