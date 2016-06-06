@@ -62,14 +62,14 @@ You can use the TPA methodology to simulate a remote procedure call. In other wo
 ```html
 <html>
 <head>
-<link rel="stylesheet" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css"/>
+<link rel="stylesheet" href="http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css"/>
 
 <style>
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
 <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
+<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 
 <script>
  var myVars = 
@@ -136,7 +136,7 @@ Please make sure this is added before the link tag that loads the ctat.min.js li
 ```
 <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
 <script src="http://yourwebsite.com/german.language.js"></script>
-<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
+<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 ```
 
 ##Problem to Problem Navigation
@@ -195,14 +195,14 @@ Our Java code can work with both Flash and HTML5 tutors, which is why you see tw
 ```html
 <html>
 <head>
-<link rel="stylesheet" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css"/>
+<link rel="stylesheet" href="http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css"/>
 
 <style>
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
 <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
+<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 
 <script>
 
