@@ -15,10 +15,10 @@ Throughout our set of examples we provide links to our Javascript
 libraries and CSS file. However if you like you can download the latest
 version here and include them manually:
 
--   [CTAT.css](http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css)
+-   [CTAT.css](http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css)
 -   [JQuery](https://jquery.com)
--   [ctat.min.js](http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js)
--   [ctatloader.js](http://ctat.pact.cs.cmu.edu/html5releases/latest/ctatloader.js)
+-   [ctat.min.js](http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js)
+-   [ctatloader.js](http://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js)
 
 #Overall Tutor Building Workflow
 
@@ -56,15 +56,15 @@ Let's look at a very basic fixed size tutor and see what is involved in writing 
 <html>
 <head>
 
-<link rel="stylesheet" type="text/css" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css">
+<link rel="stylesheet" type="text/css" href="http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css">
 
 <style>
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
 <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
-<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctatloader.js"></script>
+<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
+<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
 
 <script>
  var myVars = 
@@ -101,15 +101,15 @@ Remember that so far we have been building a tutor using a fixed absolute layout
 <html>
 <head>
 
-<link rel="stylesheet" type="text/css" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css">
+<link rel="stylesheet" type="text/css" href="http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css">
 
 <style>
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
 <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
-<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctatloader.js"></script>
+<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
+<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
 
 <script>
  var myVars = 
@@ -147,15 +147,15 @@ You can also mix and match fixed sized tutors with dynamic tutors, documented fu
 <html>
 <head>
 
-<link rel="stylesheet" type="text/css" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css">
+<link rel="stylesheet" type="text/css" href="http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css">
 
 <style>
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
 <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>
-<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctatloader.js"></script>
+<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
+<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
 
 <script>
  var myVars = 
@@ -211,10 +211,10 @@ This is how to create a basic CTAT Tutor using HTML.
     ` <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>`
              
     * A link to our CSS file: 
-`<link rel="stylesheet" href="http://ctat.pact.cs.cmu.edu/html5releases/latest/CTAT.css"/>`   
+`<link rel="stylesheet" href="http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css"/>`   
 
     * A link to our JS library: (ctat.min.js is the result of 'grunt ctat' and includes everything) 
-`<script src="http://ctat.pact.cs.cmu.edu/html5releases/latest/ctat.min.js"></script>`
+`<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>`
   
     * For a stand alone html tutor, follow the Javascript example below. This is the minimum you need to get a tutor started. You can either use the JQuery usage shown here or place the initTutor call in an onLoad.     
 
