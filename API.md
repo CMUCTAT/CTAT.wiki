@@ -31,11 +31,11 @@ aComponent.move (10,20);
 ```
 * **move(newX,newY)**
    * **Arguments**:
-      * `<Integer>`
-      * `<Integer>`
+      * `<Integer>` - New X coordinate
+      * `<Integer>` - New Y coordinate
    * **Returns**:
       * None
-   * **Description**:
+   * **Description**: moves the component to a new location on the screen. The x, y coordinates represent the upper left corner of the component relative to the parent div or page.
 
 * **setSize()**
    * **Arguments**:
@@ -43,7 +43,7 @@ aComponent.move (10,20);
       * `<Integer>` height
    * **Returns**:
       * None
-   * **Description**:
+   * **Description**: defines the pixel width and height of the component.
 
 * **setVisible ()**
 
@@ -51,35 +51,35 @@ aComponent.move (10,20);
       * `<Boolean>` TRUE | FALSE
    * **Returns**:
       * None
-   * **Description**:
+   * **Description**: renders the component visible when TRUE, or invisible when FALSE.
 
 * **setX ()**
    * **Arguments**:
       * `<Integer>` X Coordinate
    * **Returns**:
       * None
-   * **Description**:
+   * **Description**: sets the upper left corner X value of the component to the integer specified relative to the parent div or page.
 
 * **setY ()**
    * **Arguments**:
       * `<Integer>` Y Coordinate
    * **Returns**:
       * None
-   * **Description**:
+   * **Description**: sets the upper left corner Y value of the component to the integer specified relative to the parent div or page.
 
 * **setWidth ()**
    * **Arguments**:
       * `<Integer>` Width
    * **Returns**:
       * None
-   * **Description**:
+   * **Description**: sets the width (in pixels) of the component to the specified integer value.
 
 * **setHeight ()**
    * **Arguments**:
       * `<Integer>` Height
    * **Returns**:
       * None
-   * **Description**:
+   * **Description**: sets the height (in pixels) of the component to the specified integer value.
 
 ##CTATCommShell (class) Manually Grading and Processing Feedback
 
@@ -99,10 +99,10 @@ commShell.gradeSAI ("button1","ButtonPressed","-1");
 
 * **showFeedback** ()
    * **Arguments**:
-      * `<String>` Show this text or string in the hint window if available or any other component that has indicated it can handle feedback
+      * `<String>` Text or string to be displayed in the hint window if available or any other component that has indicated it can handle feedback
    * **Returns**:
       * None
-   * **Description**:
+   * **Description**: Shows the text or string argument in the hint window if available or any other component that has indicated it can handle feedback
 
 * **assignFeedbackHandler** ()
    * **Arguments**:
