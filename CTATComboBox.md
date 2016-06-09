@@ -35,6 +35,9 @@ To add options, add new child `<option>my text</option>` items or set the `data-
 ## Action-Input
 | Action | Input | Notes |
 |:--:|:--:|:--|
+| `UpdateComboBox` | label (String) |  |
+| `addLabel` | label (String) | appended after any existing labels |
+| `setLabels` | A string of labels to use as options | separated by `data-ctat-split-on`; default separator is `,` |
 
 ## Style
 To use this component inline with text, add `display:inline-block;` to the style attribute or via CSS.
