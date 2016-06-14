@@ -15,6 +15,7 @@
 + `data-ctat-num-rows`: *Required.* Specifies the number of rows in the table.
 + `data-ctat-num-cols`: *Required.* Specifies the number of columns in the table.
 + `data-ctat-has-header`: `true` or `false`. Default is `false`. Determines whether or not the first row of the table should be treated as a header row (header cells can be styled separately from the rest of the table).
++ `data-ctat-can-expand`: `true` or `false`. Default is `false`. "True" will cause the cell dimensions to remain constant when a new row or column is added, meaning the overall table dimensions will increase. "False" will cause the overall table dimensions to remain constant and the cell dimensions to decrease.
 
 ## Action-Input
 | Action | Input | Notes |
