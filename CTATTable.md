@@ -34,45 +34,40 @@ Default value is 2.
 | addColumn| N/A | Adds a new column to the right side of the table |
 ## Styling
 ```css
-table.CTAT-gen-component {
-	width: 100%;
+.CTATTable {
+	/*display: table;*/
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+}
+.CTATTable .CTATTextArea textarea {
+	width: 95%;
 	height: 100%;
-	border: 0px;
-	border-spacing: 0px;
-	border-collapse: separate;
+	outline: none;
+	box-shadow: none;
+	border: none;
 }
-th.CTAT-gen-component, td.CTAT-gen-component {
+.CTATTable textarea.CTAT--hint {
+	-moz-box-shadow: 0px 0px 15px 5px yellow;
+	-webkit-box-shadow: 0px 0px 15px 5px yellow;
+	box-shadow: 0px 0px 15px 5px yellow;
+	background-color: yellow;
+}
+.CTATTable--row {
+	display: flex;
+	justify-content: space-between;
+	flex-direction: row;
+	flex: 1 1;
+}
+.CTATTable--cell {
 	border: 1px solid black;
-	padding: 0px;
-	margin: 0px;
-	background-color: white;
+	overflow: hidden;
 }
-.CTATTable
-{
-	display: table;
+.CTATTable--headers {
+	flex: none;
 }
-.CTATTableTitle
-{
-	display: table-caption;
+.CTATTable--header textarea{
+	background-color: linen;
 	text-align: center;
 	font-weight: bold;
-	font-size: larger;
-}
-.CTATTableHeading
-{
-	display: table-row;
-	font-weight: bold;
-	text-align: center;
-}
-.CTATTableRow
-{
-	display: table-row;
-}
-.CTATTableCell
-{
-	display: table-cell;
-	border: solid;
-	border-width: thin;
-	padding-left: 5px;
-	padding-right: 5px;
 }
