@@ -19,6 +19,33 @@ proper tutor response or evaluation. Therefore the execution diagram above can b
 
 In the diagram Attempt marks the event that a student acted on an interface to generate an SAI. For example if a student typed in "Hello World" into text input area "textinput1" the interface will generate an SAI with S("textinput1"),A("UpdateTextField"),I("Hello World").
 
+#Using the built-in logging library
+
+Most users will not need to do more than listen to log message traffic that gets sent from the interface to the log server (or your own logging script). We've made this quite easy and can be done by adding a few lines of Javascript code in your existing tutor. Take a look at the example below:
+
+```html
+<script>	
+var vars =
+{
+  question_file: "1416.brd",
+};
+
+function ctatOnload ()
+{
+  initTutor(vars);
+		
+  var logLibrary=commShell.getLoggingLibrary ();
+  logLibrary.assignLogListener (function logListener (aMessage)
+  {
+    console.log ("Log message: " + aMessage);
+  });
+}
+</script>
+```
+All that happens is that the normal tutor startup sequence is augmented with an extra call to obtain a reference to the logging library, after which a listener function is assigned. When you add this to your tutor you will receive a copy of every log XML message that gets sent out.
+
+For those who want to have full control over logging or who want to modify how logging works a more detailed mechanism is available. Most of the time the approach described below is used for html pages that do not have a CTAT tutor but want to use the CTAT logging capabilities. In every other case it is recommended to use the built-in logging capabilities.
+
 #Basic Usage Example: Initializing the library
 
 Initialization (Default CTAT Version):
