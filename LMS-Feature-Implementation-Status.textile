@@ -2,6 +2,7 @@ CTAT can be deployed on several Learning Management Systems (LMSs). Here is a ta
 
 |Feature|Tutorshop|SCORM|LTI|Custom-OLI|Custom-XBlock|Proposed GIFT|
 |LMS can invoke tutor|yes|yes|yes|yes|yes|proposed|
+|Tutor can appear within LMS page|in iframe|in iframe|in iframe|in iframe|in iframe|in iframe|
 |LMS stores tutor files|yes|yes|no|yes|no|proposed|
 |LMS can control tutor's outer loop|yes|yes|yes|yes|yes|proposed|
 |LMS can modify tutor's inner loop|no|no|no|instructor mode|no|proposed|
