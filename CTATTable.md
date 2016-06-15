@@ -1,5 +1,5 @@
 # CTATTable
-
+This component is useful for generating a table of CTATTextAreas. This is particularly useful when the tutor needs to adjust the size of the table dynamically, for example if different logic problems use the same interface but a different number of variables or expressions in a truth table.
 ## Code
 ```html
 <div id="table1" class="CTATTable"
@@ -15,7 +15,6 @@
 + `data-ctat-num-rows`: *Required.* Specifies the number of rows in the table.
 + `data-ctat-num-cols`: *Required.* Specifies the number of columns in the table.
 + `data-ctat-has-header`: `true` or `false`. Default is `false`. Determines whether or not the first row of the table should be treated as a header row (header cells can be styled separately from the rest of the table).
-+ `data-ctat-can-expand`: `true` or `false`. Default is `false`. "True" will cause the cell dimensions to remain constant when a new row or column is added, meaning the overall table dimensions will increase. "False" will cause the overall table dimensions to remain constant and the cell dimensions to decrease.
 
 ## Action-Input
 | Action | Input | Notes |
@@ -47,11 +46,14 @@
 	display: flex;
 	justify-content: space-between;
 	flex-direction: row;
-	flex: 1 1;
+	flex: none;
 }
 .CTATTable--cell {
+	flex: none;
 	border: 1px solid black;
 	overflow: hidden;
+	width: 4em;
+	height: 1.2em;
 }
 .CTATTable--headers {
 	flex: none;
