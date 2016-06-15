@@ -17,7 +17,7 @@ Sometimes you might want to control several components at once. For example you 
 + `class`: *Required.*  The class list, must include CTATButton.
 + `data-ctat-scroll-to-highlighted`: `true` or `false`. Default is `false`. Set this parameter to true if you want the tutor to ensure any highlighted components is scrolled into the visible area of the grouping div.
 + `data-ctat-use-componentlist`: *Required.* `true` or `false`. Default is `true`.
-+ `data-ctat-componentlist`: .
++ `data-ctat-componentlist`: a , separated list of CTAT components to include in the group.
 + `data-ctat-target-div`: .
 
 ## TPA Accessible Methods
