@@ -38,7 +38,7 @@ Valid CTAT controller components include [[CTATButton]], [[CTATImageButton]], [[
 ## Styling
 To show fraction labels on the pieces add the following CSS:
 ````css
-#my_number_line .CTAT-fraction-bar--label {
+#my_number_line .CTATFractionBar--label {
 	display: initial;
 }
 ````
