@@ -89,7 +89,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </html>
 ```
 
-(You can get the BRD file used in this example here: [ctat-manual-tutor-creation-example-01.brd](http://ctat.pact.cs.cmu.edu/html5releases/examples/templates/ctat-manual-tutor-creation-example-01.brd). Simply place it in the same directory as you've created the html file)
+(You can get the BRD file used in this example here: [ctat-manual-tutor-creation-example-01.brd](https://github.com/CMUCTAT/CTAT/blob/master/BRDs/ctat-manual-tutor-creation-example-01.brd). Simply place it in the same directory as you've created the html file)
 
 If you save the above HTML in a file and open that file in a browser, you should see the following page with a single centered Done button. This is what could be thought of as the most minimal tutor that could be built. Please note that we use some CSS to have the Done button centered in the interface. You might want to use a different way of laying out your components.
 
@@ -136,7 +136,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </html>
 ```
 
-(You can get the BRD file used in this example here: [ctat-manual-tutor-creation-example-01.brd](http://ctat.pact.cs.cmu.edu/html5releases/examples/templates/ctat-manual-tutor-creation-example-01.brd). Simply place it in the same directory as you've created the html file)
+(You can get the BRD file used in this example here: [ctat-manual-tutor-creation-example-01.brd](https://github.com/CMUCTAT/CTAT/blob/master/BRDs/ctat-manual-tutor-creation-example-01.brd). Simply place it in the same directory as you've created the html file)
 
 If you cut and paste the above tutor HTML into an .html file and open that file with your favorite browser you should see the tutor shown below:
 ![Image of an interface with a Hint Window and Done Button](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYccklRODVsMnZEc0E)
@@ -195,7 +195,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </html>
 ```
 
-(You can get the BRD file used in this example here: [ctat-manual-tutor-creation-example-01.brd](http://ctat.pact.cs.cmu.edu/html5releases/examples/templates/ctat-manual-tutor-creation-example-01.brd). Simply place it in the same directory as you've created the html file)
+(You can get the BRD file used in this example here: [ctat-manual-tutor-creation-example-01.brd](https://github.com/CMUCTAT/CTAT/blob/master/BRDs/ctat-manual-tutor-creation-example-01.brd). Simply place it in the same directory as you've created the html file)
 
 As you can see from the screenshot below you end up with an optimal layout giving you the maximum area in the top center to place any problem specific components.
 
