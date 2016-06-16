@@ -3,8 +3,8 @@ This component is useful for generating a table of CTATTextAreas. This is partic
 ## Code
 ```html
 <div id="table1" class="CTATTable"
-   data-ctat-num-rows="3" data-ctat-num-cols="4" data-ctat-has-header="false" 
-   style="width:150px; height:120px;"></div>
+   data-ctat-num-rows="3" data-ctat-num-cols="4" data-ctat-has-header="false">
+   </div>
 ```
 ## Running Example
 [CTAT Table Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATTable.html)
@@ -22,6 +22,15 @@ This component is useful for generating a table of CTATTextAreas. This is partic
 | addRow | N/A | Adds a new row to the bottom of the table |
 | addColumn| N/A | Adds a new column to the right side of the table |
 ## Styling
+To set the size of the cells in the table, add the following CSS:
+```css
+#table1 .CTATTable--cell { width: 120px; height: 30px; }
+```
+To set the header row's background color, add the following CSS:
+```css
+#table1 .CTATTable--header textarea { background-color: lightblue; }
+```
+Here is a list of the default styles included in CTAT.css that govern various aspects of the look of the table.
 ```css
 .CTATTable {
 	/*display: table;*/
