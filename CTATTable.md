@@ -22,11 +22,11 @@ This component is useful for generating a table of CTATTextAreas. This is partic
 | addRow | N/A | Adds a new row to the bottom of the table |
 | addColumn| N/A | Adds a new column to the right side of the table |
 ## Styling
-To set the size of the cells in the table, add the following CSS:
+To set the size of the cells in the table, specify the width and height using CSS. For example:
 ```css
 #table1 .CTATTable--cell { width: 120px; height: 30px; }
 ```
-To set the header row's background color, add the following CSS:
+To change the default color of a table's header row, specify the color using CSS. For example:
 ```css
 #table1 .CTATTable--header textarea { background-color: lightblue; }
 ```
