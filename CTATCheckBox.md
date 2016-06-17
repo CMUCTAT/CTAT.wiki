@@ -29,3 +29,16 @@ To add a label, insert text inside the \<div\>. In the example above, the label 
 | `SetSelected` | \[true\|false\] | check or uncheck the box |
 | `setLabelPlacement` | \[left\|bottom\|top\|right\] | default is "right" |
 | `setText` | a string. | Sets the label text for the check box. |
+
+## Style
+See a guide like [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) for how to use flex display for various layout options. For example, override `flex-direction` to `column` to have the button above the label.
+````css
+.CTATCheckBox { /* Container for the button and label. */
+	display: inline-flex; /* this should be either inline-flex or flex */
+	align-items: center;
+	flex-direction: row;
+}
+/* extra styling for the sub entities */
+.CTATCheckBox--button {} /* Added to the generated <input> */
+.CTATCheckBox--label {} /* Added to the generated <label> */
+````
