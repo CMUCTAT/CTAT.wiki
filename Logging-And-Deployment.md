@@ -92,7 +92,9 @@ You can also do this through a GUI based SVN tool such as TortoiseSVN or SmartSV
 
 9. Navigate to the ctat_demo folder and issue the following commands, they will check, compile and deploy the tutor to the OLI webserver:   
       `ant clean`
+      
       `ant`
+      
       `./tools/oli/deploy.sh`
       
 10. You can now log into the OLI webserver and add your tutor do any course by finding it in the curriculum browser.
