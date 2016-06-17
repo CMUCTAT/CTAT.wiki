@@ -62,8 +62,7 @@ Importing CTAT tutors into OLI starts exactly the same as every other Learner Ma
 1. First check out the content package generated for you by the OLI team. Upon request they will provide you will a template package that consists of a number of folders and files required to build a content package.
     
       Let's say that your package is called 'ctat_demo', then you would want to use SVN to check out a localcopy by issuing the following command on a command line shell:   
-      ```svn checkout       https://svn.oli.cmu.edu/svn/content/oli/experimental/branches/ctat_demo
-      ```
+     `svn checkout`        `https://svn.oli.cmu.edu/svn/content/oli/experimental/branches/ctat_demo`
 You can also do this through a GUI based SVN tool such as TortoiseSVN or SmartSVN.
 
 2.  Once you have your 'empty' content package checked out locally you should have a folder that has the following folders and files in it:
