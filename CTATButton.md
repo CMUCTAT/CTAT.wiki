@@ -32,3 +32,14 @@ To add a label, insert text inside the \<div\>. In the example above, the label 
 | ButtonPressed | value (String) | The input value is "-1" unless the `value` attribute is set. |
 
 ## Style
+With no extra styling, this will use the `<button>` tag to generate a button. It will have the following classes added to it so you can override these classes to modify the look of the buttons. See the linked example for a demonstration.
+````css
+.CTAT-button {
+	font:inherit;
+	width:inherit;
+	height:inherit;
+}
+.CTAT-button:hover {}
+.CTAT-button--clicked {}
+.CTAT-button:disabled {}
+````
