@@ -33,4 +33,4 @@ To set the label, add text or an \<img\> text to the content of the \<div\>. For
 | setSource | url | sets `data-ctat-src` to the given url. |
 
 ## Style
-See [[CTATButton]] for more information on how to style this button.
+See [[CTATButton]] for more information on how to style this button as it uses the same CSS classes.
