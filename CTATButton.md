@@ -34,12 +34,12 @@ To add a label, insert text inside the \<div\>. In the example above, the label 
 ## Style
 With no extra styling, this will use the `<button>` tag to generate a button. It will have the following classes added to it so you can override these classes to modify the look of the buttons. See the linked example for a demonstration.
 ````css
-.CTAT-button {
+.CTAT-button { /* For the generated <button> */
 	font:inherit;
 	width:inherit;
 	height:inherit;
 }
-.CTAT-button:hover {}
-.CTAT-button--clicked {}
-.CTAT-button:disabled {}
+.CTAT-button:hover {} /* when the mouse is hovering over the <button> */
+.CTAT-button--clicked {} /* when the <button> is being clicked */
+.CTAT-button:disabled {} /* when the <button> is disabled */
 ````
