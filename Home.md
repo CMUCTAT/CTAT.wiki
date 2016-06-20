@@ -5,5 +5,5 @@ The following wiki will help you understand what a tutor is, how tutors work, an
 
 Useful links:
 
-[Google User Group](https://groups.google.com/forum/#!forum/ctat-users)
-[Official Web Page](http://ctat.pact.cs.cmu.edu/)
+* [Google User Group](https://groups.google.com/forum/#!forum/ctat-users)
+* [Official Web Page](http://ctat.pact.cs.cmu.edu/)
