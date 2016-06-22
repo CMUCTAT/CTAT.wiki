@@ -1,5 +1,5 @@
 # CTATFractionBar
-A component for visualizing and manipulating fractions. This displays a rectangular area that can be subdivided into fractional parts of the whole area.
+A component for visualizing and manipulating fractions. This component displays a rectangular area that can be subdivided into fractional parts of the whole area. For a circular display, see [[CTATPieChart]].
 
 ## Code
 ````html
@@ -23,7 +23,7 @@ A component for visualizing and manipulating fractions. This displays a rectangu
 + `data-ctat-ctrl-numerator`: a ; separated list of CTAT controller components which control the number of selected pieces.
 + `data-ctat-ctrl-partition`: a ; separated list of CTAT controller components which control the number of pieces without changing the number of selected pieces.
 
-The format of the value attribute and the Input of `SetPieces` uses an algebraic style notation were fractions are represented by `numerator`/`denominator`. Multiplying by zero (eg) `(0*1/8)` will add an unselected piece of the given fraction size. Multiple pieces can be displayed by using a `+` between each fraction. 
+The format of the value attribute and the Input of `SetPieces` uses an algebraic style notation were fractions are represented by `numerator`/`denominator`. Multiplying by zero (eg) `(0*1/8)` will add an deselected piece of the given fraction size. Multiple pieces can be displayed by using a `+` between each fraction. 
 
 Valid CTAT controller components include [[CTATButton]], [[CTATImageButton]], [[CTATTextInput]], and [[CTATNumericStepper]].
 
@@ -36,9 +36,30 @@ Valid CTAT controller components include [[CTATButton]], [[CTATImageButton]], [[
 | set_number_pieces | an integer | Set the number of pieces without changing the number of pieces selected. |
 
 ## Styling
+````css
+.CTATFractionBar { width: 240px; height: 70px; } /* default size */
+.CTATFractionBar--container { /* fraction bar container */
+	border: 2px solid #CCCCCC;
+	border-radius: 5px;
+}
+.CTATFractionBar--piece { /* fraction bar piece */
+	padding: 2px;
+	stroke-width: 1px;
+	stroke: black;
+	fill: purple;
+}
+.CTATFractionBar--piece[data-selected="false"] { /* deselected fraction bar piece */
+	fill-opacity: 0.2;
+}
+.CTATFractionBar--label { /* fraction bar piece value labels */
+	display: none;
+	pointer-events: none;
+}
+````
+
 To show fraction labels on the pieces add the following CSS:
 ````css
-#my_number_line .CTATFractionBar--label {
+#my_fraction_bar .CTATFractionBar--label {
 	display: initial;
 }
 ````
