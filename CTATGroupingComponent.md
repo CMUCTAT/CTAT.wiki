@@ -31,3 +31,6 @@ Sometimes you might want to control several components at once. For example you 
 | unhighlight | value (Boolean) | Depending on the setting of data-ctat-use-componentlist either the containing div will be unhighlighted or every component inside the container will be unhighlighted |
 
 ## Style
+````css
+.CTATGroupingComponent {}
+````
