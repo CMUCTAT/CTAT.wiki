@@ -19,7 +19,6 @@ It is advised to use this in conjunction with a [[CTATSubmitButton]] so that a s
 + `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component. This attribute is ignored if `data-ctat-tutor="false"`.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
-+ `data-ctat-label-placement`: one of "left", "bottom", "top", or "right". Default is "right". The label designated by the contents of this \<div\> is placed in the corresponding position relative to the check box.
 
 To add a label, insert text inside the \<div\>. In the example above, the label would be "CTAT Rocks!"
 
