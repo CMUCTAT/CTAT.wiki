@@ -8,7 +8,7 @@ This is a special component and should always be included in a CTAT tutor. A use
 ````
 
 ## Running Example
-All of the component examples include a hint button because all CTAT Tutors should have one!
+All of the component examples include a CTATHintButton because all CTAT Tutors should have one!
 See [CTATRadioButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATRadioButton.html).
 
 ## Attributes and Settings
