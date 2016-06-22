@@ -26,7 +26,7 @@ The label text can be modified by changing the text in the Language Pack. Do not
 ````css
 .CTATDoneButton { /* default Done button font for that classic CTAT feel */
 	font: 15px Helvetica Neue, Helvetica, Arial, sans-serif;
-        width: 66px; height: 66px; /* default size */
+	width: 66px; height: 66px; /* default size */
 }
 .CTAT-done-button { /* for the <button> inside the CTATDoneButton */
 	padding: 0;
