@@ -1,4 +1,5 @@
 # CTATRadioButton
+A single selection item. Useful for limiting student to selecting a single answer for a multiple choice question. If multiple selection is desired, use [[CTATCheckBox]].
 
 ## Code
 ````html
@@ -13,20 +14,27 @@
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
-+ `class`: *Required.*  The class list, must include `CTATCheckBox`.
-+ `name`: *Optional but highly recommended.* All CTATCheckBoxes that share the same name attribute are graded together.
++ `class`: *Required.*  The class list, must include `CTATRadioButton`.
++ `name`: *Optional but highly recommended.* All CTATRadioButtons that share the same name attribute are graded together.
 + `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
 + `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component. This attribute is ignored if `data-ctat-tutor="false"`.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 
-To add a label, insert text inside the \<div\>. In the example above, the label would be "CTAT Rocks!"
+To add a label, insert text inside the \<div\>. In the example above, the label would be "yes" or "no"
 
 ## Action-Input
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | `UpdateRadioButton` |a string of the form "\<id\>: \<label text\>" where \<id\> is the CTATRadioButton's id and \<label text\> is the text displayed in the label for selected radio button. | The selection will be the value of `name` |
 | `setText` | a string. | Sets the label text for the radio button. |
+
+In the above example, when a student selects "yes" the SAI reported would be:
+````
+Selection: radio_button_group
+Action: UpdateRadioButton
+Input: radio_button_1: yes
+````
 
 ## Styling
 See a guide like [A Complete Guide to Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) for how to use flex display for various layout options. For example, override `flex-direction` to `column` to have the button above the label.
