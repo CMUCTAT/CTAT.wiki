@@ -36,3 +36,17 @@ Additionally, be aware that the `data-ctat-image-*` attributes will take precede
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | ButtonPressed | value (String) | The input value is "-1" unless the `value` attribute is set. |
+
+
+## Styling
+````css
+.CTATImageButton {}
+.CTAT-button {
+	font:inherit;
+	width:inherit;
+	height:inherit;
+}
+.CTAT-button--hover {} /* added when mouseover */
+.CTAT-button--clicked {} /* added when clicked */
+.CTAT-button:disabled {} /* when disabled */
+````
