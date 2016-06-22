@@ -33,7 +33,7 @@ To add a label, insert text inside the \<div\>. In the example above, the label 
 
 ## Style
 ````css
-.CTATButton { display: inline-block; } /* Fit the <button/> child entity */
+.CTATButton { display: inline-block; } /* if no width or height set, it will size to the button's content */
 ````
 
 With no extra styling, this will use the `<button>` tag to generate a button. It will have the following classes added to it so you can override these classes to modify the look of the buttons. See the linked example for a demonstration.
