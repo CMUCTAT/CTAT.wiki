@@ -65,3 +65,4 @@ The label text can be modified by changing the text in the Language Pack. Do not
 	background-color: #85AD33;
 }
 ````
+To change the text used with this button, see [CTAT Advanced Topics - Internationalization Support](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#adding-internationalization-support). This Component uses the "DONE" entry.
