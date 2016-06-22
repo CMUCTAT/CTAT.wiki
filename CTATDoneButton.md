@@ -20,4 +20,47 @@ The label text can be modified by changing the text in the Language Pack. Do not
 ## Action-Input
 | Action | Input | Notes |
 |:--:|:--:|:--|
-| ButtonPressed | -1 | |
+| ButtonPressed | -1 | Selection will always be `done` |
+
+## Styling
+````css
+.CTATDoneButton { /* default Done button font for that classic CTAT feel */
+	font: 15px Helvetica Neue, Helvetica, Arial, sans-serif;
+        width: 66px; height: 66px; /* default size */
+}
+.CTAT-done-button { /* for the <button> inside the CTATDoneButton */
+	padding: 0;
+	font: inherit;
+	border-radius: 5px;
+	background-color: #669900;
+	border: 1px solid green;
+ 	cursor: pointer;
+ 	width: inherit;
+ 	height: inherit;
+}
+.CTAT-done-button:focus { outline: none; }
+.CTAT-done-button--content { /* for the <div> inside the <button> */
+	pointer-events: none;
+	height: inherit;
+	width: inherit;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+.CTAT-done-button--icon { /* for the checkmark */
+	font-size: 44px;
+	pointer-events: none;
+	height: 75%;
+}
+.CTAT-done-button--text { /* for the text (eg) Done */
+	flex: none;
+	pointer-events: none;
+	margin-bottom: 5px;
+}
+.CTAT-done-button--hover { /* added when hovering over the button */
+	background-color: #5C8A00;
+}
+.CTAT-done-button--clicked { /* added when clicking the button */
+	background-color: #85AD33;
+}
+````
