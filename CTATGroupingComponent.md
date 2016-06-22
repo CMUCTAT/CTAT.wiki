@@ -33,4 +33,5 @@ Sometimes you might want to control several components at once. For example you 
 ## Style
 ````css
 .CTATGroupingComponent {}
+.CTATGroupingComponent[data-ctat-use-componentlist="true"] { visibility: hidden; }
 ````
