@@ -56,7 +56,7 @@ There are no SAI's associated with this component.
 	display: flex;
 	justify-content: space-between;
 }
-.CTATHintWindow--button { /* hint window buttons, also uses CTAT hint button style, mostly for coloring */
+.CTATHintWindow--button { /* hint window buttons */
 	border-radius: 5px;
 	font: 11px Helvetica Neue, Helvetical, Arial, sans-serif;
 	stroke-width: 0px;
