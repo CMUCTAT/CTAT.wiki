@@ -42,5 +42,10 @@ To add options, add new child `<option>my text</option>` items or set the `data-
 ## Style
 ````css
 .CTATComboBox { display: inline-block; }
-.CTATComboBox>select { width:inherit; height:inherit; color: inherit; font: inherit; }
+.CTATComboBox>select { /* inherit from Component */
+   width:inherit;
+   height:inherit;
+   color: inherit;
+   font: inherit;
+}
 ````
