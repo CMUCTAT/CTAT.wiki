@@ -1,5 +1,6 @@
 # CTATTable
-This component is useful for generating a table of CTATTextAreas. This is particularly useful when the tutor needs to adjust the size of the table dynamically, for example if different logic problems use the same interface but a different number of variables or expressions in a truth table.
+This component is useful for generating a table of CTATTextAreas. This is particularly useful when the tutor needs to adjust the size of the table dynamically, for example if different logic problems use the same interface but a different number of variables or expressions in a truth table. Cells in the table are [[CTATTextArea]]s, are graded individually, and their ids are generated in the form of `<table id>.R<row number>C<column number>`.
+
 ## Code
 ```html
 <div id="table1" class="CTATTable"
