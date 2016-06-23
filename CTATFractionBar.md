@@ -28,6 +28,8 @@ The format of the value attribute and the Input of `SetPieces` uses an algebraic
 Valid CTAT controller components include [[CTATButton]], [[CTATImageButton]], [[CTATTextInput]], and [[CTATNumericStepper]].
 
 ## Action-Input
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
+
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | SetPieces | a fraction string | See above for the format of this string. |
