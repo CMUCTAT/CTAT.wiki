@@ -33,6 +33,8 @@ Alternately, options can be specified in an attribute:
 To add options, add new child `<option>my text</option>` items or set the `data-ctat-labels` attribute. It is recommended that only plain text is used in the options.  Both methods can be used together and if both are specified, the options in `data-ctat-labels` will be appended after any `<option>text</option>` entities.
 
 ## Action-Input
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
+
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | `UpdateComboBox` | label (String) |  |
