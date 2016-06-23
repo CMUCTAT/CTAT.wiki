@@ -15,7 +15,7 @@ Sometimes you might want to control several components at once. For example you 
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
-+ `class`: *Required.*  The class list, must include CTATGroupingComponent.
++ `class`: *Required.*  The class list, must include `CTATGroupingComponent` and no other CTAT\<component\> classes.
 + `data-ctat-use-componentlist`: *Required.* `true` or `false`. Default is `true`.
 + `data-ctat-componentlist`: a , separated list of CTAT component ids to include in the group.
 + `data-ctat-target-div`: .
