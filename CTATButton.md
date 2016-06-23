@@ -27,6 +27,7 @@ To add a label, insert text inside the \<div\>. In the example above, the label 
 ````
 
 ## Action-Input
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | ButtonPressed | value (String) | The input value is "-1" unless the `value` attribute is set. |
