@@ -28,10 +28,10 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
-| `Update` | The value of the component, a number. | |
-| `set_maximum` | The maximum value, a number. ||
-| `set_minimum` | The minimum value, a number. ||
-| `set_step` | The step value, a number. ||
+| `Update` | a number. | The value of the component. |
+| `set_maximum` | a number. | The maximum value. |
+| `set_minimum` | a number. | The minimum value. |
+| `set_step` | a number. | The step value. |
 
 ## Styling
 ````css
