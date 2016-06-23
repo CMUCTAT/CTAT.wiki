@@ -28,6 +28,8 @@ A CTAT component that has users order a set of items. Typical uses include arran
 To add children to a CTATJumble, simply add them as child entities in the html code. Each item must have a unique `id` attribute.
 
 ## Action-Input
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following action:
+
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | SetOrder | list;of;ids (String) | Set the order of the listed items in the listed order |
