@@ -22,7 +22,7 @@ The basic CTATDragNDrop component is designed to support bucket sorting style ta
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
-+ `class`: *Required.*  The class list, must include `CTATDragNDrop`. 
++ `class`: *Required.*  The class list, must include `CTATDragNDrop` and no other CTAT\<component\> classes. 
 + `name`: *Optional, but recomended*  CTATDragNDrops will reject drops unless the origin CTATDragNDrop has the same `name` attribute.
 + `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 + `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
