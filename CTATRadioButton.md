@@ -16,6 +16,7 @@ A single selection item. Useful for limiting student to selecting a single answe
 + `id`: *Required.* The name of the component, must be a valid html id name.
 + `class`: *Required.*  The class list, must include `CTATRadioButton`.
 + `name`: *Optional but highly recommended.* All CTATRadioButtons that share the same name attribute are graded together.
++ `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 + `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
 + `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component. This attribute is ignored if `data-ctat-tutor="false"`.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
