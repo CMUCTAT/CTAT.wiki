@@ -15,7 +15,9 @@ TBD
 + `data-ctat-threshold`: a number between 0 and 1. Default is 0.95. This value determines when the bar shifts to the mastered color and becomes completely filled.
 
 ## Action-Input
-There are no SAI's associated with this component.
+| Action | Input | Notes |
+|:--:|:--:|:--|
+| SetVisible | Boolean (true or false) | true makes it visible. |
 
 ## Styling
 ````css
