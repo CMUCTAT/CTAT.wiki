@@ -9,13 +9,13 @@ Tutorable video player, will be graded based on a student clicking play/pause:
 
 ````html
 <div id="videoplayer" class="CTATVideo" data-ctat-tutor="true"
-     src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYceWtUUE9LTUtWZ28"></div>
+     src="clip.mp4"></div>
 ````
 Default video player, will not be graded:
 
 ````html
 <div id="videoplayer" class="CTATVideo"
-     src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYceWtUUE9LTUtWZ28"></div>
+     src="clip.mp4"></div>
 ````
 
 ## Running Example (graded)
