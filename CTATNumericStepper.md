@@ -24,10 +24,14 @@ TBD
 + `step`: the amount to change the value with each click of the arrow buttons.
 
 ## Action-Input
-+ `Update` - The value of the component, a number.
-+ `set_maximum` - The maximum value, a number.
-+ `set_minimum` - The minimum value, a number.
-+ `set_step` - The step value, a number.
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
+
+| Action | Input | Notes |
+|:--:|:--:|:--|
+| `Update` | The value of the component, a number. | |
+| `set_maximum` | The maximum value, a number. ||
+| `set_minimum` | The minimum value, a number. ||
+| `set_step` | The step value, a number. ||
 
 ## Styling
 ````css
