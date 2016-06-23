@@ -24,6 +24,8 @@ A single selection item. Useful for limiting student to selecting a single answe
 To add a label, insert text inside the \<div\>. In the example above, the label would be "yes" or "no"
 
 ## Action-Input
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
+
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | `UpdateRadioButton` |a string of the form "\<id\>: \<label text\>" where \<id\> is the CTATRadioButton's id and \<label text\> is the text displayed in the label for selected radio button. | The selection will be the value of `name` |
