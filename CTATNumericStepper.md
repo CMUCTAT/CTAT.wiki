@@ -30,10 +30,19 @@ TBD
 + `set_step` - The step value, a number.
 
 ## Styling
+````css
+.CTATNumericStepper { display: inline-block; width: 60px; }
+.CTATNumericStepper>input {
+	width: inherit;
+	height: inherit;
+	font: inherit;
+}
+````
+
 In Chrome, the up and down buttons are not visible unless the user mouses over the component. To make them always visible in Chrome for CTATNumericSteppers add the following CSS code:
 ````css
-.CTAT-numeric-stepper::-webkit-inner-spin-button,
-.CTAT-numeric-stepper::-webkit-outer-spin-button {
+.CTATNumericStepper input::-webkit-inner-spin-button,
+.CTATNumericStepper input::-webkit-outer-spin-button {
    opacity: 1;
 }
 ````
