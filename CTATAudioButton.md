@@ -25,6 +25,7 @@ The CTATAudioButton is meant to deliver an audio clip to the user. The reason to
 To set the label, add text or an \<img\> text to the content of the \<div\>. For example, the label on the example button above will be "Listen".
 
 ## Action-Input
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | play | | Starts playing the audio file specified in `data-ctat-src`. |
