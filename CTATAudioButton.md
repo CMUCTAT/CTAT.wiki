@@ -15,7 +15,7 @@ The CTATAudioButton is meant to deliver an audio clip to the user. The reason to
 ## Attributes and Settings
 
 + `id`: *Required.* The name of the component, must be a valid html id name.
-+ `class`: *Required.*  The class list, must include `CTATAudioButton`. 
++ `class`: *Required.*  The class list, must include `CTATAudioButton` and no other CTAT\<component\> classes. 
 + `data-ctat-src`: *Required.*  The url of the audio file. It is suggested that mp3 files are used as they are the most supported.
 + `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 + `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
