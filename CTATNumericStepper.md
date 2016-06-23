@@ -15,7 +15,7 @@ Also see [CTATNumberLine Example](https://rawgit.com/CMUCTAT/CTAT/master/Example
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
-+ `class`: *Required.*  The class list, must include `CTATDragNDrop`. 
++ `class`: *Required.*  The class list, must include `CTATNumericStepper` and no other CTAT\<component\> classes. 
 + `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 + `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
 + `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component. This attribute is ignored if `data-ctat-tutor="false"`.
