@@ -9,13 +9,13 @@ Sometimes you might want to control several components at once. For example you 
 </div>
 ````
 
-## Running Example
-[CTATGroupingComponentExample](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATGroupingComponent.html)
+## Running Examples
+[CTATGroupingComponentExample (using div as the container)](https://rawgit.com/CMUCTAT/CTAT/master/Examples/HTML5GroupingComponent-UseDiv.html)
+[CTATGroupingComponentExample (using a list of components to control)](https://rawgit.com/CMUCTAT/CTAT/master/Examples/HTML5GroupingComponent-UseList.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
-+ `class`: *Required.*  The class list, must include CTATButton.
-+ `data-ctat-scroll-to-highlighted`: `true` or `false`. Default is `false`. Set this parameter to true if you want the tutor to ensure any highlighted components is scrolled into the visible area of the grouping div.
++ `class`: *Required.*  The class list, must include CTATGroupingComponent.
 + `data-ctat-use-componentlist`: *Required.* `true` or `false`. Default is `true`.
 + `data-ctat-componentlist`: a , separated list of CTAT component ids to include in the group.
 + `data-ctat-target-div`: .
