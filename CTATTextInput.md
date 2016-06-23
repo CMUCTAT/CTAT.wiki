@@ -1,17 +1,39 @@
 # CTATTextInput
+This uses a `<input type="text">` to add text input fields to a tutor. This is meant for short text inputs and will get submitted when an enter is pressed while it has focus.
 
 ## Code
+````html
+<div id="text_input" class="CTATTextInput"></div>
+````
 
 ## Running Example
 TBD
 
 ## Attributes and Settings
-+ `autofocus`:
-+ `maxLength`:
-+ `pattern`:
-+ `value`:
++ `id`: *Required.* The name of the component, must be a valid html id name.
++ `class`: *Required.*  The class list, must include CTATButton.
++ `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
++ `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component. This attribute is ignored if `data-ctat-tutor="false"`.
++ `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
++ `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
++ `autofocus`: component will start focused (only one should have this set)
++ `maxLength`: a number specifying the max number of characters that can be entered.
++ `value`: the value of the input.
 
 ## Action-Input
-UpdateTextField
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
+
+| Action | Input | Notes |
+|:--:|:--:|:--|
+| UpdateTextField | a string | Modifies the value. |
 
 ## Styling
+````css
+.CTATTextInput { width: 100px; display: inline-block; }
+.CTATTextInput>input[type="text"] {
+	width: inherit;
+	height: inherit;
+	font-size: inherit;
+	background-color: inherit;
+}
+````
