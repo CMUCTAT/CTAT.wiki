@@ -12,7 +12,7 @@ This component is useful for generating a table of CTATTextAreas. This is partic
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
-+ `class`: *Required.*  The class list, must include CTATTable.
++ `class`: *Required.*  The class list, must include `CTATTable` and no other CTAT\<component\> classes.
 + `data-ctat-num-rows`: *Required.* Specifies the number of rows in the table.
 + `data-ctat-num-cols`: *Required.* Specifies the number of columns in the table.
 + `data-ctat-has-header`: `true` or `false`. Default is `false`. Determines whether or not the first row of the table should be treated as a header row (header cells can be styled separately from the rest of the table).
