@@ -11,7 +11,7 @@ TBD
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
-+ `class`: *Required.*  The class list, must include `CTATSkillWindow`.
++ `class`: *Required.*  The class list, must include `CTATSkillWindow` and no other CTAT\<component\> classes.
 + `data-ctat-threshold`: a number between 0 and 1. Default is 0.95. This value determines when the bar shifts to the mastered color and becomes completely filled.
 
 ## Action-Input
