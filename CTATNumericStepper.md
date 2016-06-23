@@ -9,7 +9,9 @@ A number only text input.
 ````
 
 ## Running Example
-TBD
+[CTATNumericStepper Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATNumericStepper.html)
+
+Also see [CTATNumberLine Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATNumberLine.html) for examples of using it as a controller component.
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
