@@ -26,6 +26,7 @@ To set the label, add text or an \<img\> text to the content of the \<div\>. For
 
 ## Action-Input
 In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
+
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | play | | Starts playing the audio file specified in `data-ctat-src`. |
