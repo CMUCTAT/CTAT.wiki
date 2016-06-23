@@ -18,7 +18,9 @@ See [CTATRadioButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CT
 Modify the Language Pack to change the labels on the buttons which are labelled "Previous" and "Next" by default.
 
 ## Action-Input
-There are no SAI's associated with this component.
+| Action | Input | Notes |
+|:--:|:--:|:--|
+| SetVisible | Boolean (true or false) | true makes it visible. |
 
 ## Styling
 ````css
