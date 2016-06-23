@@ -18,7 +18,7 @@ TBD
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 
 ## Action-Input
-There are no SAI's associated with this component.
+Only the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) are supported.
 
 ## Styling
 ````css
