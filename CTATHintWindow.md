@@ -13,7 +13,7 @@ See [CTATRadioButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CT
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
-+ `class`: *Required.*  The class list, must include `CTATHintWindow`
++ `class`: *Required.*  The class list, must include `CTATHintWindow` and no other CTAT\<component\> classes.
 
 Modify the Language Pack to change the labels on the buttons which are labelled "Previous" and "Next" by default.
 
