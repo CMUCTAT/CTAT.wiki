@@ -11,7 +11,7 @@ TBD
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
-+ `class`: *Required.*  The class list, must include CTATSubmitButton.
++ `class`: *Required.*  The class list, must include `CTATSubmitButton` and no other CTAT\<component\> classes.
 + `data-ctat-target`: *Required.* A list of ; separated ids. When the submit button is pressed, it will cause grading to occur on each of the listed components.
 + `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 + `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on this component.
