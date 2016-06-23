@@ -24,7 +24,7 @@ There are no SAI's associated with this component.
 ````css
 .CTATSubmitButton { display: inline-block; } /* inline to act like <button/> */
 ````
-With no extra styling, this will use the `<button>` tag to generate a button. It will have the following classes added to it so you can override these classes to modify the look of the buttons. See [[CTATButton]] more information.
+With no extra styling, this will use the `<button>` tag to generate a button. It will have the following classes added to it so you can override these classes to modify the look of the buttons. See [[CTATButton]] for more information.
 ````css
 .CTAT-button { /* For the generated <button> */
 	font:inherit;
