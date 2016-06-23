@@ -19,6 +19,8 @@ See [CTATRadioButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CT
 The label text can be modified by changing the text in the Language Pack. Do not add anything to the content of the CTATDoneButton \<div\>.
 
 ## Action-Input
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
+
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | ButtonPressed | -1 | Selection will always be `done` |
