@@ -23,6 +23,8 @@ It is advised to use this in conjunction with a [[CTATSubmitButton]] so that a s
 To add a label, insert text inside the \<div\>. In the example above, the label would be "CTAT Rocks!"
 
 ## Action-Input
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
+
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | `UpdateCheckBox` |a list of ; separated items sorted by `id` of the form "\<checkbox-value\>: \[true\|false\]" where \<checkbox-value\> is the text displayed in the label for the check box and it is `true` if the box is checked. | The selection will be the value of `name` |
