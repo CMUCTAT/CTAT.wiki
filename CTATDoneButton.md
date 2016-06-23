@@ -13,7 +13,7 @@ See [CTATRadioButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CT
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name. The id `done` is recommended.
-+ `class`: *Required.*  The class list, must include `CTATDoneButton`.
++ `class`: *Required.*  The class list, must include `CTATDoneButton` and no other CTAT\<component\> classes.
 + `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 
