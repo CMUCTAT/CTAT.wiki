@@ -8,12 +8,14 @@ how students watch a piece of media. Even though this component is tutored, it i
 Tutorable video player, will be graded based on a student clicking play/pause:
 
 ````html
-<div id="videoplayer" class="CTATVideo" data-ctat-tutor="true" src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYceWtUUE9LTUtWZ28"> </div>
+<div id="videoplayer" class="CTATVideo" data-ctat-tutor="true"
+     src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYceWtUUE9LTUtWZ28"></div>
 ````
 Default video player, will not be graded:
 
 ````html
-<div id="videoplayer" class="CTATVideo" src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYceWtUUE9LTUtWZ28"> </div>
+<div id="videoplayer" class="CTATVideo"
+     src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYceWtUUE9LTUtWZ28"></div>
 ````
 
 ## Running Example (graded)
