@@ -13,7 +13,7 @@ See [CTATRadioButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CT
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
-+ `class`: *Required.*  The class list, must include `CTATHintButton`.
++ `class`: *Required.*  The class list, must include `CTATHintButton` and no other CTAT\<component\> classes.
 + `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 
 The label text can be modified by changing the text in the Language Pack. Do not add anything to the content of the CTATHintButton \<div\> entity.
