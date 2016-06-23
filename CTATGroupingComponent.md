@@ -31,7 +31,9 @@ Sometimes you might want to control several components at once. For example you 
 | unhighlight | value (Boolean) | Depending on the setting of data-ctat-use-componentlist either the containing div will be unhighlighted or every component inside the container will be unhighlighted |
 
 ## Style
+
+Typically you will want to use regular styling as you would apply to any div. So for example you would set the overflow CSS attribute if your grouping div manages containing components. If however you are driving sub components through a list then you will most likely want to visually remove the grouping component from your page by doing something like:
+
 ````css
-.CTATGroupingComponent {}
-.CTATGroupingComponent[data-ctat-use-componentlist="true"] { visibility: hidden; }
+{ width: 0px; height: 0px; display: none; }
 ````
