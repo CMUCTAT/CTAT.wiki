@@ -7,7 +7,7 @@ This is used to display the tutor's current estimates of the student's mastery o
 ````
 
 ## Running Example
-TBD
+[CTATTextArea Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATTextArea.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
