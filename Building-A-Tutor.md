@@ -279,3 +279,5 @@ This is how to create a basic CTAT Tutor using HTML.
 
 6. A Done button should also be included in most tutors: 
 `<div id="done-button" class="CTATDoneButton"></div>`
+
+<a href="https://github.com/CMUCTAT/CTAT/wiki/Logging-And-Deployment">Next Topic \>\> </a>
