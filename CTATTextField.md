@@ -7,7 +7,7 @@ This component is meant to display arbitrary html delivered by the tutor, it is 
 ````
 
 ## Running Example
-TBD
+[CTATTextField Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATTextField.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
