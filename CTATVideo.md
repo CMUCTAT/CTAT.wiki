@@ -40,3 +40,6 @@ Default video player, will not be graded:
 |PlayMedia | value (URL) | An externally accessible method to assign a media file to the player. If auto-start has been set the video or audio will automatically start playing after the method has been called.
 
 ## Style
+````css
+.CTATVideo {}
+````
