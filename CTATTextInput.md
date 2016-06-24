@@ -7,7 +7,7 @@ This uses a `<input type="text">` to add text input fields to a tutor. This is m
 ````
 
 ## Running Example
-TBD
+[CTATTextInput Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATTextInput.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
