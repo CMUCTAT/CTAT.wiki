@@ -26,6 +26,7 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | UpdateTextArea | a string | Modifies the text |
+| UpdateTextField | a string | Modifies the text |
 
 ## Styling
 ````css
