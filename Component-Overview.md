@@ -215,3 +215,5 @@ Quick Example:
 ```
 
 Note: this component is still in development as the interaction in HTML is a bit different than in Flash.
+
+<a href="https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics">Next Topic \>\> </a>
