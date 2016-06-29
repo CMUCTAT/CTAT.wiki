@@ -2,7 +2,7 @@
 
 All you should need to build HTML5 tutors with CTAT are the installed authoring tools, a good text editor and this documentation. For those who want to run experiments on their local machine it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users however end up uploading their tutors to a Learner Management System (LMS) such as Tutorshop, EdX, Coursera, etc.
 
-First, you will need to download and install [CTAT](http://ctat.pact.cs.cmu.edu/), and start **CTATforFlash.** 
+First, you will need to download and install [CTAT](http://ctat.pact.cs.cmu.edu/), and start **CTAT for HTML and Flash.** 
 
 Next, we recommend a good text editor, such as:
 
