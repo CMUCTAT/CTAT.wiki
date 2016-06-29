@@ -46,7 +46,7 @@ It is our experience from running many studies in classrooms that a good rule of
 
 In general a tutor is a div with id "container" with any number of child divs configured as CTAT components by our Javascript library. To tell the library that a div is really a tutorable component you would do something like this:
 
-`<div id="done-button" class="CTATDoneButton"></div>`
+`<div id="done" class="CTATDoneButton"></div>`
 
 The id gives the component a unique name, which you will be using in the behavior recorder and which forms what we call the selection part of the SAI (More on SAIs in a different section). All you need besides a unique id is a class, which does two things. It assigns appropriate CSS styles to the div and it identifies the div as a CTAT component. At startup our library will traverse the document and customize any div that has one of our reserved CTAT class names assigned to it.
 
@@ -82,7 +82,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 <body>
 
 <div id="container" style="margin: 0px; padding: 0px; text-align:center; border: 1px solid black;">
-	<div id="done-button" class="CTATDoneButton" style="position: absolute; top:0; left: 0; right: 0; bottom: 0; margin: auto;"></div>
+	<div id="done" class="CTATDoneButton" style="position: absolute; top:0; left: 0; right: 0; bottom: 0; margin: auto;"></div>
 </div>
 
 </body>
@@ -127,8 +127,8 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 <body>
 
 <div id="container" style="margin: 0px; padding: 0px; text-align:center; border: 1px solid black;">
-	<div id="done-button" class="CTATDoneButton" style="position: absolute; top:300; left: 425;"></div>
-	<div id="hint-button" class="CTATHintButton" style="position: absolute; top:380; left: 425;"></div>
+	<div id="done" class="CTATDoneButton" style="position: absolute; top:300; left: 425;"></div>
+	<div id="hint" class="CTATHintButton" style="position: absolute; top:380; left: 425;"></div>
 	<div id="HintWindow" class="CTATHintWindow" style="position: absolute; top:300; left: 5; width: 400px; height: 145px;"></div>	
 </div>
 
@@ -185,7 +185,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 			<div id="hint-button" class="CTATHintButton"></div>
 		</div>
 		<div style="border: 0px solid black;">
-			<div id="done-button" class="CTATDoneButton"></div>	
+			<div id="done" class="CTATDoneButton"></div>	
 		</div>
 	  </div>
 	</div> 
@@ -278,6 +278,6 @@ This is how to create a basic CTAT Tutor using HTML.
 `</div>`
 
 6. A Done button should also be included in most tutors: 
-`<div id="done-button" class="CTATDoneButton"></div>`
+`<div id="done" class="CTATDoneButton"></div>`
 
 <a href="https://github.com/CMUCTAT/CTAT/wiki/Logging-And-Deployment">Next Topic \>\> </a>
