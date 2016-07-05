@@ -5,7 +5,10 @@ Sometimes you might want to control several components at once. For example you 
 ## Code
 
 ````html
-<div id="group" class="CTATGroupingComponent" style="width: 0px; height: 0px; display: none;" data-ctat-use-componentlist="true" data-ctat-componentlist="component1,component2,component3,component4">		
+<div id="group" class="CTATGroupingComponent"
+     style="width: 0px; height: 0px; display: none;"
+     data-ctat-use-componentlist="true"
+     data-ctat-componentlist="component1,component2,component3,component4">		
 </div>
 ````
 
