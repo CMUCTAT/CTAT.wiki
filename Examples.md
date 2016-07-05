@@ -1,6 +1,6 @@
 # Various example tutors
 
-This page collects the various tutors that tutor authors, CTAT developers, and other contributors have created to exemplify features of CTAT or publicly post as working examples of a working tutor.
+This page collects the various tutors that tutor authors, CTAT developers, and other contributors have created to exemplify features of CTAT or publicly post as examples of tutors.
 
 ## Component Examples
 + [[CTATAudioButton]]: [CTATAudioButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATAudioButton.html)
