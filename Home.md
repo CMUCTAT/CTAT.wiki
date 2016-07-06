@@ -8,4 +8,4 @@ Useful links:
 * [Google User Group](https://groups.google.com/forum/#!forum/ctat-users)
 * [Official Web Page](http://ctat.pact.cs.cmu.edu/)
 * [Examples](https://github.com/CMUCTAT/CTAT/tree/master/Examples)
-* [FAQ]
+* [FAQ](https://github.com/CMUCTAT/CTAT/wiki/FAQ)
