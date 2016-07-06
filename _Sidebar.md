@@ -8,6 +8,7 @@
 + [[Advanced Topics]]
 + [[API]]
 + [[Examples]]
++ [[FAQ]]
 
 ### Component Documentation
 + [[CTATAudioButton]]
