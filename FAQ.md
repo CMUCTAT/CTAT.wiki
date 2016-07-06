@@ -10,31 +10,23 @@
 
 * Q: Why doesn't CTAT evaluate actions when I work with the Flash tutor?
 * A: A number of things could prevent CTAT from evaluating user actions. Here are some things to check:
-
-    Author Mode not set to Test Tutor. Make sure "Author Mode" is set to "Test Tutor" in CTAT.
-    Not using "CTAT for Flash". Perhaps you mistakenly launched "CTAT for Java"?
-    Components don't each have a unique instance name. Check this by selecting each component and examing the instance name in the Properties panel. Alternatively, you can select Window > Movie Explorer and scan the list of component instance names (the text inside the brackets).
-    Behavior Recorder Mode is set incorrectly. If you're working from the Flash IDE, check the Behavior Recorder Mode parameter of the CommShell component. If you're viewing the tutor from a web page, check the BehaviorRecorderMode parameter of flashvars. If you're connecting to the Behavior Recorder, it should be set to "AuthorTime".
-    Using "screens" in Flash. CTAT currently does not support Flash interfaces that contain screens.
-    Made changes to the Flash interface—renamed components, for example—after building a behavior graph. Either recreate the graph, or change the instance names in the interface back to the way they were when the graph was created.
+   * Author Mode not set to Test Tutor. Make sure "Author Mode" is set to "Test Tutor" in CTAT.     Not using "CTAT for Flash". Perhaps you mistakenly launched "CTAT for Java"?     Components don't each have a unique instance name. Check this by selecting each component and examing the instance name in the Properties panel. Alternatively, you can select Window > Movie Explorer and scan the list of component instance names (the text inside the brackets).
+   * Behavior Recorder Mode is set incorrectly. If you're working from the Flash IDE, check the Behavior Recorder Mode parameter of the CommShell component. If you're viewing the tutor from a web page, check the BehaviorRecorderMode parameter of flashvars. If you're connecting to the Behavior Recorder, it should be set to "AuthorTime".Using "screens" in Flash. CTAT currently does not support Flash interfaces that contain screens. Made changes to the Flash interface—renamed components, for example—after building a behavior graph. Either recreate the graph, or change the instance names in the interface back to the way they were when the graph was created.
 
 ***
 
 * Q: Start State doesn't load
 * A: The two relatively common causes for this:
-
-The Flash Player's security settings are restricting it from sending data to CTAT (this may be the case when using the Tutoring Service). See Flash Player security for information on allowing the Flash movie (SWF) to communicate with CTAT.
-
-The behavior graph is not loaded, either because the path to the graph (specified in the flashvar "question_file") is incorrect, or the file doesn't exist. If using Flash's "Runtime" mode, the path should be relative to the HTML document; if using "AuthorTimeTutoring" mode (Tutoring Service), the path is relative to the CTAT executable (ie, the Tutoring Service).
+  * The Flash Player's security settings are restricting it from sending data to CTAT (this may be the case when using the Tutoring Service). See Flash Player security for information on allowing the Flash movie (SWF) to communicate with CTAT.
+  * The behavior graph is not loaded, either because the path to the graph (specified in the flashvar "question_file") is incorrect, or the file doesn't exist. If using Flash's "Runtime" mode, the path should be relative to the HTML document; if using "AuthorTimeTutoring" mode (Tutoring Service), the path is relative to the CTAT executable (ie, the Tutoring Service).
 
 ***
 
 * Q: I get an error message when I install the Extension Manager
 * A: On some systems the 1.7 Extension Manager will exit with this error: Error 1316. A Network error occurred while attempting to read from the file C:\Windows\Downloaded Installations\MacroMedia Extension Manager 1.7\Macromedia_Extension_Manager.msi To fix this follow the steps below:
-
-    ** Nagivate to the temporary installation directory: C:\Windows\Downloaded Installations\MacroMedia Extension Manager 1.7\
-    ** Your path might be either C:\Windows or C:\WINNT
-    ** There should be a file called: "Macromedia Extension Manager.msi"
-    ** Change "Macromedia Extension Manager.msi" to "Macromedia_Extension_Manager.msi"
-    ** Double click the modified file and the installation should now complete to finish
+    * Nagivate to the temporary installation directory: C:\Windows\Downloaded Installations\MacroMedia Extension Manager 1.7\
+    * Your path might be either C:\Windows or C:\WINNT
+    * There should be a file called: "Macromedia Extension Manager.msi"
+    * Change "Macromedia Extension Manager.msi" to "Macromedia_Extension_Manager.msi"
+    * Double click the modified file and the installation should now complete to finish
 
