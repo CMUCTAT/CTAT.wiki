@@ -1,5 +1,5 @@
-Q: I've got Flash installed with the components but the resulting tutor I create isn't connecting to the Behavior Recorder
-A: Please try the following. From the File menu select Publish Settings. You should see a setting on the lower right called: Local playback security. Please make sure that "Access network only" is selected. Click OK and try running the tutor again.
+* Q: I've got Flash installed with the components but the resulting tutor I create isn't connecting to the Behavior Recorder
+* A: Please try the following. From the File menu select Publish Settings. You should see a setting on the lower right called: Local playback security. Please make sure that "Access network only" is selected. Click OK and try running the tutor again.
 
 ***
 
