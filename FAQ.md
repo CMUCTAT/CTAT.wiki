@@ -3,13 +3,13 @@
 
 ***
 
-Q: When I try to build a tutor in CTAT Eclipse won't run my code and gives me an error in the console that certain classes aren't found
-A: On the Libraries tab, select all entries beginning with CTAT/deploy and click Remove. Note: Failure to do this step will result in an error when you try to run your tutor: "(java.lang.SecurityException: class someClassName's signer information does not match signer information of other classes in the same package". For more informatin please visit the CTAT Java Configuration Help Page
+* Q: When I try to build a tutor in CTAT Eclipse won't run my code and gives me an error in the console that certain classes aren't found
+* A: On the Libraries tab, select all entries beginning with CTAT/deploy and click Remove. Note: Failure to do this step will result in an error when you try to run your tutor: "(java.lang.SecurityException: class someClassName's signer information does not match signer information of other classes in the same package". For more informatin please visit the CTAT Java Configuration Help Page
 
 ***
 
-Q: Why doesn't CTAT evaluate actions when I work with the Flash tutor?
-A: A number of things could prevent CTAT from evaluating user actions. Here are some things to check:
+* Q: Why doesn't CTAT evaluate actions when I work with the Flash tutor?
+* A: A number of things could prevent CTAT from evaluating user actions. Here are some things to check:
 
     Author Mode not set to Test Tutor. Make sure "Author Mode" is set to "Test Tutor" in CTAT.
     Not using "CTAT for Flash". Perhaps you mistakenly launched "CTAT for Java"?
@@ -20,8 +20,8 @@ A: A number of things could prevent CTAT from evaluating user actions. Here are 
 
 ***
 
-Q: Start State doesn't load
-A: The two relatively common causes for this:
+* Q: Start State doesn't load
+* A: The two relatively common causes for this:
 
 The Flash Player's security settings are restricting it from sending data to CTAT (this may be the case when using the Tutoring Service). See Flash Player security for information on allowing the Flash movie (SWF) to communicate with CTAT.
 
@@ -29,12 +29,12 @@ The behavior graph is not loaded, either because the path to the graph (specifie
 
 ***
 
-Q: I get an error message when I install the Extension Manager
-A: On some systems the 1.7 Extension Manager will exit with this error: Error 1316. A Network error occurred while attempting to read from the file C:\Windows\Downloaded Installations\MacroMedia Extension Manager 1.7\Macromedia_Extension_Manager.msi To fix this follow the steps below:
+* Q: I get an error message when I install the Extension Manager
+* A: On some systems the 1.7 Extension Manager will exit with this error: Error 1316. A Network error occurred while attempting to read from the file C:\Windows\Downloaded Installations\MacroMedia Extension Manager 1.7\Macromedia_Extension_Manager.msi To fix this follow the steps below:
 
-    Nagivate to the temporary installation directory: C:\Windows\Downloaded Installations\MacroMedia Extension Manager 1.7\
-    Your path might be either C:\Windows or C:\WINNT
-    There should be a file called: "Macromedia Extension Manager.msi"
-    Change "Macromedia Extension Manager.msi" to "Macromedia_Extension_Manager.msi"
-    Double click the modified file and the installation should now complete to finish
+    ** Nagivate to the temporary installation directory: C:\Windows\Downloaded Installations\MacroMedia Extension Manager 1.7\
+    ** Your path might be either C:\Windows or C:\WINNT
+    ** There should be a file called: "Macromedia Extension Manager.msi"
+    ** Change "Macromedia Extension Manager.msi" to "Macromedia_Extension_Manager.msi"
+    ** Double click the modified file and the installation should now complete to finish
 
