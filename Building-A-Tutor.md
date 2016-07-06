@@ -2,7 +2,7 @@
 
 A good start is our quick-start tutorial. This assumes you have the latest CTAT already installed:
 
-[CTATButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATVideoTutorial.html)
+[Video Tutorial](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATVideoTutorial.html)
 
 All you should need to build HTML5 tutors with CTAT are the installed authoring tools, a good text editor and this documentation. For those who want to run experiments on their local machine it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users however end up uploading their tutors to a Learner Management System (LMS) such as Tutorshop, EdX, Coursera, etc.
 
