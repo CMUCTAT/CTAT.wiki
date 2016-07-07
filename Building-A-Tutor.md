@@ -19,7 +19,7 @@ Throughout our set of examples we provide links to our Javascript
 libraries and CSS file. However if you like you can download the latest
 version here and include them manually:
 
--   [CTAT.css](http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css)
+-   [CTAT.css](http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css) (or its minimized equivalent [CTAT.min.css](http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.min.css))
 -   [JQuery](https://jquery.com)
 -   [ctat.min.js](http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js)
 -   [ctatloader.js](http://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js)
