@@ -7,5 +7,5 @@ Useful links:
 
 * [Google User Group](https://groups.google.com/forum/#!forum/ctat-users)
 * [Official Web Page](http://ctat.pact.cs.cmu.edu/)
-* [[Examples]]
+* [[Examples]] ([source code for examples](/CMUCTAT/CTAT/tree/master/Examples))
 * [[FAQ]]
