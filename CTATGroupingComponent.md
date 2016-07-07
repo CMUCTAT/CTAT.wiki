@@ -14,8 +14,8 @@ Sometimes you might want to control several components at once. For example you 
 
 ## Running Examples
 
-* [CTATGroupingComponentExample (using div as the container)](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATGroupingComponent-UseDiv.html)
-* [CTATGroupingComponentExample (using a list of components to control)](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATGroupingComponent-UseList.html)
+* [CTATGroupingComponentExample (using div as the container)](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATGroupingComponent-UseDiv.html)
+* [CTATGroupingComponentExample (using a list of components to control)](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATGroupingComponent-UseList.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.

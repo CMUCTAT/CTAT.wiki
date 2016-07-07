@@ -9,7 +9,7 @@ A simple button component. This is the preferred button component and should be 
 ````
 
 ## Running Example
-[CTATButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATButton.html)
+[CTATButton Example](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATButton.html)
 
 
 ## Attributes and Settings

@@ -8,7 +8,7 @@ A component for visualizing and manipulating fractions. This component displays 
 ````
 
 ## Running Example
-[CTATFractionBar Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATFractionBar.html)
+[CTATFractionBar Example](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATFractionBar.html)
 
 
 ## Attributes and Settings

@@ -9,7 +9,7 @@ This is a special component and should always be included in a CTAT tutor. It is
 
 ## Running Example
 All of the other examples include a CTATDoneButton and one should always be included!
-See [CTATRadioButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATRadioButton.html)
+See [CTATRadioButton Example](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATRadioButton.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name. The id `done` is recommended.

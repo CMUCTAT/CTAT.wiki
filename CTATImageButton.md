@@ -9,7 +9,7 @@ A button-like component. It is up to you to provide much of the styling and cont
 ````
 
 ## Running Example
-[CTATImageButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATImageButton.html)
+[CTATImageButton Example](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATImageButton.html)
 
 
 ## Attributes and Settings

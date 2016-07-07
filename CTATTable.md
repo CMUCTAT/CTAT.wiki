@@ -8,7 +8,7 @@ This component is useful for generating a table of CTATTextAreas. This is partic
    </div>
 ```
 ## Running Example
-[CTATTable Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATTable.html)
+[CTATTable Example](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATTable.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.

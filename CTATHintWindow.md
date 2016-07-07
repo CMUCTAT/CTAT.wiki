@@ -8,7 +8,7 @@ A special component used to provide text feedback to users from the tutoring ser
 
 ## Running Example
 All of the component examples include a CTATHIntWindow because all CTAT Tutors should have one as this is the main way for the tutor to provide text feedback to a student!
-See [CTATRadioButton Example](https://rawgit.com/CMUCTAT/CTAT/master/Examples/CTATRadioButton.html).
+See [CTATRadioButton Example](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATRadioButton.html).
 
 
 ## Attributes and Settings
