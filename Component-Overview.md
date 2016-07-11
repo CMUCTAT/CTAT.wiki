@@ -2,11 +2,11 @@
 
 ##Parameters of all tutorable components
 
--   **data-ctat-show-hint-highlight**, Options are true or false. Default is true. Determines if hint highlighting is shown on the component.
+-   `data-ctat-show-hint-highlight`: Options are `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 
--   **data-ctat-tutor**, Options are true or false. Default is true. Controls if direct actions on the component trigger grading.
+-   `data-ctat-tutor`: Options are `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
 
--   **data-ctat-disable-on-correct**, Options are true or false. Default is true. Determines if the component becomes locked when it is graded as correct.
+-   `data-ctat-disable-on-correct`: Options are `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 
 ##Standard Components
 For detailed usage information on these components, click the component name. 
