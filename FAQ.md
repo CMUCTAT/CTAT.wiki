@@ -1,10 +1,14 @@
-* Q: I've got Flash installed with the components but the resulting tutor I create isn't connecting to the Behavior Recorder
-* A: Please try the following. From the File menu select Publish Settings. You should see a setting on the lower right called: Local playback security. Please make sure that "Access network only" is selected. Click OK and try running the tutor again.
+###HTML
+
+* Q: I've downloaded an HTML example interface, and when I try to launch it from the authoring tools, the tutor isn't connecting to the Behavior Recorder
+* A: In the .html file, change the version of JQuery from 3.0.0 to 2.2.3, e.g., 
+```<script src="https://code.jquery.com/jquery-2.2.3.min.js"></script>```
 
 ***
+###Flash
 
-* Q: When I try to build a tutor in CTAT Eclipse won't run my code and gives me an error in the console that certain classes aren't found
-* A: On the Libraries tab, select all entries beginning with CTAT/deploy and click Remove. Note: Failure to do this step will result in an error when you try to run your tutor: "(java.lang.SecurityException: class someClassName's signer information does not match signer information of other classes in the same package". For more informatin please visit the CTAT Java Configuration Help Page
+* Q: I've got Flash installed with the components but the resulting tutor I create isn't connecting to the Behavior Recorder
+* A: Please try the following. From the File menu select Publish Settings. You should see a setting on the lower right called: Local playback security. Please make sure that "Access network only" is selected. Click OK and try running the tutor again.
 
 ***
 
@@ -29,4 +33,10 @@
     * There should be a file called: "Macromedia Extension Manager.msi"
     * Change "Macromedia Extension Manager.msi" to "Macromedia_Extension_Manager.msi"
     * Double click the modified file and the installation should now complete to finish
+
+***
+### Java
+
+* Q: When I try to build a tutor in CTAT Eclipse won't run my code and gives me an error in the console that certain classes aren't found
+* A: On the Libraries tab, select all entries beginning with CTAT/deploy and click Remove. Note: Failure to do this step will result in an error when you try to run your tutor: "(java.lang.SecurityException: class someClassName's signer information does not match signer information of other classes in the same package". For more informatin please visit the CTAT Java Configuration Help Page
 
