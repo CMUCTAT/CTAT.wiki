@@ -2,27 +2,11 @@
 
 ##Parameters of all tutorable components
 
--   **Show Hint Highlight**, Whether or not the component becomes highlighted when a hint is displayed that corresponds to the component
+-   **data-ctat-show-hint-highlight**, Options are true or false. Default is true. Determines if hint highlighting is shown on the component.
 
--   **Tutor Component**, Options are Tutor, Tutor but no visual feedback, or Do not tutor. With Tutor, a component is both highlighted or its text turns red or green after the student     interacts with it. When set to Tutor but no visual feedback, the interactions cause tutoring to occur within CTAT, but no visual feedback appears in Flash. The component lock, however, on a correct attempt, and hint requests concerning that component will appear.     With Do not tutor, the component acts as if it were a standard Flash component: interacting with the component does not trigger example-tracing to occur within CTAT, nor does it show visual feedback or lock.
+-   **data-ctat-tutor**, Options are true or false. Default is true. Controls if direct actions on the component trigger grading.
 
--   **Disable on Correct**, Controls whether or not the component will lock after a correct attempt. Note that this parameter will override the setting in the behavior graph Lock Widgets on Correct Action. Both default to true. If a behavior graph is set to suppress    feedback, the component will never lock regardless of this parameter's setting.
-
-##Parameters of all components with visible text
-
--   Font Bold
--   Font Face
--   Font Italic
--   Font Size
--   Font Underlined
--   Text Align, Options are Left, Right, Center, and Justified
--   Text Color
-
-##Parameters of all text input components
-
--   Background Color
--   Disabled Background Color
--   Disabled Text Color
+-   **data-ctat-disable-on-correct**, Options are true or false. Default is true. Determines if the component becomes locked when it is graded as correct.
 
 ##Standard Components
 For detailed usage information on these components, click the component name. 
