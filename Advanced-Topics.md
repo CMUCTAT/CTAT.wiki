@@ -273,7 +273,7 @@ dataset\_level\_name|""|**Required for logging.** Can specify multiple nested le
 dataset\_level\_name1|'Unit1'|Description
 dataset\_level\_type1|'unit'|Description
 dataset\_level\_type|"ProblemSet"|**Required for logging.** Can specify multiple nested levels. Example: dataset_level_name2=FractionAddition dataset_level_type2=Section
-dataset\_name|"FlashLoggingTest\_xxx"|**Required for logging.** Appears in DataShop as the name of the dataset
+dataset\_name|"MyDatasetName"|**Required for logging.** Appears in DataShop as the name of the dataset
 expire\_logout\_url|"none"|'[host]/admin/logout?type=expire'. Command that logs the user out on session expiration.
 info|""|html containing the problem caption.
 instructor\_name|"none"|Name of the instructor
