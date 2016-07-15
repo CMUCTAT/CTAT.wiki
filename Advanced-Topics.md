@@ -266,40 +266,37 @@ In total we currently have the following configurable parameters available:
 admit\_code | "ies" | Description
 authenticity\_token | "none" | Description
 auth\_token | "none" | A unique authorization token.
-BehaviorRecorderMode|"AuthorTimeTutoring"|The mode of the Flash tutor. Possible values are: AuthorTime (for connecting to the Behavior Recorder) and AuthorTimeTutoring (for connecting to a Tutoring Service).
-class\_name|""|Name of the class
-curriculum\_service\_url|""|'[host]/process_problem_set/[parameters]' or '[host]/process_student_assignment/[parameters]'. Command that processes the problem summaries
-dataset\_level\_name|""|**Required for logging.** Can specify multiple nested levels. Example: dataset_level_name1=Fractions dataset_level_type1=Unit
-dataset\_level\_name1|'Unit1'|Description
-dataset\_level\_type1|'unit'|Description
-dataset\_level\_type|"ProblemSet"|**Required for logging.** Can specify multiple nested levels. Example: dataset_level_name2=FractionAddition dataset_level_type2=Section
-dataset\_name|"MyDatasetName"|**Required for logging.** Appears in DataShop as the name of the dataset
+BehaviorRecorderMode|"AuthorTimeTutoring"|The mode of the tutor when connected to Java. Possible values are: "AuthorTime" (for connecting to the Authoring Tools) and "AuthorTimeTutoring" (for connecting to a Java Tutoring Service).
+class\_name|"DefaultClass"|Name of the class
+curriculum\_service\_url| |"[host]/process_problem_set/[parameters]" or "[host]/process_student_assignment/[parameters]". URL used to send the problem summary to an LMS (such as TutorShop) for processing.
+dataset\_level\_name[1-9]| |**Required for logging.** Can specify multiple nested levels. _Example:_ "dataset_level_name1=Fractions" "dataset_level_type1=unit"
+dataset\_level\_type[1-9]| |**Required for logging.** Can specify multiple nested levels. _Example:_ "dataset_level_name2=FractionAddition" "dataset_level_type2=Section"
+dataset\_name|"none"|**Required for logging.** Appears in DataShop as the name of the dataset, e.g., "MyDataset".
 expire\_logout\_url|"none"|'[host]/admin/logout?type=expire'. Command that logs the user out on session expiration.
 info|""|html containing the problem caption.
 instructor\_name|"none"|Name of the instructor
 instrumentation\_log|"off"|Debugging parameter. 'off', 'on' or 'verbose'
 lcId|"none"|Description
-Logging|"None"|'ClientToService', 'ClientToLogServer', 'ServiceToLogServer', 'ServiceToDisk', 'ServiceToDiskAndLogServer'
-log\_service\_url|"<http://pslc-qa.andrew.cmu.edu/log/server>"|The URL of a web service for logging. **Required for ClientToLogServer logging.** The default value is the URL of the Pittsburgh Science of Learning Center (PSLC) QA logging server, which should be used for testing. When logging for a PSLC study, log to the LearnLab production machine: http://learnlab.web.cmu.edu/log/server
+Logging|"None"|**Required for logging.** Supported value is "ClientToLogServer"
+log\_service\_url|"<http://pslc-qa.andrew.cmu.edu/log/server>"|**Required for ClientToLogServer logging.** The URL of a web service for logging. The default value is the URL of the Pittsburgh Science of Learning Center (PSLC) DataShop QA logging server, which should be used for testing only. When logging for a PSLC study, log to the DataShop production machine: http://learnlab.web.cmu.edu/log/server
 log\_to\_disk\_directory|'.'|The path name for the directory in which disk logging files will be stored. If the value is a relative path, it is relative to the value of the Projects dir preference at LauncherServer startup.
 keyboard|'disabled'|Description
-problem\_name|"xxx"|The name of the problem.
+problem\_name|"none"|**Required for logging.** The name of the problem.
 problem\_position|"none"|Description
 problem\_started\_url|"none"|Description
 problem\_state\_status|"empty"|'empty', 'complete', or 'incomplete'
-question\_file|""|The path to the behavior graph to load. Can be a relative path (if the BRD is located on the same machine as the Tutoring Service), in which case the path is relative to the Tutoring Service, or a full URL—the BRD does not need to be located on the same machine running the Tutoring Service.
+question\_file| |The path to the behavior graph to load. Can be a relative path (if the BRD is located on the same machine as the interface), in which case the path is relative to the HTML file, or a full URL.
 refresh\_session\_url|"none"|'[host]/admin/refresh_session'
 remoteSocketPort|"80"|The port on which the Tutoring Service is listening.
-remoteSocketURL|"<http://localhost>"|The host name of the machine running the Tutoring Service. If remoteSocketURL is not set in FlashVars, the tutor will use the property from the CommShell.
+remoteSocketURL|"<http://localhost>"|The host name of the machine running the Tutoring Service. 
 restore\_problem\_url|"none"|'[host]/restore_student_assignment/[parameters]'
-reuse\_swf|"false"|'true' or 'false'. Should we reuse the SWF from problem to problem?
-run\_problem\_url|"none"|'[host]/run_student_assignment/[parameters]' or '[host]/run_problem_set/[parameters]'. Command that starts the next tutor. Location from which to receive the next problem (as HTML) if the Flash SWF is not being reused.
+run\_problem\_url|"none"|'[host]/run_student_assignment/[parameters]' or '[host]/run_problem_set/[parameters]'. Command that starts the next tutor. Location from which to receive the next problem (as HTML).
 school\_name|"none"|School where these data will be collected.
 SessionLog|"true"|'true' or 'false'. Determines whether or not to send a session log message at the beginning of a session. If true, Flash should send the session log, not the LMS.
 session\_id|"none"|Generated by the learner management system (LMS) and used in all log messages.
 session\_timeout|"none"|number of seconds to wait before the session times out
 skills|""|XML containing the set of skills of interest for the current tutor
-source\_id|"PACT\_CTAT\_HTML5"|"PACT\_CTAT\_HTML5" or 'HTML5'FLASH\_PSEUDO\_TUTOR' or 'CTAT\_JAVA\_TUTOR'
+source\_id|"PACT\_CTAT\_HTML5"|"PACT\_CTAT\_HTML5" or "FLASH\_PSEUDO\_TUTOR" or "CTAT\_JAVA\_TUTOR"
 student\_interface|"none"|current tutor's full .swf path. Used for loading assets given a relative path, and for reuse_swf.
 student\_problem\_id|"none"|Description
 study\_condition\_name|""|Name to identify the study condition; can specify multiple conditions that apply to these data (e.g., study_condition_name1=mycondition).
