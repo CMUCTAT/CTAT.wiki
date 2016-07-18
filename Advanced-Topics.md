@@ -262,7 +262,7 @@ You can configure the tutor by providing values for predefined configuration par
 In total we currently have the following configurable parameters available:
 
 **Parameter Name** | **Default Value** |  **Description**   
------------------------- | -------------------- | --------------------------------------- 
+------------------------ | -------------------- | --------------------- 
 admit\_code | "ies" | Description
 authenticity\_token | "none" | Description
 auth\_token | "none" | A unique authorization token.
