@@ -2,7 +2,7 @@
 
 If you are building tutors, you most likely want to be able to find out how well your students are doing. CTAT tutors are equipped with a logging module that can transcribe all user interaction to a logging service such as [DataShop](https://pslcdatashop.web.cmu.edu/). There are various way this can be accomplished. By default, the tutor starts a copy of the Logging Library which will try to contact a log service url (if provided). Most (if not all) user interaction can be logged automatically using this mechanism; the author doesn't need to intervene other than to configure the tutor with some basic information as to the context of a specific problem, class, school, etc.
 
-Authors can also manually call the logging library embedded in the tutor and add custom events to be logged. For more information on how to manually drive the logging library please consult the [Logging Documentation](http://pact-cvs.pact.cs.cmu.edu:8052/trac-ctat/wiki/Logging%20and%20Standalone%20JavaScript%20Logging%20Library) page.
+Authors can also manually call the logging library embedded in the tutor and add custom events to be logged. For more information on how to manually drive the logging library please consult the [Logging Documentation](https://github.com/CMUCTAT/CTAT/wiki/Logging-Documentation) page.
 
 #Deploying Your Tutor
 
