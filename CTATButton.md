@@ -33,6 +33,7 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | ButtonPressed | value (String) | The input value is "-1" unless the `value` attribute is set. |
+| setText | value (String) | Sets the button label to the given value. |
 
 ## Style
 ````css
