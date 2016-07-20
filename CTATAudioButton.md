@@ -32,8 +32,9 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 |:--:|:--:|:--|
 | play | | Starts playing the audio file specified in `data-ctat-src`. |
 | pause | | Pauses playback. |
-| playClip | url | simply plays the file from the url using the audio button. This does not change `data-ctat-src` so subsequent play actions will start the original audio file. |
-| setSource | url | sets `data-ctat-src` to the given url. |
+| playClip | url | Plays the file from the url using the audio button. This does not change `data-ctat-src` so subsequent play actions will start the original audio file. |
+| setSource | url | Sets `data-ctat-src` to the given url. |
+| setText | value (String) | Sets the button label to the given value. |
 
 ## Style
 ````css
