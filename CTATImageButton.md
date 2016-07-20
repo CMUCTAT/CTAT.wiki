@@ -39,7 +39,7 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | ButtonPressed | value (String) | The input value is "-1" unless the `value` attribute is set. |
-| assignImage| URL | Sets the image for the button. |
+| assignImage| URL | Sets the image for the button. All four images (default, clicked, hover, and disabled) are set to the same url. |
 
 
 ## Styling
