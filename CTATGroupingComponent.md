@@ -22,7 +22,7 @@ Sometimes you might want to control several components at once. For example you 
 + `class`: *Required.*  The class list, must include `CTATGroupingComponent` and no other CTAT\<component\> classes.
 + `data-ctat-use-componentlist`: *Required.* `true` or `false`. Default is `true`.
 + `data-ctat-componentlist`: a , separated list of CTAT component ids to include in the group.
-+ `data-ctat-target-div`: .
++ `data-ctat-target-div`: The id of a div containing CTAT components.
 
 ## TPA Accessible Methods
 | Action | Input | Notes |
