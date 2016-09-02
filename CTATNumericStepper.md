@@ -22,9 +22,9 @@ Also see [CTATNumberLine Example](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Exa
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 + `value`: the initial value of the component.
-+ `max`: the maximum value that can be entered.
-+ `min`: the minimum value that can be entered.
-+ `step`: the amount to change the value with each click of the arrow buttons.
++ `max`: the maximum value that can be entered.  Note: max needs to be strictly greater than min.
++ `min`: the minimum value that can be entered.  Note: min needs to be strictly less than max.
++ `step`: the amount to change the value with each click of the arrow buttons.  Note: this needs to be a positive non-zero number.
 
 ## Action-Input
 In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
