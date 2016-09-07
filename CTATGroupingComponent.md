@@ -27,6 +27,7 @@ Alternately:
 + `id`: *Required.* The name of the component, must be a valid html id name.
 + `class`: *Required.*  The class list, must include `CTATGroupingComponent` and no other CTAT\<component\> classes.
 + `data-ctat-componentlist`: a , separated list of CTAT component ids to include in the group.
++ `data-ctat-use-componentlist`: *deprecated in 4.1.0* a boolean value. If `true` use `data-ctat-componentlist`, otherwise this controls child entities.
 
 ## TPA Accessible Methods
 | Action | Input | Notes |
