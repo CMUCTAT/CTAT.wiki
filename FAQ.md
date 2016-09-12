@@ -6,7 +6,7 @@
 
 ***
 * Q: Can a tutor-performed action (TPA) execute a JavaScript function in the user interface?
-* A: Yes. In a TPA, if the Selection is "root" (entered in the Edit Student Input Matching dialogue), then the Action will be interpreted as a function name on the JavaScript global object (the **window** object), and the entire Input will be a single string argument passed to the function. For example, the TPA with Selection-Action-Input (root, alert, Hello there) will call the `alert()` function to pop up a dialogue showing "Hello there" on the student interface.
+* A: Yes. In a TPA, if the Selection is "root" (entered in the Edit Student Input Matching dialogue), then the Action will be interpreted as a function name on the JavaScript global object (the **window** object), and the entire Input will be a single string argument passed to the function. For example, a TPA with Selection-Action-Input `(root, alert, Hello there)` will call the `alert()` function to pop up a dialogue showing `"Hello there"` on the student interface.
 
 ***
 ###Flash
