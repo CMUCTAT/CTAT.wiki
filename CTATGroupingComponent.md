@@ -34,7 +34,8 @@ Alternately:
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | SetVisible | value (Boolean) | Use this to hide or show all the sub components |
-| lock | **ignored** (String) | Use this to completely lock or unlock all components inside the group |
+| lock | **ignored** (String) | Use this to completely lock all components inside the group |
+| unlock | **ignored** (String) | Use this to completely unlock all components inside the group |
 | setSize | value (String) | Depending on the setting of data-ctat-use-componentlist either the containing div will be resized or every component inside the container will be resized. So if you specify 100,50 as the width and height, then either all listed components or the grouping div will be resized to that width and height |
 | move | value (String) | Depending on the setting of data-ctat-use-componentlist either the containing div will be moved or every component inside the container will be moved. Note that the move is not an absolute, instead it will move by the amount of pixels specified in the Input field in the Matcher dialog in the Behavior Recorder. So if you specify 20,20 then either all listed components or the grouping div will move by that amount in the x and y direction |
 | highlight | **ignored** (String) | Depending on the setting of data-ctat-use-componentlist either the containing div will be highlighted or every component inside the container will be highlighted|
