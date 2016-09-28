@@ -9,4 +9,4 @@ Useful links:
 * [Official Web Page](http://ctat.pact.cs.cmu.edu/)
 * [[Examples]] ([source code for examples](/CMUCTAT/CTAT/tree/master/Examples))
 * [[FAQ]]
-* [[Component-Overview]]
+* [[Component Overview]]
