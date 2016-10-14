@@ -15,6 +15,8 @@ Next, we recommend a good text editor, such as:
 -   [Emacs](https://www.gnu.org/software/emacs/)
 -   [Eclipse](http://eclipse.org) has a good HTML editor
 
+**Note:** Be sure to use a text editor that does not add any hidden characters. For example, do _not_ use WordPad on Windows or the TextEdit app on Mac OS.
+
 Throughout our set of examples we provide links to our Javascript
 libraries and CSS file. However if you like you can download the latest
 version here and include them manually:
