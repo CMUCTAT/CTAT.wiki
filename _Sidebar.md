@@ -6,7 +6,6 @@
 + [[Logging And Deployment]]
 + [[Component Overview]]
 + [[Advanced Topics]]
-+ [[API]]
 + [[Examples]]
 + [[FAQ]]
 
@@ -36,4 +35,5 @@
 + [[CTATVideo]]
 
 ###Additional Documentation
++ [[API]]
 + [[Logging Documentation]]
