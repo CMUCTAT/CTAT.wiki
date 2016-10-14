@@ -1,10 +1,10 @@
 #What you need to get started
 
-A good start is our quick-start tutorial. This assumes you have the latest CTAT already installed:
+A good place to start is our quick-start tutorial. This assumes you have the latest CTAT already installed:
 
 [![Video Tutorial](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYceDdoZnJLUWFrRmM)](https://cdn.rawgit.com/CMUCTAT/CTAT/master/Examples/CTATVideoTutorial.html)
 
-All you should need to build HTML5 tutors with CTAT are the installed authoring tools, a good text editor and this documentation. For those who want to run experiments on their local machine it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users however end up uploading their tutors to a Learner Management System (LMS) such as Tutorshop, EdX, Coursera, etc.
+All you should need to build HTML5 tutors with CTAT are the installed authoring tools, a good text editor and this documentation. For those who want to run experiments on their local machine, it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users, however, end up uploading their tutors to a Learner Management System (LMS) such as Tutorshop, EdX, Coursera, etc.
 
 First, you will need to download and install [CTAT](http://ctat.pact.cs.cmu.edu/), and start **CTAT for HTML and Flash.** 
 
@@ -28,12 +28,11 @@ version here and include them manually:
 
 #Overall Tutor Building Workflow
 
-* Make a new HTML project using the wizard in the [CTAT software](http://ctat.pact.cs.cmu.edu/). It produces an HTML
-    interface with the characteristics you want, and a behavior graph to manage tutor behavior
+* Make a new HTML project using the wizard in the [CTAT software](http://ctat.pact.cs.cmu.edu/). It produces a basic HTML interface and a behavior graph to manage tutor behavior. These generated files provide a starting point that you can build on.
     
-* At which point, if you want to modify the interface, open the HTML file directly in a text editor and make the changes there
+* Modify the interface by opening the HTML file directly in a text editor, adding the CTAT HTML5 components needed for your tutor. You can edit the HTML file while it is connected to the authoring tools, and reload the page in the browser to quickly see your changes.
 
-* You can modify tutor behavior with the Demonstrate function of the Behavior Recorder
+* After your interface is complete, you can modify tutor behavior with the Demonstrate function of the Behavior Recorder in the authoring tools.
 
 The best way to create a new HTML5 tutor is to use our wizard. This will create a folder with all the files you need and a basic tutor that has everything properly configured. You can access the wizard from within the Behavior Recorder like such:
 
@@ -286,4 +285,4 @@ This is how to create a basic CTAT Tutor using HTML.
 6. A Done button should also be included in most tutors: 
 `<div id="done" class="CTATDoneButton"></div>`
 
-<a href="https://github.com/CMUCTAT/CTAT/wiki/Logging-And-Deployment">Next Topic \>\> </a>
+<a href="https://github.com/CMUCTAT/CTAT/wiki/Component-Overview">Next Topic \>\> </a>
