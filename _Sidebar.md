@@ -4,6 +4,7 @@
 + [[Intro]]
 + [[Building A Tutor]]
 + [[Component Overview]]
++ [[Tutor Authoring]]
 + [[Logging And Deployment]]
 + [[Advanced Topics]]
 + [[Examples]]
