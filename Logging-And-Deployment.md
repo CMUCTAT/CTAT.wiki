@@ -101,4 +101,4 @@ You can also do this through a GUI based SVN tool such as TortoiseSVN or SmartSV
 
 ### OpenEdX (XBlock)
 
-<a href="https://github.com/CMUCTAT/CTAT/wiki/Component-Overview">Next Topic \>\> </a>
+<a href="https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics">Next Topic \>\> </a>
