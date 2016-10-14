@@ -1,123 +1,11 @@
 #Advanced Topics
-* [Dynamic Interfaces](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#dynamic-interfaces)
-* [CORS Headers](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#cors-headers)
 * [Adding Internationalization Support](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#adding-internationalization-support)
 * [Problem to Problem Navigation](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#problem-to-problem-navigation)
 * [Using a Tutoring Service](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#using-a-tutoring-service)
 * [Tutor Configuration](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#tutor-configuration)
 * [Embedding a BRD File](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#embedding-a-brd-file)
 * [Dynamically Creating CTAT Components](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#dynamically-generating-ctatcomponents)
-
-##Dynamic Interfaces
-
-Steps in a behavior graph can be either student-performed (steps the student should perform) or tutor-performed (steps that the tutor itself should perform). While a student-performed step specifies behavior the student should perform while using the tutor, a tutor-performed step specifies an action that the tutor software will perform on the interface. Tutor-performed steps are therefore powerful links that can be used to complete problem-solving steps, make changes to the student interface such as hiding or showing a widget, or perform other actions that you specify.
-
-![Image](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcRHViMGdFUXBrS0k)
-
-By default, demonstrated steps are stored in the behavior graph as correct steps that a student should perform when using the tutor. Steps such as these have an actor of student; that is, they are performed by the student. For steps where the tutor performs the step, the actor is the tutor itself—a tutor-performed action.
-
-### To specify a tutor-performed action
-
--   Create a new link (optional) - while in Demonstrate mode, demonstrate a step in the student interface. For steps that cannot be demonstrated (e.g., hiding an interface widget), create a blank step in the graph by right-clicking a node in the graph and choosing **Add Blank Step**.
-
--   Right-click (Windows) or Control+Click (Mac) on the action label of the link in the graph for which you'd like to specify a tutor-performed action.
-
--   Select **Edit Student Input Matching**
-
--   To the right of Actor, select **Tutor (unevaluated)**
-
-![Image](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM1hubnp0aHFrQVk)
-
-Note: A tutor-performed action (TPA) can be evaluated or unevaluated. An evaluated TPA is graded (as if the student performed the step), while an unevaluated TPA is not graded. Use unevaluated TPAs for steps that cannot be demonstrated, such as hiding, locking, and highlighting widgets.
-
-### Timing of tutor-performed actions
-
-A tutor-performed action can be state-triggered or link-triggered. This option can be set at the bottom of the Edit Student Input Matching dialog. If "On current state" is selected, the tutor-performed action link is activated when the state preceding it becomes the current state. If "On previous link" is selected, the tutor-performed action link is activated when the link preceding it is traversed.
-
-### Often used TPAs
-
-Each component supports a number of specific function calls but all components support a common set of calls. Below is the total list of common methods and their arguments:
-
--   **SetVisible** ()
-
-   * **Argument**:  `<String>` true/false
-   * **Description**: Show or hide the widget named by the selection
-
--   **lock** ()
-
-   * **Argument**: none
-   * **Description**: Disable a component for input. This is reversible by calling **unlock**.
-
--   **unlock** ()
-
-   * **Argument**: none
-   * **Description**: Enable a component for input. This is reversible by calling **lock**.
-
--   **highlight** ()
-
-   * **Argument**: none
-   * **Description**: Show a yellow glowing highlight halo around the component. This is the same method as used by the tutoring engine to show to a user that a certain step should be taken. 
-
--   **unhighlight** ()
-
-   * **Argument**: none
-   * **Description**: Remove a previously set highlight glow.
-
-You can use the TPA methodology to simulate a remote procedure call. In other words you can call your own functions directly from the graph. In order to do so create a new empty link in the graph and open the matcher window for that link. For the Selection enter "root", the Action can be any function name you want to create in JavaScript and the Input field can hold any string you want to send over to your interface. Make sure that at the bottom of the matcher dialog window you set the Actor to Tutor (unevaluated). You can see the matcher configuration we've used for the corresponding JavaScript example below:
-
-![Image](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM1hubnp0aHFrQVk)
-
-```html
-<html>
-<head>
-<link rel="stylesheet" href="http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css"/>
-
-<style>
-html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
-</style>
-
-<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
-
-<script>
- var myVars = 
- {
-    question_file: "ctat-manual-tutor-creation-example-01.brd",
-    tutoring_service_communication: "javascript"
- };	
-
- function ctatOnload ()
- {
-   initTutor(myVars);
- }
-
- function myFunction(anInput)
- {
-   // call this function from the graph with S ("root"), A ("myFunction"), I ("Some Value")
- }
-</script>
-</head>
-<body>
-
-<div id="container" style="margin: 0px; padding: 0px; text-align:center; border: 1px solid black;">
-	<div id="done-button" class="CTATDoneButton" style="position: absolute; top:0; left: 0; right: 0; bottom: 0; margin: auto;"></div>
-</div>
-
-</body>
-</html>
-```
-
-##CORS Headers
-
-At some point you might want to enable CORS headers in your Apache installation. This ensures that your tutors can load assets from your webserver no matter where you deployment. For more information on how to enable this feature, please see the official [CORS](http://www.w3.org/wiki/CORS_Enabled#For_Apache) documentation for Apache and other servers.
-
-[From Wikipedia](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing):
-
-Cross-origin resource sharing (CORS) is a mechanism that allows restricted resources (e.g. fonts) on a web page to be requested from another domain outside the domain from which the resource originated.
-
-A web page may freely embed images, stylesheets, scripts, iframes, videos and some plugin content (such as Adobe Flash) from any other domain. However embedded web fonts and AJAX (XMLHttpRequest) requests have traditionally been limited to accessing the same domain as the parent web page (as per the same-origin security policy). "Cross-domain" AJAX requests are forbidden by default because of their ability to perform advanced requests (POST, PUT, DELETE and other types of HTTP requests, along with specifying custom HTTP headers) that introduce many cross-site scripting security issues.
-
-CORS defines a way in which a browser and server can interact to safely determine whether or not to allow the cross-origin request. It allows for more freedom and functionality than purely same-origin requests, but is more secure than simply allowing all cross-origin requests. It is a recommended standard of the W3C.
+* [CORS Headers](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#cors-headers)
 
 ##Adding Internationalization Support
 
@@ -343,5 +231,18 @@ function initTutor(configuration) {
 }
 </script>
 ```
+
+##CORS Headers
+
+At some point you might want to enable CORS headers in your Apache installation. This ensures that your tutors can load assets from your webserver no matter where you deployment. For more information on how to enable this feature, please see the official [CORS](http://www.w3.org/wiki/CORS_Enabled#For_Apache) documentation for Apache and other servers.
+
+[From Wikipedia](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing):
+
+Cross-origin resource sharing (CORS) is a mechanism that allows restricted resources (e.g. fonts) on a web page to be requested from another domain outside the domain from which the resource originated.
+
+A web page may freely embed images, stylesheets, scripts, iframes, videos and some plugin content (such as Adobe Flash) from any other domain. However embedded web fonts and AJAX (XMLHttpRequest) requests have traditionally been limited to accessing the same domain as the parent web page (as per the same-origin security policy). "Cross-domain" AJAX requests are forbidden by default because of their ability to perform advanced requests (POST, PUT, DELETE and other types of HTTP requests, along with specifying custom HTTP headers) that introduce many cross-site scripting security issues.
+
+CORS defines a way in which a browser and server can interact to safely determine whether or not to allow the cross-origin request. It allows for more freedom and functionality than purely same-origin requests, but is more secure than simply allowing all cross-origin requests. It is a recommended standard of the W3C.
+
 
 <a href="https://github.com/CMUCTAT/CTAT/wiki/Examples">Next Topic \>\> </a>
