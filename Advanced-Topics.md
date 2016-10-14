@@ -330,9 +330,9 @@ var myVars =
    tutoring_service_communication: "javascript"
 };
 ```
-##Dynamically Generating CTATComponents
+##Dynamically Generating CTAT Components
 
-The current assumption is that all of the CTAT components needed for your interface are already in the DOM when **initTutor()** is called. If you would like to generate components dynamically, for example, based on some other external specifications, then controlling when **initTutor()** is called will likely be important. Typically, **initTutor()** is called on the ready event, but it can be called at other times when delivered through different Learning Management Systems. If you dynamically generate components, then you might need to overload **initTutor()** to make sure everything is called in thecorrect order. To do this, simply define your own **initTutor(configuration)** in the global environment and make sure to call **CTATTutor.initTutor(configuration)** when you have finished generating all of your CTAT components. For example:
+The current assumption is that all of the CTAT components needed for your interface are already in the DOM when **initTutor()** is called. If you would like to generate components dynamically, for example, based on some other external specifications, then controlling when **initTutor()** is called will likely be important. Typically, **initTutor()** is called on the ready event, but it can be called at other times when delivered through different Learning Management Systems. If you dynamically generate components, then you might need to overload **initTutor()** to make sure everything is called in the correct order. To do this, simply define your own **initTutor(configuration)** in the global environment and make sure to call **CTATTutor.initTutor(configuration)** when you have finished generating all of your CTAT components. For example:
 ```javascript
 <script>
 function initTutor(configuration) {
@@ -344,4 +344,4 @@ function initTutor(configuration) {
 </script>
 ```
 
-<a href="https://github.com/CMUCTAT/CTAT/wiki/API">Next Topic \>\> </a>
+<a href="https://github.com/CMUCTAT/CTAT/wiki/Examples">Next Topic \>\> </a>
