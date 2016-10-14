@@ -1,6 +1,6 @@
 #Tutor Authoring
 * [Dynamic Interfaces](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#dynamic-interfaces)
-* [Using Formulas](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#using-formulas)
+* [Formula Functions](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#formula-functions)
 * [Mass Production](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#mass-production)
 
 ##Dynamic Interfaces
@@ -101,10 +101,15 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </body>
 </html>
 ```
-##Using Formulas
+##Formula Functions
+Functions can be used in formulas to match student input (see the Edit Student Input Matching dialog), and customize hint and error messages. A formula is an expression you write for a step in an example-tracing tutor that enables the tutor to calculate a value (or set of values) it should use to test against the student's input.
 
 TBA
 
 ##Mass Production
+
+TBA
+
+##Creating a Quiz
 
 TBA
