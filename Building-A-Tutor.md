@@ -267,7 +267,7 @@ This is how to create a basic CTAT Tutor using HTML.
             * data-ctat-show-hint-highlight="true|false"
 
 4. Changing look:
-    * positioning can be handled in the style parameter of defining `<div>` :
+    * Positioning can be handled in the style parameter of defining `<div>` :
     ```<div id="my_button" class="CTATButton" style="margin:5px; display: inline-block;">My Button</div>```
 
     * Look and feel parameters should be set using css.  For example: 
@@ -276,13 +276,18 @@ This is how to create a basic CTAT Tutor using HTML.
     `#my_button { background-color: pink; }` 
     `</style>`
 
-5. Do not forget to add a hint button and a hint window, for example something like the following:  
+5. Setting a tab-order
+    * The order in which focus moves to the next component when the student presses the Tab key is controlled by the `tabindex` attribute:
+    ```<div id="text_input1" class="CTATTextInput" style="width: 77px; height: 28px" tabindex="1"></div>`
+       <div id="text_input2" class="CTATTextInput" style="width: 77px; height: 28px" tabindex="2"></div>```
+
+6. Do not forget to add a hint button and a hint window, for example something like the following:  
 `<div id="hint-box" style="height: 157px; padding: 5px;">` 
 `      <div id="hint-button" class="CTATHintButton" style="margin: 0 5px 5px 5px; display: inline-block"></div>` 
 `      <div id="HintWindow" class="CTATHintWindow" style="display: inline-block; width: 400px;"></div>` 
 `</div>`
 
-6. A Done button should also be included in most tutors: 
+7. A Done button should also be included in most tutors: 
 `<div id="done" class="CTATDoneButton"></div>`
 
 <a href="https://github.com/CMUCTAT/CTAT/wiki/Component-Overview">Next Topic \>\> </a>
