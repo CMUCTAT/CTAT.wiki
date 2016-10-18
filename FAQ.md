@@ -9,6 +9,13 @@
 * A: Yes. In a TPA, if the Selection is "root" (entered in the Edit Student Input Matching dialogue), then the Action will be interpreted as a function name on the JavaScript global object (the **window** object), and the entire Input will be a single string argument passed to the function. For example, a TPA with Selection-Action-Input `(root, alert, Hello there)` will call the `alert()` function to pop up a dialogue showing `"Hello there"` on the student interface.
 
 ***
+* Q: When I use the HTML5 Project Wizard to create my tutor, should I elect to include local JavaScript and CSS files?
+* A: In most cases, no. By default, your tutor will include references to the JavaScript and CSS files hosted on
+the web (e.g., http://cdn.ctat.cs.cmu.edu/releases/latest/). The advantage of using the files hosted on the web is that your tutors will always have access to the latest version. 
+
+    If you choose to use local files, however, those files are downloaded from the internet and saved in your project, and the generated .html file will include references to these files. Your tutor will always use the version of the files saved in your package, so when you deploy your tutor, you will also need to deploy these files.
+ 
+***
 ###Flash
 
 * Q: I've got Flash installed with the components but the resulting tutor I create isn't connecting to the Behavior Recorder
