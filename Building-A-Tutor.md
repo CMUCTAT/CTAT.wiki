@@ -61,15 +61,15 @@ Let's look at a very basic fixed size tutor and see what is involved in writing 
 <html>
 <head>
 
-<link rel="stylesheet" type="text/css" href="http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css">
 
 <style>
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
 <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
-<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
 
 <script>
  var myVars = 
@@ -106,15 +106,15 @@ Remember that so far we have been building a tutor using a fixed absolute layout
 <html>
 <head>
 
-<link rel="stylesheet" type="text/css" href="http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css">
 
 <style>
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
 <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
-<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
 
 <script>
  var myVars = 
@@ -152,15 +152,15 @@ You can also mix and match fixed sized tutors with dynamic tutors, documented fu
 <html>
 <head>
 
-<link rel="stylesheet" type="text/css" href="http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css">
+<link rel="stylesheet" type="text/css" href="https://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css">
 
 <style>
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
 <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
-<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
-<script src="http://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
 
 <script>
  var myVars = 
