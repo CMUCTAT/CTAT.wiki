@@ -43,7 +43,7 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 See [[CTATButton]] for more information on how to style this button as it uses the same CSS classes.
 
 ## Mass Production
-
+Example for mass producing the button's audio file:
 ```html
 <div id="audiobutton" class="CTATAudioButton"
    data-ctat-src="%(listen-src)%">Listen</div>
