@@ -36,3 +36,8 @@ With no extra styling, this will use the `<button>` tag to generate a button. It
 .CTAT-button--clicked {} /* when the <button> is being clicked */
 .CTAT-button:disabled {} /* when the <button> is disabled */
 ````
+## Mass Production
+Example for mass producing the button label for a CTATSubmitButton:
+````html
+<div id="submit" class="CTATSubmitButton" data-ctat-target="fraction_bar">%(submit-text)%</div>
+````
