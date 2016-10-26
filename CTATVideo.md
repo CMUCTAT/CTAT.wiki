@@ -43,3 +43,9 @@ Default video player, will not be graded:
 ````css
 .CTATVideo {}
 ````
+## Mass Production
+Example for mass producing the video for a CTATVideo:
+````html
+<div id="videoplayer" class="CTATVideo"
+     src="%(video-src)%"></div>
+````
