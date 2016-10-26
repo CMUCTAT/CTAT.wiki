@@ -102,3 +102,14 @@ Here is a list of the default styles included in CTAT.css that govern various as
 	display: none;
 }
 ````
+
+## Mass Production
+Example for mass producing the minimum, maximum, and tick marks for a CTATNumberLine:
+````html
+<div id="number_line" class="CTATNumberLine"
+  data-ctat-minimum="%(nl-min)%"
+  data-ctat-maximum="%(nl-max)%" 
+  data-ctat-large-tick-step="%(nl-large-tick)%"
+  data-ctat-small-tick-step="%(nl-small-tick)%"
+</div>
+````
