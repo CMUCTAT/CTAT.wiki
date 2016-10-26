@@ -53,3 +53,12 @@ In Chrome, the up and down buttons are not visible unless the user mouses over t
    opacity: 1;
 }
 ````
+
+## Mass Production
+Example for mass producing the minimum, maximum, step size, and initial value for a CTATNumericStepper:
+```html
+<div id="fb1_step" class="CTATNumericStepper" data-ctat-tutor="false"
+  min="%(step-min)%" max="%(step-max)%"
+  value="%(step-val)%" step="%(step-size)%">
+</div>
+```
