@@ -44,3 +44,9 @@ See a guide like [A Complete Guide to Flexbox](https://css-tricks.com/snippets/c
 .CTATCheckBox--button {} /* Added to the generated <input> */
 .CTATCheckBox--label {} /* Added to the generated <label> */
 ````
+
+## Mass Production
+Example for mass producing the check box's label text:
+```html
+<div id="cb1" name="checkBoxGroup" class="CTATCheckBox">%(check1-text)%</div>
+```
