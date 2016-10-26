@@ -59,3 +59,10 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 	fill-opacity: 0.2;
 }
 ````
+
+## Mass Production
+Example for mass producing the initial value for a CTATPieChart:
+```html
+<div id="pie_chart" class="CTATPieChart"
+     data-ctat-value="%(pie-value)%"></div>
+```
