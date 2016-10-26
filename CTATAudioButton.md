@@ -40,5 +40,11 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 ````css
 .CTATAudioButton { display: inline-block; } /* size to the content of the button */
 ````
-
 See [[CTATButton]] for more information on how to style this button as it uses the same CSS classes.
+
+## Mass Production
+
+```html
+<div id="audiobutton" class="CTATAudioButton"
+   data-ctat-src="%(listen-src)%">Listen</div>
+```
