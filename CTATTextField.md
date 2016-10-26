@@ -3,7 +3,7 @@ This component is meant to display arbitrary html delivered by the tutor, it is 
 
 ## Code
 ````html
-<div id="problem_statement" class="CTATTextField"></div>
+<div id="problem_statement" class="CTATTextField">Find the least common denominator.</div>
 ````
 
 ## Running Example
@@ -31,4 +31,9 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 ## Styling
 ````css
 .CTATTextField {}
+````
+## Mass Production
+Example for mass producing the text for a CTATTextField :
+````html
+<div id="problem_statement" class="CTATTextField">%(problem-text)%</div>
 ````
