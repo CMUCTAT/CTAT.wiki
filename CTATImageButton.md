@@ -34,7 +34,7 @@ It is important to note that if you use `data-ctat-image-*` attributes, it is im
 Additionally, be aware that the `data-ctat-image-*` attributes will take precedence over all other background image styling.
 
 ## Action-Input
-In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following action:
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#often-used-tpas) this component supports the following action:
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
