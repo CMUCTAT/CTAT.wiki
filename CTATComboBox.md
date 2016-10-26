@@ -52,3 +52,12 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
    font: inherit;
 }
 ````
+## Mass Production
+Only combo boxes defined using the `data-ctat-labels` attribute can be mass produced.
+
+Example for mass producing the combo box's options:
+````html
+<div id="comboA" class="CTATComboBox"
+     data-ctat-labels="%(combo-dashes)%,%(comboA-op1)%,%(comboA-op2)%"></div>
+````
+
