@@ -56,3 +56,17 @@ When a [[CTATSubmitButton]] is used with a CTATDragNDrop, it will emit a SAI whe
 }
 .CTATDragNDrop--item {} /* styling to apply to all dragable items */
 ````
+
+## Mass Production
+Only items that are CTAT components can be mass produced.
+
+Example for mass producing CTATTextField component items contained by a CTATDragNDrop:
+````html
+<div id="dndSource" class="CTATDragNDrop" data-ctat-tutor="false" tabindex="4" style="width: 100px; height:150px;>
+ <div id="three" class="CTATTextField" style="background-color: lightblue; width:50px;">%(dnd-op3)%</div>
+ <div id="one" class="CTATTextField" style="background-color: yellow; width:50px;">%(dnd-op1)%</div>
+ <div id="two" class="CTATTextField" style="background-color: lightgreen; width:50px;">%(dnd-op2)%</div>
+ <div id="four" class="CTATTextField" style="background-color: pink; width:50px;">%(dnd-op4)%</div>
+</div>
+````
+
