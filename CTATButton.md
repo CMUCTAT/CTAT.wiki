@@ -51,3 +51,12 @@ With no extra styling, this will use the `<button>` tag to generate a button. It
 .CTAT-button--clicked {} /* when the <button> is being clicked */
 .CTAT-button:disabled {} /* when the <button> is disabled */
 ````
+## Mass Production
+Mass produce the button's label text:
+```html
+<div id="button1" class="CTATButton">%(button1-text)%</div>
+```
+Mass produce the button's label image:
+````html
+<div id="img_button" class="CTATButton"><img src="%(img_button-src)%"/></div>
+````
