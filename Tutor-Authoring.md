@@ -107,11 +107,11 @@ Functions can be used in formulas to match student input (see the Edit Student I
 
 ##Mass Production
 
-With HTML interfaces, in addition to specifying variables in your template graph, you can also define variables in your interface. (An overview of mass production with CTAT is available <a href="http://ctat.pact.cs.cmu.edu/index.php?id=massproduction">here</a>.) For example, if you used a CTATTextField component for a label in your interface and that label is problem specific, you can replace the text for the component with a mass-production variable.
+With HTML interfaces, in addition to specifying variables in your template graph, you can also define variables in your interface. (If you are not already familiar with mass production in CTAT, an overview is available <a href="http://ctat.pact.cs.cmu.edu/index.php?id=massproduction">here</a>.) For example, if you used a CTATTextField component for a label in your interface and that label needs to be different for each problem, you can replace the text for the component with a mass-production variable.
 ```
 <div id="textField1" class="CTATTextField" style="width:80px; height:25px;">%(label1)%</div>
 ```
-When you create a start state for your mass-production template graph with your interface connected to the authoring tools, the variables in the interface are stored in the graph. When you merge your template graph and problems table to generate your final .brd files, the variables stored in the graph are replaced with values from the problems table. The variables in your interface are over-ridden by the values in the final .brd when you connect the interface and graph, so that the values in the graph display instead of the variables.
+When you create a start state for your mass-production template graph with your interface connected to the authoring tools, the variables in the interface are stored in the graph. Merging your template graph and problems table to generate your final .brd files replaces the variables stored in the graph with values from the problems table. The variables in your interface are over-ridden by the values in the final .brd when you connect the interface and graph, so that the values in the graph display instead of the variables.
 
 Refer to the documentation for each HTML component for details on using mass-production variables.
  
