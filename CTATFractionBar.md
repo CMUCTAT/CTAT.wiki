@@ -66,3 +66,10 @@ To show fraction labels on the pieces add the following CSS:
 	display: initial;
 }
 ````
+
+## Mass Production
+Example for mass producing the initial value of a CTATFractionBar:
+````html
+<div id="fraction_bar" class="CTATFractionBar"
+     data-ctat-value="%(fb-value)%"></div>
+````
