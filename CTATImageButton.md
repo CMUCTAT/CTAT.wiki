@@ -54,3 +54,14 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 .CTAT-button--clicked {} /* added when clicked */
 .CTAT-button:disabled {} /* when disabled */
 ````
+
+## Mass Production
+Example for mass producing the images displayed for a CTATImageButton:
+````html
+<div id="imageButton" class="CTATImageButton" tabindex="2" style="width:60px; height:60px;"
+  data-ctat-image-default="%(image-default)%" 
+  data-ctat-image-clicked="%(image-clicked)%" 
+  data-ctat-image-hover="%(image-hover)%" 
+  data-ctat-image-disabled="%(image-disabled)%" >
+</div>
+````
