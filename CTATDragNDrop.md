@@ -58,8 +58,6 @@ When a [[CTATSubmitButton]] is used with a CTATDragNDrop, it will emit a SAI whe
 ````
 
 ## Mass Production
-Only items that are CTAT components can be mass produced.
-
 Example for mass producing CTATTextField component items contained by a CTATDragNDrop:
 ````html
 <div id="dndSource" class="CTATDragNDrop" data-ctat-tutor="false" tabindex="4" style="width: 100px; height:150px;>
