@@ -51,3 +51,12 @@ See a guide like [A Complete Guide to Flexbox](https://css-tricks.com/snippets/c
 .CTATRadioButton--button {} /* Added to the generated <input> */
 .CTATRadioButton--label {} /* Added to the generated <label> */
 ````
+
+## Mass Production
+Example for mass producing the text labels for a CTATRadioButton:
+````html
+<div id="radio_button_1" class="CTATRadioButton"
+     name="radio_button_group">%(rb1-text)%</div>
+<div id="radio_button_2" class="CTATRadioButton"
+     name="radio_button_group">%(rb2-text)%</div>
+````
