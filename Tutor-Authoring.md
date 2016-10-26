@@ -113,10 +113,15 @@ With HTML interfaces, in addition to specifying variables in your template graph
 ```
 When you create a start state for your mass-production template graph with your interface connected to the authoring tools, the variables in the interface are stored in the graph. Merging your template graph and problems table to generate your final .brd files replaces the variables stored in the graph with values from the problems table. The variables in your interface are over-ridden by the values in the final .brd when you connect the interface and graph, so that the values in the graph display instead of the variables.
 
-Refer to the documentation for each HTML component for details on using mass-production variables.
+Refer to the documentation for individual HTML components for details on using mass-production variables.
  
 ##Creating a Quiz
 
-TBA
+CTAT can be used to create quizzes as well as tutors. In fact, almost any tutor can be used as a quiz by simply changing the feedback policy set in a tutor's graph to one that does not provide feedback. The feedback policy can be set for a graph from the **Graph > Feedback Policy** menu in the authoring tools.
+
+There are two policies that are commonly used for quizzes:
+* **Hide Feedback**: Behavior graphs that have this policy set display no feedback to the student. Hiding feedback includes the following: bug messages and success messages are not displayed; if the interface includes a CTATHintButton, the hint button is hidden so that the student cannot request hints; and CTAT components do not highlight green or red based on the student's input. Students can change their answers as many times as they like; only the final answer is submitted as student's input when the Done button is clicked.
+* **Hide feedback but require all steps**: In addition to the behavior for the **Hide Feedback** policy, graphs that have this policy set also require the student to provide an answer to every question before submitting. If the student has not answered every question, a message is displayed in the Hint window informing the student that they must enter a value for every question. (If the HTML interface does not include a Hint window, this message is displayed in a popup window.)
+
 
 <a href="https://github.com/CMUCTAT/CTAT/wiki/Logging-And-Deployment">Next Topic \>\> </a>
