@@ -73,3 +73,12 @@ Here is a list of the default styles included in CTAT.css that govern various as
 	text-align: center;
 	font-weight: bold;
 }
+```
+## Mass Production
+Example for mass producing the number of rows and columns for a CTATTable:
+````html
+<div id="table1" class="CTATTable" data-ctat-has-header="false"
+  data-ctat-num-rows="%(table-rows)%"
+  data-ctat-num-cols="%(table-cols)%">
+</div>
+````
