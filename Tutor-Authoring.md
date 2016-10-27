@@ -71,7 +71,7 @@ You can use the TPA methodology to simulate a remote procedure call. In other wo
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
-<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
 
