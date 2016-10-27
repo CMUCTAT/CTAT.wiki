@@ -12,8 +12,8 @@ See below for a typical example:
 
 When building your html tutor file, please take the following criteria into account if you want to deploy to one of the listed LMSs:
 
--   Always use a https source for external files, e.g. css and js files not bundled with your tutor. For example <https://code.jquery.com/jquery-2.1.4.min.js> is a valid url to use
-    but <http://code.jquery.com/jquery-2.1.4.min.js> will not work. This     is due to the fact that code.jquery.com does not provide proper headers when serving the file resulting in a cross origin error.
+-   Always use a https source for external files, e.g. css and js files not bundled with your tutor. For example <https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js> is a valid url to use
+    but <http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js> might not work in all environments. 
 
 -   Make sure you know which parameters will be picked up from the ones coded in your html file and which ones will be overwritten by the LMS. For example in the example above the question\_file parameter is only used in what we call standalone mode, where you run your tutor through your own webserver. In every other case the BRD file
     name will be provided by the LMS you're running on.
