@@ -1,8 +1,8 @@
 ###HTML
 
 * Q: I've downloaded an HTML example interface, and when I try to launch it from the authoring tools, the tutor isn't connecting to the Behavior Recorder
-* A: In the .html file, change the version of JQuery from 3.0.0 to 2.2.3:  
-```<script src="https://code.jquery.com/jquery-2.2.3.min.js"></script>```
+* A: In the .html file, change the reference to JQuery to point to the version on the CTAT CDN:  
+```<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>```
 
 ***
 * Q: Can a tutor-performed action (TPA) execute a JavaScript function in the user interface?
