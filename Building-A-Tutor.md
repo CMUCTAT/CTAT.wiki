@@ -67,7 +67,7 @@ Let's look at a very basic fixed size tutor and see what is involved in writing 
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
-<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
 
@@ -112,7 +112,7 @@ Remember that so far we have been building a tutor using a fixed absolute layout
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
-<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
 
@@ -158,7 +158,7 @@ You can also mix and match fixed sized tutors with dynamic tutors, documented fu
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
-<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
 
@@ -213,7 +213,7 @@ This is how to create a basic CTAT Tutor using HTML.
 1. Start a .html document. If you are not sure how to do this, check out [this tutorial](http://www.w3schools.com/html/html_basic.asp).
 2. Include the following:
     * required external libraries (jQuery):
-    ` <script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>`
+    ` <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>`
              
     * A link to our CSS file: 
 `<link rel="stylesheet" href="https://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css"/>`   
