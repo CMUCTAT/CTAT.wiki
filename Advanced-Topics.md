@@ -30,7 +30,7 @@ var CTATLangagePack =
 ```
 Please make sure this is added before the link tag that loads the ctat.min.js library. For example, this would be a proper way to include such a language pack file:
 ```
-<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
 <script src="http://yourwebsite.com/german.language.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 ```
@@ -97,7 +97,7 @@ Our Java code can work with both Flash and HTML5 tutors, which is why you see tw
 html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </style>
 
-<script src="https://code.jquery.com/jquery-2.1.4.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
 
