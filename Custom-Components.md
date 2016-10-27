@@ -15,7 +15,7 @@ Here is a minimal template with some comments about where to hook in your code:
 <title>My CTAT Component</title>
 <link rel="stylesheet" href="https://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.min.css"/>
 <link rel="stylesheet" href="css/ctat_example.css"/>
-<script src="https://code.jquery.com/jquery-2.2.3.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
 <!-- Note: CTAT 4.0.0 has some issues with jquery-3.0.0 that prevent
      the interface from connecting to the Behavior Recorder -->
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
