@@ -117,9 +117,9 @@ Refer to the documentation for individual HTML components for details on using m
  
 ##Creating a Quiz
 
-CTAT can be used to create quizzes as well as tutors. In fact, almost any tutor can be used as a quiz by simply changing the feedback policy set in a tutor's graph to one that does not provide feedback. 
+CTAT can be used to create quizzes as well as tutors. In fact, almost any example-tracing tutor can be used as a quiz by simply changing the feedback policy set in a tutor's graph to one that does not provide feedback. 
 
-If you are creating a new HTML interface and graph to use as a quiz, below are some recommendations.
+If you are creating a new HTML interface and graph to use as a quiz, below are some guidelines.
 
 HTML interface:
 * A CTATDoneButton is _required_ in the interface.
@@ -132,9 +132,13 @@ Behavior graph:
 * Select a feedback policy based on the behavior you prefer.
 
 The feedback policy can be set for a graph from the **Graph > Feedback Policy** menu in the authoring tools. There are two policies that are commonly used for quizzes:
-* **Hide All Feedback**: Behavior graphs that have this policy set display no feedback to the student. Hiding feedback includes the following: bug messages and success messages are not displayed; if the interface includes a CTATHintButton, the hint button is hidden so that the student cannot request hints; and CTAT components do not highlight green or red based on the student's input. Students can answer questions in any order, and they can change their answers as many times as they like; only the final answer is submitted as student's input when the Done button is clicked.
-* **Hide feedback but require all steps**: In addition to the behavior for the **Hide All Feedback** policy, graphs that have this policy set also require the student to provide an answer to every question before submitting. If the student has not answered every question, a message is displayed in the Hint window informing the student that they must enter a value for every question. (If the HTML interface does not include a Hint window, this message is displayed in a popup window.)
+- **Hide All Feedback**: Behavior graphs that have this policy set display no feedback to the student. Hiding feedback includes the following: 
+    * Bug messages and success messages are not displayed.
+    * If the interface includes a CTATHintButton, the hint button is hidden so that the student cannot request hints. 
+    * CTAT components do not highlight green or red based on the student's input. 
+    * Students can answer questions in any order, and they can change their answers as many times as they like; only the final answer is submitted as student's input when the Done button is clicked.
+- **Hide feedback but require all steps**: In addition to the behavior for **Hide All Feedback**, graphs that have this policy set also require the student to provide an answer to every question before submitting. If the student has not answered every question, a message is displayed in the Hint window informing the student that they must enter a value for every question. (If the HTML interface does not include a Hint window, this message is displayed in a popup window.)
 
-A third policy, **Hide feedback but enforce constraints** is also available. No feedback will be displayed, but ordering and traversal minimums and maximums are enforced.
+A third policy, **Hide feedback but enforce constraints** is also available. No feedback will be displayed, but ordering and link traversal minimums and maximums are enforced.
 
 <a href="https://github.com/CMUCTAT/CTAT/wiki/Logging-And-Deployment">Next Topic \>\> </a>
