@@ -29,7 +29,7 @@ The basic CTATDragNDrop component is designed to support bucket sorting style ta
 + `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component. This attribute is ignored if `data-ctat-tutor="false"`.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
-+ `data-ctat-max-cardinalidy`: An integer. Default is infinity. If this component contains this number or more children, then it will reject any attempts to drop more objects into it.
++ `data-ctat-max-cardinality`: An integer. Default is infinity. If this component contains this number or more children, then it will reject any attempts to drop more objects into it.
 
 To add children to a CTATDragNDrop, simply add them as child entities in the html code. You should put an `id` attribute on any of the children of the CTATDragNDrop as the `id`s are used to indicate to the tutoring service which items were dropped into the CTATDragNDrop. Just about any non-interactive html entity can be used as a child of the CTATDragNDrop. In the example above, `dndcircle`, `dndtext`, and `dndimg` are the children that users will be able to drag to another CTATDragNDrop component with a `name="DragNDropGroup"` attribute.
 
