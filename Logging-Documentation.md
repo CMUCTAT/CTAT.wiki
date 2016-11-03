@@ -4,7 +4,7 @@ We get a lot of requests for our ActionScript logging library from developers of
 
 **Purpose**: the logging library allows you to inform a log server of the activities and tutor evaluations of a student interacting with an intelligent tutor.
 
-The logging library is geared towards tutors that communicate interactions using Selection-Action-Input triples (SAIs), each of which can be though of as a Subject-Verb-Object sentence describing a student's interaction. The library is meant to log both the student's interactions (encoded as SAIs) and the tutor's responses about SAIs, as well as other interactions with the tutor interface.
+The logging library is geared towards tutors that communicate interactions using Selection-Action-Input triples (SAIs), each of which can be thought of as a Subject-Verb-IndirectObject sentence describing a student's interaction. The library is meant to log both the student's interactions (encoded as SAIs) and the tutor's responses about SAIs, as well as other interactions with the tutor interface.
 
 Each student/tutor session consists of a session start, one or more sets of student-to-tutor/tutor-to-student message pairs and a session end. Please see the diagram below that illustrates the most basic series of logging steps:
 
