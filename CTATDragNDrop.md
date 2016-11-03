@@ -61,10 +61,10 @@ When a [[CTATSubmitButton]] is used with a CTATDragNDrop, it will emit a SAI whe
 Example for mass producing CTATTextField component items contained by a CTATDragNDrop:
 ````html
 <div id="dndSource" class="CTATDragNDrop" data-ctat-tutor="false" tabindex="4" style="width: 100px; height:150px;>
- <div id="three" class="CTATTextField" style="background-color: lightblue; width:50px;">%(dnd-op3)%</div>
- <div id="one" class="CTATTextField" style="background-color: yellow; width:50px;">%(dnd-op1)%</div>
- <div id="two" class="CTATTextField" style="background-color: lightgreen; width:50px;">%(dnd-op2)%</div>
- <div id="four" class="CTATTextField" style="background-color: pink; width:50px;">%(dnd-op4)%</div>
+ <div id="item1" class="CTATTextField" style="background-color: lightblue; width:50px;">%(dnd-op1)%</div>
+ <div id="item2" class="CTATTextField" style="background-color: yellow; width:50px;">%(dnd-op2)%</div>
+ <div id="item3" class="CTATTextField" style="background-color: lightgreen; width:50px;">%(dnd-op3)%</div>
+ <div id="item4" class="CTATTextField" style="background-color: pink; width:50px;">%(dnd-op4)%</div>
 </div>
 ````
 
