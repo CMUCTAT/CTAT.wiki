@@ -66,8 +66,8 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 Example for mass producing CTATTextField items in a CTATJumble:
 ```html
 <div id="jumble1" class="CTATJumble" data-ctat-tutor="false">
-  <div id="jumble1b" class="CTATTextField">%(jumble1-item2)%</div>
   <div id="jumble1a" class="CTATTextField">%(jumble1-item1)%</div>
+  <div id="jumble1b" class="CTATTextField">%(jumble1-item2)%</div>
   <div id="jumble1c" class="CTATTextField">%(jumble1-item3)%</div>
 </div>
 ```
