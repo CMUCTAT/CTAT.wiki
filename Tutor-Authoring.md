@@ -20,7 +20,7 @@ By default, demonstrated steps are stored in the behavior graph as correct steps
 -   Set the **Selection**, **Action**, and **Input** fields. The selection is the value of the `id` attribute for the component, the action is the function (such as `SetVisible`), and the input is a value passed to the function.
 -   To the right of Actor, select **Tutor (unevaluated)**
 
-![Image](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM1hubnp0aHFrQVk)
+![Image](http://ctat.pact.cs.cmu.edu/docs/ctat_4_0/images/edit_tpa-tutor.png)
 
 Note: A tutor-performed action (TPA) can be evaluated or unevaluated. An evaluated TPA is executed by the tutor as if the student performed the step, while an unevaluated TPA means that the tutor will execute the step but will not evaluate the specified input or lock the widget. Use unevaluated TPAs for steps that cannot be demonstrated, such as hiding, locking and highlighting widgets, and for configuring the initial settings of a component (e.g., CTATNumberLine) at the beginning of a problem.
 
