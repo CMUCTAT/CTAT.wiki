@@ -114,7 +114,7 @@ Functions can be used in formulas to match student input and customize hint and 
 
 ##Mass Production
 
-With HTML interfaces, in addition to specifying variables in your template graph, you can also define variables in your interface. (If you are not already familiar with mass production in CTAT, an overview is available <a href="http://ctat.pact.cs.cmu.edu/index.php?id=massproduction">here</a>.) For example, if you used a CTATTextField component for a label in your interface and that label needs to be different for each problem, you can replace the text for the component with a mass-production variable.
+With HTML interfaces, in addition to specifying variables for student input in your template graph, you can also define variables in your interface. (If you are not already familiar with mass production in CTAT, an overview is available <a href="http://ctat.pact.cs.cmu.edu/index.php?id=massproduction">here</a>.) For example, if you used a CTATTextField component for a label in your interface and that label needs to be different for each problem, you can replace the text for the component with a mass-production variable.
 ```
 <div id="textField1" class="CTATTextField" style="width:80px; height:25px;">My Label</div>
 ```
