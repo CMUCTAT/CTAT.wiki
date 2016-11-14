@@ -22,7 +22,7 @@ By default, demonstrated steps are stored in the behavior graph as correct steps
 
 ![Image](http://ctat.pact.cs.cmu.edu/docs/ctat_4_0/images/edit_tpa-tutor.png)
 
-Note: A tutor-performed action (TPA) can be evaluated or unevaluated. An evaluated TPA is executed by the tutor as if the student performed the step, while an unevaluated TPA means that the tutor will execute the step but will not evaluate the specified input or lock the widget. Use unevaluated TPAs for steps that cannot be demonstrated, such as hiding, locking and highlighting widgets, and for configuring the initial settings of a component (e.g., CTATNumberLine) at the beginning of a problem.
+>**Note**: A tutor-performed action (TPA) can be evaluated or unevaluated. An evaluated TPA is executed by the tutor as if the student performed the step, while an unevaluated TPA means that the tutor will execute the step but will not evaluate the specified input or lock the widget. Use unevaluated TPAs for steps that cannot be demonstrated, such as hiding, locking and highlighting widgets, and for configuring the initial settings of a component (e.g., CTATNumberLine) at the beginning of a problem.
 
 ### Timing of tutor-performed actions
 
@@ -35,7 +35,7 @@ Each component supports a number of specific function calls, but all components 
 -   **SetVisible** ()
 
    * **Argument**:  `<String>` true/false
-   * **Description**: Show or hide the widget named by the selection
+   * **Description**: Show or hide the component named by the selection
 
 -   **lock** ()
 
@@ -64,7 +64,7 @@ You can use the TPA methodology to call your own JavaScript functions directly f
 - The Action can be any function name you define in JavaScript. Your function can take no more than one argument; the argument value is passed as a String.
 - The Input field can hold any string you want to pass to your function, or you can leave it blank if your JavaScript function does not require an argument. 
 
-Make sure that you set the Actor to Tutor (unevaluated) at the bottom of the dialog window. You can see the matcher configuration we've used for the corresponding JavaScript example below:
+Make sure that you set the **Actor** to **Tutor (unevaluated)** at the bottom of the dialog window. You can see the matcher configuration we've used for the corresponding JavaScript example below:
 
 ![Image](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM1hubnp0aHFrQVk)
 
