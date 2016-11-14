@@ -16,14 +16,13 @@ By default, demonstrated steps are stored in the behavior graph as correct steps
 -   Create a new link (optional) - while in Demonstrate mode, demonstrate a step in the student interface. For steps that cannot be demonstrated (e.g., hiding an interface widget), create a blank step in the graph by right-clicking a node in the graph and choosing **Add Blank Step**.
 
 -   Right-click (Windows) or Control+Click (Mac) on the action label of the link in the graph for which you'd like to specify a tutor-performed action.
-
 -   Select **Edit Student Input Matching**
-
+-   Set the **Selection**, **Action**, and **Input** fields. The selection is the value of the `id` attribute for the component, the action is the function (such as `SetVisible`), and the input is a value passed to the function.
 -   To the right of Actor, select **Tutor (unevaluated)**
 
 ![Image](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM1hubnp0aHFrQVk)
 
-Note: A tutor-performed action (TPA) can be evaluated or unevaluated. An evaluated TPA is performed by the tutor as if the student performed the step, while an unevaluated TPA means that the tutor will perform the step but will not evaluate the specified input or lock the widget. Use unevaluated TPAs for steps that cannot be demonstrated, such as hiding, locking and highlighting widgets, and for configuring the initial settings of a component (e.g., CTATNumberLine) at the beginning of a problem.
+Note: A tutor-performed action (TPA) can be evaluated or unevaluated. An evaluated TPA is executed by the tutor as if the student performed the step, while an unevaluated TPA means that the tutor will execute the step but will not evaluate the specified input or lock the widget. Use unevaluated TPAs for steps that cannot be demonstrated, such as hiding, locking and highlighting widgets, and for configuring the initial settings of a component (e.g., CTATNumberLine) at the beginning of a problem.
 
 ### Timing of tutor-performed actions
 
@@ -31,7 +30,7 @@ A tutor-performed action can be state-triggered or link-triggered. This option c
 
 ### Often used TPAs
 
-Each component supports a number of specific function calls but all components support a common set of calls. Below is the total list of common methods and their arguments:
+Each component supports a number of specific function calls, but all components support a common set of calls. Below is the total list of common functions and their arguments:
 
 -   **SetVisible** ()
 
@@ -58,7 +57,14 @@ Each component supports a number of specific function calls but all components s
    * **Argument**: none
    * **Description**: Remove a previously set highlight glow.
 
-You can use the TPA methodology to simulate a remote procedure call. In other words you can call your own functions directly from the graph. In order to do so create a new empty link in the graph and open the matcher window for that link. For the Selection enter "root", the Action can be any function name you want to create in JavaScript and the Input field can hold any string you want to send over to your interface. Make sure that at the bottom of the matcher dialog window you set the Actor to Tutor (unevaluated). You can see the matcher configuration we've used for the corresponding JavaScript example below:
+### Defining your own TPAs
+
+You can use the TPA methodology to call your own JavaScript functions directly from the graph. In order to do so, create a new empty link in the graph and open the **Edit Student Input Matching** dialog for that link. 
+- For the Selection enter "root". 
+- The Action can be any function name you define in JavaScript. Your function can take no more than one argument; the argument value is passed as a String.
+- The Input field can hold any string you want to pass to your function, or you can leave it blank if your JavaScript function does not require an argument. 
+
+Make sure that you set the Actor to Tutor (unevaluated) at the bottom of the dialog window. You can see the matcher configuration we've used for the corresponding JavaScript example below:
 
 ![Image](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM1hubnp0aHFrQVk)
 
@@ -90,6 +96,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
  function myFunction(anInput)
  {
    // call this function from the graph with S ("root"), A ("myFunction"), I ("Some Value")
+   alert(anInput);
  }
 </script>
 </head>
