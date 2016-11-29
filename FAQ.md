@@ -1,5 +1,12 @@
 ###HTML
 
+* Q: I've modified my HTML interface after creating a behavior graph, but when I open the interface, the changes I've made to the HTML interface are not displayed.
+* A: When you create the start state for a behavior graph, values from the interface are stored in the graph. If you change the HTML interface, you need to update these values in the graph. To update the graph:
+     1.     Open the graph.
+     1.     Open the modified HTML interface.
+     1.     Select **Graph > Revise Start State with UI** from the menu.
+     1.     Reload the HTML interface, verify that the interface now displays the changes as defined in the modified interface, and save the graph. 
+
 * Q: I've downloaded an HTML example interface, and when I try to launch it from the authoring tools, the tutor isn't connecting to the Behavior Recorder
 * A: In the .html file, change the reference to JQuery to point to the version on the CTAT CDN:  
 ```<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>```
