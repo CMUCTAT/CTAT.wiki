@@ -7,6 +7,7 @@
      1.     Select **Graph > Revise Start State with UI** from the menu.
      1.     Reload the HTML interface, verify that the interface now displays the changes as defined in the modified interface, and save the graph. 
 
+***
 * Q: I've downloaded an HTML example interface, and when I try to launch it from the authoring tools, the tutor isn't connecting to the Behavior Recorder
 * A: In the .html file, change the reference to JQuery to point to the version on the CTAT CDN:  
 ```<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>```
