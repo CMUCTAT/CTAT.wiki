@@ -4,7 +4,7 @@
 * [Using a Tutoring Service](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#using-a-tutoring-service)
 * [Tutor Configuration](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#tutor-configuration)
 * [Embedding a BRD File](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#embedding-a-brd-file)
-* [Dynamically Creating CTAT Components](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#dynamically-generating-ctatcomponents)
+* [Dynamically Creating CTAT Components](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#dynamically-generating-ctat-components)
 * [CORS Headers](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#cors-headers)
 
 ##Adding Internationalization Support
