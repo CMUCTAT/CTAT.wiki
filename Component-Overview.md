@@ -98,8 +98,7 @@ Quick Example:
 
 Quick Example:
 
-`<div id="table" class="CTATTable" data-num-rows="3" data-num-cols="2">`
-`</div>`
+`<div id="table" class="CTATTable" data-num-rows="3" data-num-cols="2" data-ctat-has-header="true"></div>`
 
 ### [CTATTextArea](https://github.com/CMUCTAT/CTAT/wiki/CTATTextArea)
 
@@ -125,8 +124,7 @@ Note: this is the component to use for Tutor controlled text that should be stat
 
 Quick Example
 
-`<div id="textfield" class="CTATTextField">`
-`</div>`
+`<div id="textfield" class="CTATTextField">Some text</div>`
 
 ### [CTATVideo](https://github.com/CMUCTAT/CTAT/wiki/CTATVideo)
 
