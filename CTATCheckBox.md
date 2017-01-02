@@ -9,7 +9,7 @@ It is advised to use this in conjunction with a [[CTATSubmitButton]] so that a s
 ````
 
 ## Running Example
-[CTATCheckBox Example](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATCheckBox.html)
+[CTATCheckBox Example](https://cdn.rawgit.com/CMUCTAT/CTAT/master/Examples/CTATCheckBox.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
