@@ -18,7 +18,7 @@ The basic CTATDragNDrop component is designed to support bucket sorting style ta
 ```
 
 ## Running Example
-[CTATDragNDrop Example](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATDragNDrop.html)
+[CTATDragNDrop Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATDragNDrop.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
