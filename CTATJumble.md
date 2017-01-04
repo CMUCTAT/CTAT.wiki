@@ -15,7 +15,7 @@ A CTAT component that has users order a set of items. Typical uses include arran
 ```
 
 ## Running Example
-[CTATJumble Example](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATJumble.html)
+[CTATJumble Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATJumble.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
