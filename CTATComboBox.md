@@ -17,7 +17,7 @@ Alternately, options can be specified in an attribute:
 ````
 
 ## Running Example
-[CTATComboBox Example](https://cdn.rawgit.com/CMUCTAT/CTAT/master/Examples/CTATComboBox.html)
+[CTATComboBox Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATComboBox.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
