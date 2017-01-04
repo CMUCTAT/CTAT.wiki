@@ -19,7 +19,7 @@ Default video player, will not be graded:
 ````
 
 ## Running Example (graded)
-[CTATVideo Example](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATVideo.html)
+[CTATVideo Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATVideo.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
