@@ -6,7 +6,7 @@ This uses a `<textarea>` as its base and is meant be used for larger text entry.
 ````
 
 ## Running Example
-[CTATTextArea Example](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATTextArea.html)
+[CTATTextArea Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATTextArea.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
