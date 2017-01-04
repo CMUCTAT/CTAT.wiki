@@ -20,8 +20,8 @@ Alternately:
 
 ## Running Examples
 
-* [CTATGroupingComponentExample (using div as the container)](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/CTATGroupingComponent-UseDiv.html)
-* [CTATGroupingComponentExample (using a list of components to control)](https://cdn.rawgit.com/CMUCTAT/CTAT/master/Examples/CTATGroupingComponent-UseList.html)
+* [CTATGroupingComponentExample (using div as the container)](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATGroupingComponent-UseDiv.html)
+* [CTATGroupingComponentExample (using a list of components to control)](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATGroupingComponent-UseList.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
