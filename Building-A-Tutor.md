@@ -24,18 +24,20 @@ version here and include them manually:
 
 #Overall Tutor Building Workflow
 
-* After installing CTAT, start **CTAT for HTML and Flash.** 
+* After installing CTAT, start **CTAT for HTML and Flash**. 
 
-* Make a new HTML project using the [HTML5 Package Wizard](https://github.com/CMUCTAT/CTAT/wiki/HTML5-Package-Wizard) in the CTAT application. It produces a sample HTML interface and behavior graph. These generated files provide a starting point that you can build on.
+* Create a new HTML package in your CTAT workspace. You can create your package folders manually or use the [HTML5 Package Wizard](https://github.com/CMUCTAT/CTAT/wiki/HTML5-Package-Wizard) in **CTAT for HTML and Flash**. The wizard produces a new folder containing a sample HTML interface and behavior graph. These generated folders and files provide a starting point that you can build on. For example, given a package name "MyTutor", this is the package folder structure created:
+```
+<CTAT workspace>\
+   MyTutor\
+      FinalBRDs\
+      HTML\
+         Assets\
+```
     
 * Modify the interface by opening the HTML file directly in a text editor, adding the CTAT HTML5 components needed for your tutor. You can edit the HTML file while it is connected to the authoring tools, and reload the page in the browser to quickly see your changes.
 
 * After your interface is complete, you can modify tutor behavior with the Demonstrate function of the Behavior Recorder in the authoring tools.
-
-The best way to create a new HTML5 tutor is to use our wizard. This will create a folder with all the files you need and a basic tutor that has everything properly configured. You can access the wizard from within the Behavior Recorder like such:
-
-![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcdWxBY05PZjZxRUU)
-
 
 #Manually Creating an HTML Tutor
 
@@ -254,10 +256,10 @@ This is how to create a basic CTAT Tutor using HTML.
 
 3. Adding CTAT components:
 
-    * Add a `<div>` component with a unique id and one of our component name in the class list. For example: ```<div id="my_button" class="CTATButton">My Button</div>```
+    * Add a `<div>` component with a unique id and one CTAT component name in the class list. The value of the id attribute **must** be unique within the tutor interface; we recommend using a meaningful name, as it will identify the component to CTAT. For example: ```<div id="start_button" class="CTATButton">Start</div>```
 
-    * Component parameters can be changed with additional attributes on the div with a data-ctat- prefix.  For example to make #my_button untutored: 
-    ```<div id="my_button" class="CTATButton" data-ctat-tutor="false">My Button</div>```
+    * Component parameters can be changed with additional attributes on the div with a data-ctat- prefix.  For example, to make #start_button untutored: 
+    ```<div id="start_button" class="CTATButton" data-ctat-tutor="false">Start</div>```
 
         * Supported parameters:
             * data-ctat-tutor="true|false"
@@ -266,7 +268,7 @@ This is how to create a basic CTAT Tutor using HTML.
             * data-ctat-show-hint-highlight="true|false"
 
 4. Changing look:
-    * Positioning can be handled in the style parameter of defining `<div>` :
+    * Positioning can be handled in the style parameter of the defining `<div>` :
     ```<div id="my_button" class="CTATButton" style="margin:5px; display: inline-block;">My Button</div>```
 
     * Look and feel parameters should be set using css.  For example: 
