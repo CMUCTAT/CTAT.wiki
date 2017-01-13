@@ -2,6 +2,7 @@
 * [Dynamic Interfaces](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#dynamic-interfaces)
 * [Formula Functions](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#formula-functions)
 * [Mass Production](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#mass-production)
+* [Creating a Quiz](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#creating-a-quiz)
 
 ##Dynamic Interfaces
 
@@ -141,6 +142,7 @@ Behavior graph:
 * Select a feedback policy based on the behavior you prefer. The feedback policy can be set for a graph from the **Graph > Feedback Policy** menu in the authoring tools. 
 * If using the **Hide All Feedback** policy, you might want to prompt the student to confirm that they are done. This prompt can be enabled from the **Graph > Confirm Done** menu.
 
+### Feedback Policies
 There are two policies that are commonly used for quizzes:
 - **Hide All Feedback**: Behavior graphs that have this policy set display no feedback to the student. Hiding feedback includes the following: 
     * Bug messages and success messages are not displayed.
