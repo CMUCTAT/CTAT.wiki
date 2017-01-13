@@ -1,12 +1,8 @@
 #What you need to get started
 
-A good place to start is our quick-start tutorial. This assumes you have the latest CTAT already installed:
+All you should need to build HTML5 tutors with CTAT are the installed authoring tools, a good text editor, and this documentation. For those who want to run experiments on their local machine, it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users, however, end up uploading their tutors to a Learner Management System (LMS) such as Tutorshop, EdX, Coursera, etc.
 
-[![Video Tutorial](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYceDdoZnJLUWFrRmM)](https://cdn.rawgit.com/CMUCTAT/CTAT/master/Examples/CTAT_HTML_Wizard_01.mp4)
-
-All you should need to build HTML5 tutors with CTAT are the installed authoring tools, a good text editor and this documentation. For those who want to run experiments on their local machine, it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users, however, end up uploading their tutors to a Learner Management System (LMS) such as Tutorshop, EdX, Coursera, etc.
-
-First, you will need to download and install [CTAT](http://ctat.pact.cs.cmu.edu/), and start **CTAT for HTML and Flash.** 
+First, you will need to download and install [CTAT](http://ctat.pact.cs.cmu.edu/).
 
 Next, we recommend a good text editor, such as:
 
@@ -28,7 +24,9 @@ version here and include them manually:
 
 #Overall Tutor Building Workflow
 
-* Make a new HTML project using the wizard in the [CTAT software](http://ctat.pact.cs.cmu.edu/). It produces a basic HTML interface and a behavior graph to manage tutor behavior. These generated files provide a starting point that you can build on.
+* After installing CTAT, start **CTAT for HTML and Flash.** 
+
+* Make a new HTML project using the [HTML5 Package Wizard](https://github.com/CMUCTAT/CTAT/wiki/HTML5-Package-Wizard) in the CTAT application. It produces a sample HTML interface and behavior graph. These generated files provide a starting point that you can build on.
     
 * Modify the interface by opening the HTML file directly in a text editor, adding the CTAT HTML5 components needed for your tutor. You can edit the HTML file while it is connected to the authoring tools, and reload the page in the browser to quickly see your changes.
 
