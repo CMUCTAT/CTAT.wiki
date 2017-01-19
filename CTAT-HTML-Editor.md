@@ -41,5 +41,11 @@ These are steps you only need to do once.
 1. In CTAT, save your graph to the same package's FinalBRDs subfolder. **Note**: Keep in mind that, in CTAT you should always save .brd files to the FinalBRDs folder, but in the HTML editor you must always specify the higher-level package folder rather than the HTML folder.
 
 ## Adding Files, Features and More Tutors to your Package
+1. You can have any number of .html and .brd files in a package and pair them as you wish to create problems.
+1. If your tutors need other files, such as images, CSS stylesheets, or other JavaScript files, use the editor's **Insert** menu to specify where they are. 
+   * If you've created images or other files for your tutor, we recommend that you first save them in your package's HTML/Assets subfolder. 
+   * If you load files from another location in cloud storage, then they will be copied to the package's HTML/Assets subfolder. 
+   * If you specify a URL, a reference (such as a `<link>` tag) will be added to your HTML file.
+1. Using the editor, you can edit a student interface file as often as you wish. You'll find your student interfaces with the extension .ed.html in your package's HTML subfolder; choose these to edit an existing interface. The editor's .ed.html files include extra information the editor needs to enable you to resume editing. Whenever you save, the editor creates an equivalent .html suitable for use on the web. Outside the editor, you can edit this .html output itself. But once you change the output .html, you cannot then make those changes visible to the editor. It may be wise to think of the editor as a means to quickly assemble and refine a student interface. If you then want more sophisticated HTML features, such as flexible layouts that resize to different screen formats, then you may want to switch to hand-editing the output .html files.
 
 ## Exporting and Deploying your Package
