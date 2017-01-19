@@ -1,9 +1,13 @@
 # Using the CTAT HTML Editor
 
 ## Requirements
+The HTML editor requires cloud storage for saving the tutor interfaces you build. The editor currently supports Google Drive and Dropbox. 
+
 1. Either the [Chrome](https://www.google.com/chrome/) browser or [Firefox](https://www.mozilla.org/en-US/firefox/products/). The editor uses site cookies, so you need to allow them in your browser. For example, to allow cookies in Chrome, go to **Settings** > **Privacy** > **Content Settings...** and uncheck "Block third-party cookies and site data". 
 2. An account for [Google Drive](https://drive.google.com) or [Dropbox](https://www.dropbox.com/) access.
-3. The Google Drive or Dropbox app, for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive) or [Dropbox Basic](https://www.dropbox.com/).
+3. The Google Drive or Dropbox app for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive) or [Dropbox Basic](https://www.dropbox.com/).
+
+Note: While it is not strictly required that you use the Google Drive app or Dropbox app to sync to a local directory on your computer, it makes the workflow much more intuitive by allowing you to save your interfaces (in the editor) and your behavior graphs for those interfaces (in CTAT) to the same directories.
 
 ## Installation and Start up
 These are steps you only need to do once.
