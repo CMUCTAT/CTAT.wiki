@@ -1,10 +1,14 @@
-#What you need to get started
+#Creating an HTML Tutor with the CTAT HTML Editor
 
-All you should need to build HTML5 tutors with CTAT are the installed authoring tools, a good text editor, and this documentation. For those who want to run experiments on their local machine, it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users, however, end up uploading their tutors to a Learner Management System (LMS) such as Tutorshop, EdX, Coursera, etc.
+All you should need to build HTML5 tutors with CTAT are the installed authoring tools, the CTAT HTML editor, and access to cloud storage on either Google Drive or Dropbox. See [Using the CTAT HTML Editor](https://github.com/CMUCTAT/CTAT/wiki/CTAT-HTML-Editor) for information on setting up and a quick tutorial.
 
-First, you will need to download and install [CTAT](http://ctat.pact.cs.cmu.edu/).
+For those who want to run experiments on their local machine, it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users, however, end up uploading their tutors to a Learner Management System (LMS) such as Tutorshop, EdX, Coursera, etc.
 
-Next, we recommend a good text editor, such as:
+#Manually Creating an HTML Tutor
+
+##Requirements
+
+To build HTML5 tutors manually, all you need are the installed authoring tools, a good text editor, and this documentation. We recommend a good text editor, such as:
 
 -   [Notepad++](https://notepad-plus-plus.org/)
 -   [Sublime](https://www.sublimetext.com/)
@@ -22,10 +26,9 @@ version here and include them manually:
 -   [ctat.min.js](http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js)
 -   [ctatloader.js](http://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js)
 
-#Overall Tutor Building Workflow
+##Manual Tutor Building Workflow
 
 * After installing CTAT, start **CTAT for HTML and Flash**. 
-
 * Create a new HTML package in your CTAT workspace. You can create your package folders manually or use the [HTML5 Package Wizard](https://github.com/CMUCTAT/CTAT/wiki/HTML5-Package-Wizard) in **CTAT for HTML and Flash**. The wizard produces a new folder containing a sample HTML interface and behavior graph. These generated folders and files provide a starting point that you can build on. For example, given a package name "MyTutor", this is the package folder structure created:
 ```
 <CTAT workspace>\
@@ -36,10 +39,7 @@ version here and include them manually:
 ```
     
 * Modify the interface by opening the HTML file directly in a text editor, adding the CTAT HTML5 components needed for your tutor. You can edit the HTML file while it is connected to the authoring tools, and reload the page in the browser to quickly see your changes.
-
 * After your interface is complete, you can modify tutor behavior with the Demonstrate function of the Behavior Recorder in the authoring tools.
-
-#Manually Creating an HTML Tutor
 
 We are assuming you would like to create an intelligent tutor using only HTML, meaning an HTML page with some associated CSS styles and some JavaScript. The documentation in this page will help you create such a tutor and show you how you can deploy the tutor on a variety of Learner Management Systems (LMSs). Before we begin let's take a look at the two main ways you might want to think about your tutor in HTML.
 
