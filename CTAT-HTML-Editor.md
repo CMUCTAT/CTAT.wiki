@@ -3,9 +3,9 @@
 ## Requirements
 The HTML editor requires cloud storage for saving the tutor interfaces you build. The editor currently supports Google Drive and Dropbox. 
 
-1. Either the [Chrome](https://www.google.com/chrome/) browser or [Firefox](https://www.mozilla.org/en-US/firefox/products/). The editor uses site cookies, so you need to allow them in your browser. For example, to allow cookies in Chrome, go to **Settings** > **Privacy** > **Content Settings...** and uncheck "Block third-party cookies and site data". 
-2. An account for [Google Drive](https://drive.google.com) or [Dropbox](https://www.dropbox.com/) access.
-3. The Google Drive or Dropbox app for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive) or [Dropbox Basic](https://www.dropbox.com/).
+* Either the [Chrome](https://www.google.com/chrome/) browser or [Firefox](https://www.mozilla.org/en-US/firefox/products/). The editor uses site cookies, so you need to allow them in your browser. For example, to allow cookies in Chrome, go to **Settings** > **Privacy** > **Content Settings...** and uncheck "Block third-party cookies and site data". 
+* An account for [Google Drive](https://drive.google.com) or [Dropbox](https://www.dropbox.com/) access.
+* The Google Drive or Dropbox app for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive) or [Dropbox Basic](https://www.dropbox.com/).
 
 Note: While it is not strictly required that you use the Google Drive app or Dropbox app to sync to a local directory on your computer, it makes the workflow much more intuitive by allowing you to save your interfaces (in the editor) and your behavior graphs for those interfaces (in CTAT) to the same directories.
 
@@ -20,7 +20,8 @@ These are steps you only need to do once.
 1. Tell the app to sync the **CTAT** folder to the **CTAT** folder on your local drive. Note: It is possible to sync only certain cloud folders to your local machine. See [Change your sync settings](https://support.google.com/drive/answer/2375083?hl=en&ref_topic=6069785) for Google Drive or [Use Selective Sync](https://www.dropbox.com/en/help/4456) for Dropbox.
 
 ### Install and set up the Authoring Tools
-1. Install CTAT by downloading and running the installer appropriate for your machine. When prompted to select a _CTAT Workspace_, choose the synced **CTAT** folder. Or, if you've already installed CTAT, you can change the CTAT Workspace by selecting **Tools** > **CTAT Preferences** from the Authoring Tools menu. (Note that it is not _required_ that you set your workspace to the synced **CTAT** folder, but most users find it useful.)
+1. Install CTAT by downloading and running the installer appropriate for your machine. 
+2. When prompted to select a _CTAT Workspace_, choose the synced **CTAT** folder. Or, if you've already installed CTAT, you can change the CTAT Workspace by selecting **Tools** > **CTAT Preferences** from the Authoring Tools menu. (Note that it is not _required_ that you set your workspace to the synced **CTAT** folder, but most users find it helpful.)
 
 ### Set up the HTML editor
 1. In your browser, open the [CTAT HTML editor](http://cdn.ctat.cs.cmu.edu/html-editor/editor.html). 
@@ -40,12 +41,15 @@ These are steps you only need to do once.
 1. Demonstrate a solution by entering steps in the interface. You should see your steps recorded in the CTAT graph tab.
 1. In CTAT, save your graph to the same package's FinalBRDs subfolder. **Note**: Keep in mind that, in CTAT you should always save .brd files to the FinalBRDs folder, but in the HTML editor you must always specify the higher-level package folder rather than the HTML folder.
 
-## Adding Files, Features and More Tutors to your Package
-1. You can have any number of .html and .brd files in a package and pair them as you wish to create problems.
-1. If your tutors need other files, such as images, CSS stylesheets, or other JavaScript files, use the editor's **Insert** menu to specify where they are. 
-   * If you've created images or other files for your tutor, we recommend that you first save them in your package's HTML/Assets subfolder. 
+## Adding Files, Features, and More Tutors to your Package
+You can have any number of .html and .brd files in a package and pair them as you wish to create problems.
+
+If your tutors need other files, such as images, CSS stylesheets, or other JavaScript files, use the editor's **Insert** menu to specify where they are. 
+   * If you've created new images or other files for your tutor, we recommend that you first save them in your package's HTML/Assets subfolder and insert them from there. 
    * If you load files from another location in cloud storage, then they will be copied to the package's HTML/Assets subfolder. 
-   * If you specify a URL, a reference (such as a `<link>` tag) will be added to your HTML file.
-1. Using the editor, you can edit a student interface file as often as you wish. You'll find your student interfaces with the extension .ed.html in your package's HTML subfolder; choose these to edit an existing interface. The editor's .ed.html files include extra information the editor needs to enable you to resume editing. Whenever you save, the editor creates an equivalent .html suitable for use on the web. Outside the editor, you can edit this .html output itself. But once you change the output .html, you cannot then make those changes visible to the editor. It may be wise to think of the editor as a means to quickly assemble and refine a student interface. If you then want more sophisticated HTML features, such as flexible layouts that resize to different screen formats, then you may want to switch to hand-editing the output .html files.
+   * If you specify a URL, a reference (such as a `<link>` tag) will be added to your HTML file. The file referenced by the URL will _not_ be copied to the package's HTML/Assets subfolder.
+   * If you modify a file (such as a CSS stylesheet), you will need to insert it again in the editor file in order to see the changes you've made in the editor.
+
+Using the editor, you can edit a student interface file as often as you wish. You'll find your student interfaces with the extension **.ed.html** in your package's HTML subfolder; choose these to edit an existing interface. The editor's **.ed.html** files include extra information the editor needs to enable you to resume editing. Whenever you save, the editor creates an equivalent **.html** suitable for use on the web. Outside the editor, you can edit this .html output itself. But once you change the output .html, you cannot then make those changes visible to the editor. It may be wise to think of the editor as a means to quickly assemble and refine a student interface. If you then want more sophisticated HTML features, such as flexible layouts that resize to different screen formats, then you may want to switch to hand-editing the output .html files.
 
 ## Exporting and Deploying your Package
