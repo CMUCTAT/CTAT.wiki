@@ -3,6 +3,7 @@
 + [[Home|Home]]
 + [[Intro]]
 + [[Building A Tutor]]
+  + [[CTAT HTML Editor]] 
 + [[Component Overview]]
 + [[Tutor Authoring]]
 + [[Logging And Deployment]]
