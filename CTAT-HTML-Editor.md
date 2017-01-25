@@ -3,6 +3,7 @@
 ## Requirements
 The HTML editor requires cloud storage for saving the tutor interfaces you build. The editor currently supports Google Drive and Dropbox. 
 
+* CTAT 4.2.0 or later.
 * Either the [Chrome](https://www.google.com/chrome/) browser or [Firefox](https://www.mozilla.org/en-US/firefox/products/). The editor uses site cookies, so you need to allow them in your browser. For example, to allow cookies in Chrome, go to **Settings** > **Privacy** > **Content Settings...** and uncheck "Block third-party cookies and site data". 
 * An account for [Google Drive](https://drive.google.com) or [Dropbox](https://www.dropbox.com/) access.
 * The Google Drive or Dropbox app for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive) or [Dropbox Basic](https://www.dropbox.com/).
