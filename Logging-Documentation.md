@@ -53,23 +53,24 @@ Initialization (Default CTAT Version):
 ```html
 <html>
 <head>
-<script src="http://augustus.pslc.cs.cmu.edu/html5/ctatjslib/ctat-tutor.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 
 <script>
-
-	var loggingLibrary=new CTATLoggingLibrary ();
-	loggingLibrary.setLoggingURL ("https://pslc-qa.andrew.cmu.edu/log/server");
-	loggingLibrary.setLogClassName ("22-512");
-	loggingLibrary.setInstructor ("Miss Wormwood");
-	loggingLibrary.setSchool ("CMU");
-	loggingLibrary.setPeriod ("1st");
-	loggingLibrary.setDescription ("CTAT Logging Test");
-	loggingLibrary.setUserID ("calvin");
-	loggingLibrary.setProblemName ("AHardFractionsProblem");
-	loggingLibrary.setUseSessionLog (true);
-	loggingLibrary.setDatasetName ("HTML5LoggingTest");
-	loggingLibrary.setDatasetLevelName ("Unit1");
-	loggingLibrary.setDatasetLevelType ("unit");
+	CTATConfiguration.set("SessionLog", "true");
+	CTATConfiguration.set("Logging", "ClientToLogServer");
+	CTATConfiguration.set("dataset_name", "HTML5LoggingTest");
+	CTATConfiguration.set("dataset_level_name1", "Unit1.0");
+	CTATConfiguration.set("dataset_level_type1", "unit");
+	CTATConfiguration.set("dataset_level_name2", "Section1.0");
+	CTATConfiguration.set("dataset_level_type2", "section");
+	CTATConfiguration.set("problem_name", "AFractionsProblem");
+	CTATConfiguration.set("school_name", "CMU");
+	CTATConfiguration.set("instructor_name", "A Teacher Name");
+	CTATConfiguration.set("user_guid", "student1");
+	CTATConfiguration.set("class_name", "22-512");
+   
+	var loggingLibrary=new CTATLoggingLibrary (true);
 		
 	function testLogging ()
 	{
