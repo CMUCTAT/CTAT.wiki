@@ -101,4 +101,68 @@ You can also do this through a GUI based SVN tool such as TortoiseSVN or SmartSV
 
 ### OpenEdX (XBlock)
 
+### TutorShop, a Custom LMS for CTAT tutors
+
+If you have content developer access to a TutorShop site, here is how you can upload individual files to create a package:
+
+ 1. login and choose Packages at the left
+ 2. a "package" is a directory having HTML/ and FinalBRDs/ subdirectories and holding all files
+    needed by a group of related problems; click New Package at the bottom right
+ 3. fill in the New Package form:
+     1. for Package Name, some term that describes all the tutors in your
+        package; PythonTutors, for example
+     2. the Label and Description fields are optional; they will be filled in
+        from the Package Name if not entered explicitly
+     3. set Folder Name to be the same as the Package Name, so long as it
+        includes only letters, digits and underscores
+     4. for Tutor Engine, we recommend JavaScript for example-tracing tutors,
+        Java Server for Jess tutors
+     5. check Save State if you're using the JavaScript engine and you want
+        students to be able to resume work on partially-finished problems
+     6. click Create at the bottom right
+ 4. click the Problems tab above the form
+ 5. a "problem" is an HTML (.html) student interface paired with a CTAT Behavior
+    Recorder (.brd) file; for each problem you have, click New Problem at the
+    bottom right:
+     1. enter a name for the problem, e.g. DefiningFunctions1
+     2. the Label and Description fields are optional; they will be filled in
+        from the Problem Name if not entered explicitly
+     3. Selection Features is for specialized use; it can be left blank
+     4. beside Upload Problem File, click Choose File and upload your .brd file
+     5. beside Upload Student Interface, click Choose File and upload your .html
+        file
+     6. click Create at the bottom right
+ 6. if your problems have other files, such as an image file "Photo1.jpg",
+     1. you typically should put these files in an Assets/ subdirectory of the
+        directory holding your .html files
+     2. you should be reference these files from your .html with a relative URL,
+        in this example "Assets/Photo1.jpg"
+     3. you upload these files to Tutorshop by clicking the Assets tab above the
+        Problems list; then for each asset file, click New Asset at the bottom
+        right:
+         1. for Asset Name, enter the file name
+         2. the Label and Description fields are optional; they will be filled
+            in from the Asset Name if not entered explicitly
+         3. for Asset Locator, enter a file path relative to the package's
+            top-level directory; in this example "HTML/Assets/Photo1.jpg"
+         4. beside Upload Asset File, click Choose File and upload your file
+         5. click Create at the bottom right
+ 7. a problem set is a group of related problems that should be done in some
+    sequence; create problem sets by clicking the Problem Sets tab above the
+    Assets list
+ 8. for each problem set, click New Problem Set at the bottom right:
+     1. enter a Problem Set Name describing the group, such as DefiningFunctions
+     2. you can leave other fields on this form unchanged for now
+     3. click Create at the bottom right
+     4. to add problems to the problem set, click the Problem Set:
+        DefiningFunctions form's Problems tab
+     5. click Add Problems at the bottom right
+     6. select any or all problems in the package
+     7. click Add at the bottom right
+ 9.   to test the problem set,
+     1. return to the package's problem sets list using the navigation links
+        "Home >> Packages >> ..." at the top left, just beneath the site name
+     2. click on the green triangular arrow under Actions on your problem set's row
+     3. the first problem's student interface should appear in an internal frame
+
 <a href="https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics">Next Topic \>\> </a>
