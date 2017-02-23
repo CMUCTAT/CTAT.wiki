@@ -31,52 +31,51 @@ aComponent.move(10,20);
 ```
 * **move(newX,newY)**
    * **Arguments**:
-      * `<Integer>` - New X coordinate
-      * `<Integer>` - New Y coordinate
+      * **newX** `<Integer>` - New X coordinate
+      * **newY** `<Integer>` - New Y coordinate
    * **Returns**:
       * None
    * **Description**: moves the component to a new location on the screen. The x, y coordinates represent the upper left corner of the component relative to the parent div or page.
 
 * **setSize(newWidth,newHeight)**
    * **Arguments**:
-      * `<Integer>` width
-      * `<Integer>` height
+      * **newWidth** `<Integer>` width
+      * **newHeight** `<Integer>` height
    * **Returns**:
       * None
    * **Description**: defines the pixel width and height of the component.
 
 * **setVisible(isVisible)**
-
    * **Arguments**:
-      * `<Boolean>` TRUE | FALSE
+      * **isVisible** `<Boolean>` TRUE | FALSE
    * **Returns**:
       * None
    * **Description**: renders the component visible when TRUE, or invisible when FALSE.
 
 * **setX(newX)**
    * **Arguments**:
-      * `<Integer>` X Coordinate
+      * **newX** `<Integer>` X Coordinate
    * **Returns**:
       * None
    * **Description**: sets the upper left corner X value of the component to the integer specified relative to the parent div or page.
 
 * **setY(newY)**
    * **Arguments**:
-      * `<Integer>` Y Coordinate
+      * **newY** `<Integer>` Y Coordinate
    * **Returns**:
       * None
    * **Description**: sets the upper left corner Y value of the component to the integer specified relative to the parent div or page.
 
 * **setWidth(newWidth)**
    * **Arguments**:
-      * `<Integer>` Width
+      * **newWidth** `<Integer>` Width
    * **Returns**:
       * None
    * **Description**: sets the width (in pixels) of the component to the specified integer value.
 
 * **setHeight(newHeight)**
    * **Arguments**:
-      * `<Integer>` Height
+      * **newHeight** `<Integer>` Height
    * **Returns**:
       * None
    * **Description**: sets the height (in pixels) of the component to the specified integer value.
@@ -90,72 +89,72 @@ CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 
 * **gradeSAI**(s,a,i)
    * **Arguments**:
-      * `<String>` Selection
-      * `<String>` Action
-      * `<String>` Input
+      * **s** `<String>` Selection
+      * **a** `<String>` Action
+      * **i** `<String>` Input
    * **Returns**:
       * None
    * **Description**:
 
 * **showFeedback**(text)
    * **Arguments**:
-      * `<String>` Text or string to be displayed in the hint window if available or any other component that has indicated it can handle feedback
+      * **text** `<String>` Text or string to be displayed in the hint window if available or any other component that has indicated it can handle feedback
    * **Returns**:
       * None
    * **Description**: Shows the text or string argument in the hint window if available or any other component that has indicated it can handle feedback
 
 * **assignFeedbackHandler**(fn)
    * **Arguments**:
-      * `<Object>` processing function
+      * **fn** `<Object>` processing function
    * **Returns**:
       * None
    * **Description**:
 
 * **assignGradingHandler**(fn)
    * **Arguments**:
-      * `<Function>` (String, CTATMessage), processing function, a function that will be called with two arguments: String: either CORRECT or INCORRECT and an object of type CTATMessage, which can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an INCORRECT. Please see the API documentation for CTATMessage for more information.
+      * **fn** `<Function>` (String, CTATMessage), processing function, a function that will be called with two arguments: String: either CORRECT or INCORRECT and an object of type CTATMessage, which can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an INCORRECT. Please see the API documentation for CTATMessage for more information.
    * **Returns**:
       * None
    * **Description**: use this method to provide CTAT with a means to give you feedback on any custom components (divs, html widgets, etc) with respect to grading. This method is the processor called by the **CommShell** on processing the return result of **gradeSAI**. **Note**: this method differs from **assignAnonymousGradingProcessor** in that the **CommShell** will not called the assigned grading handler if **assignAnonymousGradingProcessor** has assigned a global grading override function.
 
 * **assignAnonymousGradingProcessor**(fn)
    * **Arguments**:
-      * `<Function>` (String, CTATMessage), processing function, a function that will be called with two arguments: String: either CORRECT or INCORRECT and an object of type CTATMessage, which can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an INCORRECT. Please see the API documentation for CTATMessage for more information.
+      * **fn** `<Function>` (String, CTATMessage), processing function, a function that will be called with two arguments: String: either CORRECT or INCORRECT and an object of type CTATMessage, which can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an INCORRECT. Please see the API documentation for CTATMessage for more information.
    * **Returns**:
       * None
    * **Description**: use this method to provide CTAT with a means to give you feedback on any custom components (divs, html widgets, etc) with respect to grading. This method is the processor called by the **CommShell** on processing the return result of **gradeSAI**. **Note**: if you assign a handler using this method than only this will be when receiving grading results.
 
 * **assignDoneProcessor**(fn)
    * **Arguments**:
-      * `<Function>` (String), processing function, a function that will be called when the tutor has determined the student has successfully completed the problem. See more elaborate documentation above
+      * **fn** `<Function>` (String), processing function, a function that will be called when the tutor has determined the student has successfully completed the problem. See more elaborate documentation above
    * **Returns**:
       * None
    * **Description**: see above
 
 ##CTATShellTools (class)
 
-* **findComponent**()
+* **findComponent**(aName, aCompName)
   * **Arguments**:
-      * `<String>` aName
-      * `<String>` aCompName
+      * **aName** `<String>` Component ID
+      * **aCompName** `<String>` Component ID (_optional_)
    * **Returns**:
       * `<Object>` Returns a list of pointers to a object of type **CTATComponent**
    * **Description**: aCompName is only needed for component groups such as radio buttons. We only get the name of the component group, which is only half useful. The actual component name is also needed.
 
-* **findComponentInstance**()
+* **findComponentInstance**(aName, aCompName)
    * **Arguments**:
-      * `<String>` aName
-      * `<String>` aCompName
+      * **aName** `<String>` Component ID
+      * **aCompName** `<String>` Component ID (_optional_)
    * **Returns**:
       * `<Object>` Returns a pointer to a object of type **CTATComponent**
    * **Description**: aCompName is only needed for component groups such as radio buttons. We only get the name of the component group, which is only half useful. The actual component name is also needed.
 
-* **findComponentByClass**()
+* **findComponentByClass**(aClass)
    * **Arguments**:
-      * `<String>` aClass, the name of a class you want to get. 
+      * **aClass** `<String>` The class name of the component you want to get.
    * **Returns**:
       * `<Object>` Returns a pointer to a object of type **CTATComponent**
-   * **Description**
+   * **Description**: Finds the first component with the specified class name.
 
 ##CTATConfiguration (class)
 
