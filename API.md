@@ -6,7 +6,7 @@ Sometimes you might want to change something in the interface dynamically or you
 ##Global
 
 
-* **initTutor** ()
+* **initTutor**()
    * **Arguments**:
       * `<Object>` Configuration object created with **generateDefaultConfiguration**
       * `<String>` id of the tutor canvas, defaults to 'container' (Optional)
@@ -15,7 +15,7 @@ Sometimes you might want to change something in the interface dynamically or you
       * None
    * **Description**:
 
-* **centerTutorContainer** ()
+* **centerTutorContainer**()
    * **Arguments**:
       * None
    * **Returns**:
@@ -26,8 +26,8 @@ Sometimes you might want to change something in the interface dynamically or you
 
 For all the methods documented below they should be called on a component instance. So for example:
 ```
-var aComponent=commShell.findComponentInstance ("mytextbox");
-aComponent.move (10,20);
+var aComponent=CTATShellTools.findComponentInstance("mytextbox");
+aComponent.move(10,20);
 ```
 * **move(newX,newY)**
    * **Arguments**:
@@ -37,7 +37,7 @@ aComponent.move (10,20);
       * None
    * **Description**: moves the component to a new location on the screen. The x, y coordinates represent the upper left corner of the component relative to the parent div or page.
 
-* **setSize()**
+* **setSize(newWidth,newHeight)**
    * **Arguments**:
       * `<Integer>` width
       * `<Integer>` height
@@ -45,7 +45,7 @@ aComponent.move (10,20);
       * None
    * **Description**: defines the pixel width and height of the component.
 
-* **setVisible ()**
+* **setVisible(isVisible)**
 
    * **Arguments**:
       * `<Boolean>` TRUE | FALSE
@@ -53,28 +53,28 @@ aComponent.move (10,20);
       * None
    * **Description**: renders the component visible when TRUE, or invisible when FALSE.
 
-* **setX ()**
+* **setX(newX)**
    * **Arguments**:
       * `<Integer>` X Coordinate
    * **Returns**:
       * None
    * **Description**: sets the upper left corner X value of the component to the integer specified relative to the parent div or page.
 
-* **setY ()**
+* **setY(newY)**
    * **Arguments**:
       * `<Integer>` Y Coordinate
    * **Returns**:
       * None
    * **Description**: sets the upper left corner Y value of the component to the integer specified relative to the parent div or page.
 
-* **setWidth ()**
+* **setWidth(newWidth)**
    * **Arguments**:
       * `<Integer>` Width
    * **Returns**:
       * None
    * **Description**: sets the width (in pixels) of the component to the specified integer value.
 
-* **setHeight ()**
+* **setHeight(newHeight)**
    * **Arguments**:
       * `<Integer>` Height
    * **Returns**:
@@ -83,12 +83,12 @@ aComponent.move (10,20);
 
 ##CTATCommShell (class) Manually Grading and Processing Feedback
 
-All of the functions in this sections are methods in the **CTATCommShell** class and can be accessed through the global object **commShell**. So for example the first function below would be called as:
+All of the functions in this sections are methods in the **CTATCommShell** class and can be accessed through the global object **CTATCommShell.commShell**. So for example the first function below would be called as:
 ```
-commShell.gradeSAI ("button1","ButtonPressed","-1");
+CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 ```
 
-* **gradeSAI** ()
+* **gradeSAI**(s,a,i)
    * **Arguments**:
       * `<String>` Selection
       * `<String>` Action
@@ -97,35 +97,35 @@ commShell.gradeSAI ("button1","ButtonPressed","-1");
       * None
    * **Description**:
 
-* **showFeedback** ()
+* **showFeedback**(text)
    * **Arguments**:
       * `<String>` Text or string to be displayed in the hint window if available or any other component that has indicated it can handle feedback
    * **Returns**:
       * None
    * **Description**: Shows the text or string argument in the hint window if available or any other component that has indicated it can handle feedback
 
-* **assignFeedbackHandler** ()
+* **assignFeedbackHandler**(fn)
    * **Arguments**:
       * `<Object>` processing function
    * **Returns**:
       * None
    * **Description**:
 
-* **assignGradingHandler** ()
+* **assignGradingHandler**(fn)
    * **Arguments**:
       * `<Function>` (String, CTATMessage), processing function, a function that will be called with two arguments: String: either CORRECT or INCORRECT and an object of type CTATMessage, which can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an INCORRECT. Please see the API documentation for CTATMessage for more information.
    * **Returns**:
       * None
    * **Description**: use this method to provide CTAT with a means to give you feedback on any custom components (divs, html widgets, etc) with respect to grading. This method is the processor called by the **CommShell** on processing the return result of **gradeSAI**. **Note**: this method differs from **assignAnonymousGradingProcessor** in that the **CommShell** will not called the assigned grading handler if **assignAnonymousGradingProcessor** has assigned a global grading override function.
 
-* **assignAnonymousGradingProcessor** ()
+* **assignAnonymousGradingProcessor**(fn)
    * **Arguments**:
       * `<Function>` (String, CTATMessage), processing function, a function that will be called with two arguments: String: either CORRECT or INCORRECT and an object of type CTATMessage, which can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an INCORRECT. Please see the API documentation for CTATMessage for more information.
    * **Returns**:
       * None
    * **Description**: use this method to provide CTAT with a means to give you feedback on any custom components (divs, html widgets, etc) with respect to grading. This method is the processor called by the **CommShell** on processing the return result of **gradeSAI**. **Note**: if you assign a handler using this method than only this will be when receiving grading results.
 
-* **assignDoneProcessor** ()
+* **assignDoneProcessor**(fn)
    * **Arguments**:
       * `<Function>` (String), processing function, a function that will be called when the tutor has determined the student has successfully completed the problem. See more elaborate documentation above
    * **Returns**:
@@ -134,7 +134,7 @@ commShell.gradeSAI ("button1","ButtonPressed","-1");
 
 ##CTATShellTools (class)
 
-* **findComponent** ()
+* **findComponent**()
   * **Arguments**:
       * `<String>` aName
       * `<String>` aCompName
@@ -142,7 +142,7 @@ commShell.gradeSAI ("button1","ButtonPressed","-1");
       * `<Object>` Returns a list of pointers to a object of type **CTATComponent**
    * **Description**: aCompName is only needed for component groups such as radio buttons. We only get the name of the component group, which is only half useful. The actual component name is also needed.
 
-* **findComponentInstance** ()
+* **findComponentInstance**()
    * **Arguments**:
       * `<String>` aName
       * `<String>` aCompName
@@ -150,7 +150,7 @@ commShell.gradeSAI ("button1","ButtonPressed","-1");
       * `<Object>` Returns a pointer to a object of type **CTATComponent**
    * **Description**: aCompName is only needed for component groups such as radio buttons. We only get the name of the component group, which is only half useful. The actual component name is also needed.
 
-* **findComponentByClass** ()
+* **findComponentByClass**()
    * **Arguments**:
       * `<String>` aClass, the name of a class you want to get. 
    * **Returns**:
@@ -283,7 +283,7 @@ Through our event mechanism developers can augment their tutor by listening for 
 
 Example using a global listener:
 ```
-commShell.addGlobalEventListener(processCTATEvent);
+CTATCommShell.commShell.addGlobalEventListener(processCTATEvent);
 
 function processCTATEvent (anEvent,aMessage)
 {
@@ -295,7 +295,7 @@ function processCTATEvent (anEvent,aMessage)
 ```
 Example using a specific listener:
 ```
-commShell.addEventListener("StartStateEnd",processStartStateFinished);
+CTATCommShell.commShell.addEventListener("StartStateEnd",processStartStateFinished);
 
 function processStartStateFinished (aMessage)
 {
