@@ -295,6 +295,30 @@ startStateEndListener =
   }
 };
 ```
+Here is a more elaborate example showing one use of the AssociatedRules message. This message provides the selection-action-input of the tutor engine's answer to the last step attempted by the student. The code below will show this answer in a call to alert() when the tutor evaluates the student's entry as incorrect.
+```
+CTATCommShell.commShell.addGlobalEventListener(assocRulesListener);
+
+assocRulesListener =
+{
+    processCommShellEvent: function(evt, msg)
+    {
+        if("AssociatedRules" != evt || !msg)
+        {
+            return;
+        }
+        var indicator = msg.getIndicator();
+        var sai = msg.getSAI();                               // selection-action-input from tutor engine
+        var selection = (sai ? sai.getSelection() : "_noSuchComponent_");
+        var comps = CTATShellTools.findComponent(selection);  // array of components with this name
+        var component = (comps && comps.length ? comps[0] : null);
+        if(component && "incorrect" == indicator.toLowerCase())
+        {
+            alert("Tutor's answer is "+sai.toString());
+        }
+    }
+};
+```
 Events as the result of an incoming tutoring message:
 
 * **Start state finished**
