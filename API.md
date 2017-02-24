@@ -280,139 +280,97 @@ myScrim.scrimUp('The scrim is up');
 
 Through our event mechanism developers can augment their tutor by listening for either message traffic between the interface and the tracer (or cognitive model) or be informed of important events that arise from within the interface itself. Events are added through the CommShell instance. Please note that you will only be notified of an event, you will not be able to intercept or block these events (yet).
 
-Example using a global listener:
+Example using a listener for message traffic:
 ```
-CTATCommShell.commShell.addGlobalEventListener(processCTATEvent);
+CTATCommShell.commShell.addGlobalEventListener(startStateEndListener);
 
-function processCTATEvent (anEvent,aMessage)
+startStateEndListener =
 {
-  if (anEvent=="StartState")
+  processCommShellEvent: function (anEvent, aMessage)
   {
-    alert ("Start state finished, tutor ready for input");
+    if (anEvent=="StartStateEnd")
+    {
+      alert ("Start state finished, tutor ready for input");
+    }
   }
-}
-```
-Example using a specific listener:
-```
-CTATCommShell.commShell.addEventListener("StartStateEnd",processStartStateFinished);
-
-function processStartStateFinished (aMessage)
-{
-  alert ("Start state finished, tutor ready for input");
-}
+};
 ```
 Events as the result of an incoming tutoring message:
 
 * **Start state finished**
-   * String: StartState
-   * Description: 
-
-* **Interface received a StartStateEnd message**
-   * String: StartStateEnd 
-   * Description: 
-
-* **Problem done**
-   * String: ProblemDone
-   * Description:
-
-* **Process problem summary**
-   * String: ProblemSummary
-   * Description: 
+   * String: StartStateEnd
+   * Description: The tutor has completed that part of initialization that results from settings in the HTML student interface itself and from values stored while authoring in CTAT's Set Start State mode.
 
 * **Correct: Message**
    * String: CorrectAction
-   * Description: 
+   * Description: The tutor engine has evaluated the student's entry on a step as correct.
 
 * **Incorrect Message**
    * String: InCorrectAction
-   * Description:
+   * Description: The tutor engine has evaluated the student's entry on a step as incorrect.
 
 * **Interface received a highlight message**
    * String: HighlightMsg
-   * Description:
+   * Description: The tutor engine has asked the HTML interface to highlight a component.
 
 * **Interface received an unhighlight message**
    * String: UnHighlightMsg
-   * Description:
+   * Description: The tutor engine has asked the HTML interface to remove highlighting.
 
 * **Interface received an StateGraph message**
    * String: StateGraph
-   * Description: 
+   * Description: The message contains problem-wide parameters, such as whether the tutor is to show feedback for this problem.
 
 * **Interface received an StartProblem message**
    * String: StartProblem 
-   * Description:
+   * Description: The message signals the start of the initializing values recorded while authoring in CTAT's Set Start State mode.
 
 * **Interface received an AssociatedRules message**
    * String: AssociatedRules 
-   * Description:
+   * Description: The message contains all the data from the tutor engine in response to a student step. This message provides the data for the tutor_message sent to DataShop when logging is on.
 
 * **Interface received an BuggyMessage message**
    * String: BuggyMessage
-   * Description: 
+   * Description: The message provides the feedback text an author has provided for a modeled error. By default, the text is displayed in the Hint Window.
 
 * **Interface received an SuccessMessage message**
    * String: SuccessMessage
-   * Description:
+   * Description: The message provides the optional feedback text an author has provided for display when a student has completed a step correctly. By default, the text is displayed in the Hint Window.
 
-* **Interface received an InterfaceAction message**
+* **Interface sent or received an InterfaceAction message**
    * String: InterfaceAction
-   * Description:
-
-* **Interface received an InterfaceIdentification message**
-   * String: InterfaceIdentification
-   * Description:
-
-* **Interface received an AuthorModeChange message**
-   * String: AuthorModeChange
-   * Description:
-
-* **Interface received an ResetAction message**
-   * String: ResetAction
-   * Description:
+   * Description: The message transmits the selection-action-input tuple for a student- or tutor-performed action. Student-performed actions are sent to the tutor engine; tutor-performed actions are received from the tutor engine.
 
 * **Interface received an ShowHintsMessage message**
    * String: ShowHintsMessage
-   * Description: 
-
-* **Interface received an ConfirmDonemessage**
-   * String: ConfirmDone
-   * Description:
-
-* **Interface received an VersionInfo message**
-   * String: VersionInfo
-   * Description: 
-
-* **Interface received an TutoringServiceAlert message**
-   * String: TutoringServiceAlert
-   * Description: 
+   * Description: The message supplies the tutor engine's full list of hint texts for a hint request. By default, the Hint Window shows these one at a time, in the given sequence. The Window's Previous and Next buttons let the student page back and forth through the individual hint texts.
 
 * **Interface received an TutoringServiceError message**
    * String: TutoringServiceError
-   * Description: 
+   * Description: The message describes an error condition detected by the tutoring service. For example, the tutor's initialization parameters might have specified a behavior recorder (.brd) file that cannot be found.
 
 * **Interface received an ProblemSummaryResponse message**
    * String: ProblemSummaryResponse
-   * Description:
+   * Description: The message contains current skill values and transaction counts (number of correct steps, hint requests, etc.) for this problem so far.
 
 * **Interface received an ProblemRestoreEnd message**
    * String: ProblemRestoreEnd
-   * Description:
+   * Description: The message marks the end of tutor initialization. Prior to this message, the tutor engine may be replaying saved transactions, in order to resume a previously-suspended problem at the student's last step. After this message, student actions in the user interface will be evaluated by the tutor. 
 
 Events as the result of the student interacting with the interface. These events do not provide a pointer to a **CTATMessage** as the argument to the callback.
 
 * **Student requests a hint**
    * String: RequestHint
-   * Description: 
+   * Description: The student pressed the hint button. The tutor engine will send back all hint texts defined for the next step in the problem. The Hint Window will display the first of these.
 
 * **Student presses the done button**
    * String: DonePressed
    * **Description**: this event fires when the student clicks the done button. Note that if in the graph 'confirm done' is configured the interface will first display an OK/Cancel dialog before this event fires
 
-* **Student has clicked the Next button in the hint window**
+* **Student asks for the next hint text**
    * String: NextPressed
-   * Description: 
+   * Description: The student has clicked the Next button in the Hint Window.
 
-* **Student has clicked the Previous button in the hint window**
+* **Student asks for the previous hint text**
    * String: PreviousPressed
-   * Description:
+   * Description: The student has clicked the Previous button in the Hint Window.
