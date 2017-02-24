@@ -9,7 +9,7 @@
 
 ##Adding Internationalization Support
 
-We provide a means for authors and LMS developers to add support for alternative languages. Currently we provide a means for users to override the static text each tutor uses. In order to override these static strings all an author has to do is include a Javascript file or JavaScript block as such:
+We provide a means for authors and LMS developers to add support for alternative languages. Currently we provide a means for users to override the static text each tutor uses. In order to override these static strings all an author has to do is include a JavaScript file or JavaScript block as such:
 
 ```
 var CTATLangagePack = 
@@ -50,7 +50,7 @@ function myDoneFunction (aSummary)
      document.location.href = "nextPage.html";
 }
 
-commShell.assignDoneProcessor ("myDoneFunction");
+CTATCommShell.commShell.assignDoneProcessor ("myDoneFunction");
 ```
 
 Normally the tutor will be configured by the ctatloader.js file to work directly with the API of the LMS it runs in. In those cases you do not have to worry about how to go to the next problem or how to finish a sequence of problems. Use the code above only for those cases where you want to have full control as to what the tutor does when the student finished.
