@@ -2,8 +2,8 @@
 
 Sometimes you might want to change something in the interface dynamically or you might want to add your own code that responds to tutoring events and takes specific action that isn't provided with the CTAT library. We try to make our tutorable components as accessible and as open as possible, so we've made our internal API accessible and we've added a number of function calls that can help you gain more control over the behavior of your tutor. For example in the past we've seen authors who needed an external module that calculated additional student performance data. That particular author used our event listening API to monitor incoming messages from the tutoring engine. Others have used events and API calls to add animation and visual effects to tutors.
 
-* [Global](https://github.com/CMUCTAT/CTAT/wiki/API#Global)
-* [CTAT Components](https://github.com/CMUCTAT/CTAT/wiki/API#CTAT-Components)
+* [Global](https://github.com/CMUCTAT/CTAT/wiki/API#global)
+* [CTAT Components](https://github.com/CMUCTAT/CTAT/wiki/API#ctat-components)
 * [CTATCommShell (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatcommshell-class-manually-grading-and-processing-feedback)
 * [CTATShellTools (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatshelltools-class)
 * [CTATConfiguration (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatconfiguration-class)
