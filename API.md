@@ -1,10 +1,17 @@
 #API
 
-
 Sometimes you might want to change something in the interface dynamically or you might want to add your own code that responds to tutoring events and takes specific action that isn't provided with the CTAT library. We try to make our tutorable components as accessible and as open as possible, so we've made our internal API accessible and we've added a number of function calls that can help you gain more control over the behavior of your tutor. For example in the past we've seen authors who needed an external module that calculated additional student performance data. That particular author used our event listening API to monitor incoming messages from the tutoring engine. Others have used events and API calls to add animation and visual effects to tutors.
 
-##Global
+* [Global](https://github.com/CMUCTAT/CTAT/wiki/API#Global)
+* [CTAT Components](https://github.com/CMUCTAT/CTAT/wiki/API#CTAT-Components)
+* [CTATCommShell (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatcommshell-class-manually-grading-and-processing-feedback)
+* [CTATShellTools (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatshelltools-class)
+* [CTATConfiguration (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatconfiguration-class)
+* [CTATGlobalFunctions (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatglobalfunctions-class)
+* [CTATScrim (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatscrim-class)
+* [Events](https://github.com/CMUCTAT/CTAT/wiki/API#events)
 
+##Global
 
 * **initTutor**()
    * **Arguments**:
@@ -22,7 +29,7 @@ Sometimes you might want to change something in the interface dynamically or you
       * None
    * **Description**: If you're using an absolute layout, in other words a fixed size tutor, then you can call this function to center the tutor on the page if the page has been resized. This function is called by default when the tutor starts
 
-##Methods Supported by Every Component
+##CTAT Components
 
 For all the methods documented below they should be called on a component instance. So for example:
 ```
@@ -158,6 +165,13 @@ CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 
 ##CTATConfiguration (class)
 
+* **generateDefaultConfiguration** ()
+   * **Arguments**:
+      * None
+   * **Returns**:
+      * `<Object>` Returns a configuration object (CTATConfiguration) containing configuration key, value pairs
+   * **Description**:
+
 * **setTutorWidth** ()
    * **Arguments**:
       * `<Object>` Configuration object created with **generateDefaultConfiguration**
@@ -185,19 +199,7 @@ CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 
 ##CTATGlobalFunctions (class)
 
-We've collected most globally used tutor specific functions in one class. Please note that these are not utility or shell functions, for those please consult the API documentation of CTATUtils and CTATShellTools respectively. Using this class is very straightforward:
-```
-CTATGlobalFunctions.generateDefaultConfiguration ();
-```
-
-You can see how we use the class in all the example tutors above.
-
-* **generateDefaultConfiguration** ()
-   * **Arguments**:
-      * None
-   * **Returns**:
-      * `<Object>` Returns a configuration object (CTATConfiguration) containing configuration key, value pairs
-   * **Description**:
+We've collected most globally used tutor specific functions in one class. Please note that these are not utility or shell functions, for those please consult the API documentation of CTATShellTools. 
 
 * **isCTATObject=function** ()
    * **Arguments**:
