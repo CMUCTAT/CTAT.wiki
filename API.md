@@ -7,7 +7,6 @@ Sometimes you might want to change something in the interface dynamically or you
 * [CTATCommShell (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatcommshell-class-manually-grading-and-processing-feedback)
 * [CTATShellTools (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatshelltools-class)
 * [CTATConfiguration (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatconfiguration-class)
-* [CTATGlobalFunctions (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatglobalfunctions-class)
 * [CTATScrim (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatscrim-class)
 * [Events](https://github.com/CMUCTAT/CTAT/wiki/API#events)
 
@@ -15,7 +14,7 @@ Sometimes you might want to change something in the interface dynamically or you
 
 * **initTutor**()
    * **Arguments**:
-      * `<Object>` Configuration object created with **generateDefaultConfiguration**
+      * `<Object>` Configuration object created with **generateDefaultConfigurationObject**
       * `<String>` id of the tutor canvas, defaults to 'container' (Optional)
       * `<String>` id of an html5 canvas, managed by the tutor and scaled to tutor area for backdrop drawing (Optional)
    * **Returns**:
@@ -36,7 +35,7 @@ For all the methods documented below they should be called on a component instan
 var aComponent=CTATShellTools.findComponentInstance("mytextbox");
 aComponent.move(10,20);
 ```
-* **move(newX,newY)**
+* **move**(newX,newY)
    * **Arguments**:
       * **newX** `<Integer>` - New X coordinate
       * **newY** `<Integer>` - New Y coordinate
@@ -44,7 +43,7 @@ aComponent.move(10,20);
       * None
    * **Description**: moves the component to a new location on the screen. The x, y coordinates represent the upper left corner of the component relative to the parent div or page.
 
-* **setSize(newWidth,newHeight)**
+* **setSize**(newWidth,newHeight)
    * **Arguments**:
       * **newWidth** `<Integer>` width
       * **newHeight** `<Integer>` height
@@ -52,35 +51,35 @@ aComponent.move(10,20);
       * None
    * **Description**: defines the pixel width and height of the component.
 
-* **setVisible(isVisible)**
+* **setVisible**(isVisible)
    * **Arguments**:
       * **isVisible** `<Boolean>` TRUE | FALSE
    * **Returns**:
       * None
    * **Description**: renders the component visible when TRUE, or invisible when FALSE.
 
-* **setX(newX)**
+* **setX**(newX)
    * **Arguments**:
       * **newX** `<Integer>` X Coordinate
    * **Returns**:
       * None
    * **Description**: sets the upper left corner X value of the component to the integer specified relative to the parent div or page.
 
-* **setY(newY)**
+* **setY**(newY)
    * **Arguments**:
       * **newY** `<Integer>` Y Coordinate
    * **Returns**:
       * None
    * **Description**: sets the upper left corner Y value of the component to the integer specified relative to the parent div or page.
 
-* **setWidth(newWidth)**
+* **setWidth**(newWidth)
    * **Arguments**:
       * **newWidth** `<Integer>` Width
    * **Returns**:
       * None
    * **Description**: sets the width (in pixels) of the component to the specified integer value.
 
-* **setHeight(newHeight)**
+* **setHeight**(newHeight)
    * **Arguments**:
       * **newHeight** `<Integer>` Height
    * **Returns**:
@@ -165,54 +164,36 @@ CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 
 ##CTATConfiguration (class)
 
-* **generateDefaultConfiguration** ()
+* **generateDefaultConfigurationObject**()
    * **Arguments**:
       * None
    * **Returns**:
       * `<Object>` Returns a configuration object (CTATConfiguration) containing configuration key, value pairs
    * **Description**:
 
-* **setTutorWidth** ()
+* **setTutorWidth**()
    * **Arguments**:
-      * `<Object>` Configuration object created with **generateDefaultConfiguration**
+      * `<Object>` Configuration object created with **generateDefaultConfigurationObject**
       * `<Number>` Tutor width in pixels
    * **Returns**:
       * None
    * **Description**:
 
-* **setTutorHeight** ()
+* **setTutorHeight**()
    * **Arguments**:
-      * `<Object>` Configuration object created with **generateDefaultConfiguration**
+      * `<Object>` Configuration object created with **generateDefaultConfigurationObject**
       * `<Number>` Tutor width in pixels
    * **Returns**:
       * None
    * **Description**:
 
-* **setTutorDimensions** ()
+* **setTutorDimensions**()
    * **Arguments**:
-      * `<Object>` Configuration object created with **generateDefaultConfiguration**
+      * `<Object>` Configuration object created with **generateDefaultConfigurationObject**
       * `<Number>` Tutor width in pixels
       * `<Number>` Tutor height in pixels
    * **Returns**:
       * None
-   * **Description**:
-
-##CTATGlobalFunctions (class)
-
-We've collected most globally used tutor specific functions in one class. Please note that these are not utility or shell functions, for those please consult the API documentation of CTATShellTools. 
-
-* **isCTATObject=function** ()
-   * **Arguments**:
-      * `<Object>` Any Javascript object or variable
-   * **Returns**:
-      * `<Boolean>`
-   * **Description**:
-
-* **getCTATClassname** ()
-   * **Arguments**:
-      * `<Object>` Any Javascript object or variable
-   * **Returns**:
-      * `<String>`
    * **Description**:
 
 ##CTATMessage (class)
