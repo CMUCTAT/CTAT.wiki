@@ -14,9 +14,9 @@ Sometimes you might want to change something in the interface dynamically or you
 
 * **initTutor**(_configObj_, _container_, _id_)
    * **Arguments**:
-      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfigurationObject**
-      * _container_ - `<String>` id of the tutor canvas, defaults to 'container' (Optional)
-      * _id_ - `<String>` id of an html5 canvas, managed by the tutor and scaled to tutor area for backdrop drawing (Optional)
+      * _configObj_ - `<Object>` CTATConfiguration object created with **generateDefaultConfigurationObject()**.
+      * _container_ - `<String>` id of the tutor canvas, defaults to 'container'. (Optional)
+      * _id_ - `<String>` id of an html5 canvas, managed by the tutor and scaled to tutor area for backdrop drawing. (Optional)
    * **Returns**:
       * None
    * **Description**:
@@ -26,48 +26,48 @@ Sometimes you might want to change something in the interface dynamically or you
       * None
    * **Returns**:
       * None
-   * **Description**: If you're using an absolute layout, in other words a fixed size tutor, then you can call this function to center the tutor on the page if the page has been resized. This function is called by default when the tutor starts
+   * **Description**: If you're using an absolute layout, in other words a fixed size tutor, then you can call this function to center the tutor on the page if the page has been resized. This function is called by default when the tutor starts.
 
 ##CTAT Components
 
-For all the methods documented below they should be called on a component instance. So for example:
+For all the methods documented below they should be called on a component instance. For example:
 ```
 var aComponent=CTATShellTools.findComponentInstance("mytextbox");
 aComponent.move(10,20);
 ```
 * **move**(_newX_, _newY_)
    * **Arguments**:
-      * _newX_ - `<Integer>`  New X coordinate
-      * _newY_ - `<Integer>`  New Y coordinate
+      * _newX_ - `<Integer>`  X coordinate.
+      * _newY_ - `<Integer>`  Y coordinate.
    * **Returns**:
       * None
-   * **Description**: moves the component to a new location on the screen. The x, y coordinates represent the upper left corner of the component relative to the parent div or page.
+   * **Description**: Moves the component to a new location on the screen. The x, y coordinates represent the upper left corner of the component relative to the parent div or page.
 
 * **setSize**(_newWidth_, _newHeight_)
    * **Arguments**:
-      * _newWidth_ - `<Integer>` width
-      * _newHeight_ - `<Integer>` height
+      * _newWidth_ - `<Integer>` Width.
+      * _newHeight_ - `<Integer>` Height.
    * **Returns**:
       * None
-   * **Description**: defines the pixel width and height of the component.
+   * **Description**: Defines the pixel width and height of the component.
 
 * **setVisible**(_isVisible_)
    * **Arguments**:
       * _isVisible_ - `<Boolean>` TRUE | FALSE
    * **Returns**:
       * None
-   * **Description**: renders the component visible when TRUE, or invisible when FALSE.
+   * **Description**: Renders the component visible when TRUE, or invisible when FALSE.
 
 * **setX**(_newX_)
    * **Arguments**:
-      * _newX_ - `<Integer>` X Coordinate
+      * _newX_ - `<Integer>` X coordinate.
    * **Returns**:
       * None
-   * **Description**: sets the upper left corner X value of the component to the integer specified relative to the parent div or page.
+   * **Description**: Sets the upper left corner X value of the component to the integer specified relative to the parent div or page.
 
 * **setY**(_newY_)
    * **Arguments**:
-      * _newY_ - `<Integer>` Y Coordinate
+      * _newY_ - `<Integer>` Y coordinate.
    * **Returns**:
       * None
    * **Description**: sets the upper left corner Y value of the component to the integer specified relative to the parent div or page.
@@ -77,14 +77,14 @@ aComponent.move(10,20);
       * _newWidth_ - `<Integer>` Width
    * **Returns**:
       * None
-   * **Description**: sets the width (in pixels) of the component to the specified integer value.
+   * **Description**: Sets the width (in pixels) of the component to the specified integer value.
 
 * **setHeight**(_newHeight_)
    * **Arguments**:
       * _newHeight_ - `<Integer>` Height
    * **Returns**:
       * None
-   * **Description**: sets the height (in pixels) of the component to the specified integer value.
+   * **Description**: Sets the height (in pixels) of the component to the specified integer value.
 
 ##CTATCommShell (class) Manually Grading and Processing Feedback
 
