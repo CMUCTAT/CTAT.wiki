@@ -12,11 +12,11 @@ Sometimes you might want to change something in the interface dynamically or you
 
 ##Global
 
-* **initTutor**()
+* **initTutor**(_configObj_, _container_, _id_)
    * **Arguments**:
-      * `<Object>` Configuration object created with **generateDefaultConfigurationObject**
-      * `<String>` id of the tutor canvas, defaults to 'container' (Optional)
-      * `<String>` id of an html5 canvas, managed by the tutor and scaled to tutor area for backdrop drawing (Optional)
+      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfigurationObject**
+      * _container_ - `<String>` id of the tutor canvas, defaults to 'container' (Optional)
+      * _id_ - `<String>` id of an html5 canvas, managed by the tutor and scaled to tutor area for backdrop drawing (Optional)
    * **Returns**:
       * None
    * **Description**:
@@ -35,129 +35,129 @@ For all the methods documented below they should be called on a component instan
 var aComponent=CTATShellTools.findComponentInstance("mytextbox");
 aComponent.move(10,20);
 ```
-* **move**(newX,newY)
+* **move**(_newX_, _newY_)
    * **Arguments**:
-      * **newX** `<Integer>` - New X coordinate
-      * **newY** `<Integer>` - New Y coordinate
+      * _newX_ - `<Integer>`  New X coordinate
+      * _newY_ - `<Integer>`  New Y coordinate
    * **Returns**:
       * None
    * **Description**: moves the component to a new location on the screen. The x, y coordinates represent the upper left corner of the component relative to the parent div or page.
 
-* **setSize**(newWidth,newHeight)
+* **setSize**(_newWidth_, _newHeight_)
    * **Arguments**:
-      * **newWidth** `<Integer>` width
-      * **newHeight** `<Integer>` height
+      * _newWidth_ - `<Integer>` width
+      * _newHeight_ - `<Integer>` height
    * **Returns**:
       * None
    * **Description**: defines the pixel width and height of the component.
 
-* **setVisible**(isVisible)
+* **setVisible**(_isVisible_)
    * **Arguments**:
-      * **isVisible** `<Boolean>` TRUE | FALSE
+      * _isVisible_ - `<Boolean>` TRUE | FALSE
    * **Returns**:
       * None
    * **Description**: renders the component visible when TRUE, or invisible when FALSE.
 
-* **setX**(newX)
+* **setX**(_newX_)
    * **Arguments**:
-      * **newX** `<Integer>` X Coordinate
+      * _newX_ - `<Integer>` X Coordinate
    * **Returns**:
       * None
    * **Description**: sets the upper left corner X value of the component to the integer specified relative to the parent div or page.
 
-* **setY**(newY)
+* **setY**(_newY_)
    * **Arguments**:
-      * **newY** `<Integer>` Y Coordinate
+      * _newY_ - `<Integer>` Y Coordinate
    * **Returns**:
       * None
    * **Description**: sets the upper left corner Y value of the component to the integer specified relative to the parent div or page.
 
-* **setWidth**(newWidth)
+* **setWidth**(_newWidth_)
    * **Arguments**:
-      * **newWidth** `<Integer>` Width
+      * _newWidth_ - `<Integer>` Width
    * **Returns**:
       * None
    * **Description**: sets the width (in pixels) of the component to the specified integer value.
 
-* **setHeight**(newHeight)
+* **setHeight**(_newHeight_)
    * **Arguments**:
-      * **newHeight** `<Integer>` Height
+      * _newHeight_ - `<Integer>` Height
    * **Returns**:
       * None
    * **Description**: sets the height (in pixels) of the component to the specified integer value.
 
 ##CTATCommShell (class) Manually Grading and Processing Feedback
 
-All of the functions in this sections are methods in the **CTATCommShell** class and can be accessed through the global object **CTATCommShell.commShell**. So for example the first function below would be called as:
+All of the functions in this sections are methods in the **CTATCommShell** class and can be accessed through the **CTATCommShell.commShell** object. So, for example, the first function below would be called as:
 ```
 CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 ```
 
-* **gradeSAI**(s,a,i)
+* **gradeSAI**(_selection_, _action_, _input_)
    * **Arguments**:
-      * **s** `<String>` Selection
-      * **a** `<String>` Action
-      * **i** `<String>` Input
+      * _selection_ - `<String>` The component ID.
+      * _action_ - `<String>` The component action.
+      * _input_ - `<String>` The component input.
    * **Returns**:
       * None
    * **Description**:
 
-* **showFeedback**(text)
+* **showFeedback**(_text_)
    * **Arguments**:
-      * **text** `<String>` Text or string to be displayed in the hint window if available or any other component that has indicated it can handle feedback
+      * _text_ - `<String>` Text or string to be displayed in the hint window if available or any other component that has indicated it can handle feedback.
    * **Returns**:
       * None
-   * **Description**: Shows the text or string argument in the hint window if available or any other component that has indicated it can handle feedback
+   * **Description**: Shows the text or string argument in the hint window if available or any other component that has indicated it can handle feedback.
 
-* **assignFeedbackHandler**(fn)
+* **assignFeedbackHandler**(_fn_)
    * **Arguments**:
-      * **fn** `<Object>` processing function
+      * _fn_ - `<Function>` processing function
    * **Returns**:
       * None
    * **Description**:
 
-* **assignGradingHandler**(fn)
+* **assignGradingHandler**(_fn_)
    * **Arguments**:
-      * **fn** `<Function>` (String, CTATMessage), processing function, a function that will be called with two arguments: String: either CORRECT or INCORRECT and an object of type CTATMessage, which can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an INCORRECT. Please see the API documentation for CTATMessage for more information.
+      * _fn_ - `<Function>` (String, CTATMessage), processing function, a function that will be called with two arguments: String: either CORRECT or INCORRECT and an object of type CTATMessage, which can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an INCORRECT. Please see the API documentation for CTATMessage for more information.
    * **Returns**:
       * None
    * **Description**: use this method to provide CTAT with a means to give you feedback on any custom components (divs, html widgets, etc) with respect to grading. This method is the processor called by the **CommShell** on processing the return result of **gradeSAI**. **Note**: this method differs from **assignAnonymousGradingProcessor** in that the **CommShell** will not called the assigned grading handler if **assignAnonymousGradingProcessor** has assigned a global grading override function.
 
-* **assignAnonymousGradingProcessor**(fn)
+* **assignAnonymousGradingProcessor**(_fn_)
    * **Arguments**:
-      * **fn** `<Function>` (String, CTATMessage), processing function, a function that will be called with two arguments: String: either CORRECT or INCORRECT and an object of type CTATMessage, which can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an INCORRECT. Please see the API documentation for CTATMessage for more information.
+      * _fn_ - `<Function>` (String, CTATMessage), processing function, a function that will be called with two arguments: String: either CORRECT or INCORRECT and an object of type CTATMessage, which can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an INCORRECT. Please see the API documentation for CTATMessage for more information.
    * **Returns**:
       * None
    * **Description**: use this method to provide CTAT with a means to give you feedback on any custom components (divs, html widgets, etc) with respect to grading. This method is the processor called by the **CommShell** on processing the return result of **gradeSAI**. **Note**: if you assign a handler using this method than only this will be when receiving grading results.
 
-* **assignDoneProcessor**(fn)
+* **assignDoneProcessor**(_fn_)
    * **Arguments**:
-      * **fn** `<Function>` (String), processing function, a function that will be called when the tutor has determined the student has successfully completed the problem. See more elaborate documentation above
+      * _fn_ - `<Function>` (String), processing function, a function that will be called when the tutor has determined the student has successfully completed the problem. See more elaborate documentation above
    * **Returns**:
       * None
    * **Description**: see above
 
 ##CTATShellTools (class)
 
-* **findComponent**(aName, aCompName)
+* **findComponent**(_aName_, _aCompName_)
   * **Arguments**:
-      * **aName** `<String>` Component ID
-      * **aCompName** `<String>` Component ID (_optional_)
+      * _aName_ - `<String>` Component ID
+      * _aCompName_ - `<String>` Component ID (_optional_)
    * **Returns**:
       * `<Object>` Returns a list of pointers to a object of type **CTATComponent**
    * **Description**: aCompName is only needed for component groups such as radio buttons. We only get the name of the component group, which is only half useful. The actual component name is also needed.
 
-* **findComponentInstance**(aName, aCompName)
+* **findComponentInstance**(_aName_, _aCompName_)
    * **Arguments**:
-      * **aName** `<String>` Component ID
-      * **aCompName** `<String>` Component ID (_optional_)
+      * _aName_ - `<String>` Component ID
+      * _aCompName_ - `<String>` Component ID (_optional_)
    * **Returns**:
       * `<Object>` Returns a pointer to a object of type **CTATComponent**
-   * **Description**: aCompName is only needed for component groups such as radio buttons. We only get the name of the component group, which is only half useful. The actual component name is also needed.
+   * **Description**: _aCompName_ is only needed for component groups such as radio buttons. We only get the name of the component group, which is only half useful. The actual component name is also needed.
 
-* **findComponentByClass**(aClass)
+* **findComponentByClass**(_aClass_)
    * **Arguments**:
-      * **aClass** `<String>` The class name of the component you want to get.
+      * _aClass_ - `<String>` The class name of the component you want to get.
    * **Returns**:
       * `<Object>` Returns a pointer to a object of type **CTATComponent**
    * **Description**: Finds the first component with the specified class name.
@@ -171,27 +171,27 @@ CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
       * `<Object>` Returns a configuration object (CTATConfiguration) containing configuration key, value pairs
    * **Description**:
 
-* **setTutorWidth**()
+* **setTutorWidth**(_configObj_, _width_)
    * **Arguments**:
-      * `<Object>` Configuration object created with **generateDefaultConfigurationObject**
-      * `<Number>` Tutor width in pixels
+      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfigurationObject**
+      * _width_ - `<Number>` Tutor width in pixels
    * **Returns**:
       * None
    * **Description**:
 
-* **setTutorHeight**()
+* **setTutorHeight**(_configObj_, _height_)
    * **Arguments**:
-      * `<Object>` Configuration object created with **generateDefaultConfigurationObject**
-      * `<Number>` Tutor width in pixels
+      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfigurationObject**
+      * _height_ - `<Number>` Tutor width in pixels
    * **Returns**:
       * None
    * **Description**:
 
-* **setTutorDimensions**()
+* **setTutorDimensions**(_configObj_, _width_, _height_)
    * **Arguments**:
-      * `<Object>` Configuration object created with **generateDefaultConfigurationObject**
-      * `<Number>` Tutor width in pixels
-      * `<Number>` Tutor height in pixels
+      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfigurationObject**
+      * _width_ - `<Number>` Tutor width in pixels
+      * _height_ - `<Number>` Tutor height in pixels
    * **Returns**:
       * None
    * **Description**:
@@ -207,50 +207,50 @@ A class with only static methods that can be used to either block the tutor for 
 var myScrim = new CTATScrim();
 myScrim.scrimUp('The scrim is up');
 ```
-* **scrimUp** ()
+* **scrimUp**(_aMessage_)
    * **Arguments**:
-      * `<Object>` Any Javascript object or variable
+      * _aMessage_ -`<String>` A static text message.
    * **Returns**:
       * None
    * **Description**: Pulls up the wait scrim.
 
-* **waitScrimUp** ()
+* **waitScrimUp**(_aMessage_)
    * **Arguments**:
-      * `<String>` Any Javascript object or variable
+      * _aMessage_ - `<String>` A static text message.
    * **Returns**:
       * `<None>`
-   * **Description**: Pulls up the wait scrim displaying a pre-defined message. Please see the language pack section on how to configure that message
+   * **Description**: Pulls up the wait scrim displaying a pre-defined message. Please see the language pack section on how to configure that message.
 
-* **OKScrimUp()**
+* **OKScrimUp**(_aMessage_, _aFunction_)
    * **Arguments**:
-      * `<String>` A static text
-      * `<Object>` Function to call when the user clicks **Ok**
+      * _aMessage_ - `<String>` A static text message.
+      * _aFunction_ - `<Function>` Function to call when the user clicks **Ok**.
    * **Returns**:
       * `<None>`
-   * **Description**: Pulls up a scrim with a dialog message of **aMessage**, and executes **aFunction** when the **ok** button is clicked.
+   * **Description**: Pulls up a scrim with a dialog message of _aMessage_, and executes _aFunction_ when the **ok** button is clicked.
 
-* **confirmScrimUp(prompt, onYes, onNo)**
+* **confirmScrimUp**(_prompt_, _onYes_, _onNo_)
    * **Arguments**:
-      * `<String>` A static text
-      * `<Object>` **onYes**: Function to call when the user clicks **Yes**
-      * `<Object>` **onNo**: Function to call when the user clicks **No**
+      * _prompt_ - `<String>` A static text message.
+      * _onYes_ - `<Object>` Function to call when the user clicks **Yes**.
+      * _onNo_ - `<Object>` Function to call when the user clicks **No**.
    * **Returns**:
       * `<None>`
    * **Description**: Pulls up a scrim with a prompt message, and function handlers for clicking on yes/no buttons.
 
-* **errorScrimUp(aMessage)**
+* **errorScrimUp**(_aMessage_)
    * **Arguments**:
-      * `<String>` Any sized static error text
+      * _aMessage_ - `<String>` A static text message.
    * **Returns**:
       * `<None>`
-   * **Description**: Pulls up a non-removable scrim displaying an error message **aMessage**.
+   * **Description**: Pulls up a non-removable scrim displaying an error message _aMessage_.
 
-* **warningScrimUp(aMessage)**
+* **warningScrimUp**(_aMessage_)
    * **Arguments**:
-      * `<String>` Any sized static warning text
+      * _aMessage_ - `<String>` A static text message.
    * **Returns**:
       * `<None>`
-   * **Description**: Pulls up scrim displaying a warning message **aMessage**, and may only be closed when the close button is clicked.
+   * **Description**: Pulls up scrim displaying a warning message _aMessage_, and may only be closed when the close button is clicked.
 
 * **scrimDown()**
    * **Arguments**:
