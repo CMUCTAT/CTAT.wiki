@@ -88,9 +88,25 @@ aComponent.move(10,20);
 
 ##CTATCommShell (class) Manually Grading and Processing Feedback
 
-All of the functions in this sections are methods in the **CTATCommShell** class and can be accessed through the **CTATCommShell.commShell** object. So, for example, the first function below would be called as:
+All of the functions in this section are methods in the **CTATCommShell** class and can be accessed through the **commShell** object. So, for example, the **gradeSAI** function below would be called as:
 ```
 CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
+```
+The handler functions require a function that takes two arguments. For example, to add a grading handler to a non-CTAT button:
+```
+<head>
+  ...
+  <script>
+    function buttonCheck(indicator, msg)
+    {
+      alert("buttonCheck: "+indicator+", "+msg.getSAI().getInput());
+    };
+  </script>
+</head>
+<body onload="CTATCommShell.commShell.assignGradingHandler(buttonCheck);">
+  ...
+  <button id="b" type="button" onclick="CTATCommShell.commShell.gradeSAI('b', 'BPressed', 'wrong');">Wrong</button>
+</body>
 ```
 
 * **gradeSAI**(_selection_, _action_, _input_)
@@ -111,55 +127,55 @@ CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 
 * **assignFeedbackHandler**(_fn_)
    * **Arguments**:
-      * _fn_ - `<Function>` processing function
+      * _fn_ - `<Function>` _fn_(_aString_, _aMessage_). A callback function that will be called with two arguments: _aString_, which will be either "CORRECT" or "INCORRECT", and _aMessage_, which is an object of type **CTATMessage**. The **CTATMessage** object can be used to find out which component the feedback is meant for, what the feedback is and any suggested alternative steps in case of an "INCORRECT". Please see the API documentation for **CTATMessage**for more information.
    * **Returns**:
       * None
    * **Description**:
 
 * **assignGradingHandler**(_fn_)
    * **Arguments**:
-      * _fn_ - `<Function>` (String, CTATMessage), processing function, a function that will be called with two arguments: String: either CORRECT or INCORRECT and an object of type CTATMessage, which can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an INCORRECT. Please see the API documentation for CTATMessage for more information.
+      * _fn_ - `<Function>` _fn_(_aString_, _aMessage_). A callback function that will be called with two arguments: _aString_, which will be either "CORRECT" or "INCORRECT", and _aMessage_, which is an object of type **CTATMessage**. The **CTATMessage** object can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an "INCORRECT". Please see the API documentation for **CTATMessage**for more information.
    * **Returns**:
       * None
-   * **Description**: use this method to provide CTAT with a means to give you feedback on any custom components (divs, html widgets, etc) with respect to grading. This method is the processor called by the **CommShell** on processing the return result of **gradeSAI**. **Note**: this method differs from **assignAnonymousGradingProcessor** in that the **CommShell** will not called the assigned grading handler if **assignAnonymousGradingProcessor** has assigned a global grading override function.
+   * **Description**: Use this method to provide CTAT with a means to give you feedback on any custom components (divs, html widgets, etc) with respect to grading. This method is the processor called by the **CommShell** on processing the return result of **gradeSAI**. **Note**: this method differs from **assignAnonymousGradingProcessor** in that the **CommShell** will not called the assigned grading handler if **assignAnonymousGradingProcessor** has assigned a global grading override function.
 
 * **assignAnonymousGradingProcessor**(_fn_)
    * **Arguments**:
-      * _fn_ - `<Function>` (String, CTATMessage), processing function, a function that will be called with two arguments: String: either CORRECT or INCORRECT and an object of type CTATMessage, which can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an INCORRECT. Please see the API documentation for CTATMessage for more information.
+      * _fn_ - `<Function>` _fn_(_aString_, _aMessage_). A callback function that will be called with two arguments: _aString_, which will be either "CORRECT" or "INCORRECT", and _aMessage_, which is an object of type **CTATMessage**. The **CTATMessage** object can be used to find out which component the grading result is meant for, what the feedback is and any suggested alternative steps in case of an "INCORRECT". Please see the API documentation for **CTATMessage**for more information.
    * **Returns**:
       * None
-   * **Description**: use this method to provide CTAT with a means to give you feedback on any custom components (divs, html widgets, etc) with respect to grading. This method is the processor called by the **CommShell** on processing the return result of **gradeSAI**. **Note**: if you assign a handler using this method than only this will be when receiving grading results.
+   * **Description**: Use this method to provide CTAT with a means to give you feedback on any custom components (divs, html widgets, etc) with respect to grading. This method is the processor called by the **CommShell** on processing the return result of **gradeSAI**. **Note**: if you assign a handler using this method than only this will be called when receiving grading results.
 
 * **assignDoneProcessor**(_fn_)
    * **Arguments**:
-      * _fn_ - `<Function>` (String), processing function, a function that will be called when the tutor has determined the student has successfully completed the problem. See more elaborate documentation above
+      * _fn_ - `<Function>` _fn_(_aString_). A callback function that will be called with one argument: _aString_, which is an XML string containing problem summary information. This function is called after a short delay when the tutor has determined that the student has successfully completed the problem. 
    * **Returns**:
       * None
-   * **Description**: see above
+   * **Description**: Use this method to provide CTAT with a means to give you feedback when the student has completed a problem. 
 
 ##CTATShellTools (class)
 
 * **findComponent**(_aName_, _aCompName_)
   * **Arguments**:
-      * _aName_ - `<String>` Component ID
-      * _aCompName_ - `<String>` Component ID (_optional_)
+      * _aName_ - `<String>` Component ID.
+      * _aCompName_ - `<String>` Component ID. (_optional_)
    * **Returns**:
-      * `<Object>` Returns a list of pointers to a object of type **CTATComponent**
-   * **Description**: aCompName is only needed for component groups such as radio buttons. We only get the name of the component group, which is only half useful. The actual component name is also needed.
+      * `<Object>` Returns an array of pointers to objects of type **CTATComponent**
+   * **Description**: _aCompName_ is only needed for component groups such as radio buttons. We only get the name of the component group, which is only half useful. The actual component name is also needed.
 
 * **findComponentInstance**(_aName_, _aCompName_)
    * **Arguments**:
       * _aName_ - `<String>` Component ID
       * _aCompName_ - `<String>` Component ID (_optional_)
    * **Returns**:
-      * `<Object>` Returns a pointer to a object of type **CTATComponent**
+      * `<Object>` Returns a pointer to a object of type **CTATComponent**.
    * **Description**: _aCompName_ is only needed for component groups such as radio buttons. We only get the name of the component group, which is only half useful. The actual component name is also needed.
 
 * **findComponentByClass**(_aClass_)
    * **Arguments**:
       * _aClass_ - `<String>` The class name of the component you want to get.
    * **Returns**:
-      * `<Object>` Returns a pointer to a object of type **CTATComponent**
+      * `<Object>` Returns a pointer to a object of type **CTATComponent**.
    * **Description**: Finds the first component with the specified class name.
 
 ##CTATConfiguration (class)
@@ -173,25 +189,25 @@ CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 
 * **setTutorWidth**(_configObj_, _width_)
    * **Arguments**:
-      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfiguration**
-      * _width_ - `<Number>` Tutor width in pixels
+      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfiguration**.
+      * _width_ - `<Number>` Tutor width in pixels.
    * **Returns**:
       * None
    * **Description**:
 
 * **setTutorHeight**(_configObj_, _height_)
    * **Arguments**:
-      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfiguration**
-      * _height_ - `<Number>` Tutor width in pixels
+      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfiguration**.
+      * _height_ - `<Number>` Tutor width in pixels.
    * **Returns**:
       * None
    * **Description**:
 
 * **setTutorDimensions**(_configObj_, _width_, _height_)
    * **Arguments**:
-      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfiguration**
-      * _width_ - `<Number>` Tutor width in pixels
-      * _height_ - `<Number>` Tutor height in pixels
+      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfiguration**.
+      * _width_ - `<Number>` Tutor width in pixels.
+      * _height_ - `<Number>` Tutor height in pixels.
    * **Returns**:
       * None
    * **Description**:
