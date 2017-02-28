@@ -179,33 +179,38 @@ The handler functions require a function that takes two arguments. For example, 
    * **Description**: Finds the first component with the specified class name.
 
 ##CTATConfiguration (class)
-
+The CTATConfiguration class enables you to configure and retrieve settings for your tutor. See [Tutor Configuration](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#tutor-configuration) for more information on the values you can get and set.
+```
+CTATConfiguration.set("dataset_name", "MyDataset");
+CTATConfiguration.get("dataset_name");
+```
+```
+var myConfig = CTATConfiguration.generateDefaultConfigurationObject();
+myConfig.get("problem_name");
+```
 * **generateDefaultConfiguration**()
    * **Arguments**:
       * None
    * **Returns**:
-      * `<Object>` Returns a configuration object (CTATConfiguration) containing configuration key, value pairs
+      * `<Object>` Returns a configuration object (**CTATConfiguration**) containing configuration key, value pairs
    * **Description**:
 
-* **setTutorWidth**(_configObj_, _width_)
+* **setTutorWidth**(_width_)
    * **Arguments**:
-      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfiguration**.
       * _width_ - `<Number>` Tutor width in pixels.
    * **Returns**:
       * None
    * **Description**:
 
-* **setTutorHeight**(_configObj_, _height_)
+* **setTutorHeight**(_height_)
    * **Arguments**:
-      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfiguration**.
       * _height_ - `<Number>` Tutor width in pixels.
    * **Returns**:
       * None
    * **Description**:
 
-* **setTutorDimensions**(_configObj_, _width_, _height_)
+* **setTutorDimensions**(_width_, _height_)
    * **Arguments**:
-      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfiguration**.
       * _width_ - `<Number>` Tutor width in pixels.
       * _height_ - `<Number>` Tutor height in pixels.
    * **Returns**:
