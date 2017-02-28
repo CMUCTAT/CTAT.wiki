@@ -14,7 +14,7 @@ Sometimes you might want to change something in the interface dynamically or you
 
 * **initTutor**(_configObj_, _container_, _id_)
    * **Arguments**:
-      * _configObj_ - `<Object>` CTATConfiguration object created with **generateDefaultConfigurationObject()**.
+      * _configObj_ - `<Object>` CTATConfiguration object created with **generateDefaultConfiguration()**.
       * _container_ - `<String>` id of the tutor canvas, defaults to 'container'. (Optional)
       * _id_ - `<String>` id of an html5 canvas, managed by the tutor and scaled to tutor area for backdrop drawing. (Optional)
    * **Returns**:
@@ -164,7 +164,7 @@ CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 
 ##CTATConfiguration (class)
 
-* **generateDefaultConfigurationObject**()
+* **generateDefaultConfiguration**()
    * **Arguments**:
       * None
    * **Returns**:
@@ -173,7 +173,7 @@ CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 
 * **setTutorWidth**(_configObj_, _width_)
    * **Arguments**:
-      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfigurationObject**
+      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfiguration**
       * _width_ - `<Number>` Tutor width in pixels
    * **Returns**:
       * None
@@ -181,7 +181,7 @@ CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 
 * **setTutorHeight**(_configObj_, _height_)
    * **Arguments**:
-      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfigurationObject**
+      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfiguration**
       * _height_ - `<Number>` Tutor width in pixels
    * **Returns**:
       * None
@@ -189,7 +189,7 @@ CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 
 * **setTutorDimensions**(_configObj_, _width_, _height_)
    * **Arguments**:
-      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfigurationObject**
+      * _configObj_ - `<Object>` Configuration object created with **generateDefaultConfiguration**
       * _width_ - `<Number>` Tutor width in pixels
       * _height_ - `<Number>` Tutor height in pixels
    * **Returns**:
