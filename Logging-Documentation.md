@@ -236,88 +236,80 @@ Then you will see the final message look like the XML message below. Note the UR
 
 Interaction Methods
 
-* **start ()** 
+* **start**()
    * Arguments: 
-     * **None**
+     * None
    * Returns:
-     * **String** -  the generated session id
-   * Description: Convenience function, is functionally identical to calling the following sequence: generateSession (); logSessionStart (); startProblem (); 
+     * `String`  The generated session id
+   * Description: Convenience function, which is functionally identical to calling the following sequence: **generateSession**() followed by **startProblem**(). 
 
-* **generateSession**
+* **generateSession**()
    * Arguments: 
-     * **None**
+     * None
    * Returns:
-     * **String** -  the generated session id
-   * Description: 
+     * `String` The generated session id
+   * Description: Generates a unique session id.
 
-* **logSessionStart**
+* **logSessionStart**()
    * Arguments: 
-     * **None**
+     * None
    * Returns:
-     * **String** -  the generated session id
-   * Description: 
+     * None
+   * Description: Sends a session-start message to the logging service.
 
-* **startProblem**
+* **startProblem**()
    * Arguments: 
-     * **None**
+     * None
    * Returns:
-     * **None**
-   * Description: 
+     * None
+   * Description: Sends a session message and a context message to the logging service.
 
-* **logInterfaceAttempt**
+* **logInterfaceAttempt**(_aSelection_, _anAction_, _anInput_)
    * Arguments: 
-     * **String** - Selection 
-     * **String** - Action 
-     * **String** - Input 
+     * _aSelection _- `String` Selection 
+     * _anAction_ - `String` Action 
+     * _anInput_ - `String` Input 
    * Returns:
-     * **String** - transactionID 
-   * Description: 
+     * `String` The transaction id. 
+   * Description: Send a tool message to the logging service for the student's attempt.
 
-* **logInterfaceAttemptSAI**
+* **logInterfaceAttemptSAI**(_saiObj_)
    * Arguments:
-     * **CTATSAI** - a CTAT SAI Object
+     * _saiObj_ `CTATSAI` A **CTATSAI** object containing the selection, action, and input.
    * Returns:
-     * **String** - transactionID 
-   * Description: 
+     * `String` The transaction id. 
+   * Description: Send a tool message to the logging service for the student's attempt.
 
-* **logResponse** 
+* **logResponse**(_txID_, _aSelection_, _anAction_, _anInput_, _aSemanticName_, _anEvaluation_, _anAdvice_)
    * Arguments: 
-     * **String** - transactionID
-     * **String** - Selection 
-     * **String** - Action 
-     * **String** - Input 
-     * **String** - semanticName 
-     * **String** - anEvaluation 
-     * **String** - anAdvice 
+     * _txID_ - `String` A transaction id corresponding to an attempt.
+     * _aSelection_ - `String` The component selection.
+     * _anAction_ - `String` The component action. 
+     * _anInput_ - `String` The component input.
+     * _aSemanticName_ - `String` A semantic name (e.g., "RESULT").
+     * _anEvaluation_ - `String` The evaluation of the attempt, "CORRECT" or "INCORRECT".  
+     * _anAdvice_ - `String` Success or bug message. 
    * Returns:
-     * **None**
-   * Description: 
+     * None
+   * Description: Send a tutor message to the logging service for the tutor's response corresponding to the student's attempt.
 
-* **logResponseSAI**
+* **logResponseSAI**(_txID_, _saiObj_, _aSemanticName_, _anEvaluation_, _anAdvice_)
    * Arguments 
-     * **String** - transactionID
-     * **CTATSAI** - a CTAT SAI Object
-     * **String** - semanticName 
-     * **String** - anEvaluation 
-     * **String** - anAdvice 
+     * _txID_ - `String` A transaction id corresponding to an attempt.
+     * _saiObj_ - `CTATSAI` A **CTATSAI** object containing the selection, action, and input.
+     * _aSemanticName_ - `String` A semantic name (e.g., "RESULT").
+     * _anEvaluation_ - `String` The evaluation of the attempt, "CORRECT" or "INCORRECT".  
+     * _anAdvice_ - `String` Success or bug message. 
    * Returns
-     * **None**
-   * Description: 
+     * None
+   * Description: Send a tutor message to the logging service for the tutor's response corresponding to the student's attempt.
 
-Setters/Getters
-
-* **setLoggingURL** (```<STRING>```);
-* **setLogClassName** (```<STRING>```);
-* **setInstructor** (```<STRING>```);
-* **setSchool** (```<STRING>```);
-* **setPeriod** (```<STRING>```);
-* **setDescription** (```<STRING>```);
-* **setUserID** (```<STRING>```);
-* **setProblemName** (```<STRING>```);
-* **setUseSessionLog** (```<BOOLEAN>```);
-* **setDatasetName** (```<STRING>```);
-* **setDatasetLevelName** (```<STRING>```);
-* **setDatasetLevelType** (```<STRING>```);
+* **setLoggingURL**(_aURL_)
+   * Arguments 
+     * _aURL_ - `String` A URL.
+   * Returns
+     * None
+   * Description: Set the URL of the logging service.
 
 #References
 
