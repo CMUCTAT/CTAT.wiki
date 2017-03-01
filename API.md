@@ -155,13 +155,12 @@ The handler functions require a function that takes two arguments. For example, 
 
 ##CTATShellTools (class)
 
-* **findComponent**(_aName_, _aCompName_)
+* **findComponent**(_aName_)
   * **Arguments**:
       * _aName_ - `<String>` Component ID.
-      * _aCompName_ - `<String>` Component ID. (_optional_)
    * **Returns**:
       * `<Object>` Returns an array of pointers to objects of type **CTATComponent**
-   * **Description**: _aCompName_ is only needed for component groups such as radio buttons. We only get the name of the component group, which is only half useful. The actual component name is also needed.
+   * **Description**: Since an HTML id attribute value should be unique to an element, the returned array usually has at most a single element.
 
 * **findComponentInstance**(_aName_, _aCompName_)
    * **Arguments**:
