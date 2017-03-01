@@ -160,15 +160,14 @@ The handler functions require a function that takes two arguments. For example, 
       * _aName_ - `<String>` Component ID.
    * **Returns**:
       * `<Object>` Returns an array of pointers to objects of type **CTATComponent**
-   * **Description**: Since an HTML id attribute value should be unique to an element, the returned array usually has at most a single element.
+   * **Description**: Because an HTML id attribute value should be unique to an element, the returned array usually has at most a single element. If the id is for a group, such as the id for a **CTATRadioButton** group, the returned array has an element for each button in the group. 
 
-* **findComponentInstance**(_aName_, _aCompName_)
+* **findComponentInstance**(_aName_)
    * **Arguments**:
       * _aName_ - `<String>` Component ID
-      * _aCompName_ - `<String>` Component ID (_optional_)
    * **Returns**:
-      * `<Object>` Returns a pointer to a object of type **CTATComponent**.
-   * **Description**: _aCompName_ is only needed for component groups such as radio buttons. We only get the name of the component group, which is only half useful. The actual component name is also needed.
+      * `<Object>` Returns a pointer (or an array of pointers) to a object of type **CTATComponent**.
+   * **Description**: If _aName_ is the id of a CTAT component, a pointer to that component is returned. If the id is for a group, such as the id for a **CTATRadioButton** group, an array is returned with an element for each button in the group.
 
 * **findComponentByClass**(_aClass_)
    * **Arguments**:
