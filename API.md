@@ -327,11 +327,11 @@ Events as the result of an incoming tutoring message:
    * String: StartStateEnd
    * Description: The tutor has completed that part of initialization that results from settings in the HTML student interface itself and from values stored while authoring in CTAT's Set Start State mode.
 
-* **Correct: Message**
+* **Correct message**
    * String: CorrectAction
    * Description: The tutor engine has evaluated the student's entry on a step as correct.
 
-* **Incorrect Message**
+* **Incorrect message**
    * String: InCorrectAction
    * Description: The tutor engine has evaluated the student's entry on a step as incorrect.
 
@@ -367,19 +367,19 @@ Events as the result of an incoming tutoring message:
    * String: InterfaceAction
    * Description: The message transmits the selection-action-input tuple for a student- or tutor-performed action. Student-performed actions are sent to the tutor engine; tutor-performed actions are received from the tutor engine.
 
-* **Interface received an ShowHintsMessage message**
+* **Interface received a ShowHintsMessage message**
    * String: ShowHintsMessage
    * Description: The message supplies the tutor engine's full list of hint texts for a hint request. By default, the Hint Window shows these one at a time, in the given sequence. The Window's Previous and Next buttons let the student page back and forth through the individual hint texts.
 
-* **Interface received an TutoringServiceError message**
+* **Interface received a TutoringServiceError message**
    * String: TutoringServiceError
    * Description: The message describes an error condition detected by the tutoring service. For example, the tutor's initialization parameters might have specified a behavior recorder (.brd) file that cannot be found.
 
-* **Interface received an ProblemSummaryResponse message**
+* **Interface received a ProblemSummaryResponse message**
    * String: ProblemSummaryResponse
    * Description: The message contains current skill values and transaction counts (number of correct steps, hint requests, etc.) for this problem so far.
 
-* **Interface received an ProblemRestoreEnd message**
+* **Interface received a ProblemRestoreEnd message**
    * String: ProblemRestoreEnd
    * Description: The message marks the end of tutor initialization. Prior to this message, the tutor engine may be replaying saved transactions, in order to resume a previously-suspended problem at the student's last step. After this message, student actions in the user interface will be evaluated by the tutor. 
 
