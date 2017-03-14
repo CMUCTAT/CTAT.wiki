@@ -36,6 +36,6 @@
 + [[CTATTextInput]]
 + [[CTATVideo]]
 
-###Additional Documentation
+### Additional Documentation
 + [[API]]
 + [[Logging Documentation]]
