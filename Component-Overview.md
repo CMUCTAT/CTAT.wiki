@@ -36,6 +36,7 @@ Quick Example:
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commcheckbox-as3.png)
 
+Quick Example:
 ```
 <div>CheckBoxes:
   <div id="op1" class="CTATCheckBox" name="cbGroup" style="margin:5px; display: inline-block;">Option 1</div>
@@ -47,8 +48,9 @@ Quick Example:
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commcombobox-as3.png)
 
-Use the <option> tag to list options. Quick Example:
+Use the `data-ctat-labels` attribute to list options. 
 
+Quick Example:
 ```
 <div id="comboA" class="CTATComboBox"
      data-ctat-labels="----,yes,no,maybe">
@@ -68,10 +70,12 @@ Quick Example:
 
 Quick Example
 
-```<div id="source" name="dndtest" class="CTATDragNDrop">
+```
+<div id="source" name="dndtest" class="CTATDragNDrop">
    <div id="dndtext1">Drag Me</div>
    <div id="dndtext2">Drag Me Too</div>
-</div>```
+</div>
+```
 
 ### [CTATFractionBar](https://github.com/CMUCTAT/CTAT/wiki/CTATFractionBar)
 
@@ -79,9 +83,11 @@ Quick Example
 
 Quick Example:
 
-```<div id="fb" class="CTATFractionBar" data-ctat-value="1/3+1/3+(0*1/3)" 
+```
+<div id="fb" class="CTATFractionBar" data-ctat-value="1/3+1/3+(0*1/3)" 
      style="margin:5px; display: inline-block;">
-</div>```
+</div>
+```
 
 ### [CTATGroupingComponent](https://github.com/CMUCTAT/CTAT/wiki/CTATGroupingComponent)
 
@@ -111,15 +117,17 @@ Quick Example:
 
 Quick Example:
 
-```<div id="hintwindow" class="CTATHintWindow">
-</div>```
+```
+<div id="hintwindow" class="CTATHintWindow">
+</div>
+```
 
 ### [CTATJumble](https://github.com/CMUCTAT/CTAT/wiki/CTATJumble)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commjumble-as3.png)
 
 > **Note**
-
+>
 > This component is still in development as the interaction in HTML is a bit different than in Flash.
 
 Quick Example:
@@ -138,15 +146,19 @@ Quick Example:
 
 Quick Example:
 
-```<div id="numberline" class="CTATNumberLine" data-ctat-minimum="-2" data-ctat-maximum="2">
-</div>```
+```
+<div id="numberline" class="CTATNumberLine" data-ctat-minimum="-2" data-ctat-maximum="2">
+</div>
+```
 
 ### [CTATNumericStepper](https://github.com/CMUCTAT/CTAT/wiki/CTATNumericStepper)
 
 Quick Example:
 
-```<div id="stepper" class="CTATNumericStepper" value="1" min="0" max="10" step="0.5">
-</div>```
+```
+<div id="stepper" class="CTATNumericStepper" value="1" min="0" max="10" step="0.5">
+</div>
+```
 
 ### [CTATPieChart](https://github.com/CMUCTAT/CTAT/wiki/CTATPieChart)
 
@@ -154,13 +166,17 @@ Quick Example:
 
 Quick Example:
 
-```<div id="pc" class="CTATPieChart" data-ctat-value="1/3+1/3+(0*1/3)" 
+```
+<div id="pc" class="CTATPieChart" data-ctat-value="1/3+1/3+(0*1/3)" 
      style="margin:5px; display: inline-block;">
-</div>```
+</div>
+```
 
 ### [CTATRadioButton](https://github.com/CMUCTAT/CTAT/wiki/CTATRadioButton)
 
 ![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commradiobutton-as3.png)
+
+Quick Example:
 
 ```
 <div>RadioButtons:
@@ -176,8 +192,10 @@ Quick Example:
 
 Quick Example:
 
-```<div id="skillwindow" class="CTATSkillWindow">
-</div>```
+```
+<div id="skillwindow" class="CTATSkillWindow">
+</div>
+```
 
 ### [CTATSubmitButton](https://github.com/CMUCTAT/CTAT/wiki/CTATSubmitButton)
 
@@ -185,8 +203,10 @@ Quick Example:
 
 Quick Example:
 
-```<div id="fb_submit" class="CTATSubmitButton" data-ctat-target="fb" 
-     style="display:inline-block;">Submit Fraction Bar</div>```
+```
+<div id="fb_submit" class="CTATSubmitButton" data-ctat-target="fb" 
+     style="display:inline-block;">Submit Fraction Bar</div>
+```
 
 ### [CTATTable](https://github.com/CMUCTAT/CTAT/wiki/CTATTable)
 
@@ -194,9 +214,11 @@ Quick Example:
 
 Quick Example:
 
-```<div id="table" class="CTATTable" data-num-rows="3" data-num-cols="2" 
+```
+<div id="table" class="CTATTable" data-num-rows="3" data-num-cols="2" 
      data-ctat-has-header="true">
-</div>```
+</div>
+```
 
 ### [CTATTextArea](https://github.com/CMUCTAT/CTAT/wiki/CTATTextArea)
 
@@ -204,8 +226,10 @@ Quick Example:
 
 Quick Example:
 
-```<div id="textarea" class="CTATTextArea">
-</div>```
+```
+<div id="textarea" class="CTATTextArea">
+</div>
+```
 
 ### [CTATTextInput](https://github.com/CMUCTAT/CTAT/wiki/CTATTextInput)
 
@@ -213,13 +237,15 @@ Quick Example:
 
 Quick Example:
 
-```<div id="textinput" class="CTATTextInput">
-</div>```
+```
+<div id="textinput" class="CTATTextInput">
+</div>
+```
 
 ### [CTATTextField](https://github.com/CMUCTAT/CTAT/wiki/CTATTextField)
 
 > **Note**
-
+>
 > This is the component to use for Tutor controlled text that should be static for a student. It is also the text 
 > component that can display HTML. Yes, it does understand all of the various tutoring options, but they are unlikely 
 > to be used as the text itself is not modifiable by students by default, but there is a way to make it editable via 
