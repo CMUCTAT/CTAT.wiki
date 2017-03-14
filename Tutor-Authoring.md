@@ -1,10 +1,10 @@
-#Tutor Authoring
+# Tutor Authoring
 * [Dynamic Interfaces](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#dynamic-interfaces)
 * [Formula Functions](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#formula-functions)
 * [Mass Production](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#mass-production)
 * [Creating a Quiz](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#creating-a-quiz)
 
-##Dynamic Interfaces
+## Dynamic Interfaces
 
 Steps in a behavior graph can be either student-performed (steps the student should perform) or tutor-performed (steps that the tutor itself should perform). While a student-performed step specifies behavior the student should perform while using the tutor, a tutor-performed step specifies an action that the tutor software will perform on the interface. Tutor-performed steps are therefore powerful links that can be used to complete problem-solving steps, make changes to the student interface such as hiding or showing a widget, or perform other actions that you specify.
 
@@ -110,10 +110,10 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </body>
 </html>
 ```
-##Formula Functions
+## Formula Functions
 Functions can be used in formulas to match student input and customize hint and error messages. See the documentation <a href="http://ctat.pact.cs.cmu.edu/index.php?id=formula-functions">here</a> for more information on using formulas.
 
-##Mass Production
+## Mass Production
 
 With HTML interfaces, in addition to specifying variables for student input in your template graph, you can also define variables in your interface. (If you are not already familiar with mass production in CTAT, an overview is available <a href="http://ctat.pact.cs.cmu.edu/index.php?id=massproduction">here</a>.) For example, if you used a CTATTextField component for a label in your interface and that label needs to be different for each problem, you can replace the text for the component with a mass-production variable.
 ```
@@ -126,7 +126,7 @@ When you create a start state for your mass-production template graph with your 
 
 Refer to the documentation for individual HTML components for details on using mass-production variables.
  
-##Creating a Quiz
+## Creating a Quiz
 
 CTAT can be used to create quizzes as well as tutors. In fact, almost any example-tracing tutor can be used as a quiz by simply changing the feedback policy set in a tutor's graph to one that suppresses feedback. 
 
