@@ -1,12 +1,12 @@
-#Creating an HTML Tutor with the CTAT HTML Editor
+# Creating an HTML Tutor with the CTAT HTML Editor
 
 All you should need to build HTML5 tutors with CTAT are the installed authoring tools, the CTAT HTML editor, and access to cloud storage on either Google Drive or Dropbox. See [Using the CTAT HTML Editor](https://github.com/CMUCTAT/CTAT/wiki/CTAT-HTML-Editor) for information on setting up and a quick tutorial.
 
 For those who want to run experiments on their local machine, it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users, however, end up uploading their tutors to a Learner Management System (LMS) such as Tutorshop, EdX, Coursera, etc.
 
-#Manually Creating an HTML Tutor
+# Manually Creating an HTML Tutor
 
-##Requirements
+## Requirements
 
 To build HTML5 tutors manually, all you need are the installed authoring tools, a good text editor, and this documentation. We recommend a good text editor, such as:
 
@@ -26,7 +26,7 @@ version here and include them manually:
 -   [ctat.min.js](http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js)
 -   [ctatloader.js](http://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js)
 
-##Manual Tutor Building Workflow
+## Manual Tutor Building Workflow
 
 * After installing CTAT, start **CTAT for HTML and Flash**. 
 * Create a new HTML package in your CTAT workspace. You can create your package folders manually or use the [HTML5 Package Wizard](https://github.com/CMUCTAT/CTAT/wiki/HTML5-Package-Wizard) in **CTAT for HTML and Flash**. The wizard produces a new folder containing a sample HTML interface and behavior graph. These generated folders and files provide a starting point that you can build on. For example, given a package name "MyTutor", this is the package folder structure created:
@@ -206,7 +206,7 @@ As you can see from the screenshot below you end up with an optimal layout givin
 
 ![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM3ZiUGsydzVTUnc)
 
-#Manually Creating a Fraction Tutor Step by Step
+# Manually Creating a Fraction Tutor Step by Step
 
 This is how to create a basic CTAT Tutor using HTML. 
 
