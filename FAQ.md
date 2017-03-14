@@ -1,11 +1,11 @@
-###HTML
+### HTML
 
 * Q: I've modified my HTML interface after creating a behavior graph, but when I open the interface, the changes I've made to the HTML interface are not displayed.
 * A: When you create the start state for a behavior graph, values from the interface are stored in the graph. If you change the HTML interface, you need to update these values in the graph. To update the graph:
-     1.     Open the graph.
-     1.     Open the modified HTML interface.
-     1.     Select **Graph > Revise Start State with UI** from the menu.
-     1.     Reload the HTML interface, verify that the interface now displays the changes as defined in the modified interface, and save the graph. 
+     1. Open the graph.
+     1. Open the modified HTML interface.
+     1. Select **Graph > Revise Start State with UI** from the menu.
+     1. Reload the HTML interface, verify that the interface now displays the changes as defined in the modified interface, and save the graph. 
 
 ***
 * Q: I've downloaded an HTML example interface, and when I try to launch it from the authoring tools, the tutor isn't connecting to the Behavior Recorder.
@@ -24,7 +24,7 @@ the web (e.g., http://cdn.ctat.cs.cmu.edu/releases/latest/). The advantage of us
     If you choose to use local files, however, those files are downloaded from the internet and saved in your project, and the generated .html file will include references to these files. Your tutor will always use the version of the files saved in your package, so when you deploy your tutor, you will also need to deploy these files.
  
 ***
-###Flash
+### Flash
 
 * Q: I've got Flash installed with the components but the resulting tutor I create isn't connecting to the Behavior Recorder.
 * A: Please try the following. From the File menu select Publish Settings. You should see a setting on the lower right called: Local playback security. Please make sure that "Access network only" is selected. Click OK and try running the tutor again.
