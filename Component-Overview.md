@@ -1,6 +1,6 @@
-#Component Overview
+# Component Overview
 
-##Parameters of all tutorable components
+## Parameters of all tutorable components
 
 - `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 
@@ -12,7 +12,7 @@
 
 - `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 
-##Standard Components
+## Standard Components
 For detailed usage information on these components, click the component name. 
 
 ### [CTATAudioButton](https://github.com/CMUCTAT/CTAT/wiki/CTATAudioButton)
