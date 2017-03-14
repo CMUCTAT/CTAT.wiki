@@ -1,4 +1,4 @@
-#Advanced Topics
+# Advanced Topics
 * [Adding Internationalization Support](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#adding-internationalization-support)
 * [Problem to Problem Navigation](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#problem-to-problem-navigation)
 * [Using a Tutoring Service](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#using-a-tutoring-service)
@@ -7,7 +7,7 @@
 * [Dynamically Creating CTAT Components](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#dynamically-generating-ctat-components)
 * [CORS Headers](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#cors-headers)
 
-##Adding Internationalization Support
+## Adding Internationalization Support
 
 We provide a means for authors and LMS developers to add support for alternative languages. Currently we provide a means for users to override the static text each tutor uses. In order to override these static strings all an author has to do is include a JavaScript file or JavaScript block as such:
 
@@ -35,7 +35,7 @@ Please make sure this is added before the link tag that loads the ctat.min.js li
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 ```
 
-##Problem to Problem Navigation
+## Problem to Problem Navigation
 
 Our API allows you to assign what we call a 'done processor'. It's a function that gets called when the problem is finished. We consider a problem finished when the student has clicked and traversed the done step successfully. Of course this can be quite subtle since the graph or the cognitive model might operate in suppressed feedback mode. In those cases please consult our documentation on graph behavior. For most cases however the meaning of 'done' and complete is pretty straightforward.
 
@@ -57,7 +57,7 @@ Normally the tutor will be configured by the ctatloader.js file to work directly
 
 Your function will be called with a String argument called aSummary, which contains a block of XML the LMS or any other system needs to know the full state of the student within the context of the problem he or she just finished. It might also contain information of previously finished problems.
 
-Example Problem Summary
+**Example Problem Summary**
 ```
 <ProblemSummary ProblemName="birthday" CompletionStatus="complete" Correct="22" UniqueCorrect="22" UniqueCorrectUnassisted="22" Hints="0" UniqueHints="0" HintsOnly="0" Errors="0" UniqueErrors="0" ErrorsOnly="0" UniqueSteps="22" TimeElapsed="77450">
   <Skills>
@@ -74,7 +74,7 @@ The meaning of the **ProblemSummary** attributes and skill elements are describe
 
 The **problem\_state** parameter is an XML structure containing a number of **message** elements which describe the current state of the tutor. The LMS doesn't need to know or interpret the structure in any way, it only needs to store it in some place, so it can send it back to the tutor on request.
 
-##Using a Tutoring Service
+## Using a Tutoring Service
 
 Most users will prefer using what we call the onboard tracer, which is a javascript implementation of our original Java based tracer code. For some projects however you might choose to use the Java version, especially if you want to use a cognitive model written in Jess. The HTML5 tutors can use the Java tracer through a wrapper called the Tutoring Service. If you've installed CTAT from our release page you will have all the necessary tools to get started. Most importantly you will need:
 
@@ -128,7 +128,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </html>
 ```
 
-##<a name="configuration"></a>Tutor Configuration
+## <a name="configuration"></a>Tutor Configuration
 
 In the previous tutor examples and fragments you've seen how you can set some of the settings that determine how a tutor starts up and how it should behave. The relevant part in your page to do so would look like:
 ```javascript
@@ -202,7 +202,7 @@ sui|""|Description
 centerTutor|false|Description
 previewMode|false|Description
 
-##Embedding a BRD File
+## Embedding a BRD File
 
 If necessary you can now include a BRD file directly into an html tutor page.
 
@@ -219,7 +219,7 @@ var myVars =
    tutoring_service_communication: "javascript"
 };
 ```
-##Dynamically Generating CTAT Components
+## Dynamically Generating CTAT Components
 
 The current assumption is that all of the CTAT components needed for your interface are already in the DOM when **initTutor()** is called. If you would like to generate components dynamically, for example, based on some other external specifications, then controlling when **initTutor()** is called will likely be important. Typically, **initTutor()** is called on the ready event, but it can be called at other times when delivered through different Learning Management Systems. If you dynamically generate components, then you might need to overload **initTutor()** to make sure everything is called in the correct order. To do this, simply define your own **initTutor(configuration)** in the global environment and make sure to call **CTATTutor.initTutor(configuration)** when you have finished generating all of your CTAT components. For example:
 ```javascript
@@ -233,7 +233,7 @@ function initTutor(configuration) {
 </script>
 ```
 
-##CORS Headers
+## CORS Headers
 
 At some point you might want to enable CORS headers in your Apache installation. This ensures that your tutors can load assets from your webserver no matter where you deployment. For more information on how to enable this feature, please see the official [CORS](http://www.w3.org/wiki/CORS_Enabled#For_Apache) documentation for Apache and other servers.
 
