@@ -1,4 +1,4 @@
-#Overview
+# Overview
 
 We get a lot of requests for our ActionScript logging library from developers of educational materials who want to log to DataShop or some other system that accepts student activity data. To this end we're providing documentation here on how our JavaScript logging library can be included in any HTML-based tutoring system and how it can be configured to log to a variety of log services.
 
@@ -19,7 +19,7 @@ proper tutor response or evaluation. Therefore the execution diagram above can b
 
 In the diagram Attempt marks the event that a student acted on an interface to generate an SAI. For example if a student typed in "Hello World" into text input area "textinput1" the interface will generate an SAI with S("textinput1"),A("UpdateTextField"),I("Hello World").
 
-#Using the built-in logging library
+# Using the built-in logging library
 
 Most users will not need to do more than listen to log message traffic that gets sent from the interface to the log server (or your own logging script). We've made this quite easy and can be done by adding a few lines of Javascript code in your existing tutor. Take a look at the example below:
 
@@ -46,7 +46,7 @@ All that happens is that the normal tutor startup sequence is augmented with an 
 
 For those who want to have full control over logging or who want to modify how logging works a more detailed mechanism is available. Most of the time the approach described below is used for html pages that do not have a CTAT tutor but want to use the CTAT logging capabilities. In every other case it is recommended to use the built-in logging capabilities.
 
-#Basic Usage Example: Initializing the library
+# Basic Usage Example: Initializing the library
 
 Initialization (Default CTAT Version):
 
@@ -120,7 +120,7 @@ When this JavaScript code completes 1 or 2 XML messages will have been sent to t
 </log_action>
 ```
 
-#Logging a Student's Attempt
+# Logging a Student's Attempt
 
 ```
 var transactionID=loggingLibrary.logInterfaceAttempt ("textinput1","UpdateTextField","Hello World");
@@ -152,7 +152,7 @@ var transactionID=loggingLibrary.logInterfaceAttemptSAI (new CTATSAI ("textinput
 </log_action>
 ```
 
-#Logging a Tutor's Evaluation
+# Logging a Tutor's Evaluation
 
 The value for the logResponse function's transactionID argument is the that returned by the logInterfaceSAI() call for the student action above.
 
@@ -188,7 +188,7 @@ loggingLibrary.logResponseSAI (transactionID,new CTATSAI ("textinput1","UpdateTe
 </log_action>
 ```
 
-#Notes
+# Notes
 
 Every logging message consists of two parts, the envelope and the payload. Both
 parts are XML messages with the payload URL-encoded within the envelope XML, as per the DataShop's [Guide to the Tutor Message Format]([https://pslcdatashop.web.cmu.edu/dtd/guide/):
@@ -232,7 +232,7 @@ Then you will see the final message look like the XML message below. Note the UR
 
 ----
 
-#API
+# API
 
 Interaction Methods
 
@@ -311,7 +311,7 @@ Interaction Methods
      * None
    * Description: Set the URL of the logging service.
 
-#References
+# References
 
 * The Logging Library implements the [DataShop message specification](http://pslcdatashop.web.cmu.edu/dtd/).
 * Our library implements both the DataShop specification as well as the delivery envelope originally developed by the [Open Learning Initiative (OLI)](http://oli.cmu.edu/).
