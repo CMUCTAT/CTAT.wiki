@@ -1,4 +1,4 @@
-##Welcome to the CTAT Documentation
+## Welcome to the CTAT Documentation
 The following wiki will help you understand what a tutor is, how tutors work, and how to build your own tutor using the Cognitive Tutor Authoring Tools developed by Carnegie Mellon University.  
 
 [[Let's begin! >>|Intro]] 
