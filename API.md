@@ -1,4 +1,4 @@
-#API
+# API
 
 Sometimes you might want to change something in the interface dynamically or you might want to add your own code that responds to tutoring events and takes specific action that isn't provided with the CTAT library. We try to make our tutorable components as accessible and as open as possible, so we've made our internal API accessible and we've added a number of function calls that can help you gain more control over the behavior of your tutor. For example in the past we've seen authors who needed an external module that calculated additional student performance data. That particular author used our event listening API to monitor incoming messages from the tutoring engine. Others have used events and API calls to add animation and visual effects to tutors.
 
@@ -10,7 +10,7 @@ Sometimes you might want to change something in the interface dynamically or you
 * [CTATScrim (class)](https://github.com/CMUCTAT/CTAT/wiki/API#ctatscrim-class)
 * [Events](https://github.com/CMUCTAT/CTAT/wiki/API#events)
 
-##Global
+## Global
 
 * **initTutor**(_configObj_, _container_, _id_)
    * **Arguments**:
@@ -28,7 +28,7 @@ Sometimes you might want to change something in the interface dynamically or you
       * None
    * **Description**: If you're using an absolute layout, in other words a fixed size tutor, then you can call this function to center the tutor on the page if the page has been resized. This function is called by default when the tutor starts.
 
-##CTAT Components
+## CTAT Components
 
 For all the methods documented below they should be called on a component instance. For example:
 ```
@@ -86,7 +86,7 @@ aComponent.move(10,20);
       * None
    * **Description**: Sets the height (in pixels) of the component to the specified integer value.
 
-##CTATCommShell (class) Manually Grading and Processing Feedback
+## CTATCommShell (class) Manually Grading and Processing Feedback
 
 All of the functions in this section are methods in the **CTATCommShell** class and can be accessed through the **commShell** object. So, for example, the **gradeSAI** function below would be called as:
 ```
@@ -153,7 +153,7 @@ The handler functions require a function that takes two arguments. For example, 
       * None
    * **Description**: Use this method to provide CTAT with a means to give you feedback when the student has completed a problem. 
 
-##CTATShellTools (class)
+## CTATShellTools (class)
 
 * **findComponent**(_aName_)
   * **Arguments**:
@@ -176,7 +176,7 @@ The handler functions require a function that takes two arguments. For example, 
       * `<Object>` Returns a pointer to a object of type **CTATComponent**.
    * **Description**: Finds the first component with the specified class name.
 
-##CTATConfiguration (class)
+## CTATConfiguration (class)
 The CTATConfiguration class enables you to configure and retrieve settings for your tutor. See [Tutor Configuration](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#tutor-configuration) for more information on the values you can get and set.
 ```
 CTATConfiguration.set("dataset_name", "MyDataset");
@@ -215,11 +215,11 @@ myConfig.get("problem_name");
       * None
    * **Description**:
 
-##CTATMessage (class)
+## CTATMessage (class)
 
-##CTATSAI (class)
+## CTATSAI (class)
 
-##CTATScrim (class)
+## CTATScrim (class)
 
 A class with only static methods that can be used to either block the tutor for important feedback, ask the user an out-of-tutoring question or show a warning. Typical usage is:
 ```
@@ -278,7 +278,7 @@ myScrim.scrimUp('The scrim is up');
       * `<None>`
    * **Description**: Pulls down the scrim if it is in a state that allows it to be pulled down.
 
-##Events
+## Events
 
 Through our event mechanism developers can augment their tutor by listening for either message traffic between the interface and the tracer (or cognitive model) or be informed of important events that arise from within the interface itself. Events are added through the CommShell instance. Please note that you will only be notified of an event, you will not be able to intercept or block these events (yet).
 
