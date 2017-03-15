@@ -12,20 +12,24 @@
 We provide a means for authors and LMS developers to add support for alternative languages. Currently we provide a means for users to override the static text each tutor uses. In order to override these static strings all an author has to do is include a JavaScript file or JavaScript block as such:
 
 ```
-var CTATLangagePack = 
+var CTATLanguagePack =
 {
-	"HORIZONTAL" : "LR", // Accepted values are: LR, RL
-	"VERTICAL" : "TB",	// Accepted values are TB, BT
-	"LOADING" : "Please wait while the tutor is being loaded",
-	"NEXTPROBLEM" : "Retrieving the Next Problem...",
-	"TUTORDISCONNECTED" : "The tutor has disconnected. Please refresh the page.",
-	"OUTOFORDER" : "You need to do other steps first, before doing the step you just worked on. You might request a hint for more help.",
-	"DONE" : "Done",
-	"HINT" : "Hint",
-	"NEXT" : "Next",
-	"PREVIOUS" : "Previous",
-	"HIGHLIGHTEDSTEP" : "Instead of the step you are working on, please work on the highlighted step.",
-	"NOTDONE" : "I'm sorry, but you are not done yet. Please continue working."
+        "HORIZONTAL" : "LR", // Accepted values are: LR, RL
+        "VERTICAL" : "TB",      // Accepted values are TB, BT
+        "LOADING" : "Please wait while the tutor is being loaded",
+        "NEXTPROBLEM" : "Retrieving the Next Problem...",
+        "TUTORDISCONNECTED" : "The tutor has disconnected. Please refresh the page.",
+        "OUTOFORDER" : "You need to do other steps first, before doing the step you just worked on. You might request a hint for more help.",
+        "DONE" : "Done",
+        "HINT" : "Hint",
+        "NEXT" : "Next",
+        "PREVIOUS" : "Previous",
+        "HIGHLIGHTEDSTEP" : "Instead of the step you are working on, please work on the highlighted step.",
+        "NOTDONE" : "I'm sorry, but you are not done yet. Please continue working.",
+        "AUTHORPLEASECLOSE" : "Authoring Tools disconnected. Please close this page.",
+        "ERROR_502" : "Error contacting the server, please refresh the page and try again (HTTP status 502: gateway response).",
+        "ERROR_CONN_TS" : "Connection refused by tutoring service, please check your server or contact an administrator.",
+        "ERROR_CONN_LS" : "Connection refused by the logging server, please check your connection or contact an administrator."
 };
 ```
 Please make sure this is added before the link tag that loads the ctat.min.js library. For example, this would be a proper way to include such a language pack file:
