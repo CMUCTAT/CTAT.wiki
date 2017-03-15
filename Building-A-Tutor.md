@@ -258,7 +258,7 @@ This is how to create a basic CTAT Tutor using HTML.
 
     * Add a `<div>` component with a unique id and one CTAT component name in the class list. The value of the id attribute **must** be unique within the tutor interface; we recommend using a meaningful name, as it will identify the component to CTAT. For example: ```<div id="start_button" class="CTATButton">Start</div>```
 
-    * Component parameters can be changed with additional attributes on the div with a data-ctat- prefix.  For example, to make #start_button untutored: 
+    * Component parameters can be changed with additional attributes on the div with a data-ctat- prefix.  For example, to make start_button untutored: 
     ```<div id="start_button" class="CTATButton" data-ctat-tutor="false">Start</div>```
 
         * Supported parameters:
@@ -279,15 +279,18 @@ This is how to create a basic CTAT Tutor using HTML.
 
 5. Setting a tab-order
     * The order in which focus moves to the next component when the student presses the Tab key is controlled by the `tabindex` attribute:
-    ```<div id="text_input1" class="CTATTextInput" style="width: 77px; height: 28px" tabindex="1"></div>`
-       <div id="text_input2" class="CTATTextInput" style="width: 77px; height: 28px" tabindex="2"></div>```
+       ```
+       <div id="text_input1" class="CTATTextInput" style="width: 77px; height: 28px" tabindex="1"></div>
+       <div id="text_input2" class="CTATTextInput" style="width: 77px; height: 28px" tabindex="2"></div>
+       ```
 
 6. Do not forget to add a hint button and a hint window, for example something like the following:  
-`<div id="hint-box" style="height: 157px; padding: 5px;">` 
-`      <div id="hint-button" class="CTATHintButton" style="margin: 0 5px 5px 5px; display: inline-block"></div>` 
-`      <div id="HintWindow" class="CTATHintWindow" style="display: inline-block; width: 400px;"></div>` 
-`</div>`
-
+   ```
+   <div id="hint-box" style="height: 157px; padding: 5px;">
+       <div id="hint-button" class="CTATHintButton" style="margin: 0 5px 5px 5px; display: inline-block"></div>
+       <div id="HintWindow" class="CTATHintWindow" style="display: inline-block; width: 400px;"></div>
+   </div>
+   ```
 7. A Done button should also be included in most tutors: 
 `<div id="done" class="CTATDoneButton"></div>`
 
