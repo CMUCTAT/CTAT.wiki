@@ -55,19 +55,23 @@ Functions can be used in formulas to match student input (see the Edit Student I
 algEquiv
 --------
 
-Determine whether 2 algebraic expressions are equivalent when fully simplified. *Also callable from Jess code*: (algEquiv "expression1" "expression2") returns TRUE or FALSE.
+**algEquiv**(_expression1_, _expression2_)
+  * Arguments:
+    * _expression1_ - `<String>` An algebraic expression
+    * _expression2_ - `<String>` An algebraic expression
+  * Returns: `<Boolean>` - TRUE or FALSE
+  * Description: Determine whether 2 algebraic expressions are equivalent when fully simplified. _Also callable from Jess code_: `(algEquiv _expression1_ _expression2_)`.
 
 **Example Usage**
 
 ``` wiki
 algEquiv(input, "4x+9")
 ```
-
 returns true if the student input is "9 + 4x" or "9+2x+2x"
 
 More examples of behavior, where == and != indicate that the function returns true or false, respectively:
 
-|                     |     |                           |
+|  _expression1_      |     |  _expression2_            |
 |---------------------|-----|---------------------------|
 | 2x + x - 3 + 5      | ==  | 2\*x + x + (-3) + 5       |
 | 2x + x - 3 + 5      | ==  | x\*2 + 1x + 5 - 3         |
@@ -76,10 +80,7 @@ More examples of behavior, where == and != indicate that the function returns tr
 | 2(x + x - 3) + 5\*2 | ==  | (x + 1x - 3)2 + 2\*5      |
 | 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
 | 2(x + x - 3) + 5\*2 | ==  | 5\*2 + (x + x + (-3))2    |
-||
-||
-||
-||
+
 
 algEquivTerms
 -------------
