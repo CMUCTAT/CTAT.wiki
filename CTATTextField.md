@@ -1,5 +1,7 @@
 # CTATTextField
-This component is meant to display arbitrary html delivered by the tutor, it is not meant for student editing and forcing it to be student editable should be discouraged because of the potential havoc a student could inflict on the tutor.
+This component is meant to display non-interactive text delivered by the tutor; it supports arbitrary HTML. It is not intended to be a component that students edit. The text displayed can be static or set dynamically using mass production or tutor-performed steps.
+
+> Forcing a CTATTextField to be student editable is discouraged because of the potential havoc a student could inflict on the tutor.
 
 ## Code
 ````html
@@ -14,14 +16,14 @@ This component is meant to display arbitrary html delivered by the tutor, it is 
 + `class`: *Required.*  The class list, must include `CTATTextField` and no other CTAT\<component\> classes.
 + `data-ctat-enabled`: `true` or `false`. Default is `false`. Controls if the component will accept student interaction.
 + `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
-+ `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component. This attribute is ignored if `data-ctat-tutor="false"`.
++ `data-ctat-show-feedback`: `true` or `false`. Default is `true` unless `data-ctat-tutor="false"`. Determines if grading feedback is shown on the component.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 
 This component is forced to be disabled initially.
 
 ## Action-Input
-In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#often-used-tpas) this component supports the following actions:
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
