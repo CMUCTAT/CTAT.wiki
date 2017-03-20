@@ -31,32 +31,16 @@ A tutor-performed action can be state-triggered or link-triggered. This option c
 
 ### Often used TPAs
 
-Each component supports a number of specific function calls, but all components support a common set of calls. Below is the total list of common functions and their arguments:
+In addition to component-specific actions, all components support a common set of actions that can be used in TPAs. Below is the list of actions common to all CTAT components:
 
--   **SetVisible** ()
+| Action | Input | Notes |
+|:--:|:--:|:--|
+| SetVisible | `true` or `false` | Show or hide the component named by the selection |
+| lock | N/A | Disable a component for input. This is reversible by calling **unlock**. |
+| unlock | N/A | Enable a component for input. This is reversible by calling **lock**. |
+| highlight | N/A | Show a yellow glowing highlight halo around the component. This is the same method as used by the tutoring engine to show to a user that a certain step should be taken. |
+| unhighlight | N/A | Remove a previously set highlight glow. |
 
-   * **Argument**:  `<String>` true/false
-   * **Description**: Show or hide the component named by the selection
-
--   **lock** ()
-
-   * **Argument**: none
-   * **Description**: Disable a component for input. This is reversible by calling **unlock**.
-
--   **unlock** ()
-
-   * **Argument**: none
-   * **Description**: Enable a component for input. This is reversible by calling **lock**.
-
--   **highlight** ()
-
-   * **Argument**: none
-   * **Description**: Show a yellow glowing highlight halo around the component. This is the same method as used by the tutoring engine to show to a user that a certain step should be taken. 
-
--   **unhighlight** ()
-
-   * **Argument**: none
-   * **Description**: Remove a previously set highlight glow.
 
 ### Defining your own TPAs
 
