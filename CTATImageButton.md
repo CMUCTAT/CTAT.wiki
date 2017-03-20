@@ -17,7 +17,7 @@ A button-like component. It is up to you to provide much of the styling and cont
 + `class`: *Required.*  The class list, must include `CTATImageButton` and no other CTAT\<component\> classes.
 + `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 + `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
-+ `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component. This attribute is ignored if `data-ctat-tutor="false"`.
++ `data-ctat-show-feedback`: `true` or `false`. Default is `true` unless `data-ctat-tutor="false"`. Determines if grading feedback is shown on the component.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 + `value`: A value to be used as the input of the SAI the button produces when it is clicked. Default is "-1". In most cases, you will not need to change this. It becomes useful when using the button in conjunction with a component that has `data-ctat-ctrl-*` attributes.
