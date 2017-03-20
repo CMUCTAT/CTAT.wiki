@@ -24,7 +24,7 @@ Alternately, options can be specified in an attribute:
 + `class`: *Required.*  The class list, must include `CTATComboBox` and no other CTAT\<component\> classes.
 + `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 + `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
-+ `data-ctat-show-feedback`: `true` or `false`. Default is `true`. Determines if grading feedback is shown on the component. This attribute is ignored if `data-ctat-tutor="false"`.
++ `data-ctat-show-feedback`: `true` or `false`. Default is `true` unless `data-ctat-tutor="false"`. Determines if grading feedback is shown on the component.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 + `data-ctat-size`: The number of items to show in the pop-up window. The default is determined by the browser.
@@ -34,7 +34,7 @@ Alternately, options can be specified in an attribute:
 To add options, add new child `<option>my text</option>` items or set the `data-ctat-labels` attribute. It is recommended that only plain text is used in the options.  Both methods can be used together and if both are specified, the options in `data-ctat-labels` will be appended after any `<option>text</option>` entities.
 
 ## Action-Input
-In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#often-used-tpas) this component supports the following actions:
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#often-used-tpas) this component supports the following actions:
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
