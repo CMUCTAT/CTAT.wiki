@@ -1,7 +1,7 @@
 Formula Functions
 =================
 
-Applies to CTAT 3.2
+Functions can be used in formulas to match student input (see the Edit Student Input Matching dialog), and customize hint and error messages. For more information on how to use functions, see the help section [Generalizing an example-tracing tutor with formulas](http://ctat.pact.cs.cmu.edu/docs/ctat_guide/formulas.html) in the CTAT Users Guide. Below is the list of functions provided by CTAT:
 
 -   [algEquiv](#algequiv)
 -   [algEquivTerms](#algequivterms)
@@ -49,8 +49,6 @@ Applies to CTAT 3.2
 -   [runProcess](#runprocess)
 -   [sum](#sum)
 -   [Math and String classes](#math-and-string-classes)
-
-Functions can be used in formulas to match student input (see the Edit Student Input Matching dialog), and customize hint and error messages. For more information on how to use functions, see the help section [Generalizing an example-tracing tutor with formulas](http://ctat.pact.cs.cmu.edu/docs/ctat_guide/formulas.html).
 
 algEquiv
 --------
