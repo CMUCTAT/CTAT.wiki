@@ -300,8 +300,8 @@ equals
 
 **equals**(_arg1_, _arg2_, ...)
   * **Arguments**:
-    * _arg1_ - `<String>` or `<Number>` An algebraic expression
-    * _arg2_ - `<String>` or `<Number>` An algebraic expression
+    * _arg1_ - `<String>` or `<Number>` A variable or value
+    * _arg2_ - `<String>` or `<Number>` A variable or value
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Returns true if all arguments are equal.
 
@@ -337,12 +337,30 @@ returns 5 if the student input is 10.
 firstNonNull
 ------------
 
-Return the left-most non-null argument.
+**firstNonNull**(_arg1_, _arg2_, ...)
+  * **Arguments**:
+    * _arg1_ - `<Object>` A variable or value
+    * _arg2_ - `<Object>` A variable or value
+  * **Returns**: `<Object>` - A value or null
+  * **Description**: Return the left-most non-null argument. If all arguments are null, null is returned.
+
+**Example Usage**
+
+``` wiki
+firstNonNull(x, y, 0)
+```
+
+returns 5 if the variable "y" is set to 5 and the variable "x" has no value set.
 
 fmtDecimal
 ----------
 
-Format a decimal number to have the given precision. If precision is zero, omits the decimal point (i.e., rounds to integer). If no precision is specified, precision defaults to 2.
+**fmtDecimal**(_number_, _precision_)
+  * **Arguments**:
+    * _number_ - `<Number>` A number to format
+    * _precision_ - `<Integer>` Number of decimal places (_Optional_)
+  * **Returns**: `<String>` - Formatted number
+  * **Description**: Format a decimal number to have the given precision. If precision is zero, omits the decimal point (i.e., rounds to integer). If no precision is specified, precision defaults to 2.
 
 **Example Usage**
 
@@ -361,9 +379,20 @@ returns true if the student input, when formatted to 3 decimal points, is equal 
 fmtDollar
 ---------
 
-Format a decimal number to have 2 digits to the right of the decimal. If the flags argument contains an "I" then return integer dollar amounts without the trailing ".00". If flags contains a "D" then prefix a dollar sign.
+**fmtDollar**(_number_, _flags_)
+  * **Arguments**:
+    * _number_ - `<Number>` A number to format
+    * _flags_ - `<String>` "I", "D", or "ID" (_Optional_)
+  * **Returns**: `<String>` - Formatted number
+  * **Description**: Format a decimal number to have 2 digits to the right of the decimal. If the _flags_ argument contains an "I", then return integer dollar amounts without the trailing ".00". If _flags_ contains a "D", then prefix a dollar sign. If the _flags_ argument contains an "ID", then return integer dollar amounts without the trailing ".00" and prefix a dollar sign. 
 
 **Example Usage**
+
+``` wiki
+concat("You entered",fmtDollar(input),".") 
+```
+
+returns "You entered 11.02." if the student input is "11.015".
 
 ``` wiki
 concat("You entered",fmtDollar(input,"D"),".") 
@@ -374,7 +403,12 @@ returns "You entered $3.00." if the student input is "3".
 fmtNormal
 ---------
 
-Format a number as a calculator would: as an integer if no fractional part; else with up to 6 digits right of the decimal point, but no trailing zeros.
+**fmtNormal**(_number_, _precision_)
+  * **Arguments**:
+    * _number_ - `<Number>` A number to format
+    * _precision_ - `<Integer>` Number of significant digits (_Optional_)
+  * **Returns**: `<String>` - Formatted number
+  * **Description**: Format a number as a calculator would: as an integer if no fractional part; else with up to 6 digits right of the decimal point, but no trailing zeros.
 
 **Example Usage**
 
