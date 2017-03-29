@@ -54,11 +54,11 @@ algEquiv
 --------
 
 **algEquiv**(_expression1_, _expression2_)
-  * Arguments:
+  * **Arguments**:
     * _expression1_ - `<String>` An algebraic expression
     * _expression2_ - `<String>` An algebraic expression
-  * Returns: `<Boolean>` - TRUE or FALSE
-  * Description: Determine whether 2 algebraic expressions are equivalent when fully simplified. _Also callable from Jess code_: `(algEquiv _expression1_ _expression2_)`.
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Determine whether 2 algebraic expressions are equivalent when fully simplified. _Also callable from Jess code_: `(algEquiv "expression1" "expression2")`.
 
 **Example Usage**
 
@@ -83,7 +83,12 @@ More examples of behavior, where == and != indicate that the function returns tr
 algEquivTerms
 -------------
 
-Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative operands, redundant parentheses and notational variants (2\*x and 2x). *Also callable from Jess code*: (algEquivTerms "expression1" "expression2") returns TRUE or FALSE.
+**algEquivTerms**(_expression1_, _expression2_)
+  * **Arguments**:
+    * _expression1_ - `<String>` An algebraic expression
+    * _expression2_ - `<String>` An algebraic expression
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative operands, redundant parentheses and notational variants (2\*x and 2x). *Also callable from Jess code*: `(algEquivTerms "expression1" "expression2")` returns TRUE or FALSE.
 
 **Example Usage**
 
@@ -91,11 +96,11 @@ Determine whether 2 algebraic expressions are equivalent when simplified to disc
 algEquivTerms(input, "4x+9")
 ```
 
-returns true if the student input is "9 + 4x" but false if it's "9+2x+2x"
+returns true if the student input is "9 + 4x" but false if it's "9+2x+2x".
 
 More examples of behavior, where == and != indicate that the function returns true or false, respectively:
 
-|                     |     |                           |
+|  _expression1_      |     |  _expression2_            |
 |---------------------|-----|---------------------------|
 | 2x + x - 3 + 5      | ==  | 2\*x + x + (-3) + 5       |
 | 2x + x - 3 + 5      | ==  | x\*2 + 1x + 5 - 3         |
@@ -104,15 +109,16 @@ More examples of behavior, where == and != indicate that the function returns tr
 | 2(x + x - 3) + 5\*2 | ==  | (x + 1x - 3)2 + 2\*5      |
 | 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
 | 2(x + x - 3) + 5\*2 | ==  | 5\*2 + (x + x + (-3))2    |
-||
-||
-||
-||
 
 algEquivTermsSameOrder
 ----------------------
 
-Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative factor, redundant parentheses and notational variants (2\*x and 2x). Unlike algEquivTerms, it will require that addends be in the same order. *Also callable from Jess code*: (algEquivTermsSameOrder "expression1" "expression2") returns TRUE or FALSE.
+**algEquivTermsSameOrder**(_expression1_, _expression2_)
+  * **Arguments**:
+    * _expression1_ - `<String>` An algebraic expression
+    * _expression2_ - `<String>` An algebraic expression
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative factor, redundant parentheses and notational variants (2\*x and 2x). Unlike algEquivTerms, it will require that addends be in the same order. *Also callable from Jess code*: `(algEquivTermsSameOrder "expression1" "expression2")` returns TRUE or FALSE.
 
 **Example Usage**
 
@@ -124,7 +130,7 @@ returns true if the student input is "x\*4 + 9" but false if it's "9+4x" or "2x+
 
 More examples of behavior, where == and != indicate that the function returns true or false, respectively:
 
-|                     |     |                           |
+|  _expression1_      |     |  _expression2_            |
 |---------------------|-----|---------------------------|
 | 2x + x - 3 + 5      | ==  | 2\*x + x + (-3) + 5       |
 | 2x + x - 3 + 5      | !=  | x\*2 + 1x + 5 - 3         |
@@ -133,15 +139,15 @@ More examples of behavior, where == and != indicate that the function returns tr
 | 2(x + x - 3) + 5\*2 | ==  | (x + 1x - 3)2 + 2\*5      |
 | 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
 | 2(x + x - 3) + 5\*2 | !=  | 5\*2 + (x + x + (-3))2    |
-||
-||
-||
-||
 
 algEval
 -------
 
-Attempt to evaluate an expression given the variable table and BRD-specific settings. *Also callable from Jess code*: (algEval "expression1") returns a number.
+**algEval**(_expression1_)
+  * **Arguments**:
+    * _expression1_ - `<String>` An algebraic expression
+  * **Returns**: `<Number>` - Result of evaluating the expression
+  * **Description**: Attempt to evaluate an expression given the variable table and BRD-specific settings. *Also callable from Jess code*: `(algEval "expression1")` returns a number.
 
 **Example Usage**
 
@@ -154,7 +160,12 @@ returns 41 if x=8 in the variable table.
 and
 ---
 
-Check if two or more conditions are true.
+**and**(_condition1_, _condition2_, _..._)
+  * **Arguments**:
+    * _condition1_ - `<Boolean>` A function that returns TRUE or FALSE
+    * _condition2_ - `<Boolean>` A function that returns TRUE or FALSE
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Check if two or more conditions are true. Returns FALSE if any condition is not true.
 
 **Example Usage**
 
@@ -167,7 +178,12 @@ returns true if the student input is between 0 and 100.
 assign
 ------
 
-Mechanism for saving values in the current variable table, specific to the interpretation in whose context this function is called.
+**assign**(_name_, _value_)
+  * **Arguments**:
+    * _name_ - `<String>` A variable name
+    * _value_ - `<Object>` A value to assign to the variable (_Optional_)
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Mechanism for saving values in the current variable table, specific to the interpretation in whose context this function is called.
 
 **Example Usage**
 
