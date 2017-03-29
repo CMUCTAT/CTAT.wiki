@@ -208,16 +208,27 @@ removes a variable (if any exists) by the given name "myvar".
 chooseRandomly
 --------------
 
-Choose one of the argument values at random.
+**chooseRandomly**(_arg1_, _arg2_, ...)
+  * **Arguments**:
+    * _arg1_ - `<Object>` A value
+    * _arg2_ - `<Object>` A value
+  * **Returns**: `<Object>` - The chosen value
+  * **Description**: Choose one of the argument values at random. Values can be strings, numbers, variables, etc.
 
 ``` wiki
 chooseRandomly("x","y","z")
 ```
+returns "x", "y", or "z".
 
 concat
 ------
 
-Return the result of concatenating all of the arguments as strings.
+**concat**(_arg1_, _arg2_, ...)
+  * **Arguments**:
+    * _arg1_ - `<String>` A string
+    * _arg2_ - `<String>` A string
+  * **Returns**: `<String>` - The concatenated string
+  * **Description**: Return the result of concatenating all of the arguments as strings.
 
 **Example Usage**
 
@@ -230,7 +241,12 @@ returns "You entered 3 pizzas" if the student input is 3.
 constantsConform
 ----------------
 
-A function to tell whether the constants in an expression conform to one or more patterns. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts (d.dd).
+**constantsConform**(_expr_, _pattern_, ...)
+  * **Arguments**:
+    * _expr_ - `<String>` An arithmetic expression with numbers
+    * _pattern_ - `<String>` A regular expression (to be compiled): each number should match one or more patterns
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Check if the constants in an expression conform to one or more patterns. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts (d.dd).
 
 **Example Usage**
 
@@ -244,16 +260,35 @@ constantsConform("24-x = 7.50","[0-9]+","[0-9][.][0-9][0-9]")
 
 Returns true if the numeric constants in the expression conform to at least one of the patterns.
 
-**Parameters:**
-
-expr - arithmetic expression with numbers
-
-strPatterns - regular expressions (to be compiled): each number should match one of these
 
 constantsDollar
 ---------------
 
-Check that each number in an expression is either an integer or a dollars-and-cents (d.dd) value. Returns true or false.
+**constantsDollar**(_expr_)
+  * **Arguments**:
+    * _expr_ - `<String>` An arithmetic expression
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Check that each number in an expression is either an integer or a dollars-and-cents (d.dd) value.
+
+**Example Usage**
+
+``` wiki
+constantsDollar("25.00")
+```
+
+returns true.
+
+``` wiki
+constantsDollar("1.50 + 8")
+```
+
+returns true.
+
+``` wiki
+constantsDollar("1.5 + 8")
+```
+
+returns false.
 
 deliverDelayedFeedback
 ----------------------
@@ -263,7 +298,12 @@ Send any delayed feedback messages.
 equals
 ------
 
-Returns true if all arguments are equal.
+**equals**(_arg1_, _arg2_, ...)
+  * **Arguments**:
+    * _arg1_ - `<String>` or `<Number>` An algebraic expression
+    * _arg2_ - `<String>` or `<Number>` An algebraic expression
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Returns true if all arguments are equal.
 
 **Example Usage**
 
@@ -273,10 +313,18 @@ equals(0, x, input)
 
 returns false if the variable "x" is set to 0 but the student input is 1.
 
+``` wiki
+equals("addition", input)
+```
+
+returns true if the student input is "addition".
+
 eval
 ----
 
-Simplify an expression. In most cases, it is unnecessary to use the eval function explicitly in formulas. Instead, you can use the expression itself as the formula, e.g., "input/2".
+Simplify an expression. 
+
+> In most cases, it is unnecessary to use the eval function explicitly in formulas. Instead, you can use the expression itself as the formula, e.g., "input/2".
 
 **Example Usage**
 
