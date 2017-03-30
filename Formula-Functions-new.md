@@ -527,19 +527,13 @@ returns true if the student has entered input for link1 and link3.
 ifThen
 ------
 
-Simulate an if-then-else statement. Returns thenValue if test is true, elseValue otherwise.
-
-``` wiki
-ifThen(test, thenValue, elseValue) 
-```
-
-**Parameters**
-
-test - boolean value to test
-
-thenValue - possible return value
-
-elseValue - alternative return value
+**ifThen**(_test_, _thenValue_, _elseValue_)
+  * **Arguments**:
+    * _test_ - `<Boolean>` A value to test
+    * _thenValue_ - `<Object>` Value to return if _test_ evaluates to true
+    * _elseValue_ - `<Object>` Value to return if _test_ evaluates to false
+  * **Returns**: `<Object>` - Returns _thenValue_ if test is true, _elseValue_ otherwise.
+  * **Description**: Simulate an if-then-else statement. 
 
 **Example Usage**
 
@@ -552,21 +546,13 @@ returns 2 if the student input is 12 (i.e., greater than 9), and returns 0 if th
 integerInRange
 --------------
 
-Tell whether an integer is within the range specified by the arguments, inclusive.
-
-``` wiki
-integerInRange(n, floor, ceiling) 
-```
-
-**Parameters**
-
-n - number to test, will convert to integer
-
-floor - left-hand end of the interval; will convert to integer; neg infinity if null
-
-ceiling - right-hand end of the interval
-
-Returns false if n is null; true if floor &lt;= n &lt;= ceiling
+**integerInRange**(_number_, _floor_, _ceiling_)
+  * **Arguments**:
+    * _number_ - `<Number>` Number to test; will convert to integer
+    * _floor_ - `<Number>` Low end of the range; will convert to integer
+    * _ceiling_ - `<Number>` High end of the range; will convert to integer
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Check whether an integer is within the range specified by the arguments, inclusive. Returns false if _number_ is null. Returns true if _number_ is greater than or equal to _floor_ **and** _number_ is less than or equal to _ceiling_.
 
 **Example Usage**
 
@@ -579,7 +565,11 @@ returns true if the student input is 0, 9.99, or any number in between.
 isAlgValid
 ----------
 
-Determine whether the argument is a valid algebraic expression.
+**isAlgValid**(_expression_)
+  * **Arguments**:
+    * _expression_ - `<String>` An algebraic expression
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Determine whether the argument is a valid algebraic expression.
 
 **Example Usage**
 
@@ -587,24 +577,17 @@ Determine whether the argument is a valid algebraic expression.
 isAlgValid(input) 
 ```
 
-returns true if the student input is 3y+2x+4; returns false if the student input is 3y\*+2x+4.
+returns true if the student input is "3y+2x+4"; returns false if the student input is "3y\*+2x+4".
 
 isInteger
 ---------
 
-Returns true if argument can be interpreted as an integer, false otherwise.
-
-``` wiki
-isInteger(value, toStringOk)
-```
-
-If toStringOk is not specified, toStringOk defaults to true.
-
-**Parameters**
-
-value - number to test
-
-toStringOk - if true, allow the value to be a string (e.g., "25"); if false, value must be numeric
+**isInteger**(_value_, _toStringOk_)
+  * **Arguments**:
+    * _value_ - `<Number>` Number to test
+    * _toStringOk_ - `<Boolean>` Allow the value to be a string (e.g., "25"); if false, value must be numeric (_Optional_)
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Test if the argument is an integer. If _toStringOk_ is not specified, _toStringOk_ defaults to true. Returns true if the argument can be interpreted as an integer, false otherwise.
 
 **Example Usage**
 
@@ -623,19 +606,12 @@ returns true if x is 10; returns false if x is "10".
 isNumber
 --------
 
-Returns true if argument can be interpreted as a number, false otherwise.
-
-``` wiki
-isNumber(value, toStringOk)
-```
-
-If toStringOk is not specified, toStringOk defaults to false.
-
-**Parameters**
-
-value - number to test
-
-toStringOk - if true, allow the value to be a string (e.g., "25"); if false, value must be numeric
+**isNumber**(_value_, _toStringOk_)
+  * **Arguments**:
+    * _value_ - `<Number>` Number to test
+    * _toStringOk_ - `<Boolean>` Allow the value to be a string (e.g., "4.20"); if false, value must be numeric (_Optional_)
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Test if the argument is an number. If _toStringOk_ is not specified, _toStringOk_ defaults to true. Returns true if the argument can be interpreted as an number, false otherwise.
 
 **Example Usage**
 
