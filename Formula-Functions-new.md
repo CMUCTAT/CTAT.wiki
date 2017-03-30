@@ -162,8 +162,7 @@ and
 
 **and**(_condition1_, _condition2_, _..._, _conditionN_)
   * **Arguments**:
-    * _condition1_ - `<Boolean>` A function that returns TRUE or FALSE
-    * _condition2_ - `<Boolean>` A function that returns TRUE or FALSE
+    * _condition1_ ... _conditionN_ - `<Boolean>` Functions that return TRUE or FALSE
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Check if two or more conditions are true. Returns FALSE if any condition is not true.
 
@@ -210,8 +209,7 @@ chooseRandomly
 
 **chooseRandomly**(_arg1_, _arg2_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ - `<Object>` A value
-    * _arg2_ - `<Object>` A value
+    * _arg1_ ... _argN_ - `<Object>` Values from which to choose.
   * **Returns**: `<Object>` - The randomly chosen value.
   * **Description**: Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
 
@@ -225,8 +223,7 @@ concat
 
 **concat**(_arg1_, _arg2_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ - `<String>` A string
-    * _arg2_ - `<String>` A string
+    * _arg1_ ... _argN_ - `<String>` Strings to concatenate
   * **Returns**: `<String>` - The result of concatenating all of the arguments as strings.
   * **Description**: Concatenate two or more strings into one string.
 
@@ -244,7 +241,7 @@ constantsConform
 **constantsConform**(_expr_, _pattern1_, ..., _patternN_)
   * **Arguments**:
     * _expr_ - `<String>` An arithmetic expression with numbers
-    * _pattern1_ - `<String>` A regular expression (to be compiled): each number should match one or more patterns
+    * _pattern1_ ... _patternN_ - `<String>` Regular expressions (to be compiled): each number should match one or more patterns
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Check if the constants in an expression conform to one or more patterns. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts (d.dd).
 
@@ -300,8 +297,7 @@ equals
 
 **equals**(_arg1_, _arg2_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ - `<String>` or `<Number>` A variable or value
-    * _arg2_ - `<String>` or `<Number>` A variable or value
+    * _arg1_ ... _argN_ - `<String>` or `<Number>` Values to compare
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Check if two or more values are equal. 
 
@@ -339,7 +335,7 @@ firstNonNull
 
 **firstNonNull**(_arg1_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ - `<Object>` A variable or value
+    * _arg1_ ... _argN_ - `<Object>` Values to search
   * **Returns**: `<Object>` - The left-most non-null argument value. If all values are null, null is returned.
   * **Description**: Search one or more argument values for the first non-null value.
 
