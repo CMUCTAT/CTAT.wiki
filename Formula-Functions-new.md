@@ -679,17 +679,12 @@ returns false if the student input is "10".
 matchWithoutPrecision
 ---------------------
 
-Return true if input matches number exactly or matches after rounding if input is more precise than number.
-
-``` wiki
-matchWithoutPrecision(input, number) 
-```
-
-**Parameters**
-
-input - numeric value to test; if more precise than number, this value will be rounded before it is compared to number
-
-number - number to match against
+**matchWithoutPrecision**(_value_, _number_)
+  * **Arguments**:
+    * _value_ - `<Number>` Numeric value to test; if more precise than number, this value will be rounded before it is compared to number.
+    * _number_ - `<Number>` Number to match against
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Check if _value_ matches _number_ exactly or matches after rounding if _value_ is more precise than _number_.
 
 **Example Usage**
 
@@ -702,11 +697,18 @@ returns true if the student input is 9.99.
 matchWithPrecision
 ------------------
 
-Return true if input matches number numerically and also has the same precision. For example, if number is .5, input 0.5 matches, but input 0.50 does not match.
+**matchWithPrecision**(_value_, _number_)
+  * **Arguments**:
+    * _value_ - `<Number>` Numeric value to test; if more precise than number, this value will be rounded before it is compared to number.
+    * _number_ - `<Number>` Number to match against
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Check if _value_ matches _number_ numerically and also has the same precision.
+
 
 ``` wiki
-matchWithPrecision(input, number) 
+matchWithPrecision(input, .5) 
 ```
+returns true if student input is 0.5, and returns false if student input is 0.51.
 
 memberOf
 --------
