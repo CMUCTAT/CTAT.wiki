@@ -58,7 +58,9 @@ algEquiv
     * _expression1_ - `<String>` An algebraic expression
     * _expression2_ - `<String>` An algebraic expression
   * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Determine whether 2 algebraic expressions are equivalent when fully simplified. _Also callable from Jess code_: `(algEquiv "expression1" "expression2")`.
+  * **Description**: Determine whether 2 algebraic expressions are equivalent when fully simplified. 
+
+> Also callable from Jess code: `(algEquiv "expression1" "expression2")`.
 
 **Example Usage**
 
@@ -88,7 +90,9 @@ algEquivTerms
     * _expression1_ - `<String>` An algebraic expression
     * _expression2_ - `<String>` An algebraic expression
   * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative operands, redundant parentheses and notational variants (2\*x and 2x). *Also callable from Jess code*: `(algEquivTerms "expression1" "expression2")` returns TRUE or FALSE.
+  * **Description**: Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative operands, redundant parentheses and notational variants (2\*x and 2x). 
+
+> Also callable from Jess code: `(algEquivTerms "expression1" "expression2")` returns TRUE or FALSE.
 
 **Example Usage**
 
@@ -118,7 +122,9 @@ algEquivTermsSameOrder
     * _expression1_ - `<String>` An algebraic expression
     * _expression2_ - `<String>` An algebraic expression
   * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative factor, redundant parentheses and notational variants (2\*x and 2x). Unlike algEquivTerms, it will require that addends be in the same order. *Also callable from Jess code*: `(algEquivTermsSameOrder "expression1" "expression2")` returns TRUE or FALSE.
+  * **Description**: Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative factor, redundant parentheses and notational variants (2\*x and 2x). Unlike algEquivTerms, it will require that addends be in the same order. 
+
+> Also callable from Jess code: `(algEquivTermsSameOrder "expression1" "expression2")` returns TRUE or FALSE.
 
 **Example Usage**
 
@@ -147,7 +153,9 @@ algEval
   * **Arguments**:
     * _expression1_ - `<String>` An algebraic expression
   * **Returns**: `<Number>` - Result of evaluating the expression
-  * **Description**: Attempt to evaluate an expression given the variable table and BRD-specific settings. *Also callable from Jess code*: `(algEval "expression1")` returns a number.
+  * **Description**: Attempt to evaluate an expression given the variable table and BRD-specific settings. 
+
+> Also callable from Jess code: `(algEval "expression1")` returns a number.
 
 **Example Usage**
 
@@ -422,32 +430,91 @@ returns 9.46 if the student input is 09.4559
 gcf
 ---
 
-Returns the greatest common factor of 2 numbers: e.g., gcf(12,8) returns 4.
+**gcf**(_number1_, _number2_)
+  * **Arguments**:
+    * _number1_ - `<Number>` A number
+    * _number2_ - `<Number>` A number
+  * **Returns**: `<Number>` - Returns the largest number that divides evenly into both numbers.
+  * **Description**: Get the greatest common factor of 2 numbers. 
+
+``` wiki
+gcf(input,8)
+```
+
+returns 4 if the student input is 12.
 
 getDenominator
 --------------
 
-Returns the denominator substring in a fraction string "nnn/ddd": e.g., returns "687" from "13/687".
+**getDenominator**(_fraction_)
+  * **Arguments**:
+    * _fraction_ - `<String>` A fraction string formatted as "nnn/ddd"
+  * **Returns**: `<String>` - Returns the denominator in a fraction string.
+  * **Description**: Get the denominator from a fraction string.
+
+``` wiki
+getDenominator("13/687")
+```
+
+returns "687".
+
+``` wiki
+getDenominator("3 4/5")
+```
+
+returns "5".
 
 getNumerator
 ------------
 
-Returns the numerator substring in a fraction string "nnn/ddd": e.g. returns "13" from "13/687".
+**getNumerator**(_fraction_)
+  * **Arguments**:
+    * _fraction_ - `<String>` A fraction string formatted as "nnn/ddd"
+  * **Returns**: `<String>` - Returns the numerator in a fraction string.
+  * **Description**: Get the numerator from a fraction string.
+
+``` wiki
+getNumerator("13/687")
+```
+
+returns "13".
+
+``` wiki
+getNumerator("3 4/5")
+```
+
+returns "4".
 
 goToStartState
 --------------
 
-Send any delayed feedback messages that have accumulated.
+Return the graph to the start state.
 
 greaterThan
 -----------
 
-Returns true if the first argument is greater than the second, false otherwise. If the arguments cannot both be converted to numbers, then compares lexicographically, ignoring case.
+**greaterThan**(_value1_, _value2_)
+  * **Arguments**:
+    * _value1_ - `<String>` or `<Number>` A value to compare
+    * _value2_ - `<String>` or `<Number>` A value to compare
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Check if _value1_ is greater than _value2_. Returns true if the first value is greater than the second, false otherwise. If the values cannot both be converted to numbers, then compares lexicographically, ignoring case.
+
+``` wiki
+greaterThan(input, 9)
+```
+
+returns false if the student input is "10".
+
 
 hasValue
 --------
 
-Return true if all arguments are non-null.
+**hasValue**(_arg1_, ..., _argN_)
+  * **Arguments**:
+    * _arg1_ ... _argN_ - `<Object>` Variables to check
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Check if one or more arguments have a value set (are non-null).
 
 **Example Usage**
 
