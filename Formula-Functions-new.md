@@ -630,21 +630,51 @@ returns true if the student input is, for example, "6" or 6.5; returns false if 
 last
 ----
 
-Returns its last argument, for sequential evaluation. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. For example, the following formula would assign the String value "fred" a variable first\_name and return the student's input:
+**last**(_arg1_, ..., _argN_)
+  * **Arguments**:
+    * _arg1_ ... _argN_ - `<Object>` Arguments to evaluate.
+  * **Returns**: `<Object>` - the evaluation of argument _argN_
+  * **Description**: Evaluates arguments sequentially and returns the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
+
+**Example Usage**
 
 ``` wiki
-last(assign("first_name", "fred"), input)
+last(assign("firstName", "fred"), input)
 ```
+assign the String value "fred" to variable firstName and return the student's input.
 
 lcm
 ---
 
-Return the least common multiple of the 2 arguments: e.g., lcm(6,4) returns 12.
+**lcm**(_number1_, _number2_)
+  * **Arguments**:
+    * _number1_ - `<Number>` A number
+    * _number2_ - `<Number>` A number
+  * **Returns**: `<Number>` - Returns the smallest number that is a multiple of both numbers.
+  * **Description**: Get the least common multiple of 2 numbers. 
+
+**Example Usage**
+
+``` wiki
+lcm(6, input)
+```
+returns 12 if the student input is 4.
 
 lessThan
 --------
 
-Returns true if the first argument is less than the second, false otherwise. If the arguments cannot both be converted to numbers, then compares lexicographically, ignoring case.
+**lessThan**(_value1_, _value2_)
+  * **Arguments**:
+    * _value1_ - `<String>` or `<Number>` A value to compare
+    * _value2_ - `<String>` or `<Number>` A value to compare
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Check if _value1_ is less than _value2_. Returns true if the first value is less than the second, false otherwise. If the values cannot both be converted to numbers, then compares lexicographically, ignoring case.
+
+``` wiki
+lessThan(input, 10)
+```
+
+returns false if the student input is "10".
 
 matchWithoutPrecision
 ---------------------
