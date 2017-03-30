@@ -160,7 +160,7 @@ returns 41 if x=8 in the variable table.
 and
 ---
 
-**and**(_condition1_, _condition2_, _..._)
+**and**(_condition1_, _condition2_, _..._, _conditionN_)
   * **Arguments**:
     * _condition1_ - `<Boolean>` A function that returns TRUE or FALSE
     * _condition2_ - `<Boolean>` A function that returns TRUE or FALSE
@@ -208,12 +208,12 @@ removes a variable (if any exists) by the given name "myvar".
 chooseRandomly
 --------------
 
-**chooseRandomly**(_arg1_, _arg2_, ...)
+**chooseRandomly**(_arg1_, _arg2_, ..., _argN_)
   * **Arguments**:
     * _arg1_ - `<Object>` A value
     * _arg2_ - `<Object>` A value
-  * **Returns**: `<Object>` - The chosen value
-  * **Description**: Choose one of the argument values at random. Values can be strings, numbers, variables, etc.
+  * **Returns**: `<Object>` - The randomly chosen value.
+  * **Description**: Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
 
 ``` wiki
 chooseRandomly("x","y","z")
@@ -223,12 +223,12 @@ returns "x", "y", or "z".
 concat
 ------
 
-**concat**(_arg1_, _arg2_, ...)
+**concat**(_arg1_, _arg2_, ..., _argN_)
   * **Arguments**:
     * _arg1_ - `<String>` A string
     * _arg2_ - `<String>` A string
-  * **Returns**: `<String>` - The concatenated string
-  * **Description**: Return the result of concatenating all of the arguments as strings.
+  * **Returns**: `<String>` - The result of concatenating all of the arguments as strings.
+  * **Description**: Concatenate two or more strings into one string.
 
 **Example Usage**
 
@@ -241,10 +241,10 @@ returns "You entered 3 pizzas" if the student input is 3.
 constantsConform
 ----------------
 
-**constantsConform**(_expr_, _pattern_, ...)
+**constantsConform**(_expr_, _pattern1_, ..., _patternN_)
   * **Arguments**:
     * _expr_ - `<String>` An arithmetic expression with numbers
-    * _pattern_ - `<String>` A regular expression (to be compiled): each number should match one or more patterns
+    * _pattern1_ - `<String>` A regular expression (to be compiled): each number should match one or more patterns
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Check if the constants in an expression conform to one or more patterns. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts (d.dd).
 
@@ -258,7 +258,7 @@ constantsConform("15 + 8 = x","\d+")
 constantsConform("24-x = 7.50","[0-9]+","[0-9][.][0-9][0-9]")
 ```
 
-Returns true if the numeric constants in the expression conform to at least one of the patterns.
+returns true if the numeric constants in the expression conform to at least one of the patterns.
 
 
 constantsDollar
@@ -298,12 +298,12 @@ Send any delayed feedback messages.
 equals
 ------
 
-**equals**(_arg1_, _arg2_, ...)
+**equals**(_arg1_, _arg2_, ..., _argN_)
   * **Arguments**:
     * _arg1_ - `<String>` or `<Number>` A variable or value
     * _arg2_ - `<String>` or `<Number>` A variable or value
   * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Returns true if all arguments are equal.
+  * **Description**: Check if two or more values are equal. 
 
 **Example Usage**
 
@@ -337,12 +337,11 @@ returns 5 if the student input is 10.
 firstNonNull
 ------------
 
-**firstNonNull**(_arg1_, _arg2_, ...)
+**firstNonNull**(_arg1_, ..., _argN_)
   * **Arguments**:
     * _arg1_ - `<Object>` A variable or value
-    * _arg2_ - `<Object>` A variable or value
-  * **Returns**: `<Object>` - A value or null
-  * **Description**: Return the left-most non-null argument. If all arguments are null, null is returned.
+  * **Returns**: `<Object>` - The left-most non-null argument value. If all values are null, null is returned.
+  * **Description**: Search one or more argument values for the first non-null value.
 
 **Example Usage**
 
