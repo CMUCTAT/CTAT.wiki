@@ -170,7 +170,7 @@ and
 
 **and**(_condition1_, _condition2_, _..._, _conditionN_)
   * **Arguments**:
-    * _condition1_ ... _conditionN_ - `<Boolean>` Functions that return TRUE or FALSE
+    * _condition1_ ... _conditionN_ - `<Boolean>` Statements that return TRUE or FALSE
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Check if two or more conditions are true. Returns FALSE if any condition is not true.
 
@@ -527,11 +527,11 @@ returns true if the student has entered input for link1 and link3.
 ifThen
 ------
 
-**ifThen**(_test_, _thenValue_, _elseValue_)
+**ifThen**(_condition_, _thenValue_, _elseValue_)
   * **Arguments**:
-    * _test_ - `<Boolean>` A value to test
-    * _thenValue_ - `<Object>` Value to return if _test_ evaluates to true
-    * _elseValue_ - `<Object>` Value to return if _test_ evaluates to false
+    * _condition_ - `<Boolean>` A statement that returns TRUE or FALSE
+    * _thenValue_ - `<Object>` Value to return if _condition_ evaluates to true
+    * _elseValue_ - `<Object>` Value to return if _condition_ evaluates to false
   * **Returns**: `<Object>` - Returns _thenValue_ if test is true, _elseValue_ otherwise.
   * **Description**: Simulate an if-then-else statement. 
 
@@ -767,11 +767,11 @@ returns 0.3 if the student input is 10.3.
 not
 ---
 
-**not**(_test_)
+**not**(_condition_)
   * **Arguments**:
-    * _test_ - `<Boolean>` TRUE or FALSE
+    * _condition_ - `<Boolean>` A statement that returns TRUE or FALSE
   * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Function to simulate a negation operator. Returns true if _test_ is false, false if _test_ is true.
+  * **Description**: Function to simulate a negation operator. Returns true if _condition_ is false, false if _condition_ is true.
 
 **Example Usage**
 
@@ -779,12 +779,16 @@ not
 not(equals(input, 10)) 
 ```
 
-returns true if the student input is not 10.
+returns true if the student input is not 10 (i.e., the **equals** function returns false).
 
 or
 --
 
-Returns true if any argument is true, false otherwise.
+**or**(_condition1_, ..., _conditionN_)
+  * **Arguments**:
+    * _condition1_ ... _conditionN_ - `<Boolean>` Statements that return TRUE or FALSE
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Returns true if any condition is true, false otherwise.
 
 **Example Usage**
 
