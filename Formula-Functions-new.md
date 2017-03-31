@@ -801,24 +801,14 @@ returns true if the student input is 10 or 5.
 plural
 ------
 
-Under control of a given count, return the singular or plural form of a word. If the given count is greater than one, make the given word plural by adding an "s". If the given count is greater than one and a suffix to remove and add are specified, make the given word plural by removing a given suffix and appending a different one.
-
-``` wiki
-plural(count, word) 
-plural(count, word, suffixToStrip, suffixToAdd) 
-```
-
-Returns word if count &lt; 2; else plural form of word
-
-**Parameters**
-
-count - control value specifying whether or not to pluralize word
-
-word - singular form of word
-
-suffixToStrip - characters to remove from end of word
-
-suffixToAdd - characters to add to end of word
+**plural**(_count_, _word_)
+  * **Arguments**:
+    * _count_ - `<Integer>` A value specifying whether or not to pluralize word. If count &lt; 2, return _word_, otherwise return the plural form of _word_.
+    * _word_ - `<String>` A string 
+    * _suffixToStrip_ - `<String>` Characters to remove from the end of the word (_Optional_)
+    * _suffixToAdd_ - `<String>` Characters to add to the end of the word (_Optional_)
+  * **Returns**: `<String>` - Singular or plural form of a word
+  * **Description**: Under control of a given count, return the singular or plural form of a word. If the given count is greater than one, make the given word plural by adding an "s". If the given count is greater than one and a suffix to remove and add are specified, make the given word plural by removing a given suffix and appending a different one.
 
 **Example Usage**
 
