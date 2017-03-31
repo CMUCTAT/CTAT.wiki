@@ -713,7 +713,12 @@ returns true if student input is 0.5, and returns false if student input is 0.51
 memberOf
 --------
 
-Return true if the first argument is equal to any of the other arguments, false otherwise.
+**memberOf**(_value_, _arg1_, ..., _argN_)
+  * **Arguments**:
+    * _value_ - `<Object>` Value to check.
+    * _arg1_ ... _argN_ - `<Object>` Values to compare against the first argument.
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Check if the first argument _value_ is equal to any of the other arguments.
 
 **Example Usage**
 
@@ -726,18 +731,12 @@ returns true if the student input is "x", "y", or "z".
 mod
 ---
 
-Remainder function.
-
-Return n%m, the remainder of n divided by m.
-
-``` wiki
-mod(n, m) 
-```
-
-**Parameters**
-n - dividend; if not an integer, will convert to integer by rounding
-
-m - divisor (i.e., modulus); if not an integer, will convert to integer by rounding
+**mod**(_n_, _m_)
+  * **Arguments**:
+    * _n_ - `<Number>` Dividend; if not an integer, will convert to integer by rounding.
+    * _m_ - `<Number>` Divisor (i.e., modulus); if not an integer, will convert to integer by rounding.
+  * **Returns**: `<Number>` - The remainder of _n_ divided by _m_
+  * **Description**: Remainder function.
 
 **Example Usage**
 
@@ -750,7 +749,12 @@ returns 2 as the remainder if the student input is 9.99.
 modf
 ----
 
-Remainder function. Return n%m, the remainder of n divided by m.
+**modf**(_n_, _m_)
+  * **Arguments**:
+    * _n_ - `<Number>` Dividend; if not an integer, will convert to integer by rounding.
+    * _m_ - `<Number>` Divisor (i.e., modulus); if not an integer, will convert to integer by rounding.
+  * **Returns**: `<Number>` - The floating-point remainder of _n_ divided by _m_
+  * **Description**: Remainder function.
 
 **Example Usage**
 
@@ -763,12 +767,16 @@ returns 0.3 if the student input is 10.3.
 not
 ---
 
-Function to simulate a negation operator. Returns true if test is false, false if test is true.
+**not**(_test_)
+  * **Arguments**:
+    * _test_ - `<Boolean>` TRUE or FALSE
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Function to simulate a negation operator. Returns true if _test_ is false, false if _test_ is true.
 
 **Example Usage**
 
 ``` wiki
-not(input, 10) 
+not(equals(input, 10)) 
 ```
 
 returns true if the student input is not 10.
