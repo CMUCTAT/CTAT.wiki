@@ -913,7 +913,7 @@ sum
   * **Arguments**:
     * _arg1_ ... _argN_ - `<Number>` Numbers to add.
   * **Returns**: `<Number>` - the sum of all arguments
-  * **Description**: Add all values and return the result.
+  * **Description**: Add two or more values and return the result.
 
 **Example Usage**
 ``` wiki
