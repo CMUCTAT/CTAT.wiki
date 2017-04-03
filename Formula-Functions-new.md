@@ -935,7 +935,6 @@ equals(input, Math.sqrt(value1))
 
 returns true if the student input is "5" and value1 is 25.
 
-**Example Usage**
 ``` wiki
 String.toLowerCase(input) 
 ```
