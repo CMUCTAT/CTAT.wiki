@@ -840,7 +840,11 @@ returns "You have 6 books." when value1 is 2 and value2 is 4.
 quote
 -----
 
-Quote a given string. Returns argument, quoted. Embedded double-quotes are escaped by backslashes.
+**quote**(_text_)
+  * **Arguments**:
+    * _text_ - `<String>` A string to quote
+  * **Returns**: `<String>` - Returns string, quoted. 
+  * **Description**: Quote a given string. Embedded double-quotes are escaped by backslashes.
 
 **Example Usage**
 
@@ -853,29 +857,24 @@ returns "How many "big" dogs?" when the student input is "big".
 regExMatch
 ----------
 
-Tell whether a regular expression accepts a test string.
+**regExMatch**(_pattern_, _teststr_, _flags_)
+  * **Arguments**:
+    * _pattern_ - `<String>` A regular expression
+    * _teststr_ - `<String>` A string to test
+    * _flags_ - `<String>` Case-insensitive letters for flags for regular expression patterns (_Optional_)
+  * **Returns**: `<Boolean>` - TRUE or FALSE. 
+  * **Description**: Test whether a regular expression accepts a test string.
 
-``` wiki
-regExMatch(String regex, String teststr) 
-regExMatch(String regex, String teststr, String flags) 
-```
+**Flags**
 
-**Parameters**
-
-regex - regular expression
-
-teststr - test string
-
-flags - case-insensitive letters for flags to Pattern.compile(String, int):
-
--   'i': Pattern.CASE\_INSENSITIVE;
--   'm': Pattern.MULTILINE;
--   'd': Pattern.DOTALL;
--   'u': Pattern.UNICODE\_CASE;
--   'e': Pattern.CANON\_EQ;
--   'l': Pattern.UNIX\_LINES;
--   't': Pattern.LITERAL;
--   'c': Pattern.COMMENTS;
+-   'i': CASE\_INSENSITIVE;
+-   'm': MULTILINE;
+-   'u': UNICODE\_CASE;
+-   'd': Pattern.DOTALL; (_Java only_)
+-   'e': Pattern.CANON\_EQ; (_Java only_)
+-   'l': Pattern.UNIX\_LINES; (_Java only_)
+-   't': Pattern.LITERAL; (_Java only_)
+-   'c': Pattern.COMMENTS; (_Java only_)
 
 **Example Usage**
 
@@ -888,7 +887,11 @@ returns true if the student input is "x", "X", "y", or "Y".
 round
 -----
 
-Returns the closest integer to the argument.
+**round**(_n_)
+  * **Arguments**:
+    * _n_ - `<Number>` A number.
+  * **Returns**: `<Integer>` - An integer.
+  * **Description**: Round a number to the closest integer.
 
 **Example Usage**
 
@@ -906,7 +909,11 @@ Experimental class for running an external process.
 sum
 ---
 
-Add all values and return the result.
+**sum**(_arg1_, ..., _argN_)
+  * **Arguments**:
+    * _arg1_ ... _argN_ - `<Number>` Numbers to add.
+  * **Returns**: `<Number>` - the sum of all arguments
+  * **Description**: Add all values and return the result.
 
 **Example Usage**
 ``` wiki
