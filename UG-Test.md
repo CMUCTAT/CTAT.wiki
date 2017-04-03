@@ -11,7 +11,7 @@ By default, CTAT has grouped and arranged the windows that are likely to be usef
 Switching Views
 ---------------
 
-To switch views, select a new tutor type from the [Tutor Types](#tutor_types) combo box. Your view should update to reflect the change.
+To switch views, select a new tutor type from the [Tutor Types](#tutor-types) combo box. Your view should update to reflect the change.
 
 To modify your current view, add or remove windows, resize the current windows, and/or position the windows differently in or out of the dock. The dock is the layout mechanism that maintains all of the windows (tools) within the larger CTAT window.
 
@@ -58,7 +58,7 @@ For more information on the different types of tutors, see the [Tutor Types page
 
 ### Example-tracing Tutor
 
-An Example-tracing Tutor is based on a single problem representation stored in a behavior graph (a BRD file, or behavior recorder data, file). You create a behavior graph by first defining the problem's initial state in the student interface and storing the initial state in the "start state" (that is, by creating the first node in the behavior graph. Then, using CTAT's built-in Behavior Recorder, you demonstrate problem-solving steps in the student interface, creating links and states that correspond to each step. (See [Example-tracing Tutors](#using_CTAT-example-tracing) for more on creating an Example-tracing Tutor.)
+An Example-tracing Tutor is based on a single problem representation stored in a behavior graph (a BRD file, or behavior recorder data, file). You create a behavior graph by first defining the problem's initial state in the student interface and storing the initial state in the "start state" (that is, by creating the first node in the behavior graph. Then, using CTAT's built-in Behavior Recorder, you demonstrate problem-solving steps in the student interface, creating links and states that correspond to each step. (See [Example-tracing Tutors](#example-tracing-tutors) for more on creating an Example-tracing Tutor.)
 
 An Example-tracing Tutor works by comparing student actions to steps recorded in a graph. If the student action is represented in the graph as a correct action, the tutor marks the student action as correct; if the student action is represented in the graph as an incorrect action, or if the student action is not in the graph, the tutor marks the student action as incorrect. In addition to storing whether or not a student action is correct, the behavior graph stores a representation of step order, hint messages, error feedback messages, and other parameters. For more information on behavior graph (BRD) files, see [section\_title](#working_with_brds).
 
@@ -70,7 +70,7 @@ By default, the following tools are shown when the Example-tracing Tutor type is
 
 A Graph window is the only tool window required to create an Example-tracing Tutor. In addition, you will need a student interface built in HTML, Java or Flash in which to demonstrate behavior. (The Group Editor allows you to specify whether steps can be completed in any order or sequential order.)
 
-To start creating an Example-tracing tutor, see [Example-tracing Tutors](#using_CTAT-example-tracing), or try the CTAT tutorial on [building an example-tracing tutor for the domain of fraction addition](http://ctat.pact.cs.cmu.edu/tutorials/3.1/example-tracing_tutor_for_fraction_addition).
+To start creating an Example-tracing tutor, see [Example-tracing Tutors](#example-tracing-tutors), or try the CTAT tutorial on [building an example-tracing tutor for the domain of fraction addition](http://ctat.pact.cs.cmu.edu/tutorials/3.1/example-tracing_tutor_for_fraction_addition).
 
 ### Cognitive Tutor (Jess)
 
@@ -329,7 +329,7 @@ To create a new tutor, or to work with an existing tutor, start by opening the v
 
 3.  With the student interface connected to a new Graph window, enter a start state in the student interface for the problem to be solved. For example, in the Fraction Addition student interface, you might enter the values for the two given fractions. When you are done, select Graph &gt; Create Start State. When prompted, enter a name for the start state node to create the top-level node for your graph.
 
-4.  For an Example-tracing tutor, you should demonstrate the solution steps for the problem. See [Example-tracing Tutors](#using_CTAT-example-tracing) for more information on building an Example-tracing tutor.
+4.  For an Example-tracing tutor, you should demonstrate the solution steps for the problem. See [Example-tracing Tutors](#example-tracing-tutors) for more information on building an Example-tracing tutor.
 
     For a Cognitive Tutor, you will examine working memory, modifying it if necessary, and write production rules. See [section\_title](#cog_tutor-jess) for more information on building a Cognitive Tutor.
 
