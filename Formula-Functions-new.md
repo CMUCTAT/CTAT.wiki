@@ -48,7 +48,7 @@ Functions can be used in formulas to match student input (see the Edit Student I
 -   [round](#round)
 -   [runProcess](#runprocess)
 -   [sum](#sum)
--   [Math and String classes](#math-and-string-classes)
+-   [Math and String functions](#math-and-string-functions)
 
 algEquiv
 --------
@@ -922,7 +922,7 @@ sum(input, value1)
 
 returns 10 if the student input is "4" and value1 is 6.
 
-Math and String classes
+Math and String functions
 -----------------------
 
 -   <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/Math.html" class="ext-link"><span class="icon"> </span>java.lang.Math</a>
