@@ -927,3 +927,17 @@ Math and String classes
 
 -   <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/Math.html" class="ext-link"><span class="icon"> </span>java.lang.Math</a>
 -   <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/String.html" class="ext-link"><span class="icon"> </span>java.lang.String</a>
+
+**Example Usage**
+``` wiki
+equals(input, Math.sqrt(value1)) 
+```
+
+returns true if the student input is "5" and value1 is 25.
+
+**Example Usage**
+``` wiki
+String.toLowerCase(input) 
+```
+
+returns "x" if the student input is "X".
