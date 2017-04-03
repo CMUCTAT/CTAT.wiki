@@ -170,9 +170,9 @@ and
 
 **and**(_condition1_, _condition2_, _..._, _conditionN_)
   * **Arguments**:
-    * _condition1_ ... _conditionN_ - `<Boolean>` Statements that return TRUE or FALSE
+    * _condition1_ ... _conditionN_ - `<Boolean>` Expressions that return TRUE or FALSE; all arguments are optional
   * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Check if two or more conditions are true. Returns FALSE if any condition is not true.
+  * **Description**: Check if two or more conditions are true. Returns FALSE if any condition is not true. As a special case, if no argument is given, returns TRUE.
 
 **Example Usage**
 
