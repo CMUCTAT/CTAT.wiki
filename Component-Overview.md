@@ -66,7 +66,7 @@ Quick Example:
 
 ### [CTATDragNDrop](https://github.com/CMUCTAT/CTAT/wiki/CTATDragNDrop)
 
-![Image of Drag n Drop](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcMmJsaTVGNGEwSDg)
+![Image of Drag n Drop](http://ctat.pact.cs.cmu.edu/images/wiki/dnd.gif)
 
 Quick Example
 
