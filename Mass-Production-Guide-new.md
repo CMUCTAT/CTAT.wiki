@@ -5,7 +5,7 @@ CTAT provides the capability for 'mass production' of problems for both Flash an
 
 Mass production generally follows the process outlined below:
 
-![mass production image](images/massprodworkflow-sm.png "mass production workflow")
+![mass production image](http://ctat.pact.cs.cmu.edu/images/massprodworkflow-sm.png "mass production workflow")
 
 ### Mass production workflow
 
@@ -15,7 +15,7 @@ Mass production generally follows the process outlined below:
 4.  Merge the problems table and BRD template into mass-produced BRDs
 5.  Test and Revise
 
-**NOTE:** If you are using a prefabricated spreadsheet (problems table) for authoring, skip to [step 3 - Input problems into the problems table](#step3).
+**NOTE:** If you are using a prefabricated spreadsheet (problems table) for authoring, skip to [step 3 - Input problems into the problems table](#3-input-problems-into-the-problems-table).
 
 ### 1. Enter variables to create a BRD (behavior graph) template in the Behavior Recorder
 
@@ -25,7 +25,8 @@ In this phase of mass production, you will demonstrate behavior for your Example
 2.  For each value in your interface that varies by problem, enter a descriptive variable name. A variable is defined as a string beginning with <span class="code">%(</span> (percent sign, left parenthesis) and ending in <span class="code">)%</span> (right parenthesis, percent sign). Descriptive variable names will be useful in the next phase when you enter your problem data into a spreadsheet.
 3.  When your start state is complete, select <span class="code">Graph &gt; Create Start State</span>.
 4.  Demonstrate correct student actions for the problem, entering variables instead of correct text. For actions that don't allow the entering of a variable into the interface--selecting a combo box item, for example--select any item to create a state in the behavior recorder; then right-click that state and select <span class="code">Edit Student Input Matching</span> (see figure 1). In the input field, enter the variable(s) that will be filled in later in the problems table.
-    ![](/images/mp_edit_student_input.png)
+    
+    ![](http://ctat.pact.cs.cmu.edu/images/mp_edit_student_input.png)
 
 5.  Continue adding to the behavior graph, demonstrating correct, incorrect, and alternative paths.
 6.  Embellish the graph with hint, error, and success messages, and skills, using variable names where appropriate.
@@ -45,7 +46,11 @@ You are now ready to create a problems table.
 
 In the last step you created a problems tableâ€”a tab-delimited text file editable with Excelâ€”to store problem information. In this phase you will author your problems by inputting data into the file. While the file is tab-delimited, and can therefore be edited with a text editor, we recommend that you use a spreadsheet program to enter problem data.
 
-In a spreadsheet editor, your table should look similar to the one depicted in [this figure](/images/mass_prod-excel.png). In the spreadsheet, the first column lists the variables from your BRD Template, while each column after the first represents a problem. **It is important to name your problems in the first row of the problem table, as each BRD that is generated will use the first cell of the column for its name.**
+In a spreadsheet editor, your table should look similar to the one depicted in the figure below.
+
+![](http://ctat.pact.cs.cmu.edu/images/mass_prod-excel.png). 
+
+In the spreadsheet, the first column lists the variables from your BRD Template, while each column after the first represents a problem. **It is important to name your problems in the first row of the problem table, as each BRD that is generated will use the first cell of the column for its name.**
 
 When you are done inputing problem data, save your problems table.
 
