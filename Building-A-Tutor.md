@@ -98,7 +98,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 
 If you save the above HTML in a file and open that file in a browser, you should see the following page with a single centered Done button. This is what could be thought of as the most minimal tutor that could be built. Please note that we use some CSS to have the Done button centered in the interface. You might want to use a different way of laying out your components.
 
-![Image of Interface with Done Button](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcWFJyNlM1SzFhTjg)
+![Image of Interface with Done Button](http://ctat.pact.cs.cmu.edu/images/wiki/interface-with-CTATDoneButton.png)
 
 Remember that so far we have been building a tutor using a fixed absolute layout. This might not be the best way to design your tutor but it works well for tutors that were designed from a rigid layout as provided by paper and pencil test results. Below is a more complete example of a fixed position tutor with a Done button, Hint button and Hint window:
 
@@ -144,7 +144,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 (You can get the BRD file used in this example here: [ctat-manual-tutor-creation-example-01.brd](https://github.com/CMUCTAT/CTAT/blob/master/BRDs/ctat-manual-tutor-creation-example-01.brd). Simply place it in the same directory as you've created the html file)
 
 If you cut and paste the above tutor HTML into an .html file and open that file with your favorite browser you should see the tutor shown below:
-![Image of an interface with a Hint Window and Done Button](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYccklRODVsMnZEc0E)
+![Image of an interface with a Hint Window and Done Button](http://ctat.pact.cs.cmu.edu/images/wiki/interface-with-hint-and-done.png)
 
 You can also mix and match fixed sized tutors with dynamic tutors, documented further down in a separate section. All of our components honor any CSS width and height parameters set in HTML. For example you can create a fixed sized tutor, but within the tutor area you can keep things scalable to fit the tutor size. Take a look at the code below, which demonstrates how you can setup a control panel in the bottom of your tutor using a table:
 
@@ -204,7 +204,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 
 As you can see from the screenshot below you end up with an optimal layout giving you the maximum area in the top center to place any problem specific components.
 
-![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcM3ZiUGsydzVTUnc)
+![Image of an interface with a Hint Window and Done Button](http://ctat.pact.cs.cmu.edu/images/wiki/interface-with-hint-and-done2.png)
 
 # Manually Creating a Fraction Tutor Step by Step
 
