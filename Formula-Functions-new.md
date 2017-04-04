@@ -188,8 +188,8 @@ assign
 **assign**(_name_, _value_)
   * **Arguments**:
     * _name_ - `<String>` A variable name
-    * _value_ - A value to assign to the variable (_Optional_)
-  * **Returns**: `<Boolean>` - TRUE or FALSE
+    * _value_ - A value to assign to the variable (**Optional**)
+  * **Returns**: The value of the variable if one is assigned; otherwise the result is undefined
   * **Description**: Mechanism for saving values in the current variable table, specific to the interpretation in whose context this function is called.
 
 **Example Usage**
@@ -217,7 +217,7 @@ chooseRandomly
 
 **chooseRandomly**(_arg1_, _arg2_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ ... _argN_ - Values from which to choose.
+    * _arg1_ ... _argN_ - Values from which to choose. At least one argument is required; additional arguments are optional.
   * **Returns**: The randomly chosen value.
   * **Description**: Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
 
@@ -231,7 +231,7 @@ concat
 
 **concat**(_arg1_, _arg2_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ ... _argN_ - `<String>` Strings to concatenate
+    * _arg1_ ... _argN_ - `<String>` Strings to concatenate. At least one argument is required; additional arguments are optional.
   * **Returns**: `<String>` - The result of concatenating all of the arguments as strings.
   * **Description**: Concatenate two or more strings into one string.
 
@@ -249,7 +249,7 @@ constantsConform
 **constantsConform**(_expr_, _pattern1_, ..., _patternN_)
   * **Arguments**:
     * _expr_ - `<String>` An arithmetic expression with numbers
-    * _pattern1_ ... _patternN_ - `<String>` Regular expressions (to be compiled): each number should match one or more patterns
+    * _pattern1_ ... _patternN_ - `<String>` Regular expressions; each number should match one or more patterns. At least one pattern is required; additional patterns are optional.
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Check if the constants in an expression conform to one or more patterns. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts (d.dd).
 
@@ -305,7 +305,7 @@ equals
 
 **equals**(_arg1_, _arg2_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ ... _argN_ - `<String>` or `<Number>` Values to compare
+    * _arg1_ ... _argN_ - `<String>` or `<Number>` Values to compare. At least one argument is required; additional arguments are optional.
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Check if two or more values are equal. 
 
@@ -343,7 +343,7 @@ firstNonNull
 
 **firstNonNull**(_arg1_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ ... _argN_ - Values to search
+    * _arg1_ ... _argN_ - Values to search. At least one argument is required; additional arguments are optional.
   * **Returns**: The left-most non-null argument value. If all values are null, null is returned.
   * **Description**: Search one or more argument values for the first non-null value.
 
@@ -361,7 +361,7 @@ fmtDecimal
 **fmtDecimal**(_number_, _precision_)
   * **Arguments**:
     * _number_ - `<Number>` A number to format
-    * _precision_ - `<Integer>` Number of decimal places (_Optional_)
+    * _precision_ - `<Integer>` Number of decimal places (**Optional**)
   * **Returns**: `<String>` - Formatted number
   * **Description**: Format a decimal number to have the given precision. If precision is zero, omits the decimal point (i.e., rounds to integer). If no precision is specified, precision defaults to 2.
 
@@ -385,7 +385,7 @@ fmtDollar
 **fmtDollar**(_number_, _flags_)
   * **Arguments**:
     * _number_ - `<Number>` A number to format
-    * _flags_ - `<String>` "I", "D", or "ID" (_Optional_)
+    * _flags_ - `<String>` "I", "D", or "ID" (**Optional**)
   * **Returns**: `<String>` - Formatted number
   * **Description**: Format a decimal number to have 2 digits to the right of the decimal. If the _flags_ argument contains an "I", then return integer dollar amounts without the trailing ".00". If _flags_ contains a "D", then prefix a dollar sign. If the _flags_ argument contains an "ID", then return integer dollar amounts without the trailing ".00" and prefix a dollar sign. 
 
@@ -409,7 +409,7 @@ fmtNormal
 **fmtNormal**(_number_, _precision_)
   * **Arguments**:
     * _number_ - `<Number>` A number to format
-    * _precision_ - `<Integer>` Number of significant digits (_Optional_)
+    * _precision_ - `<Integer>` Number of significant digits (**Optional**)
   * **Returns**: `<String>` - Formatted number
   * **Description**: Format a number as a calculator would: as an integer if no fractional part; else with up to 6 digits right of the decimal point, but no trailing zeros.
 
@@ -504,7 +504,7 @@ greaterThan
 greaterThan(input, 9)
 ```
 
-returns false if the student input is "10".
+returns true if the student input is "10".
 
 
 hasValue
@@ -512,9 +512,9 @@ hasValue
 
 **hasValue**(_arg1_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ ... _argN_ - Variables to check
+    * _arg1_ ... _argN_ - Variables to check. At least one argument is required; additional arguments are optional.
   * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Check if one or more arguments have a value set (are non-null).
+  * **Description**: Check if all arguments have a value set (are non-null).
 
 **Example Usage**
 
@@ -522,7 +522,7 @@ hasValue
 hasValue(link1.input,link3.input) 
 ```
 
-returns true if the student has entered input for link1 and link3.
+returns true if the student has entered input for both link1 and link3.
 
 ifThen
 ------
@@ -585,7 +585,7 @@ isInteger
 **isInteger**(_value_, _toStringOk_)
   * **Arguments**:
     * _value_ - `<Number>` Number to test
-    * _toStringOk_ - `<Boolean>` Allow the value to be a string (e.g., "25"); if false, value must be numeric (_Optional_)
+    * _toStringOk_ - `<Boolean>` Allow the value to be a string (e.g., "25"); if false, value must be numeric (**Optional**)
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Test if the argument is an integer. If _toStringOk_ is not specified, _toStringOk_ defaults to true. Returns true if the argument can be interpreted as an integer, false otherwise.
 
@@ -609,7 +609,7 @@ isNumber
 **isNumber**(_value_, _toStringOk_)
   * **Arguments**:
     * _value_ - `<Number>` Number to test
-    * _toStringOk_ - `<Boolean>` Allow the value to be a string (e.g., "4.20"); if false, value must be numeric (_Optional_)
+    * _toStringOk_ - `<Boolean>` Allow the value to be a string (e.g., "4.20"); if false, value must be numeric (**Optional**)
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Test if the argument is an number. If _toStringOk_ is not specified, _toStringOk_ defaults to true. Returns true if the argument can be interpreted as an number, false otherwise.
 
@@ -632,7 +632,7 @@ last
 
 **last**(_arg1_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ ... _argN_ - Arguments to evaluate.
+    * _arg1_ ... _argN_ - Arguments to evaluate. At least one argument is required; additional arguments are optional.
   * **Returns**: The evaluation of argument _argN_
   * **Description**: Evaluates arguments sequentially and returns the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
 
@@ -716,7 +716,7 @@ memberOf
 **memberOf**(_value_, _arg1_, ..., _argN_)
   * **Arguments**:
     * _value_ - Value to check.
-    * _arg1_ ... _argN_ - Values to compare against the first argument.
+    * _arg1_ ... _argN_ - Values to compare against the first argument. At least one argument is required; additional arguments are optional.
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Check if the first argument _value_ is equal to any of the other arguments.
 
@@ -786,7 +786,7 @@ or
 
 **or**(_condition1_, ..., _conditionN_)
   * **Arguments**:
-    * _condition1_ ... _conditionN_ - `<Boolean>` Statements that return TRUE or FALSE
+    * _condition1_ ... _conditionN_ - `<Boolean>` Statements that return TRUE or FALSE. At least one condition is required; additional conditions are optional.
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Returns true if any condition is true, false otherwise.
 
@@ -805,8 +805,8 @@ plural
   * **Arguments**:
     * _count_ - `<Integer>` A value specifying whether or not to pluralize word. If count &lt; 2, return _word_, otherwise return the plural form of _word_.
     * _word_ - `<String>` A string 
-    * _suffixToStrip_ - `<String>` Characters to remove from the end of the word (_Optional_)
-    * _suffixToAdd_ - `<String>` Characters to add to the end of the word (_Optional_)
+    * _suffixToStrip_ - `<String>` Characters to remove from the end of the word (**Optional**)
+    * _suffixToAdd_ - `<String>` Characters to add to the end of the word (**Optional**)
   * **Returns**: `<String>` - Singular or plural form of a word
   * **Description**: Under control of a given count, return the singular or plural form of a word. If the given count is greater than one, make the given word plural by adding an "s". If the given count is greater than one and a suffix to remove and add are specified, make the given word plural by removing a given suffix and appending a different one.
 
@@ -861,7 +861,7 @@ regExMatch
   * **Arguments**:
     * _pattern_ - `<String>` A regular expression
     * _teststr_ - `<String>` A string to test
-    * _flags_ - `<String>` Case-insensitive letters for flags for regular expression patterns (_Optional_)
+    * _flags_ - `<String>` Case-insensitive letters for flags for regular expression patterns (**Optional**)
   * **Returns**: `<Boolean>` - TRUE or FALSE. 
   * **Description**: Test whether a regular expression accepts a test string.
 
@@ -906,7 +906,7 @@ sum
 
 **sum**(_arg1_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ ... _argN_ - `<Number>` Numbers to add.
+    * _arg1_ ... _argN_ - `<Number>` Numbers to add. At least one argument is required; additional arguments are optional.
   * **Returns**: `<Number>` - the sum of all arguments
   * **Description**: Add two or more values and return the result.
 
@@ -934,4 +934,4 @@ returns true if the student input is "5" and value1 is 25.
 String.toLowerCase(input) 
 ```
 
-returns "x" if the student input is "X".
+returns "e" if the student input is "E".
