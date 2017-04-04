@@ -1,4 +1,4 @@
-CTAT includes a wizard that creates a folder structure (a package) and a simple template HTML file and graph to help you get started. The wizard is useful if you plan to develop your HTML interface by writing HTML code. Note that in CTAT version 4.2.0 and later, the wizard can be accessed from the Tools menu.
+Currently, the best way to create a new HTML5 tutor is to use the CTAT HTML Editor. If you prefer not to use the editor, CTAT includes a wizard that creates a folder structure (a package) and a simple template HTML file and graph to help you get started. The wizard is useful if you plan to develop your HTML interface by writing HTML code. Note that in CTAT version 4.2.0 and later, the wizard can be accessed from the Tools menu.
 
 Watch a video demonstration of using the wizard:
 
@@ -6,6 +6,6 @@ Watch a video demonstration of using the wizard:
 
 _**Note:** This video works best when opened with the Chrome browser._
 
-Currently, the best way to create a new HTML5 tutor is to use our wizard. This will create a folder with all the files you need and a basic tutor that has everything properly configured. You can access the wizard from within the Behavior Recorder like such:
+The wizard will create a folder with all the files you need and a basic tutor that has everything properly configured. You can access the wizard from the Tools menu.
 
-![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcdWxBY05PZjZxRUU)
+![Package Wizard](http://ctat.pact.cs.cmu.edu/images/wiki/html-package-wizard.png)
