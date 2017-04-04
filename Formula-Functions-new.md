@@ -188,7 +188,7 @@ assign
 **assign**(_name_, _value_)
   * **Arguments**:
     * _name_ - `<String>` A variable name
-    * _value_ - `<Object>` A value to assign to the variable (_Optional_)
+    * _value_ - A value to assign to the variable (_Optional_)
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Mechanism for saving values in the current variable table, specific to the interpretation in whose context this function is called.
 
@@ -217,8 +217,8 @@ chooseRandomly
 
 **chooseRandomly**(_arg1_, _arg2_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ ... _argN_ - `<Object>` Values from which to choose.
-  * **Returns**: `<Object>` - The randomly chosen value.
+    * _arg1_ ... _argN_ - Values from which to choose.
+  * **Returns**: The randomly chosen value.
   * **Description**: Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
 
 ``` wiki
@@ -343,8 +343,8 @@ firstNonNull
 
 **firstNonNull**(_arg1_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ ... _argN_ - `<Object>` Values to search
-  * **Returns**: `<Object>` - The left-most non-null argument value. If all values are null, null is returned.
+    * _arg1_ ... _argN_ - Values to search
+  * **Returns**: The left-most non-null argument value. If all values are null, null is returned.
   * **Description**: Search one or more argument values for the first non-null value.
 
 **Example Usage**
@@ -512,7 +512,7 @@ hasValue
 
 **hasValue**(_arg1_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ ... _argN_ - `<Object>` Variables to check
+    * _arg1_ ... _argN_ - Variables to check
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Check if one or more arguments have a value set (are non-null).
 
@@ -530,9 +530,9 @@ ifThen
 **ifThen**(_condition_, _thenValue_, _elseValue_)
   * **Arguments**:
     * _condition_ - `<Boolean>` A statement that returns TRUE or FALSE
-    * _thenValue_ - `<Object>` Value to return if _condition_ evaluates to true
-    * _elseValue_ - `<Object>` Value to return if _condition_ evaluates to false
-  * **Returns**: `<Object>` - Returns _thenValue_ if test is true, _elseValue_ otherwise.
+    * _thenValue_ - Value to return if _condition_ evaluates to true
+    * _elseValue_ - Value to return if _condition_ evaluates to false
+  * **Returns**: Returns _thenValue_ if test is true, _elseValue_ otherwise.
   * **Description**: Simulate an if-then-else statement. 
 
 **Example Usage**
@@ -632,8 +632,8 @@ last
 
 **last**(_arg1_, ..., _argN_)
   * **Arguments**:
-    * _arg1_ ... _argN_ - `<Object>` Arguments to evaluate.
-  * **Returns**: `<Object>` - the evaluation of argument _argN_
+    * _arg1_ ... _argN_ - Arguments to evaluate.
+  * **Returns**: The evaluation of argument _argN_
   * **Description**: Evaluates arguments sequentially and returns the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
 
 **Example Usage**
@@ -715,8 +715,8 @@ memberOf
 
 **memberOf**(_value_, _arg1_, ..., _argN_)
   * **Arguments**:
-    * _value_ - `<Object>` Value to check.
-    * _arg1_ ... _argN_ - `<Object>` Values to compare against the first argument.
+    * _value_ - Value to check.
+    * _arg1_ ... _argN_ - Values to compare against the first argument.
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Check if the first argument _value_ is equal to any of the other arguments.
 
@@ -870,11 +870,6 @@ regExMatch
 -   'i': CASE\_INSENSITIVE;
 -   'm': MULTILINE;
 -   'u': UNICODE\_CASE;
--   'd': Pattern.DOTALL; (_Java only_)
--   'e': Pattern.CANON\_EQ; (_Java only_)
--   'l': Pattern.UNIX\_LINES; (_Java only_)
--   't': Pattern.LITERAL; (_Java only_)
--   'c': Pattern.COMMENTS; (_Java only_)
 
 **Example Usage**
 
@@ -924,7 +919,7 @@ returns 10 if the student input is "4" and value1 is 6.
 
 Math and String functions
 -----------------------
-
+CTAT supports basic Math and String functions commonly defined in Java and JavaScript. Properties and constants, such as `Math.PI`, are not generally supported, though some may work in JavaScript. For convenience, links to the Java documentation are provided below:
 -   <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/Math.html" class="ext-link"><span class="icon"> </span>java.lang.Math</a>
 -   <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/String.html" class="ext-link"><span class="icon"> </span>java.lang.String</a>
 
