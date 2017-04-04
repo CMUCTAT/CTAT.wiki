@@ -1,7 +1,7 @@
 Mass Production Guide
 =====================
 
-CTAT provides the capability for 'mass production' of problems for Example-Tracing tutors. Using mass production, you can save time by authoring a large set of problems in a spreadsheet. The behavior recorder then generates a behavior graph for each problem defined in the spreadsheet.
+CTAT provides the capability for 'mass production' of problems for Example-Tracing tutors. Using mass production, you can save time by authoring a large set of problems in a spreadsheet. The CTAT authoring tool then generates a behavior graph for each problem defined in the spreadsheet.
 
 Mass production generally follows the process outlined below:
 
@@ -9,19 +9,38 @@ Mass production generally follows the process outlined below:
 
 ### Mass production workflow
 
-1.  Enter variables to create a BRD (behavior graph) template in the Behavior Recorder
-2.  Create a problems table in the Behavior Recorder
+1.  Enter variables to create a BRD (behavior graph) template in CTAT
+    1. (_Optional_) Define variables in the HTML student interface file
+    2. Demonstrate variables in the completed student interface
+2.  Create a problems table in the Authoring Tools
 3.  Input problems into the problems table via Excel or a plain text editor
-4.  Merge the problems table and BRD template into mass-produced BRDs
+4.  Merge the problems table and BRD template into mass-produced BRDs in CTAT
 5.  Test and Revise
 
 >**NOTE:** If you are using a prefabricated spreadsheet (problems table) for authoring, skip to [step 3 - Input problems into the problems table](#3-input-problems-into-the-problems-table).
 
-### 1. Enter variables to create a BRD (behavior graph) template in the Behavior Recorder
+### 1. Enter variables to create a BRD (behavior graph) template in CTAT
+
+**1.1.  Define variables in the HTML student interface file**
+
+With HTML interfaces, in addition to specifying variables for student input in your template graph, you can also define variables in your interface. For example, if you used a CTATTextField component for a label in your interface and that label needs to be different for each problem, you can replace the text for the component with a mass-production variable.
+
+```
+<div id="textField1" class="CTATTextField">Cost</div>
+```
+```
+<div id="textField1" class="CTATTextField">%(answer-label)%</div>
+```
+
+When you create a start state for your mass-production template graph with your interface connected to the authoring tools, the variables in the interface are stored in the graph. Merging your template graph and problems table to generate your final .brd files replaces the variables stored in the graph with values from the problems table. The variables in your interface are over-ridden by the values in the final .brd when you connect the interface and graph, so that the values in the graph display instead of the variables.
+
+Refer to the documentation for individual HTML components for details on using mass-production variables.
+
+**1.2.  Demonstrate variables in the completed student interface**
 
 In this phase of mass production, you will demonstrate behavior for your Example-Tracing tutor using a completed interface. Instead of authoring the content of hint and error messages, skills, and correct and incorrect student input, you will enter variables for these values. For the following steps, focus on making a behavior graph that can apply to multiple similar problems.
 
-1.  With the behavior recorder open and in Demonstrate Mode, open the student interface for which you'd like to create multiple problems.
+1.  With a Graph window open and in Demonstrate Mode, open the student interface for which you'd like to create multiple problems.
 2.  For each value in your interface that varies by problem, enter a descriptive variable name. A variable is defined as a string beginning with `%(` (percent sign, left parenthesis) and ending in `)%` (right parenthesis, percent sign). Descriptive variable names will be useful in the next phase when you enter your problem data into a spreadsheet.
 3.  When your start state is complete, select **Create Start State** from the **Graph** menu.
 4.  Demonstrate correct student actions for the problem, entering variables instead of correct text. For actions that don't allow the entering of a variable into the interface--selecting a combo box item, for example--select any item to create a state in the behavior recorder; then right-click the label on the link to that state and select **Edit Student Input Matching** (see figure 1). In the input field, enter the variable(s) that will be filled in later in the problems table.
@@ -31,7 +50,7 @@ In this phase of mass production, you will demonstrate behavior for your Example
 5.  Continue adding to the behavior graph, demonstrating correct, incorrect, and alternative paths.
 6.  Embellish the graph with hint, error, and success messages, and skills, using variable names where appropriate.
 
-### 2. Create a problems table in the Behavior Recorder
+### 2. Create a problems table in CTAT
 
 You are now ready to create a problems table.
 
