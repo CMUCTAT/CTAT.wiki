@@ -18,7 +18,7 @@ When building your html tutor file, please take the following criteria into acco
 -   Make sure you know which parameters will be picked up from the ones coded in your html file and which ones will be overwritten by the LMS. For example in the example above the question\_file parameter is only used in what we call standalone mode, where you run your tutor through your own webserver. In every other case the BRD file
     name will be provided by the LMS you're running on.
 
-![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcaDFJY2JKRU92SkE)
+![Image](http://ctat.pact.cs.cmu.edu/images/wiki/lms-package-wizard.png)
 
 We highly encourage you to use the Export feature available in the Behavior Recorder. This will bring up a wizard that will guide you through the process of packaging your tutor for a specific LMS. Please consult the platform specific notes below for any information that will help you once you've produced an LMS package with the wizard.
 
@@ -28,7 +28,7 @@ Most of the time you will want to use an LMS to run your tutor since it provides
 
 **WARNING!** It is very important to run your tutor from a an address in your browser that starts with http:// or https:// **You can not run a tutor by with something like: file://tutor.html** This will cause security violations when the tutor tries to load a BRD file.
 
-![Image of Yaktocat](https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcdUMyZWYydEh4cnc)
+![Image](http://ctat.pact.cs.cmu.edu/images/wiki/select-html-file.png)
 
 ### SCORM (Moodle, Blackboard)
 
