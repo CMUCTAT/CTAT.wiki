@@ -53,7 +53,7 @@ In this phase of mass production, you will demonstrate behavior for your Example
 5.  Continue adding to the behavior graph, demonstrating correct, incorrect, and alternative paths.
 6.  Embellish the graph with hint, error, and success messages, and skills, using variable names where appropriate.
 
-    ![](http://ctat.pact.cs.cmu.edu/images/wiki/mass-variables-in-hints.png)
+    ![](http://ctat.pact.cs.cmu.edu/images/wiki/mp-variables-in-hints.png)
 
 ### 2. Create a problems table in CTAT
 
