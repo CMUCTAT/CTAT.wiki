@@ -23,7 +23,7 @@ Mass production generally follows the process outlined below:
 
 **1.1.  Define variables in the HTML student interface file**
 
-With HTML interfaces you can define variables in your interface. For example, if you used a CTATTextField component in your interface and the text needs to be different for each problem, you can replace the text for the component with a mass-production variable.
+With HTML interfaces you can specify variables in your interface. For example, if you used a CTATTextField component in your interface and the text needs to be different for each problem, you can replace the text for the component with a mass-production variable.
 
 Using the CTAT HTML Editor:
 
@@ -59,7 +59,11 @@ In this phase of mass production, you will demonstrate behavior for your Example
 
 You are now ready to create a problems table.
 
-1.  Save the current behavior graph by choosing **Save Graph** from the **File** menu.
+> **Note:** We recommend creating a separate directory in your package folder to hold your your mass-production template BRDs and problems tables. For example, given package **FractionAddition**, you might create a subfolder named **MassProduction**.
+
+![](http://ctat.pact.cs.cmu.edu/images/wiki/mass-directory.png)
+
+1.  Save the current behavior graph template by choosing **Save Graph** from the **File** menu.
 2.  Create a problems table from the current graph with the command **Tools** &gt; **Mass Production** &gt; **Create Problems Table**.
 3.  In the **Create Problems Table** dialog, the current graph name is populated in the field. If you'd like to select a different BRD template, browse for and select the BRD template.
 4.  Click **Create**.
@@ -89,7 +93,7 @@ To merge the problems table and BRD template:
 2.  In the first field, browse for and select the BRD template file.
 3.  In the second field, browse for and select the problems table.
 4.  Click **Merge**. You will be prompted to browse for and select a folder to store the mass-produced BRDs.
-5.  Select a folder to store your mass-produced BRDs.
+5.  Select a folder to store your mass-produced BRDs (typically the **FinalBRDs** folder of your package).
 
 ### 5. Test and Revise
 
