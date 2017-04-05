@@ -1,5 +1,5 @@
-Mass Production Guide
-=====================
+Mass Production
+===============
 
 CTAT provides the capability for 'mass production' of problems for Example-Tracing tutors. Using mass production, you can save time by authoring a large set of problems in a spreadsheet. The CTAT authoring tool then generates a behavior graph for each problem defined in the spreadsheet.
 
