@@ -14,7 +14,7 @@ A formula matcher is the most powerful type of matcher in CTAT because it can co
 
 Formulas are particularly useful in a few cases. When you need to specify a test (against a student action) that can only be determined at the time the student uses the tutor, a formula allows you to do so. For example, in the domain of fraction addition, you may have a set of common denominators that are valid for the current problem; but once the student uses one of those denominators in a converted fraction, he or she should use that same denominator in the other converted fractions and the unsimplified sum fraction. With a formula, you can check that the student chose a common denominator; then you can require the student to use that denominator in the other fractions.
 
-Another benefit of formulas is that the tutor can be more general, with logic that works across similar problems (much like a cognitive tutor). Using the fraction addition example again, you might have a path in the behavior graph that represents finding and using a common denominator that is found by multiplying the two denominators of the given fractions. The formula for the links in that path of the graph would specify the product of multiplying the two denominators of the given fractions, which can be looked up by using variables that hold the value of widgets in the interface. Since the formula specifies a general logic, not hard-coded numbers, this graph is then on the way to becoming general enough to use with [mass production](#mass_production).
+Another benefit of formulas is that the tutor can be more general, with logic that works across similar problems (much like a cognitive tutor). Using the fraction addition example again, you might have a path in the behavior graph that represents finding and using a common denominator that is found by multiplying the two denominators of the given fractions. The formula for the links in that path of the graph would specify the product of multiplying the two denominators of the given fractions, which can be looked up by using variables that hold the value of widgets in the interface. Since the formula specifies a general logic, not hard-coded numbers, this graph is then on the way to becoming general enough to use with [mass production](https://github.com/CMUCTAT/CTAT/wiki/Mass-Production).
 
 Writing a formula
 -----------------
@@ -31,7 +31,7 @@ Your formula will have access to variables, operators, and functions, which are 
 
 Next, test your formula to see if it matches (or doesn't match) some student input by switching CTAT's Author Mode to Test Tutor and interacting with the tutor. Find out if the step you performed matched the formula (and if didn't match, why not) by opening the Edit Student Input Matching dialog again, and clicking the Last Evaluation.
 
-See [section\_title](#formulas.testing) for more help testing and debugging your formula.
+See section [Testing a Formula](#testing-a-formula) for more help testing and debugging your formula.
 
 ### Referring to other links and widgets
 
