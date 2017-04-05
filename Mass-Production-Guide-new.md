@@ -23,16 +23,19 @@ Mass production generally follows the process outlined below:
 
 **1.1.  Define variables in the HTML student interface file**
 
-With HTML interfaces, in addition to specifying variables for student input in your template graph, you can also define variables in your interface. For example, if you used a CTATTextField component for a label in your interface and that label needs to be different for each problem, you can replace the text for the component with a mass-production variable.
+With HTML interfaces you can define variables in your interface. For example, if you used a CTATTextField component in your interface and the text needs to be different for each problem, you can replace the text for the component with a mass-production variable.
+
+Using the CTAT HTML Editor:
+
+![](http://ctat.pact.cs.cmu.edu/images/wiki/mass-variable-html.png)
+
+Using a text editor:
 
 ```
-<div id="textField1" class="CTATTextField">Cost</div>
-```
-```
-<div id="textField1" class="CTATTextField">%(answer-label)%</div>
+<div id="statement" class="CTATTextField">%(problem_statement)%</div>
 ```
 
-When you create a start state for your mass-production template graph with your interface connected to the authoring tools, the variables in the interface are stored in the graph. Merging your template graph and problems table to generate your final .brd files replaces the variables stored in the graph with values from the problems table. The variables in your interface are over-ridden by the values in the final .brd when you connect the interface and graph, so that the values in the graph display instead of the variables.
+When you create a start state for your mass-production template graph with your interface connected to the authoring tools (in section 1.2), the variables in the interface are stored in the graph. Merging your template graph and problems table to generate your final .brd files replaces the variables stored in the graph with values from the problems table. The variables in your interface are over-ridden by the values in the final .brd when you connect the interface and graph, so that the values in the graph display instead of the variables.
 
 Refer to the documentation for individual HTML components for details on using mass-production variables.
 
@@ -49,6 +52,8 @@ In this phase of mass production, you will demonstrate behavior for your Example
 
 5.  Continue adding to the behavior graph, demonstrating correct, incorrect, and alternative paths.
 6.  Embellish the graph with hint, error, and success messages, and skills, using variable names where appropriate.
+
+    ![](http://ctat.pact.cs.cmu.edu/images/wiki/mass-variables-in-hints.png)
 
 ### 2. Create a problems table in CTAT
 
