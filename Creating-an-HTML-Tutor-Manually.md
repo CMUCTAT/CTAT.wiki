@@ -47,7 +47,7 @@ In general a tutor is a div with id "container" with any number of child divs co
 
 `<div id="done" class="CTATDoneButton"></div>`
 
-The id gives the component a unique name, which you will be using in the behavior recorder and which forms what we call the selection part of the SAI (More on SAIs in a different section). All you need besides a unique id is a class, which does two things. It assigns appropriate CSS styles to the div and it identifies the div as a CTAT component. At startup our library will traverse the document and customize any div that has one of our reserved CTAT class names assigned to it.
+The id gives the component a unique name, which you will be using in the behavior recorder and which forms what we call the selection part of the SAI (Selection-Action-Input). All you need besides a unique id is a class, which does two things. It assigns appropriate CSS styles to the div and it identifies the div as a CTAT component. At startup our library will traverse the document and customize any div that has one of our reserved CTAT class names assigned to it.
 
 Let's look at a very basic fixed size tutor and see what is involved in writing such a tutor. Here is the most basic tutor you could build: 
 
@@ -88,7 +88,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </html>
 ```
 
-(You can get the BRD file used in this example here: [ctat-manual-tutor-creation-example-01.brd](https://github.com/CMUCTAT/CTAT/blob/master/BRDs/ctat-manual-tutor-creation-example-01.brd). Simply place it in the same directory as you've created the html file)
+(You can get the BRD file used in this example here: [ctat-manual-tutor-creation-example-01.brd](https://github.com/CMUCTAT/CTAT/blob/master/BRDs/ctat-manual-tutor-creation-example-01.brd). Simply place it in the same directory as the html file you've created.)
 
 If you save the above HTML in a file and open that file in a browser, you should see the following page with a single centered Done button. This is what could be thought of as the most minimal tutor that could be built. Please note that we use some CSS to have the Done button centered in the interface. You might want to use a different way of laying out your components.
 
@@ -208,7 +208,8 @@ This is how to create a basic CTAT Tutor using HTML.
 1. Start a .html document. If you are not sure how to do this, check out [this tutorial](http://www.w3schools.com/html/html_basic.asp).
 2. Include the following:
     * A link to our CSS file: 
-`<link rel="stylesheet" href="https://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css"/>`   
+
+        `<link rel="stylesheet" href="https://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css"/>`   
 
     * A link to our JS libraries:  
         ```
