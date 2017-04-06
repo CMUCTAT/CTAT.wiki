@@ -213,7 +213,7 @@ If the formula was evaluated and matched successfully, you might see something l
 
 During an attempt at evaluating a formula, Java errors can occur. Some possible errors are:
 
-- `java.lang.IllegalStateException` -- can occur for a variety of reasons. Review the logic of the formula, and the argument and return types. If you're referencing a function you created, see [section\_title](#formulas.write_new_function) for a description of valid argument and return types.
+- `java.lang.IllegalStateException` -- can occur for a variety of reasons. 
 - `java.lang.ClassNotFoundException` -- CTAT was unable to find a function you named in the formula. The function might be spelled incorrectly, or the arguments might be of the wrong type.
 
 Try testing your formula with varied input. Before testing the formula again, remember to click on the start state or the state preceding the step you're testing,
@@ -295,4 +295,4 @@ We can then access this function from the Edit Student Input Matching dialog by 
 
 > **Note**
 >
-> Functions written in Java will only be available in the authoring tools and a Java tutoring service that uses your version of ctat.jar.
+> Functions written in Java will only be available in the authoring tools or a Java tutoring service that uses your version of ctat.jar.
