@@ -9,6 +9,8 @@ In this section, we introduce the concept and use of "formulas", powerful expres
 * [Formulas in hints and error feedback messages](#formulas-in-hints-and-error-feedback-messages)
 * [Writing your own function](#writing-your-own-function)
 
+For documentation on the functions supported by CTAT, see [[Formula Functions|formula-functions]].
+
 What are formulas and when are they useful?
 -------------------------------------------
 
