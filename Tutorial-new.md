@@ -18,49 +18,30 @@ Table of Contents
 6. [Test your tutor](#test-your-tutor)
 7. [Optional: Convert your tutor into a quiz](#optional-convert-your-tutor-into-a-quiz)
 
-Note: You can follow this tutorial with either the HTML, Flash, or Java version of fraction addition included with CTAT.
-
 ### Prerequisites:
 
--   CTAT 3.0+
+-   CTAT 4.2+
 -   **For HTML version of fraction addition:**
     -   Student interface: The HTML code for an example interface is available for download [here](https://github.com/CMUCTAT/CTAT/blob/master/Examples/FractionAddition.html).
-    -   Click on the **Raw** button, then save the browser page to a directory in your CTAT Workspace (e.g., `<user>\ctatworkspace\FractionAddition\FractionAddition.html`).
--   **For Flash version of fraction addition:**
-    -   Flash Player 17+
-    -   Student interface:
-        `{CTAT}\Projects\FlashFractionAddition\fractionAddition.swf`
--   **For Java version of fraction addition:**
-    -   Student interface:
-        `{CTAT}\Projects\FractionAdditionTutor\FractionAddition.class`
+    -   Click on the **Raw** button, then save the browser page to a package folder in your CTAT Workspace (e.g., `<ctatworkspace>\FractionAddition\HTML\FractionAddition.html`).
 
-**Note:** If you have built your own Fraction Addition interface by following the steps in [Building a student interface for fraction addition (Flash)](/tutorials/4.0/flash-building_a_student_interface_for_fraction_addition) or [Building a student interface for fraction addition (Java)](/tutorials/4.0/java-building_a_student_interface) you can use your own interface.
+> **Note:** 
+> 
+> If you have built your own Fraction Addition interface by following the steps in [Building a student interface for fraction addition]() you can use your own interface.
 
 Introduction
 ------------
 
 In this tutorial, you will use a completed student interface and CTAT's Behavior Recorder to author an Example-tracing Tutor for the fraction addition problem 1/4 + 1/6. You will author the tutor by demonstration, without programming. As an optional step, you can convert your tutor into a quiz, in case you want to just assess student knowledge and not to also teach the student in the domain of instruction: in a quiz, the tutor's feedback to the student is suppressed.
 
-An Example-tracing Tutor is primarily composed of a student interface (CTAT supports HTML, Java, and Flash student interfaces created with our tools) and a Behavior Recorder graph (BRD file) that stores data on the current problem. Multiple BRDs (problems) are often used with a single student interface.
+An Example-tracing Tutor is primarily composed of a student interface and a Behavior Recorder graph (BRD file) that stores data on the current problem. Multiple BRDs (problems) are often used with a single student interface.
 
 When authoring an Example-tracing Tutor, both the student interface and CTAT must be running, as they communicate with one another during the authoring process.
 
 Run the student interface and CTAT
 ----------------------------------
 
-The first step in authoring an Example-tracing tutor is to open both the student interface and CTAT. For this, you have a choice between HTML, Java, and Flash student interfaces: run either **CTAT for Java** or **CTAT for HTML and Flash**.
-
-### To open a Flash student interface for fraction addition:
-
-1.  Open a web browser, and drag the fraction addition interface SWF listed above onto the browser window. (Alternatively, if you have the Flash IDE, you can use it to open the SWF.)
-2.  Launch **CTAT for HTML and Flash**.
-3.  Position the CTAT window and Flash student interface so that both windows are visible (see below).
-
-![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif)
-
-![Launching both the Flash student interface and the Behavior Recorder for HTML and Flash](http://ctat.pact.cs.cmu.edu/images/fraction_addition_authoring.png)
-
-Figure 1. Positioning the Flash student interface for fraction addition and 'CTAT for HTML and Flash' side-by-side.
+The first step in authoring an Example-tracing tutor is to open both the student interface and CTAT. 
 
 ### To open an HTML student interface for fraction addition:
 
@@ -68,21 +49,12 @@ Figure 1. Positioning the Flash student interface for fraction addition and 'CTA
 2.  Select **File &gt; Launch HTML Interface**. Locate and open the fraction addition interface HTML file; the interface will open in your browser.
 3.  Position CTAT and the HTML fraction addition interface so that both windows are visible.
 
-![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif)**Note:** You must open the HTML student interface using the **Launch HTML Interface** menu option in the tools. This will enable the HTML student interface to communicate with CTAT.
+> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) You must open the HTML student interface using the **Launch HTML Interface** menu option in the tools. This will enable the HTML student interface to communicate with CTAT.
 
 ![Launching both the HTML student interface and the Behavior Recorder](http://ctat.pact.cs.cmu.edu/images/fraction_addition_authoring_html.png)
-Figure 2. Positioning the HTML student interface for fraction addition and 'CTAT for HTML and Flash' side-by-side.
 
-### To open a Java student interface for fraction addition:
+_Figure: Positioning the HTML student interface for fraction addition and 'CTAT for HTML and Flash' side-by-side._
 
-1.  Launch **CTAT for Java**.
-2.  Select **File &gt; Open Student Interface**. Locate and open the fraction addition interface CLASS file
-    `{CTAT}\Projects\FractionAdditionTutor\FractionAddition.class`.
-3.  Position CTAT and the Java fraction addition interface so that both windows are visible (see **Figure 3** below).
-
-![Launching both the Java student interface and the Behavior Recorder](http://ctat.pact.cs.cmu.edu/images/fraction_addition_authoring_java.png)
-
-Figure 3. Positioning the Java student interface for fraction addition and 'CTAT for Java' side-by-side.
 
 Create a start state
 --------------------
@@ -91,7 +63,7 @@ Once your interface is running and connected to the Behavior Recorder, the next 
 
 To make this state the start state for the given problem, select **Graph &gt; Create Start State** in the Behavior Recorder. When prompted for a start state name, enter **1-4+1-6**, and click OK. You should now see your start state in the Behavior Recorder as a new node titled "1-4+1-6".
 
-![Graph start state](http://ctat.pact.cs.cmu.edu/images/start_state.png)
+![Graph start state](http://ctat.pact.cs.cmu.edu/images/wiki/start-state.png)
 
 Demonstrate Solutions
 ---------------------
@@ -100,20 +72,23 @@ After creating a start state, demonstrate correct and alternate answers, as well
 
 Ensure that CTAT's **Author Mode** is set to **Demonstrate** (see below). Then demonstrate a correct solution to the problem. The Behavior Recorder records each demonstrated step as a 'link'—the line connecting two nodes—in its graph. In the graph, actions are represented by links, while states are represented by nodes.
 
-![](http://ctat.pact.cs.cmu.edu/images/ctat-author_mode-demonstrate.png)
-Author Mode is set to Demonstrate.
+![](http://ctat.pact.cs.cmu.edu/images/wiki/ctat-author_mode-demonstrate.png)
 
-![](http://ctat.pact.cs.cmu.edu/images/one_path.png)
-One solution path demonstrated.
+_Figure: Author Mode is set to Demonstrate._
+
+![](http://ctat.pact.cs.cmu.edu/images/wiki/one-path.png)
+
+_Figure: One solution path demonstrated._
 
 You can demonstrate an alternative solution path—one which is correct but not preferred—by clicking on the start state node in the behavior graph, and demonstrating the solution steps for that path. For 1/4 +1/6, you might demonstrate a solution where the student multiplies the denominators to get a common denominator of 24. This solution is valid, but not preferred, as '24' is not the least common denominator. Preferred paths in the graph show thick lines for edges, while unpreferred paths show a thin line.
 
-![](http://ctat.pact.cs.cmu.edu/images/two_paths.png)
-An alternate solution path demonstrated.
+![](http://ctat.pact.cs.cmu.edu/images/wiki/two-paths.png)
+
+_Figure: An alternate solution path demonstrated._
 
 If you forget to include a solution step, click on the node that precedes that step (you'll see the student interface update to reflect the state of that node), then demonstrate your step.
 
-**Tip:** It is good practice to include a `Done` action at the end of each path in your behavior graph for two reasons: first, it is part of a cognitive skill to know when a problem is solved; second, when you create a curriculum consisting of a series of problems, the `Done` action, when accepted by the tutor, is a signal to present the next problem.
+> **Tip:** It is good practice to include a `Done` action at the end of each path in your behavior graph for two reasons: first, it is part of a cognitive skill to know when a problem is solved; second, when you create a curriculum consisting of a series of problems, the `Done` action, when accepted by the tutor, is a signal to present the next problem.
 
 Annotate solution steps
 -----------------------
