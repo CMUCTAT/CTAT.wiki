@@ -4,7 +4,7 @@ Tutors provide feedback to teach the student how to solve the problem. The inter
 
 CTAT can be used to create quizzes as well as tutors. In fact, almost any example-tracing tutor can be used as a quiz by simply changing the feedback policy set in a tutor's graph to one that suppresses feedback. 
 
-## Convert your tutor into a quiz
+## Convert a tutor into a quiz
 
 CTAT permits you to convert a tutor into a quiz by making the feedback invisible to the student. In a quiz, the system still determines (and logs) whether each student answer is right or wrong, and it still recalculates skill levels internally, but it suppresses all correct/incorrect indications, error messages and hints from the student interface.
 
@@ -14,8 +14,9 @@ To create a quiz from a CTAT tutor, select **Graph &gt; Feedback Policy** from t
 
 _Figure: Choosing a feedback policy to convert a tutor into a quiz._
 
-## Feedback policies
-There are two policies that are commonly used for quizzes and tests:
+## Choose a feedback policy
+
+CTAT supports several feedback policies. The policy set by default for all new graphs is **Show All Feedback**. There are two policies that are commonly used for quizzes and tests:
 - **Hide All Feedback**: Behavior graphs that have this policy set display no feedback to the student. Hiding feedback includes the following: 
     * Bug messages and success messages are not displayed.
     * If the interface includes a CTATHintButton, the hint button is hidden so that the student cannot request hints. 
@@ -23,7 +24,7 @@ There are two policies that are commonly used for quizzes and tests:
     * Students can answer questions in any order, and they can change their answers as many times as they like; only the final answer is submitted as the student's input when the Done button is clicked.
 - **Hide feedback but require all steps**: In addition to the behavior for **Hide All Feedback**, this policy also requires that the student provide an answer to every question before submitting. If the student presses the Done button but has not answered every question, a message is displayed in the Hint window informing the student that they must enter a value for every question. (If the HTML interface does not include a Hint window, this message is displayed in a popup window.)
 
-A third policy, **Hide feedback but enforce constraints**, is also available. No feedback will be displayed, but ordering and link traversal minimums and maximums are enforced.
+A third policy, **Hide feedback but enforce constraints**, is also available. No feedback will be displayed, but ordering of steps and the number of attempts at steps (link traversal minimums and maximums) are enforced.
 
 ## Considerations
 
@@ -38,7 +39,11 @@ If you are creating a new HTML interface and graph to use as a quiz, pre-test, o
 ### Behavior graph
 * Graphs for quizzes typically contain a single path with unordered steps.
 * Select a feedback policy based on the behavior you prefer. The feedback policy can be set for a graph from the **Graph > Feedback Policy** menu in the authoring tools. 
-* If using the **Hide All Feedback** policy, you might want to prompt the student to confirm that they are done. This prompt can be enabled from the **Graph > Confirm Done** menu.
+* If using the **Hide All Feedback** policy, you might want to prompt the student to confirm that they are done before their answers are submitted. This prompt can be enabled from the **Graph > Confirm Done** menu.
+
+![](http://ctat.pact.cs.cmu.edu/images/wiki/quiz-confirm-done.png)
+
+_Figure: Prompt the student to confirm that they are done._
 
 
 
