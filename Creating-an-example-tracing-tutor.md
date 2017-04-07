@@ -1,4 +1,4 @@
-Building an example-tracing tutor for fraction addition
+Creating an example-tracing tutor for fraction addition
 =======================================================
 
 Last updated July 11, 2016
@@ -16,7 +16,6 @@ Table of Contents
     3. [Skill labels](#skill-labels)
     4. [Save your changes](#save-your-changes)
 6. [Test your tutor](#test-your-tutor)
-7. [Optional: Convert your tutor into a quiz](#optional-convert-your-tutor-into-a-quiz)
 
 ### Prerequisites:
 
@@ -181,23 +180,3 @@ To test your tutor from the beginning, click the start state in the behavior gra
 To test from any other step in the problem, click the desired state in the behavior graph—the student interface will update to reflect the problem-solving state—and then interact with the student interface.
 
 You can switch between Demonstrate and Test Tutor modes while authoring to iteratively test and refine your tutor.
-
-Optional: Convert your tutor into a quiz
-----------------------------------------
-
-The tutor you have created provides feedback to teach the student how to solve the problem. The interface components will turn green or red, respectively, as the student enters correct or incorrect answers; the error messages seek to dispel common misconceptions; and the hints tell the student what to do next. Sometimes, however, your purpose may be not to teach but to simply assess the student's knowledge: you want to test what the student can do without hints or feedback.
-
-CTAT permits you to convert a tutor into a quiz by making the feedback invisible to the student. In a quiz, the system still determines (and logs) whether each student answer is right or wrong, and it still recalculates skill levels internally, but it suppresses all correct/incorrect indications, error messages and hints from the student interface.
-
-To create a quiz from a CTAT tutor, select **Graph &gt; Feedback Policy** from the CTAT menu bar. There are 5 feedback choices:
-
-1.  **Show All Feedback**: ordinary tutoring behavior, with all hints and feedback.
-2.  **Delay Feedback**: no feedback until the student clicks the Done button. Then, if enough student answers are right to form a path of correct links to the Done step in the behavior graph, the system considers the problem complete and will advance to the next problem. If not, the right/wrong (green/red) feedback is made visible on all attempted selections and the hint window shows the message, "You are not done yet"; the student must correct the errors to complete the problem.
-3.  **Hide All Feedback**: ordinary quiz behavior, with internal grading and logging but no feedback to the student. The student can advance to the next problem by clicking the Done button at any point, even if steps are undone.
-4.  **Hide feedback but require all steps**: like Hide All Feedback, but the student cannot advance to the next problem until all required steps on a path from the start state to the Done step have been attempted. That is, the Done button will return buggy feedback if any required step is left blank.
-5.  **Hide feedback but enforce constraints**: like Hide All Feedback, but ordering and link traversal minimums and maximums are enforced.
-
-![](http://ctat.pact.cs.cmu.edu/images/wiki/ctat-feedback-policy.png)
-
-_Figure: Choosing a feedback policy to convert a tutor into a quiz._
-
