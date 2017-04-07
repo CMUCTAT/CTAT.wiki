@@ -189,13 +189,15 @@ The tutor you have created provides feedback to teach the student how to solve t
 
 CTAT permits you to convert a tutor into a quiz by making the feedback invisible to the student. In a quiz, the system still determines (and logs) whether each student answer is right or wrong, and it still recalculates skill levels internally, but it suppresses all correct/incorrect indications, error messages and hints from the student interface.
 
-To create a quiz from a CTAT tutor, select **Graph &gt; Feedback Policy** from the CTAT menu bar. As of CTAT version 3.4, there are 4 feedback choices:
+To create a quiz from a CTAT tutor, select **Graph &gt; Feedback Policy** from the CTAT menu bar. There are 5 feedback choices:
 
 1.  **Show All Feedback**: ordinary tutoring behavior, with all hints and feedback.
 2.  **Delay Feedback**: no feedback until the student clicks the Done button. Then, if enough student answers are right to form a path of correct links to the Done step in the behavior graph, the system considers the problem complete and will advance to the next problem. If not, the right/wrong (green/red) feedback is made visible on all attempted selections and the hint window shows the message, "You are not done yet"; the student must correct the errors to complete the problem.
 3.  **Hide All Feedback**: ordinary quiz behavior, with internal grading and logging but no feedback to the student. The student can advance to the next problem by clicking the Done button at any point, even if steps are undone.
 4.  **Hide feedback but require all steps**: like Hide All Feedback, but the student cannot advance to the next problem until all required steps on a path from the start state to the Done step have been attempted. That is, the Done button will return buggy feedback if any required step is left blank.
+5.  **Hide feedback but enforce constraints**: like Hide All Feedback, but ordering and link traversal minimums and maximums are enforced.
 
-![](http://ctat.pact.cs.cmu.edu/images/ctat-feedback_policy.png)
-Figure 9: Choosing a feedback policy to convert a tutor into a quiz.
+![](http://ctat.pact.cs.cmu.edu/images/wiki/ctat-feedback-policy.png)
+
+_Figure: Choosing a feedback policy to convert a tutor into a quiz._
 
