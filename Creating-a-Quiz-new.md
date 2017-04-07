@@ -16,7 +16,7 @@ _Figure: Choosing a feedback policy to convert a tutor into a quiz._
 
 ## Choose a feedback policy
 
-CTAT supports several feedback policies. The policy set by default for all new graphs is **Show All Feedback**. There are two policies that are commonly used for quizzes and tests:
+CTAT supports several feedback policies. The policy set by default for all new graphs is **Show All Feedback**. There are two feedback policies that are commonly used for quizzes and tests:
 - **Hide All Feedback**: Behavior graphs that have this policy set display no feedback to the student. Hiding feedback includes the following: 
     * Bug messages and success messages are not displayed.
     * If the interface includes a CTATHintButton, the hint button is hidden so that the student cannot request hints. 
@@ -26,19 +26,24 @@ CTAT supports several feedback policies. The policy set by default for all new g
 
 A third policy, **Hide feedback but enforce constraints**, is also available. No feedback will be displayed, but ordering of steps and the number of attempts at steps (link traversal minimums and maximums) are enforced.
 
-## Considerations
+## Create a new quiz
 
-If you are creating a new HTML interface and graph to use as a quiz, pre-test, or post-test, below are some guidelines.
+You can create a new HTML interface and graph to use as a quiz, pre-test, or post-test.
 
-### HTML interface
+### Create a new HTML interface
+You create an interface for a quiz the same way you create a tutor interface. Some interface components, however, are less useful in a quiz. 
+
 * A [[CTATDoneButton]] is _required_ in the interface.
-* A [[CTATHintButton]] is not required; if included, it will be hidden from the student.
+* A [[CTATHintButton]] is not required; if one is included, it will be hidden from the student.
 * A [[CTATHintWindow]] is optional. 
-* A [[CTATSkillWindow]] is optional and not recommended; if included, it might provide clues to the student.
+* A [[CTATSkillWindow]] is optional and not recommended; if one is included and the graph defines skills, it might provide clues to the student.
 
-### Behavior graph
+### Create a new behavior graph
+
+As with tutors, you create a graph for a quiz by setting the start state in the interface (if any), creating a start state node in a new Graph window, and demonstrating correct input. There is no need to demonstrate incorrect steps, alternate paths, or define hint messages. 
+
 * Graphs for quizzes typically contain a single path with unordered steps.
-* Select a feedback policy based on the behavior you prefer. The feedback policy can be set for a graph from the **Graph > Feedback Policy** menu in the authoring tools. 
+* Select a feedback policy to prevent feedback from being given to the student. The feedback policy can be set for a graph from the **Graph > Feedback Policy** menu in the authoring tools. (See [Choose a feedback policy](#choose-a-feedback-policy).)
 * If using the **Hide All Feedback** policy, you might want to prompt the student to confirm that they are done before their answers are submitted. This prompt can be enabled from the **Graph > Confirm Done** menu.
 
 ![](http://ctat.pact.cs.cmu.edu/images/wiki/quiz-confirm-done.png)
