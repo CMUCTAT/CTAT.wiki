@@ -67,7 +67,7 @@ You can change the dimensions of your tutor to be anything you'd like. To change
 
 Next, you can add Text Input components to the background to represent the various fractions. (See [[CTATTextInput]] for documentation.)
 
-![](http://ctat.pact.cs.cmu.edu/images/images/ide_small.png)
+![](http://ctat.pact.cs.cmu.edu/images/ide_small.png)
 
 _Adding and configuring a Text Input component_
 
@@ -79,13 +79,13 @@ _Adding and configuring a Text Input component_
 the Properties panel on the right.
 4.  **Enter a descriptive, unique ID name for the component (see below).**
 
-![Setting the ID of the component](http://ctat.pact.cs.cmu.edu/images/images/instance_name.png)
+![Setting the ID of the component](http://ctat.pact.cs.cmu.edu/images/instance_name.png)
 
 _Setting the ID of the CTAT Text Input component._
 
 > ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important:** 
 >
-> Make sure you enter a unique ID name to each component in your interface. The ID name of the 
+> Make sure you enter a unique ID name for each component in your interface. The ID name of the 
 component is its identifier for tutoring. So more than one component with the same name will cause the tutor to not work properly.
 
 Instead of doing this process for every component instance, you can do it for one and copy and paste the instance on the stage. If you use this method, remember: **every component instance must have a unique name**. If there is a duplicate instance name, your tutor will not know which component instance your student is interacting with.
