@@ -7,7 +7,7 @@
   + [[Creating an Example Tracing tutor for fraction addition|Creating-an-example-tracing-tutor]] 
   + [[Creating a Quiz]]
 + [[Component Overview]]
-+ [[Tutor Authoring]]
++ Tutor Authoring
   + [[Dynamic Interfaces]]
   + [[Mass Production]]
   + [[Using Formulas]]
