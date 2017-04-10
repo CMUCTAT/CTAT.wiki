@@ -23,7 +23,7 @@ This component is meant to display non-interactive text delivered by the tutor; 
 This component is forced to be disabled initially.
 
 ## Action-Input
-In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#often-used-tpas) this component supports the following actions:
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas) this component supports the following actions:
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
