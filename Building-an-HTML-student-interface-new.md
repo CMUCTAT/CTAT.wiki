@@ -24,8 +24,7 @@ addition problems. Feel free to follow this one as a template, expand it, or cre
 
 _The finished fraction addition interface._
 
-Getting Started
----------------
+## Getting Started
 
 The first step in building a student interface is to open the [**CTAT HTML Editor**](http://cdn.ctat.cs.cmu.edu/html-editor/editor.html) in a separate tab or browser window.
 
@@ -51,8 +50,7 @@ components included with CTAT that allow the HTML interface to communicate with 
 then save the browser page to your package folder in your CTAT Workspace (e.g., 
 `<ctatworkspace>\FractionAddition\HTML\FractionAddition.html`).
 
-Adding CTAT Components
-----------------------
+## Adding CTAT Components
 
 To construct your interface, click on a component in the Components panel, and drag it onto the background of your interface (the empty area in the center of the editor window).
 
@@ -133,21 +131,18 @@ Add the CommHintWindow component by dragging an instance from the Components Pan
 ![](/images/all_with_hint_window.png)
 The interface after adding a hint window
 
-4. Preview your tutor
----------------------
+## Preview your tutor
 
 To connect your tutor to CTAT, you will need to first preview it. Preview your tutor by selecting **Control &gt; Test Movie**. The image below shows the tutor after previewing it.
 
 ![](/images/all_with_hint_window_preview.png)
 Previewing the student interface
 
-5. Save your tutor
-------------------
+## Save your tutor
 
 Save your tutor (.fla and .swf) to a directory in your CTAT Workspace (e.g., `<user>/ctatworkspace/FractionAddition/`).
 
-6. Next steps
--------------
+## Next steps
 
 Building an interface is the first step of making a tutor. The next step is to either create an **Example-tracing tutor** or a **cognitive tutor**. An **Example-tracing tutor** can be created in a relatively short amount of time without programming. It can also serve as a prototype for a cognitive tutor.
 
