@@ -34,7 +34,7 @@ The basic CTATDragNDrop component is designed to support bucket sorting style ta
 To add children to a CTATDragNDrop, simply add them as child entities in the html code. You should put an `id` attribute on any of the children of the CTATDragNDrop as the `id`s are used to indicate to the tutoring service which items were dropped into the CTATDragNDrop. Just about any non-interactive html entity can be used as a child of the CTATDragNDrop. In the example above, `dndcircle`, `dndtext`, and `dndimg` are the children that users will be able to drag to another CTATDragNDrop component with a `name="DragNDropGroup"` attribute.
 
 ## Action-Input
-In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#often-used-tpas) this component supports the following actions:
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas) this component supports the following actions:
 
 | Action      | Input | Notes |
 |:-----------:|:-----:|:------|
