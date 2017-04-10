@@ -25,7 +25,7 @@ A single selection item. Useful for limiting student to selecting a single answe
 To add a label, insert text inside the \<div\>. In the example above, the label would be "yes" or "no"
 
 ## Action-Input
-In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#often-used-tpas) this component supports the following actions:
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas) this component supports the following actions:
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
