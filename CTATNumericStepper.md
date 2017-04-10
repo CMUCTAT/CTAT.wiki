@@ -27,7 +27,7 @@ Also see [CTATNumberLine Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Exa
 + `step`: the amount to change the value with each click of the arrow buttons.  Note: this needs to be a positive non-zero number.
 
 ## Action-Input
-In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#often-used-tpas) this component supports the following actions:
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas) this component supports the following actions:
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
