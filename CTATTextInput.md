@@ -22,7 +22,7 @@ This uses a `<input type="text">` to add text input fields to a tutor. This is m
 + `value`: the value of the input.
 
 ## Action-Input
-In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring#often-used-tpas) this component supports the following actions:
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas) this component supports the following actions:
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
