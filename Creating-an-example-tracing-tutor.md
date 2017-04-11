@@ -19,14 +19,11 @@ Table of Contents
 
 ### Prerequisites:
 
--   CTAT 4.2+
--   **For HTML version of fraction addition:**
-    -   Student interface: The HTML code for an example interface is available for download [here](https://github.com/CMUCTAT/CTAT/blob/master/Examples/FractionAddition.html).
-    -   Click on the **Raw** button, then save the browser page to a package folder in your CTAT Workspace (e.g., `<ctatworkspace>\FractionAddition\HTML\FractionAddition.html`).
+-  CTAT 4.2+
+-  A completed HTML interface for fraction addition:
+    -  If you have built your own Fraction Addition interface by following the steps in [[Building an HTML student interface for fraction addition|Building-an-HTML-student-interface]], you can use your own interface; or
+    -  An example version of a Fraction Addition interface is available for download [here](https://github.com/CMUCTAT/CTAT/blob/master/Examples/FractionAddition.html). Click on the **Raw** button, then save the browser page to a package folder in your CTAT Workspace (e.g., `<ctatworkspace>\FractionAddition\HTML\FractionAddition.html`).
 
-> **Note:** 
-> 
-> If you have built your own Fraction Addition interface by following the steps in [Building a student interface for fraction addition]() you can use your own interface.
 
 Introduction
 ------------
@@ -46,6 +43,7 @@ The first step in authoring an Example-tracing tutor is to open both the student
 
 1.  Launch **CTAT for HTML and Flash**.
 2.  Select **File &gt; Launch HTML Interface**. Locate and open the fraction addition interface HTML file; the interface will open in your browser.
+    > **Tip:** If you created your interface in the CTAT HTML Editor, open the **.html** file, not the **.ed.html** file. 
 3.  Position CTAT and the HTML fraction addition interface so that both windows are visible.
 
 > ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) You must open the HTML student interface using the **Launch HTML Interface** menu option in the tools. This will enable the HTML student interface to communicate with CTAT.
