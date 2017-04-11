@@ -4,7 +4,8 @@
 + [[Intro]]
 + [[Building A Tutor]]
   + [[CTAT HTML Editor]] 
-  + [[Creating an Example Tracing tutor for fraction addition|Creating-an-example-tracing-tutor]] 
+  + [[Building an HTML student interface|Building-an-html-student-interface]]
+  + [[Creating an Example-Tracing tutor|Creating-an-example-tracing-tutor]] 
   + [[Creating a Quiz]]
 + [[Component Overview]]
 + Tutor Authoring
