@@ -24,11 +24,12 @@ We highly encourage you to use the Export feature available in the Behavior Reco
 
 ### Local Deployment (e.g. Apache or other webserver)
 
-Most of the time you will want to use an LMS to run your tutor since it provides grading and better student tracking. But sometimes it might be useful to run a tutor by itself in a browser. In those cases you can execute your tutor from a browser served by a webserver. 
+Most of the time you will want to use an LMS to run your tutor since it provides grading and better student tracking. For those who want to run experiments on their local machine, it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users, however, upload their tutors to an LMS such as Tutorshop, EdX, Coursera, etc. 
 
-**WARNING!** It is very important to run your tutor from a an address in your browser that starts with http:// or https:// **You can not run a tutor by with something like: file://tutor.html** This will cause security violations when the tutor tries to load a BRD file.
+> **WARNING!** It is very important to run your tutor from a an address in your browser that starts with **http://** or **https://**. You can not run a tutor by double-clicking on the .html file, which will open the file in a browser with a URL like file://tutor.html. This will cause security violations when the tutor tries to load a BRD file.
 
 ![Image](http://ctat.pact.cs.cmu.edu/images/wiki/select-html-file.png)
+
 
 ### SCORM (Moodle, Blackboard)
 
