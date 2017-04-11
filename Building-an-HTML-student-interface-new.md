@@ -41,14 +41,7 @@ at the top-left of the editor window.
 ![](http://ctat.pact.cs.cmu.edu/images/wiki/html-component-panel.png)
 
 If you don't see the list of components in the panel, click on the plus-sign ("+") to expand it. In the panel, there are two categories of CTAT components: **CTAT Composite** and **CTAT Standard**. These are the 
-components included with CTAT that allow the HTML interface to communicate with the CTAT behavior recorder. The components in the last category, **HTML**, are _not_ CTAT components; they are standard HTML components and are not tutorable.
-
-> **Note**
->
-> You can find a version of the Fraction Addition interface available for download 
-[here](https://github.com/CMUCTAT/CTAT/blob/master/Examples/FractionAddition.html). Click on the **Raw** button, 
-then save the browser page to your package folder in your CTAT Workspace (e.g., 
-`<ctatworkspace>\FractionAddition\HTML\FractionAddition.html`).
+components included with CTAT that allow the HTML interface to communicate with the CTAT behavior recorder. The components in the last category, **HTML**, are _not_ CTAT components; they are standard HTML components that are not tutorable but are sometimes useful in interfaces.
 
 ## Adding CTAT Components
 
@@ -61,17 +54,20 @@ To construct your interface, click on a component in the Components panel, and d
 
 ### Resize the interface 
 
-You can change the dimensions of your tutor to be anything you'd like. To change the tutor dimensions, click on the background to select it, then use the mouse to resize.
+You can change the dimensions of your tutor to be anything you'd like. To change the tutor dimensions, click on the background to select it, then use the mouse to resize it or scroll to the bottom of the Properties panel on the right to the **Position/Size** box and change the values for the width and height.
+
+By default, the editor positions and sizes components using a 20px by 20px grid. You can disable **Snap to Grid** by clicking the grid icon on the tool bar or by selecting **Disable Snap to Grid** from the **Edit** menu.
+
+![](http://ctat.pact.cs.cmu.edu/images/wiki/editor-toolbar-snap-icon.png)
+
+_Snap to Grid icon in tool bar_
+
 
 ### Add the CTAT Text Input components
 
-Next, you can add Text Input components to the background to represent the various fractions. (See [[CTATTextInput]] for documentation.)
+Next, you can add Text Input components to the background to represent the various fractions. (See [[CTATTextInput]] for detailed documentation.)
 
-![](http://ctat.pact.cs.cmu.edu/images/ide_small.png)
-
-_Adding and configuring a Text Input component_
-
-### To add a Text Input component:
+**To add a Text Input component:**
 
 1.  Click the Text Input item in the Components panel and drop it on the background.
 2.  Resize the component using the mouse.
@@ -79,43 +75,49 @@ _Adding and configuring a Text Input component_
 the Properties panel on the right.
 4.  **Enter a descriptive, unique ID name for the component (see below).**
 
-![Setting the ID of the component](http://ctat.pact.cs.cmu.edu/images/instance_name.png)
+![](http://ctat.pact.cs.cmu.edu/images/wiki/html-add-text-input.png)
 
-_Setting the ID of the CTAT Text Input component._
+_Adding and configuring a Text Input component_
 
 > ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important:** 
 >
-> Make sure you enter a unique ID name for each component in your interface. The ID name of the 
-component is its identifier for tutoring. So more than one component with the same name will cause the tutor to not work properly.
+> Make sure you enter a unique ID value for each component in your interface. The ID of the 
+component is its identifier for tutoring. If there is a duplicate ID, your tutor will not know which component your student is interacting with and cause the tutor to not work properly.
 
-Instead of doing this process for every component instance, you can do it for one and copy and paste the instance on the stage. If you use this method, remember: **every component instance must have a unique name**. If there is a duplicate instance name, your tutor will not know which component instance your student is interacting with.
+Instead of doing this process for every Text Input component, you can do it for one and copy and paste the component on the background. If you use this method, remember that **every component must have a unique ID value**. Also, it is important that you name your components with meaningful names _before_ you create a behavior graph (rather than accepting the default names the editor assigns), as the ID values will be used in the graph. If you change the names later in the interface, you will have to change them in your behavior graphs, too.
 
 After adding a number of Text Input components and positioning them on the stage, your interface might look like the one depicted below.
 
-![](/images/commtextinputs.png)
+![The student interface, after adding Text Input components to the stage.](http://ctat.pact.cs.cmu.edu/images/wiki/partial-fraction-addition.png)
 
-_The student interface, after adding Text Input to the stage._
+_The student interface, after adding Text Input components to the stage._
 
 Next, we'll add instructional text, some lines, and hint and done buttons.
 
 ### Add instructional text and lines
 
-Add text to your student interface using the **Text Tool**.
+Add text to your student interface using the CTAT **Text Field** component.
 
-### To add text using the Text Tool:
+**To add text using a Text Field:**
 
-1.  Click the Text Tool icon in the Tools Panel.
-2.  Either click once on the stage, or draw a box for the text, and enter your desired text.
+1.  Click the Text Field item in the Components panel and drop it on the background.
+2.  Double-click the Text Field, and enter your desired text.
+3.  Set component parameters such as text alignment, font size, and font face using the Properties panel.
 
-You can add text such as "Given Fractions", "Converted Fractions", and "Simplified Answer", as well as the + and = symbols. You may also want to title your tutor, and provide some brief instructions for the student.
+You can add text such as "Given Fractions", "Converted Fractions", and "Simplified Answer", as well as the + and = symbols. You may also want to title your tutor, and provide some brief instructions for the student. As with the Text Input components, you can create and set properties for one Text Field, then copy and paste to create the others.
 
-Similarly, add lines to divide fractions using the **Line Tool**. Set the line's stroke height and style in the shape properties panel.
+Similarly, you can add lines to divide fractions using the **Container** component. 
 
-![](/images/tools.png)
-The text and line tools
+**To add a line using a Container:**
+1. Click the Container item in the Components panel and drop it on the background.
+2. In the **Border** box in the Properties panel, set the **Width** to 2, and uncheck the **Btm**, **Left**, and **Right** boxes. This creates a container with one border that you can use as a line.
+3. Resize the container to the appropriate width and a height of 5. (Disable snap-to-grid if necessary.)
+4. Drag the line to position it between two of the boxes that represent a fraction.
+5. With the line selected, click on the "Send to back" down arrow in the tool bar to ensure that the line is not on top of the text boxes with which students will need to interact.
 
-![](/images/commtextinputs_and_text.png)
-The interface after adding text and lines
+![](http://ctat.pact.cs.cmu.edu/images/wiki/html-ui_build-partial.png)
+
+_The interface after adding text and lines._
 
 ### Add hint and done buttons
 
