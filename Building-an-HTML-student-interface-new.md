@@ -1,18 +1,16 @@
 Building an HTML student interface for fraction addition
 ========================================================
 
-Table of Contents
------------------
+## Table of Contents
 
 1. [Introduction](#introduction)
 2. [Getting Started](#getting-started)
 3. [Adding CTAT Components](#adding-ctat-components)
-4. [Preview your tutor](#preview-your-tutor)
-5. [Save your tutor](#save-your-tutor)
-6. [Next steps](#next-steps)
+4. [Preview your Tutor](#preview-your-tutor)
+5. [Save your Tutor Interface](#save-your-tutor-interface)
+6. [Next Steps](#next-steps)
 
-Introduction
-------------
+## Introduction
 
 In this tutorial, you will create a student interface for solving fraction addition problems. You will use the 
 CTAT HTML Editor to construct your interface. If you have never used the CTAT HTML Editor, please see the requirements and instructions for [[using the HTML editor|ctat-html-editor]].
@@ -119,32 +117,71 @@ Similarly, you can add lines to divide fractions using the **Container** compone
 
 _The interface after adding text and lines._
 
-### Add hint and done buttons
+### Add a done button, a hint button and hint window
 
-Add the CommHintButton and CommDoneButton components by dragging an instance of each from the Components Panel to the stage.
+Now that you've completed adding components that are specific to a fraction-addition interface, you need to add components that allow the student to 1) indicate when they have finished the problem, 2) request hints when they need help, and 3) receive feedback from the tutor when they make mistakes. The editor provides a "composite" component, called a **Hint Widget**, that includes a Hint Window, Hint Button, and Done Button.
 
-![](/images/all_except_hint_window.png)
-The interface after adding hint and done buttons
+1. Click the Hint Widget item in the Components panel (under the **CTAT Composite** category) and drop it on the background.
+2. Set component parameters such as borders, font size, and font face using the Properties panel as desired. (Note: the text in the hint window is always left-aligned.)
 
-### Add a hint window
+> **Note:**
+>
+> A tutor interface can have only one Hint Window, Hint button, and Done button. By default, the Hint button is assigned the ID "hint" and the Done button is assigned the ID "done". When you set an ID for the Hint Widget, the ID is assigned to the hint window.
 
-Add the CommHintWindow component by dragging an instance from the Components Panel to the stage.
+![](http://ctat.pact.cs.cmu.edu/images/wiki/html-ui_build-partial-hint-widget.png)
 
-![](/images/all_with_hint_window.png)
-The interface after adding a hint window
+_The interface after adding a Hint Widget._
 
-## Preview your tutor
+> **Tip:** CTAT provides individual components for the hint window, hint button, and done button under the **CTAT Standard** category. You can use these instead of the Hint Widget if you prefer a different layout. 
 
-To connect your tutor to CTAT, you will need to first preview it. Preview your tutor by selecting **Control &gt; Test Movie**. The image below shows the tutor after previewing it.
+### Set a tab order
 
-![](/images/all_with_hint_window_preview.png)
-Previewing the student interface
+A tab order is the order in which "focus" is given to each component in the tutor when the user presses tab or enter. You set a tab order by specifying a numerical index for each component. Focus occurs in numerical order, starting with the lowest index number. After focus reaches the highest tab index, it returns to the lowest index number.
 
-## Save your tutor
+Set the tab order for each component that the student will interact with in order to complete the problem. For the fraction addition tutor, that includes all of the Text Input components and the Done button; do not set a tab order for Text Field components, as they are only used to display text.
 
-Save your tutor (.fla and .swf) to a directory in your CTAT Workspace (e.g., `<user>/ctatworkspace/FractionAddition/`).
+![](http://ctat.pact.cs.cmu.edu/images/wiki/tab-order-property.png)
 
-## Next steps
+_Setting a tab order._
+
+For example, you could set the tab index for the four Text Input components under "Given Fractions" to be "1" through "4". Then you might set the tab index for the two denominator Text Input components under "Converted Fractions" to be "5" and "6" if you want the student to enter the least common denominators first, and so on. 
+
+> **Note:**
+>
+> Be sure to set the tab index number for the Done button. Clicking the Done button is the final step of any problem and, therefore, should have the highest index number. 
+
+## Preview your Tutor
+
+In order to preview your interface from the editor, **CTAT for HTML and Flash** needs to be running.
+
+1. Start the **CTAT for HTML and Flash** desktop application.
+2. While CTAT is running with a blank Graph tab open, choose **View** > **Launch** in the editor. 
+
+The student interface will appear in its own Student Interface window in your browser, and an indicator in the CTAT Graph tab should change from black to green as the interface connects.
+
+The image below shows the tutor interface when it is launched from the editor.
+
+![](http://ctat.pact.cs.cmu.edu/images/wiki/html-ui_build-preview.png)
+
+_Previewing the student interface_
+
+## Save your Tutor Interface
+
+1. In the editor, choose **File** > **Save** to save it to the **FractionAddition** package you created earlier.
+2. Select your package name from the drop-down list in the **Save to Package** dialog.
+3. Enter the name **fractionAddition** in the **Interface Name** field, and save click OK.
+    - The interface file is saved to the HTML folder of the FractionAddition package folder.
+    - A CSS (Cascading Style Sheet) file named **fractionAddition-styles.css** is saved to the HTML/Assets folder of your package. This style sheet file contains information about the fonts, borders, and other visual attributes set for the components in your interface.
+
+![](http://ctat.pact.cs.cmu.edu/images/wiki/save-to-package-dialog.png)
+
+_Saving the student interface to the FractionAddition package._
+
+> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important:** 
+>    
+> When you save your interface there are **two** .html files saved: one named **fractionAddition.ed.html** and one named **fractionAddition.html**. The first one contains extra information that the editor needs to enable you to resume editing later; the second has this extra information removed and is suitable for use outside the editor.
+
+## Next Steps
 
 Building an interface is the first step of making a tutor. The next step is to either create an **Example-tracing tutor** or a **cognitive tutor**. An **Example-tracing tutor** can be created in a relatively short amount of time without programming. It can also serve as a prototype for a cognitive tutor.
 
