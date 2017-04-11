@@ -4,7 +4,7 @@ Building an HTML student interface for fraction addition
 ## Table of Contents
 
 1. [Introduction](#introduction)
-2. [Getting Started](#getting-started)
+2. [Create a Package](#create-a-package)
 3. [Adding CTAT Components](#adding-ctat-components)
 4. [Preview your Tutor](#preview-your-tutor)
 5. [Save your Tutor Interface](#save-your-tutor-interface)
@@ -13,7 +13,11 @@ Building an HTML student interface for fraction addition
 ## Introduction
 
 In this tutorial, you will create a student interface for solving fraction addition problems. You will use the 
-CTAT HTML Editor to construct your interface. If you have never used the CTAT HTML Editor, please see the requirements and instructions for [[using the HTML editor|ctat-html-editor]].
+CTAT HTML Editor to construct your interface. 
+
+> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important:** 
+>    
+> If you have never used the CTAT HTML Editor, please see the requirements and instructions in [[Using the HTML editor|ctat-html-editor]]. A Google Drive or Dropbox account is required to use the editor.
 
 The finished interface is shown below. This is one interface design (of many possible designs) for solving fraction 
 addition problems. Feel free to follow this one as a template, expand it, or create something completely different.
@@ -22,21 +26,22 @@ addition problems. Feel free to follow this one as a template, expand it, or cre
 
 _The finished fraction addition interface._
 
-## Getting Started
+## Create a Package
 
-The first step in building a student interface is to open the [**CTAT HTML Editor**](http://cdn.ctat.cs.cmu.edu/html-editor/editor.html) in a separate tab or browser window.
+The first step in building a student interface is to open the [**CTAT HTML Editor**](http://cdn.ctat.cs.cmu.edu/html-editor/editor.html) in a separate tab or browser window. Log in to either Google Drive or Dropbox.
 
 Once you've launched the editor, create a new package for your interface:
 
-1.  **File &gt; New Package**
+1.  Select **File &gt; New Package** from the menu.
 2.  Enter **FractionAddition** as the package name and click OK.
 
-> A _package_ is a folder with a specific layout that will hold all of the HTML files, behavior graph files, and other assets (such as images) for one or more tutors. 
+A package folder named FractionAddition is created in the **CTAT** folder in Google Drive or Dropbox. A _package_ is a folder with a specific layout that will hold all of the HTML files, behavior graph files, and other assets (such as images) for one or more tutors. 
 
-You are now ready to add CTAT components to your interface. All CTAT components are available in the Components panel 
-at the top-left of the editor window.
+The empty white area in the middle of the editor is the background of your new interface. You are now ready to add CTAT components to your interface. All CTAT components are available in the Components panel at the top-left of the editor window.
 
 ![](http://ctat.pact.cs.cmu.edu/images/wiki/html-component-panel.png)
+
+_The Components panel in the CTAT HTML Editor_
 
 If you don't see the list of components in the panel, click on the plus-sign ("+") to expand it. In the panel, there are two categories of CTAT components: **CTAT Composite** and **CTAT Standard**. These are the 
 components included with CTAT that allow the HTML interface to communicate with the CTAT behavior recorder. The components in the last category, **HTML**, are _not_ CTAT components; they are standard HTML components that are not tutorable but are sometimes useful in interfaces.
