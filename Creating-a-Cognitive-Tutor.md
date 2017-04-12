@@ -5,7 +5,7 @@ Creating a Cognitive Tutor for fraction addition
 
 1. [The CTAT Jess Tools](#the-ctat-jess-tools)
 2. [Examining Working Memory](#examining-working-memory)
-3. [Examining Templates, Facts, and Production Rules](#examining-templates-facts-and-production-rules)
+3. [Examining Templates, Facts, and Production Rules in Eclipse](#examining-templates-facts-and-production-rules-in-eclipse)
     1. [Working Memory types (templates)](#working-memory-types-templates)
     2. [Fact assertions, slot assignments](#fact-assertions-slot-assignments)
     3. [Production rules](#production-rules)
@@ -13,17 +13,13 @@ Creating a Cognitive Tutor for fraction addition
 5. [Create a new problem](#create-a-new-problem)
 6. [Writing a production rule for a new strategy](#writing-a-production-rule-for-a-new-strategy)
     1. [Write the rule](#write-the-rule)
-    2. [Pseudo-code/English version](#pseudo-code-english-version)
+    2. [Pseudo-code/English version](#pseudo-codeenglish-version)
     3. [Jess code version](#jess-code-version)
 7. [Evaluate and Test Rule](#evaluate-and-test-rule)
 8. [Why Not](#why-not)
 9. [Conclusion](#conclusion)
 
 In this tutorial you will learn to create and modify production rules for a fraction addition tutor. You will use the CTAT Jess tools along with the fraction addition materials supplied with CTAT to analyze and modify your cognitive model.
-
-> **Note:**
->
-> Although this tutorial shows screenshots from the Flash version of fraction addition, you can follow this tutorial with either the Flash or Java version of fraction addition included with CTAT.
 
 ### Prerequisites:
 
