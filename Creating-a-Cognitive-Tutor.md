@@ -42,7 +42,7 @@ CTAT provides a suite of Jess tools for working with a cognitive model and tutor
 
 1.  Launch **CTAT for HTML and Flash**.
 2.  Set the Tutor Type to **Cognitive Tutor (Jess)**. All Jess windows will open. (If you don't see Jess tool windows, select **Windows &gt; Restore Default View**.)
-3.  Open the student interface: for Java, click **File &gt; Open Student Interface** and select the Java class file specified above. For Flash, open the interface SWF file specified above in a web browser or the Flash player by double-clicking it.
+3.  Open the student interface by clicking **File &gt; Launch HTML Interface...** and select the FractionAddition.html file from the HTML directory in your package folder. 
 4.  Open a behavior graph (location specified above) by clicking **File &gt; Open Graph**. For Java, you can browse for the file directly, or use the Problems Organizer (Unit Arithmetic, Section FractionAddition) to locate the behavior graph file.
 5.  Check the **Cognitive Model Folder** preference in CTAT so that it can locate the Jess files for the fraction addition tutor.
 
