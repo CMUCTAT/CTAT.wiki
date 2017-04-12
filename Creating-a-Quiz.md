@@ -35,7 +35,7 @@ Unlike tutors, there is no need to demonstrate incorrect steps or alternate path
 
 ![](http://ctat.pact.cs.cmu.edu/images/wiki/fraction-addition-quiz-ctat.png)
 
-_Figure: Setting a feedback policy._
+_Figure: Quiz interface with feedback policy set to **Hide All Feedback**._
 
 ## Choose a feedback policy
 
