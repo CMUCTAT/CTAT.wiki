@@ -28,7 +28,7 @@ Table of Contents
 Introduction
 ------------
 
-In this tutorial, you will use a completed student interface and CTAT's Behavior Recorder to author an Example-tracing Tutor for the fraction addition problem 1/4 + 1/6. You will author the tutor by demonstration, without programming. As an optional step, you can convert your tutor into a quiz, in case you want to just assess student knowledge and not to also teach the student in the domain of instruction: in a quiz, the tutor's feedback to the student is suppressed.
+In this tutorial, you will use a completed student interface and CTAT's Behavior Recorder to author an Example-tracing Tutor for the fraction addition problem 1/4 + 1/6. You will author the tutor by demonstration, without programming.
 
 An Example-tracing Tutor is primarily composed of a student interface and a Behavior Recorder graph (BRD file) that stores data on the current problem. Multiple BRDs (problems) are often used with a single student interface.
 
