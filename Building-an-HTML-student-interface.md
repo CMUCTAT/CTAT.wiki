@@ -48,16 +48,16 @@ components included with CTAT that allow the HTML interface to communicate with 
 
 ## Adding CTAT Components
 
-To construct your interface, click on a component in the Components panel, and drag it onto the background of your interface (the empty area in the center of the editor window).
+To construct an interface, you select a component and drop it onto the background of your interface (this is the Background component).
 
-**To add a component to your tutor:**
+**To add components to your tutor interface, you can:**
 
-- Drag a component from the Components panel to the background; or
-- Choose a component from the menu **Insert** > **CTAT Components**.
+- Select a component in the Components panel, then move the mouse to the background area, and drop the component; or
+- Select a component from the menu **Insert** > **CTAT Components**. 
 
 ### Resize the interface 
 
-You can change the dimensions of your tutor to be anything you'd like. To change the tutor dimensions, click on the background to select it, then use the mouse to resize it or scroll to the bottom of the Properties panel on the right to the **Position/Size** box and change the values for the width and height.
+You can change the dimensions of your tutor to be anything you'd like. (Our experience suggests that a good rule of thumb is to make a tutor interface no bigger than 920 pixels wide by 720 pixels high.) To change the tutor dimensions, click on the background to select it; you should see "Background" at the top of the Properties panel on the right. Then use the mouse to resize the background or scroll to the bottom of the Properties panel to the **Position/Size** box and change the values for the width and height.
 
 By default, the editor positions and sizes components using a 20px by 20px grid. You can disable **Snap to Grid** by clicking the grid icon on the tool bar or by selecting **Disable Snap to Grid** from the **Edit** menu.
 
@@ -89,7 +89,15 @@ component is its identifier for tutoring. If there is a duplicate ID, your tutor
 
 Instead of doing this process for every Text Input component, you can do it for one and copy and paste the component on the background. If you use this method, remember that **every component must have a unique ID value**. Also, it is important that you name your components with meaningful names _before_ you create a behavior graph (rather than accepting the default names the editor assigns), as the ID values will be used in the graph. If you change the names later in the interface, you will have to change them in your behavior graphs, too.
 
-After adding a number of Text Input components and positioning them on the stage, your interface might look like the one depicted below.
+These are the names we've given to the text components in our example interface. We recommend using the same names in your interface:
+- First given fraction: **firstNumGiven**, **firstDenGiven**
+- Second given fraction: **secNumGiven**, **secDenGiven**
+- First converted fraction: **firstNumConv**, **firstDenConv**
+- Second converted fraction: **secNumConv**, **secDenConv**
+- First answer fraction: **ansNum1**, **ansDen1**
+- Second answer fraction: **ansNumFinal1**, **ansDenFinal1**
+
+After adding the Text Input components and positioning them on the stage, your interface might look like the one depicted below.
 
 ![The student interface, after adding Text Input components to the stage.](http://ctat.pact.cs.cmu.edu/images/wiki/partial-fraction-addition.png)
 
