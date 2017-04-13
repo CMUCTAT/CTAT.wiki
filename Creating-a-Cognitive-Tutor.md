@@ -42,14 +42,14 @@ CTAT provides a suite of Jess tools for working with a cognitive model and tutor
 
 1.  Launch **CTAT for HTML and Flash**.
 2.  Set the Tutor Type to **Cognitive Tutor (Jess)**. All Jess windows will open. (If you don't see Jess tool windows, select **Windows &gt; Restore Default View**.)
+
+    ![jess tools](http://ctat.pact.cs.cmu.edu/images/wiki/ctat-jess-windows.png)
+
 3.  Open the student interface by clicking **File &gt; Launch HTML Interface...** and select the FractionAddition.html file from the HTML directory in your package folder. 
-4.  Open a behavior graph (location specified above) by clicking **File &gt; Open Graph**. For Java, you can browse for the file directly, or use the Problems Organizer (Unit Arithmetic, Section FractionAddition) to locate the behavior graph file.
-5.  Check the **Cognitive Model Folder** preference in CTAT so that it can locate the Jess files for the fraction addition tutor.
-
-    **Note:** It's important to be aware of the "Cognitive Model Folder" setting when creating a cognitive tutor. This is the folder containing the the production rules file (productionRules.pr), working memory templates (wmeTypes.clp), and the working memory file for the behavior graph you are using ({graph-name}.wme).
-    You can tell what the current Cognitive Model Folder is by looking at the top of the WME Editor window. If this folder isn't the one you expect to be there, you can set the Cognitive Model Folder in the CTAT preferences by going to **Tools &gt; Preferences** and scrolling down under the General category. The Cognitive Model Folder is set for you whenever you open a behavior graph or, in the case of CTAT for Java, when you open a student interface.
-
-6.  Launch **Eclipse**.
+4.  Open the behavior graph "1-3plus2-3.brd" from your package's FinalBRDs folder by clicking **File &gt; Open Graph**. 
+5.  Check the **Cognitive Model Folder** setting in the WME Editor window. A tool tip displaying the full path of the current folder is shown when you mouse over the "Cognitive Model Folder:" text at the top of the WME Editor window. 
+    > **Note:** By default, the Cognitive Model Folder is set for you whenever you open a behavior graph; CTAT looks for a "CognitiveModel" folder in your package. This is the folder containing the production rules file (productionRules.pr), working memory templates (wmeTypes.clp), and the working memory file for the behavior graph you are using (1-3plus2-3.wme). 
+6.  Launch **Eclipse** if you've configured it to use the Jess Editor plug in.
 
 
 ## Examining working memory
@@ -61,29 +61,27 @@ The Working Memory Editor window is one of the Jess tools available in CTAT. It 
 1.  If you don't see the Working Memory (WME) Editor in CTAT, select **Windows &gt; Show Window &gt; WME Editor**.
 2.  Select **File &gt; Open Graph** and open a graph from the BRD directory specified [above](#prereqs) (any file ending in .BRD will work).
 3.  You should see a few messages in the Jess Console window reporting that the Jess files were loading successfully:
+    ```
+    *****Engine Cleared*****
 
-        *****Engine Cleared*****
+    Reading wmeTypes.clp (C:\Users\user1\CTAT\FractionAddition\CognitiveModel\wmeTypes.clp)
+    Reading productionRules.pr (C:\Users\user1\CTAT\FractionAddition\CognitiveModel\productionRules.pr)
+    Reading 1-3plus2-3.wme (C:\Users\user1\CTAT\FractionAddition\CognitiveModel\1-3plus2-3.wme)
+    ```
 
-        Reading wmeTypes.clp (D:\apps\CTAT_2_9\Projects\FlashFractionAddition\
-            CognitiveTutorProblems\wmeTypes.clp)
-        Reading productionRules.pr (D:\apps\CTAT_2_9\Projects\FlashFractionAddition\
-            CognitiveTutorProblems\productionRules.pr)
-        Reading 1-3plus2-3.wme (D:\apps\CTAT_2_9\Projects\FlashFractionAddition\
-            CognitiveTutorProblems\1-3plus2-3.wme)
+    > If you don't see similar messages, ensure the Cognitive Model Folder is specified properly (see above note) and that you have a behavior graph opened.
 
-    If you don't see similar messages, ensure the Cognitive Model Folder is specified properly (see above note) and that you have a behavior graph opened.
+The Working Memory Editor window shows the "facts", or contents of working memory, for the current problem. You'll notice that some of these facts mirror the set of widgets in the student interface. Why would working memory mirror the interface? The structure of a problem often (although not always) follows the interface. This concept should become clearer as you work through the tutorial.
 
-The Working Memory Editor window shows the "facts", or contents of working memory, for the current problem. You'll notice that a majority of these facts mirror the set of widgets in the student interface. Why would working memory mirror the interface? The structure of a problem often (although not always) follows the interface. This concept should become clearer as you work through the tutorial.
+In working memory, there's always a key fact called `problem`, and all the other facts are linked to that fact. For example, the fact `problem` has a slot called `given-fractions` which contains facts corresponding to the Text Input components (textField) in the interface.
 
-In working memory, there's always a key fact called `problem`; and all the other facts are linked to that fact. The fact `problem` always has a slot called `interface-elements` which contain facts corresponding to each of the widgets in the interfaceâ€”in this example, Help and Done buttons, and a number of TextArea widgets. (Most of the time, you will ignore the working memory facts for the Help and Done buttons, since these must be on every interface you design and should not be deleted.)
-
-![working memory editor](/images/jess-wmeditor-fraction-2.0.png)
+![working memory editor](http://ctat.pact.cs.cmu.edu/images/wiki/working-memory-editor-fraction.png)
 
 _Figure 1. Working Memory Editor with fraction template and facts shown_
 
-But textArea widgets alone are not useful in a cognitive model. Much more useful is the concept of a *fraction*, a collection of textArea facts in a unit that represents a fraction. To create fractions, we've extended working memory to include a template type of *fraction*. You can view the current problem's *fractions* by expanding the `fraction` template, and clicking on the various fraction facts (see **Figure 1**). These facts contain references to the widgets in the interface. To find a particular value, we need to follow these references to the textArea widget.
+But Text Input components alone are not useful in a cognitive model. Much more useful is the concept of a *fraction*, a collection of textField facts in a unit that represents a fraction. To create fractions, we've extended working memory to include a template type of *fraction*. You can view the current problem's *fractions* by expanding the `fraction` template, and clicking on the various fraction facts (see **Figure 1**). These facts contain references to the widgets in the interface. To find a particular value, we need to follow these references to the textField component.
 
-For example, since the start state for the problem 1/3 + 2/3 has 1, 3, 2, and 3 entered in the textArea widgets of the interface, you can view these values in the Working Memory Editor by clicking on the textArea template, and the facts within it (e.g., firstNumGiven, firstDenGiven). These facts are referenced from the various fraction facts: within the fraction template, click on givenFraction1; its numerator slot has a value of `<Fact-7>`, which maps to the firstNumGiven interface widget (which in turn holds the value of "1").
+For example, since the start state for the problem 1/3 + 2/3 has 1, 3, 2, and 3 entered in the textField components of the interface, you can view these values in the Working Memory Editor by clicking on the textField template, and the facts within it (e.g., firstNumGiven, firstDenGiven). These facts are referenced from the various fraction facts: within the fraction template, click on given-fraction1; its numerator slot has a value of `<Fact-3>`, which maps to the firstNumGiven interface widget (which in turn holds the value of "1").
 
 You can do quite a lot with the Working Memory Editor besides just viewing the facts. From here, you could edit the start state and save it (useful when the start state the tools generate for you is not sufficient).
 
