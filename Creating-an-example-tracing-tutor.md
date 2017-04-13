@@ -62,16 +62,24 @@ To make this state the start state for the given problem, select **Graph &gt; Cr
 
 ![Graph start state](http://ctat.pact.cs.cmu.edu/images/wiki/start-state.png)
 
+_Start state node in the Graph window._
+
+> **Note**
+>
+> When you create a start state node in the graph, any values you entered in the interface are saved in the graph. The start state node represents the state of the interface at the time the node was created (in this case, the initial problem state for solving 1/4 plus 1/6).
+
 Demonstrate Solutions
 ---------------------
 
 After creating a start state, demonstrate correct and alternate answers, as well as common errors, that students might make for this problem. CTAT's behavior recorder will record the demonstrated behavior in the form of a "behavior graph".
 
-Ensure that CTAT's **Author Mode** is set to **Demonstrate** (see below). Then demonstrate a correct solution to the problem. The behavior recorder records each demonstrated step as a 'link'—the line connecting two nodes—in its graph. In the graph, actions are represented by links, while states are represented by nodes.
+The **Author Mode** in CTAT switches to **Demonstrate** after you create your start state (see below). 
 
 ![](http://ctat.pact.cs.cmu.edu/images/wiki/ctat-author_mode-demonstrate.png)
 
 _Figure: Author Mode is set to Demonstrate._
+
+Now you can demonstrate a correct solution to the problem. The behavior recorder records each demonstrated step as a 'link'—the line connecting two nodes—in its graph. In the graph, actions are represented by links, while states are represented by nodes.
 
 ![](http://ctat.pact.cs.cmu.edu/images/wiki/one-path.png)
 
@@ -124,7 +132,7 @@ The label on the link changes from green to red to indicate that it is an incorr
 
 _Figure: Incorrect link._
 
-You can repeat this process for any incorrect action. 
+You can repeat this process for any incorrect action.
 
 ### Hint messages
 
