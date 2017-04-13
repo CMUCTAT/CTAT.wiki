@@ -89,13 +89,16 @@ component is its identifier for tutoring. If there is a duplicate ID, your tutor
 
 Instead of doing this process for every Text Input component, you can do it for one and copy and paste the component on the background. If you use this method, remember that **every component must have a unique ID value**. Also, it is important that you name your components with meaningful names _before_ you create a behavior graph (rather than accepting the default names the editor assigns), as the ID values will be used in the graph. If you change the names later in the interface, you will have to change them in your behavior graphs, too.
 
-These are the names we've given to the text components in our example interface. We recommend using the same names in your interface:
-- First given fraction: **firstNumGiven**, **firstDenGiven**
-- Second given fraction: **secNumGiven**, **secDenGiven**
-- First converted fraction: **firstNumConv**, **firstDenConv**
-- Second converted fraction: **secNumConv**, **secDenConv**
-- First answer fraction: **ansNum1**, **ansDen1**
-- Second answer fraction: **ansNumFinal1**, **ansDenFinal1**
+The table below shows the names we've given to the text components in our example interface. For consistency with other tutorials, we recommend using the same names in your interface:
+
+**Fraction group** | **Numerator ID** |  **Denominator ID**   
+------------------------ | -------------------- | --------------------- 
+First given fraction | firstNumGiven | firstDenGiven
+Second given fraction | secNumGiven | secDenGiven
+First converted fraction | firstNumConv | firstDenConv
+Second converted fraction | secNumConv | secDenConv
+First answer fraction | ansNum1 | ansDen1
+Second answer fraction | ansNumFinal1 | ansDenFinal1
 
 After adding the Text Input components and positioning them on the stage, your interface might look like the one depicted below.
 
