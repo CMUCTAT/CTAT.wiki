@@ -1,8 +1,6 @@
 Creating an example-tracing tutor for fraction addition
 =======================================================
 
-Last updated July 11, 2016
-
 Table of Contents
 -----------------
 
