@@ -156,7 +156,7 @@ To view and edit skills, you need to turn on the skill name display. This allows
 
 To edit a skill name for a step, right-click the skill name label for that link and select **Edit Skill Name**. A dialog box titled "Edit skill name 'unnamed'" will appear.
 
-![](http://ctat.pact.cs.cmu.edu/images/edit_skill_name.png)
+![](http://ctat.pact.cs.cmu.edu/images/wiki/skill-label-popup-menu.png)
 
 _Figure: The skill context menu_
 
