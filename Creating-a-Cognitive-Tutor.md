@@ -56,36 +56,32 @@ CTAT provides a suite of Jess tools for working with a cognitive model and tutor
 
 The Working Memory Editor window is one of the Jess tools available in CTAT. It can be used to inspect and modify the contents of the cognitive model's *working memory*, or a collection of *facts*.
 
-### To populate working memory:
+When you open graph "1-3plus2-3.brd" while in Jess mode, the cognitive model files are loaded and working memory is populated for this problem. You should see a few messages in the Jess Console window reporting that the Jess files were loading successfully:
+```
+*****Engine Cleared*****
 
-1.  If you don't see the Working Memory (WME) Editor in CTAT, select **Windows &gt; Show Window &gt; WME Editor**.
-2.  Select **File &gt; Open Graph** and open a graph from the BRD directory specified [above](#prereqs) (any file ending in .BRD will work).
-3.  You should see a few messages in the Jess Console window reporting that the Jess files were loading successfully:
-    ```
-    *****Engine Cleared*****
+Reading wmeTypes.clp (C:\Users\user1\CTAT\FractionAddition\CognitiveModel\wmeTypes.clp)
+Reading productionRules.pr (C:\Users\user1\CTAT\FractionAddition\CognitiveModel\productionRules.pr)
+Reading 1-3plus2-3.wme (C:\Users\user1\CTAT\FractionAddition\CognitiveModel\1-3plus2-3.wme)
+```
 
-    Reading wmeTypes.clp (C:\Users\user1\CTAT\FractionAddition\CognitiveModel\wmeTypes.clp)
-    Reading productionRules.pr (C:\Users\user1\CTAT\FractionAddition\CognitiveModel\productionRules.pr)
-    Reading 1-3plus2-3.wme (C:\Users\user1\CTAT\FractionAddition\CognitiveModel\1-3plus2-3.wme)
-    ```
+> Note that file "1-3plus2-3.wme" was loaded because it corresponds to the name of the behavior graph you opened.
 
-    > If you don't see similar messages, ensure the Cognitive Model Folder is specified properly (see above note) and that you have a behavior graph opened.
+The Working Memory Editor window shows the "facts", or contents of working memory, for the current problem. You'll notice that some of these facts mirror the set of components in the student interface. Why would working memory mirror the interface? The structure of a problem often (although not always) follows the interface. This concept should become clearer as you work through the tutorial.
 
-The Working Memory Editor window shows the "facts", or contents of working memory, for the current problem. You'll notice that some of these facts mirror the set of widgets in the student interface. Why would working memory mirror the interface? The structure of a problem often (although not always) follows the interface. This concept should become clearer as you work through the tutorial.
-
-In working memory, there's always a key fact called `problem`, and all the other facts are linked to that fact. For example, the fact `problem` has a slot called `given-fractions` which contains facts corresponding to the Text Input components (textField) in the interface.
+In working memory, there's always a key fact called `problem`, and all the other facts are linked to that fact. For example, the fact `problem` has a slot called `given-fractions` which contains facts corresponding to the CTATTextInput components in the interface. The facts for the CTATTextInput components are represented in working memory by the `textField` template and facts.
 
 ![working memory editor](http://ctat.pact.cs.cmu.edu/images/wiki/working-memory-editor-fraction.png)
 
 _Figure 1. Working Memory Editor with fraction template and facts shown_
 
-But Text Input components alone are not useful in a cognitive model. Much more useful is the concept of a *fraction*, a collection of textField facts in a unit that represents a fraction. To create fractions, we've extended working memory to include a template type of *fraction*. You can view the current problem's *fractions* by expanding the `fraction` template, and clicking on the various fraction facts (see **Figure 1**). These facts contain references to the widgets in the interface. To find a particular value, we need to follow these references to the textField component.
+But CTATTextInput components alone are not useful in a cognitive model. Much more useful is the concept of a *fraction*, a collection of `textField` facts in a unit that represents a fraction. To create fractions, we've extended working memory to include a template type of *fraction*. You can view the current problem's *fractions* by expanding the `fraction` template, and clicking on the various fraction facts in the top panel (see **Figure 1**). These facts contain references to the components in the interface. To find a particular value, we need to follow these references to the CTATTextInput component.
 
-For example, since the start state for the problem 1/3 + 2/3 has 1, 3, 2, and 3 entered in the textField components of the interface, you can view these values in the Working Memory Editor by clicking on the textField template, and the facts within it (e.g., firstNumGiven, firstDenGiven). These facts are referenced from the various fraction facts: within the fraction template, click on given-fraction1; its numerator slot has a value of `<Fact-3>`, which maps to the firstNumGiven interface widget (which in turn holds the value of "1").
+For example, since the start state for the problem 1/3 + 2/3 has 1, 3, 2, and 3 entered in the CTATTextInput components of the interface, you can view these values in the Working Memory Editor by clicking on the `textField` template, and the facts within it (e.g., `firstNumGiven`, `firstDenGiven`). These facts are referenced from the various fraction facts: within the `fraction` template, click on `given-fraction1`; its `numerator` slot has a value of "&lt;Fact-4&gt;", which maps to the firstNumGiven interface component (which in turn holds the value of "1").
+
+> **Tip:** A right-click (Windows) or CTRL+click (Mac) on a fact in a slot value takes you to that fact in the Working Memory Editor. Pressing CTRL-[ takes you back to the previous fact. 
 
 You can do quite a lot with the Working Memory Editor besides just viewing the facts. From here, you could edit the start state and save it (useful when the start state the tools generate for you is not sufficient).
-
-You may also notice three templates that begin with "special-tutor-fact." These are necessary to maintain backwards compatibility with older models, and should be ignored.
 
 ## Examining Templates, Facts, and Production Rules in Eclipse
 
@@ -141,7 +137,7 @@ Clicking the rule **same-denominators** brings up a new colorful window. Some gr
 
 What was the effect of this rule's activation? We look at the right-hand side of the rule--the Jess code after the <span class="code">=&gt;</span> delimiter--and see that a new sub-goal was created: **add-fractions-goal**. This goal is now visible in the Working Memory Editor under the template add-fractions-goal.
 
-The chain of rule activations didn't stop there. As you can see in the Conflict Tree, the rule **add-numerators** also activated. Furthermore, three green checks appeared to the left of the rule name in the columns S, A, and I. Clicking on any of the checks shows more information about the model during the past step: the rule's prediction and the student's entered value. According to the rule add-numerators, the model predicted an input of 3 on the widget ansNum1, and the student (you, in this case) entered 3 into the same widget.
+The chain of rule activations didn't stop there. As you can see in the Conflict Tree, the rule **add-numerators** also activated. Furthermore, three green checks appeared to the left of the rule name in the columns S, A, and I. Clicking on any of the checks shows more information about the model during the past step: the rule's prediction and the student's entered value. According to the rule add-numerators, the model predicted an input of 3 on the component ansNum1, and the student (you, in this case) entered 3 into the same component.
 
 Let's enter an incorrect value to see what the model does. Enter 4 as the denominator of the answer fraction. The value turns red, and the Conflict Tree updates with new information. If you click the first rule copy-answer-denominator, you see that the model predicted the input 3, but we demonstrated 4, a clear mismatch.
 
