@@ -40,18 +40,24 @@ These are steps you only need to do once.
 1. Create a _package_ for your tutor by choosing **File** > **New Package** from the menu. At the prompt, enter a meaningful name for your package, e.g. "FractionAddition". A _package_ is a folder with a specific layout that will hold all of the HTML files, behavior graph files, and other assets (such as images) for one or more tutors. The package folder will be created as a sub-folder of your **CTAT** folder.
 
 ## Creating your First Tutor
+Generally, a tutor requires creating a tutor interface and creating a behavior graph that captures problem-solving behavior. The following are minimal steps for each.
+
 1. In the HTML editor, create your student interface with at least a CTAT Hint Widget and one other CTAT component. Use the Properties panel on the right to set the component ID to a name ("problemStatement", "givenAddend1", etc.) meaningful for your tutor. **Note**: It is important that you name your components with meaningful names _before_ you create a behavior graph (rather than accepting the default names the editor assigns), as those names will be used in the graph. If you change the names later in the interface, you will have to change them in your behavior graphs, too.
 1. In the editor, choose **File** > **Save** to save it to the package you created earlier.
    1. Select your package name from the drop-down list in the **Save to Package** dialog. 
-   2. Enter a name for your interface in the **Interface Name** field, and save click OK. 
+   2. Enter a name for your interface in the **Interface Name** field, and click OK. 
       * The interface file is saved to the HTML subfolder of the package folder.
         > Note that there are _two_ .html files saved: one with extension _interfaceName_.ed.html and one with extension _interfaceName_.html. The first one contains extra information required by the editor; the second has the extra information removed and is suitable for use outside the editor.
       * A CSS (Cascading Style Sheet) file named _interfaceName_-styles.css is saved to the HTML/Assets folder of your package. This style sheet file contains information about the fonts, borders, and other visual attributes set for the components in your interface.
-1. While **CTAT for HTML and Flash** is running with a blank graph tab in focus, choose **View** > **Launch** in the editor. The student interface will appear in its own Student Interface window, and an indicator in the CTAT tab should change from black to green as the interface connects.
+1. While **CTAT for HTML and Flash** is running with a blank graph tab in focus, choose **View** > **Launch** in the editor. (Alternatively, you may click the **Launch Interface** icon at the top right of the editor's too bar.)  The student interface will appear in its own Student Interface window, and an indicator in the CTAT tab should change from black to green as the interface connects.
 1. On the interface in the Student Interface window, enter your problem's given values (fields that should be filled in before the student begins) in the proper CTAT components. For example, if you were creating an interface for fraction addition, you would enter the numerator and denominator of the two fractions to be added for this problem.
-1. In CTAT, choose **Graph** > **Create Start State** and name the problem. You should see a start state created in the graph pane, and CTAT's **Author Mode** change to Demonstrate. The "start state" contains the given values for this problem.
+1. In CTAT, choose **Graph** > **Create Start State** and name the problem. You should see a start state created in the graph pane and CTAT's **Author Mode** change to Demonstrate. The "start state" contains the given values for this problem.
 1. Demonstrate a solution by entering steps in the interface. You should see your steps recorded in the CTAT graph tab.
 1. In CTAT, save your graph to the same package's FinalBRDs subfolder. **Note**: Keep in mind that, in CTAT you should always save .brd files to the FinalBRDs folder, but in the HTML editor you simply specify the package name rather than the HTML folder.
+1. You can close the interface, relaunch it, and demonstrate more steps. Before adding more steps, within CTAT, click on the state in the graph where the new steps should be linked. (Note that when you click on a state, the tutor interface jumps to that state.)
+1. The last step you demonstrate might be the Done step (i.e., click on the Done button in your interface).
+1. To see minimal tutoring behavior, within CTAT, set the Author Mode to **Test Tutor** (at the top of the CTAT window). Click on the Start State (the first node in your graph). Go to the tutor interface and enter correct and incorrect solution steps, click on the Hint Button, and click Done when done.
+1. To create more interesting hints, right-click (Windows) or ctrl-click (Mac) on one of the green labels on the links in the graph, and select "Edit Hint and Success Messages..." from the pop up menu. Each step can have multiple hint levels.
 
 Using the editor, you can edit a student interface file as often as you wish. You'll find your student interfaces with the extension **.ed.html** in your package's HTML subfolder; choose these to edit an existing interface. The editor's **.ed.html** files include extra information the editor needs to enable you to resume editing. Whenever you save, the editor creates an equivalent **.html** suitable for use on the web (or for launching your interface from the CTAT authoring tools). 
 
@@ -63,7 +69,7 @@ You can have any number of .html and .brd files in a package and pair them as yo
 If your tutors need other files, such as images, CSS stylesheets, or other JavaScript files, use the editor's **Insert** menu to specify where they are. 
    * If you've created new images or other files for your tutor, we recommend that you first save them in your package's HTML/Assets subfolder and insert them from there. 
    * If you load files from another location in cloud storage, then they will be copied to the package's HTML/Assets subfolder. 
-   * If you specify a URL, a reference (such as a `<link>` tag) will be added to your HTML file. The file referenced by the URL will _not_ be copied to the package's HTML/Assets subfolder.
+   * If you specify a URL, a reference (such as an `<img>` tag) will be added to your HTML file. The file referenced by the URL will _not_ be copied to the package's HTML/Assets subfolder.
    * If you modify a file (such as a CSS stylesheet), you will need to insert it again in the editor file in order to see the changes you've made in the editor.
 
 
