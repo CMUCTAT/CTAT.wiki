@@ -64,7 +64,7 @@ Using the editor, you can edit a student interface file as often as you wish. Yo
 Outside the editor, you can edit this .html output itself. But once you change the output .html, you cannot then make those changes visible to the editor. It may be wise to think of the editor as a means to quickly assemble and refine a student interface. If you then want more sophisticated HTML features, such as flexible layouts that resize to different screen formats, then you may want to switch to hand-editing the output .html files.
 
 ## Adding Files, Features, and More Tutors to your Package
-You can have any number of .html and .brd files in a package and pair them as you wish to create problems.
+You can have any number of .html and .brd files in a package and pair them as you wish to create problems. An interface typically has a set of .brd files that accompany it; each .brd defines a different problem to solve using that interface.
 
 If your tutors need other files, such as images, CSS stylesheets, or other JavaScript files, use the editor's **Insert** menu to specify where they are. 
    * If you've created new images or other files for your tutor, we recommend that you first save them in your package's HTML/Assets subfolder and insert them from there. 
