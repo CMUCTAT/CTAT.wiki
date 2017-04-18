@@ -1,8 +1,10 @@
 # Working With Logging
 
-If you are building tutors, you most likely want to be able to find out how well your students are doing. CTAT tutors are equipped with a logging module that can transmit all user interaction to a logging service such as [DataShop](https://pslcdatashop.web.cmu.edu/). There are various way this can be accomplished. By default, the tutor starts a copy of the Logging Library, which will try to contact a log service URL (if provided). Most (if not all) user interaction can be logged automatically using this mechanism; the author or the LMS doesn't need to intervene other than to configure the tutor with some basic parameters as to the context of a specific problem, class, school, etc. See those parameters marked **Required for logging** in [Tutor Configuration] (https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#tutor-configuration).
+If you are building tutors, you most likely want to be able to find out how well your students are doing. CTAT tutors are capable of logging all user interaction to a service such as [DataShop](https://pslcdatashop.web.cmu.edu/). There are various ways this can be accomplished depending on how you deploy your tutors. 
 
-Authors can also manually call the logging library embedded in the tutor and add custom events to be logged. For more information on how to manually drive the logging library please consult the [Logging Documentation](https://github.com/CMUCTAT/CTAT/wiki/Logging-Documentation) page.
+By default, HTML tutors transmit data to a logging service if logging is enabled and a valid URL for the service is provided. Most (if not all) user interaction can be logged automatically using this mechanism; the author or the LMS doesn't need to intervene other than to configure the tutor with some basic parameters as to the context of a specific problem, class, school, etc. See those parameters marked **Required for logging** in [[Tutor Configuration|Advanced-Topics#tutor-configuration]].
+
+Authors can also manually call the logging library embedded in the tutor and add custom events to be logged. For more information on how to manually drive the logging library, please consult the [Logging Documentation|Logging-Documentation] page.
 
 # Deploying Your Tutor
 
