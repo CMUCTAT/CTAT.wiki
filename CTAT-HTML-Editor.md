@@ -1,14 +1,21 @@
 # Using the CTAT HTML Editor
+This page provides instructions for setting up and using the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly) and the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors. CTAT  is an installed application and the CTAT HTML Editor is a web application. 
 
 ## Requirements
-The HTML editor requires cloud storage for saving the tutor interfaces you build. The editor currently supports Google Drive and Dropbox. 
+The HTML editor, which runs in a browser, requires cloud storage for saving the tutor interfaces you build. The editor currently supports Google Drive and Dropbox. 
 
-* CTAT 4.2.0 or later.
-* Either the [Chrome](https://www.google.com/chrome/) browser or [Firefox](https://www.mozilla.org/en-US/firefox/products/). The editor uses site cookies, so you need to allow them in your browser. For example, to allow cookies in Chrome, go to **Settings** > **Privacy** > **Content Settings...** and uncheck "Block third-party cookies and site data". 
+* CTAT 4.2.0 or later. Get the installation package [here](http://ctat.pact.cs.cmu.edu/index.php?id=download).
+* Either the [Chrome](https://www.google.com/chrome/) browser or [Firefox](https://www.mozilla.org/en-US/firefox/products/). The editor uses site cookies, so you need to allow them in your browser. For example, to allow cookies in Chrome, go to **Settings** > **Privacy** > **Content Settings...** and uncheck "Block third-party cookies and site data". (On Macs, the Settings are under **File** > **Preferences**; click on "Show advanced settings..." to see the Privacy settings.)  _**Note**: Internet Explorer is not supported._
 * An account for [Google Drive](https://drive.google.com) or [Dropbox](https://www.dropbox.com/) access.
 * The Google Drive or Dropbox app for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive) or [Dropbox Basic](https://www.dropbox.com/).
 
-Note: While it is not strictly required that you use the Google Drive app or Dropbox app to sync to a local directory on your computer, it makes the workflow much more intuitive by allowing you to save your interfaces (in the editor) and your behavior graphs for those interfaces (in CTAT) to the same directories.
+A cloud folder is needed because the CTAT HTML Editor cannot read or write to the local disk, as is typically true of programs that run in a browser. The editor saves your interface files to the cloud, which you can then access locally after the app syncs your files. Reasons for syncing the cloud folder to a local one (instead of using a cloud folder without syncing) are:
+*  It helps to keep all of the files for given tutor together in a single place. This simplifies later deployment of the tutor.
+*  You might like having your files locally, not just in the cloud. After you have completed editing your interface, you can open it from CTAT to work on graphs for your tutor.
+
+> **Note:** 
+>
+> You can continue working on your tutor interface while offline, but you will not be able to save changes until you are back online. The CTAT HTML Editor requires an internet connection to cloud storage and other files hosted on the web site. 
 
 ## Installation and Start up
 These are steps you only need to do once.
@@ -22,11 +29,14 @@ These are steps you only need to do once.
 
 ### Install and set up the Authoring Tools
 1. Install CTAT by downloading and running the installer appropriate for your machine. 
-2. When prompted to select a _CTAT Workspace_, choose the synced **CTAT** folder. Or, if you've already installed CTAT, you can change the CTAT Workspace by selecting **Tools** > **CTAT Preferences** from the Authoring Tools menu. (Note that it is not _required_ that you set your workspace to the synced **CTAT** folder, but most users find it helpful.)
+   * **Macintosh OSX**: To run the installer, locate it in the Finder, press the Control key and click the app icon, then choose Open from the popup menu. (Note: If you try to run the installer by double-clicking the app icon, a message is displayed saying that it is from an "unidentified developer" because the installer is signed with a certificate not provided by Apple.)
+   * **Windows**: To run the installer, locate it in Windows Explorer, and double-click the executable. If you are using Windows 10, when you double-click the installer, a warning message appears. To install, click More info and chose Run anyway.
 
-### Set up the HTML editor
+2. Launch **CTAT for HTML and Flash**. When prompted to select a _CTAT Workspace_, choose the synced **CTAT** folder you created for your cloud app. Or, if you've already installed CTAT, you can change the CTAT Workspace by selecting **Tools** > **CTAT Preferences** from the Authoring Tools menu. (Note that it is not _required_ that you set your workspace to the synced **CTAT** folder, but most users find it helpful.)
+
+### Set up the CTAT HTML editor
 1. In your browser, open the [CTAT HTML editor](http://cdn.ctat.cs.cmu.edu/html-editor/editor.html) in a new browser tab or window. 
-1. In the editor web page, choose Google Drive or Dropbox, and login. 
+1. In the editor web page, choose **Google Drive** or **Dropbox** and login if prompted. 
 1. Create a _package_ for your tutor by choosing **File** > **New Package** from the menu. At the prompt, enter a meaningful name for your package, e.g. "FractionAddition". A _package_ is a folder with a specific layout that will hold all of the HTML files, behavior graph files, and other assets (such as images) for one or more tutors. The package folder will be created as a sub-folder of your **CTAT** folder.
 
 ## Creating your First Tutor
