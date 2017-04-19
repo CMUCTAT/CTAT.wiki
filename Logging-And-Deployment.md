@@ -4,7 +4,7 @@ If you are building tutors, you most likely want to be able to find out how well
 
 By default, HTML tutors transmit data to a logging service if logging is enabled and a valid URL for the service is provided. Most (if not all) user interaction can be logged automatically using this mechanism; the author or the LMS doesn't need to intervene other than to configure the tutor with some basic parameters as to the context of a specific problem, class, school, etc. See those parameters marked **Required for logging** in [[Tutor Configuration|Advanced-Topics#tutor-configuration]].
 
-Authors can also manually call the logging library embedded in the tutor and add custom events to be logged. For more information on how to manually drive the logging library, please consult the [Logging Documentation|Logging-Documentation] page.
+Authors can also manually call the logging library embedded in the tutor and add custom events to be logged. For more information on how to manually drive the logging library, please consult the [[Logging Documentation|Logging-Documentation]] page.
 
 # Deploying Your Tutor
 
