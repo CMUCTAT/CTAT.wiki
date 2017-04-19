@@ -2,9 +2,11 @@
 
 If you are building tutors, you most likely want to be able to find out how well your students are doing. CTAT tutors are capable of logging all user interaction to a service such as [DataShop](https://pslcdatashop.web.cmu.edu/). There are various ways this can be accomplished depending on how you deploy your tutors. 
 
-By default, HTML tutors transmit data to a logging service if logging is enabled and a valid URL for the service is provided. Most (if not all) user interaction can be logged automatically using this mechanism; the author or the LMS doesn't need to intervene other than to configure the tutor with some basic parameters as to the context of a specific problem, class, school, etc. See those parameters marked **Required for logging** in [[Tutor Configuration|Advanced-Topics#tutor-configuration]].
+By default, HTML tutors transmit data to a logging service if logging is enabled and a valid URL for the service is provided. Most (if not all) user interaction can be logged automatically using this mechanism; the author doesn't need to intervene other than to configure the tutor (or the LMS) with basic logging parameters. See those parameters marked **Required for logging** in [[Tutor Configuration|Advanced-Topics#tutor-configuration]]. Other parameters can be set to configure the context of a specific problem, class, school, etc. 
 
-Authors can also manually call the logging library embedded in the tutor and add custom events to be logged. For more information on how to manually drive the logging library, please consult the [[Logging Documentation|Logging-Documentation]] page.
+> **Note**
+>
+> Authors can also use the logging library API embedded in the tutor and add custom events to be logged or add logging for non-CTAT components. For more information on how to use the logging library, please consult the [[Logging Documentation|Logging-Documentation]] page.
 
 # Deploying Your Tutor
 
