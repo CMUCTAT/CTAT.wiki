@@ -8,15 +8,16 @@ By default, HTML tutors transmit data to a logging service if logging is enabled
 >
 > Authors can use the logging library API embedded in the tutor and add custom events to be logged or add logging for non-CTAT components. For more information on how to use the logging library, please consult the [[Logging Documentation|Logging-Documentation]] page.
 
-# Deploying Your Tutor
+# Deploying your Tutor
+CTAT tutors can be deployed in a variety of environments, ranging from our TutorShop site to common Learning Management Systems (LMSs) to your own simple web server. Our goal has been to make deployment as easy and as flexible as possible. Your tutors are not very useful if you can't get them in front of your students! 
 
-When providing your tutor to one of the many existing Learner Management Systems (LMSs), you provide the same .html file you created with the CTAT HTML Editor (or a file you created manually). You do not need to change your interface file to set the name of the BRD or logging options; instead, they are set either from the LMS or from the Export Wizard in CTAT, depending on the specific deployment environment.
+When providing your tutor to one of the many existing Learner Management Systems, you provide the same .html file you created with the CTAT HTML Editor (or a file you created manually). You do not need to change your interface file to specify configuration parameters; instead, the necessary parameters are set either within the LMS itself or from the LMS Package Wizard in CTAT, depending on the specific deployment environment.
 
-When using an HTML file you created manually, please take the following criteria into account if you want to deploy to one of the listed LMSs:
+Please take the following criteria into account if you want to deploy to one of the listed LMSs:
 
--   Always use a https source for external files, e.g. .css and .js files not bundled with your tutor. For example <https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js> is a valid url to use
+-   Always use an "https" source for external files, e.g. .css and .js files not bundled with your tutor. For example <https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js> is a valid url to use
     but <http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js> might not work in all environments. 
--   Make sure you know which parameters will be picked up from the ones coded in your html file and which ones will be overwritten by the LMS. For example, if you have the question\_file parameter set in your .html file, it is only used in _standalone mode_ (that is, when you run your tutor through your own web server). In every other case the BRD file name will be provided by the LMS.
+-   If you have added configuration parameters (such as logging parameters and the BRD file name) in your html file, they can be overwritten by the LMS. For example, if you have the question\_file parameter set in your .html file, it is only used when you run your tutor through your own web server. In every other case, the BRD file name will be provided by the LMS.
 
 ## TutorShop, a Custom LMS for CTAT tutors
 TutorShop was designed to support deployment of CTAT tutors. You can upload a .zip file containing you interface, graphs, and other assets need for your tutor, set some configuration parameters in TutorShop, and test your tutors.
@@ -42,19 +43,30 @@ To deploy the package on the TutorShop LMS:
 
 Test your problem set by clicking on the green "play" button (triangular icon) under **Actions** on the Problem Sets tab.
 
-## Other LMSs
+## Deploying to other Learner Management Systems
 
-We highly encourage you to use the Export feature available in CTAT. This will bring up a wizard that will guide you through the process of packaging your tutor for a specific LMS. Please consult the platform specific notes below for any information that will help you once you've produced an LMS package with the wizard.
+Tutors can be deployed to any LMS that supports the SCORM 1.2 or Learning Tools Interoperability (LTI) standards. They can also be deployed to Open Learning Initiative (OLI) courses or OpenEdX. We encourage you to use the Export feature available in CTAT for these LMSs. Selecting **File > Export...** from the CTAT menu will start the LMS Package Wizard, which will guide you through the process of packaging your tutor for a specific LMS. 
 
 ![Image](http://ctat.pact.cs.cmu.edu/images/wiki/lms-package-wizard.png)
 
+Please consult the platform specific notes below for any information that will help you once you've produced an LMS package with the wizard.
 
 ### SCORM (Moodle, Blackboard)
 
-Currently we support SCORM 1.2, which is compatible with most platforms that support SCORM packages. We have tested our code against Moodle and Blackboard but we expect any other system to behave similarly that supports SCORM.
+CTAT currently supports SCORM 1.2, which is compatible with most platforms that support SCORM packages. We have tested our code against Moodle and Blackboard, and we expect any other system that supports SCORM to behave similarly.
 
--   For blackboard please see [this page](https://en-us.help.blackboard.com/Learn/9.1_2014_04/Instructor/090_Course_Content/010_Create_Content/025_Add_Content_Packages) for detailed information
--   For Moodle, please consult the following [documentation](https://docs.moodle.org/30/en/SCORM_FAQ)
+To create a single-tutor package for a SCORM-compliant LMS such as Moodle:
+1. In CTAT, choose **File > Export** from the menu, and click **Next** in the **LMS Package Wizard** dialog.
+2. On page 2 of the dialog, choose Tutor Type “HTML5 Tutor,” specify your problem’s BRD file and HTML file (_the **.html** file, not the **.ed.html** file_), choose "Built-in Javascript Tracer" as the **Tutor Engine**. _Optional:_ Enable logging if desired and specify a **DataShop URL** (https://pslc-qa.andrew.cmu.edu/log/server is okay for testing, not for production) and set a **Dataset Name** that is descriptive of your tutor or research study; do **not** leave the default name. Click **Next**.
+3. On page 3 of the dialog, list any files other than the BRD and HTML that are part of your tutor. These are typically CSS, JS and image files which, by convention, are in the HTML/Assets/ subdirectory of your tutor; you can simply add the whole directory. Click **Next**.
+4. On page 4 of the dialog, choose the "SCORM" option and click **Next**.
+5. On page 5 of the dialog, enter a description and a name for the output ZIP file.
+	
+Import the .ZIP file into your LMS. For example, if you are deploying to Moodle, navigate to the proper course and topic. Choose **Administration > SCORM package administration > Edit settings** from the menu. Drag the ZIP into the Package panel shown, then click one of the Save buttons at the bottom.
+
+-   For more information on Blackboard, please see [this page](https://help.blackboard.com/Learn/Instructor) for details.
+-   For Moodle, please consult the following [documentation](https://docs.moodle.org/30/en/SCORM_FAQ).
+
 
 ### LTI
 
@@ -62,13 +74,13 @@ Currently we support SCORM 1.2, which is compatible with most platforms that sup
 -   In the LTI Unit being added to the course, enter "CTAT" as the LTI ID and add the Provider URL in the following format:
     <https://tutorshop.web.cmu.edu/run_lti_problem_set/Package-Name/Problem-Set>.
 
-Note that you don't have to put "CTAT" as the first item in the passport. The idea is you have to choose an LTI ID, "CTAT" is a good default to make the passport unique and tracable to a tutor, it can be anything, you just need to make sure you use the same one in the LTI units afterwards. So an LTI passport is just a way edX created so you don't have to put the consumer key and secret on each LTI unit, you store them in the course settings associated with an ID and then just use the ID. Thanks for updating the instructions. 
+Note that you don't have to put "CTAT" as the first item in the passport. The idea is you have to choose an LTI ID, "CTAT" is a good default to make the passport unique and tracable to a tutor, it can be anything, you just need to make sure you use the same one in the LTI units afterwards. So an LTI passport is just a way edX created so you don't have to put the consumer key and secret on each LTI unit, you store them in the course settings associated with an ID and then just use the ID.  
 
 ### OLI
 
-Integration with OLI can be quite elaborate if you start from a fresh new curriculum. The documentation for this process is therefore quite substantial. For information on how to import the generated tutor package please navigate to the official [OLI deployment documentation](https://docs.google.com/document/d/12TFKL_atZnD___E0mRrGmK1RASxYm9LN6hQR0iOI7Uo/edit). 
+Integration with OLI can be quite elaborate if you start from a fresh new curriculum. The documentation for this process is therefore quite substantial. For information on how to import the generated tutor package, please navigate to the official [OLI deployment documentation](https://docs.google.com/document/d/12TFKL_atZnD___E0mRrGmK1RASxYm9LN6hQR0iOI7Uo/edit). 
 
-Importing CTAT tutors into OLI starts exactly the same as every other Learner Management System and you can therefore use the steps in the wizard shown above to produce an OLI ready zip file. Once you have this zip you will have to go through a number of OLI specific steps to upload and integrate your generated tutor package. The steps below are a rough guide, some additional steps might be needed for which you might need to contact the OLI team.
+Importing CTAT tutors into OLI starts exactly the same as every other Learner Management System and you can therefore use the steps in the wizard shown above to produce an OLI ready zip file. Once you have this zip you will have to go through a number of OLI specific steps to upload and integrate your generated tutor package. The steps below are a rough guide; some additional steps might be needed for which you might need to contact the OLI team.
 
 1. First check out the content package generated for you by the OLI team. Upon request they will provide you will a template package that consists of a number of folders and files required to build a content package.
     
@@ -114,7 +126,7 @@ You can also do this through a GUI based SVN tool such as TortoiseSVN or SmartSV
 
 _TBD_
 
-## Local Deployment (e.g. Apache or other web server)
+## Local Deployment (Apache or other web server)
 
 Most of the time you will want to use an LMS to run your tutor since it provides grading and better student tracking. For those who want to run experiments on their local machine, it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users, however, upload their tutors to an LMS such as TutorShop, EdX, Coursera, etc. 
 
