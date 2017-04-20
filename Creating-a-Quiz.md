@@ -28,7 +28,7 @@ As with tutors, you create a graph to be used for a quiz using the same initial 
 2. Creating a "start state" node in a new Graph tab in CTAT, and 
 3. Demonstrating correct input, including the Done step, in the interface. 
 
-Unlike tutors, there is no need to demonstrate incorrect steps or alternate paths, or to define hint messages. Add skills to the links in your graph if you want to track the student's knowledge of steps in the problem.
+Unlike tutors, there is no need to demonstrate incorrect steps or to define hint messages. Depending on the problem, there is often no need to demonstrate alternate paths. Add skills to the links in your graph if you want to track the student's knowledge of steps in the problem.
 
 * Graphs for quizzes typically contain a single path ending in a Done step.
 * Select a feedback policy to prevent feedback from being given to the student. The feedback policy can be set for a graph from the **Graph > Feedback Policy** menu in the authoring tools. (See [Choose a feedback policy](#choose-a-feedback-policy).)
