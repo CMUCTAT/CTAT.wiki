@@ -28,9 +28,11 @@ In order to deploy to TutorShop, you will need a "content developer" account:
 4. Fill out the remaining fields as appropriate. In the **Message** field, be sure to provide information describing your intended use of TutorShop.
 
 ### Create package .zip
+Using the CTAT HTML Editor:
+1. To bundle all your tutor's files for deploying on a web server, first be sure you've saved your student interface to the package and your .brd files (created in CTAT) to the package's FinalBRDs subfolder. 
+2. Then, in the CTAT HTML Editor, choose **File** > **Download Package**. Click on the package folder you want to download and click OK. This will download a .zip file named for your package ("MyTutor.zip", e.g.) to your browser's default **Download** folder (or prompt you for a destination folder, depending on your browser settings).
 
 ### Deploy to TutorShop
-
 To deploy the package on the TutorShop LMS: 
 1. Log in to TutorShop, click on **Packages** in the menu, then click the **Import Packages** button at the lower right; wait a bit for TutorShop to revise its package list.
 2. After a pause, you'll see a split screen with a tree of folders (with root **AllTutors**) above and a list of packages below. Scroll to the bottom of the page, click the **Load Zip** button near the bottom center, and browse to find your package's .zip file. TutorShop will create a package named for your .zip file (e.g., "Ames1"). If you're revising an existing package, TutorShop will just replace its files.
@@ -38,7 +40,7 @@ To deploy the package on the TutorShop LMS:
 4. On your Package's detail screen (e.g., titled "Package: Ames1") first choose the **Problems** tab and define the problems in your package. For TutorShop, a _problem_ is a pairing of a student interface (.html file) with a behavior graph (.brd file). Within a package, any pairing is possible; often many .brd files are paired with a single student interface. All problems in a package can share any additional files, such as images and others found in the HTML/Assets subfolder. 
 5. On the **Problem Sets** tab, define a _problem set_, which is a group of problems sequenced by an outer loop mechanism (could be random, a fixed order, adaptive or custom). All problems in a problem set must be in a single package.
 
-Test your problem set by clicking on the green "play" button (triangular icon) under **Actions** in the Problem Sets table.
+Test your problem set by clicking on the green "play" button (triangular icon) under **Actions** on the Problem Sets tab.
 
 ## Other LMSs
 
