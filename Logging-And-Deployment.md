@@ -1,6 +1,6 @@
 # Working With Logging
 
-If you are building tutors, you most likely want to be able to find out how well your students are doing. CTAT tutors are capable of logging all user interaction to a service such as [DataShop](https://pslcdatashop.web.cmu.edu/). There are various ways this can be accomplished depending on how you deploy your tutors. 
+If you are building tutors, you will most likely want to know how well your students are doing. CTAT tutors are capable of logging all user interaction to a service such as [DataShop](https://pslcdatashop.web.cmu.edu/). There are various ways this can be accomplished depending on how you deploy your tutors. 
 
 By default, HTML tutors transmit data to a logging service if logging is enabled and a valid URL for the service is provided. Most (if not all) user interaction can be logged automatically using this mechanism; the author only needs to  configure the tutor (or the LMS) with basic logging parameters. See those parameters marked **Required for logging** in [[Tutor Configuration|Advanced-Topics#tutor-configuration]]. Other parameters can be set to configure the context of a specific problem, class, school, etc. 
 
@@ -14,86 +14,37 @@ When providing your tutor to one of the many existing Learner Management Systems
 
 When using an HTML file you created manually, please take the following criteria into account if you want to deploy to one of the listed LMSs:
 
--   Always use a https source for external files, e.g. css and js files not bundled with your tutor. For example <https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js> is a valid url to use
+-   Always use a https source for external files, e.g. .css and .js files not bundled with your tutor. For example <https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js> is a valid url to use
     but <http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js> might not work in all environments. 
+-   Make sure you know which parameters will be picked up from the ones coded in your html file and which ones will be overwritten by the LMS. For example, if you have the question\_file parameter set in your .html file, it is only used in _standalone mode_ (that is, when you run your tutor through your own web server). In every other case the BRD file name will be provided by the LMS.
 
--   Make sure you know which parameters will be picked up from the ones coded in your html file and which ones will be overwritten by the LMS. For example, if you have the question\_file parameter set in your .html file, is only used in _standalone mode_ (that is, when you run your tutor through your own web server). In every other case the BRD file name will be provided by the LMS.
+## TutorShop, a Custom LMS for CTAT tutors
+TutorShop was designed to support deployment of CTAT tutors. You can upload a .zip file containing you interface, graphs, and other assets need for your tutor, set some configuration parameters in TutorShop, and test your tutors.
+
+In order to deploy to TutorShop, you will need a "content developer" account:
+1. Open the [TutorShop](https://tutorshop.web.cmu.edu) web site.
+2. Click on the **Contact Us** button.
+3. In the contact form, choose "I'd like a developer account" for the **Message Type**.
+4. Fill out the remaining fields as appropriate. In the **Message** field, be sure to provide information describing your intended use of TutorShop.
+
+### Create package .zip
+
+### Deploy to TutorShop
+
+To deploy the package on the TutorShop LMS: 
+1. Log in to TutorShop, click on **Packages** in the menu, then click the **Import Packages** button at the lower right; wait a bit for TutorShop to revise its package list.
+2. After a pause, you'll see a split screen with a tree of folders (with root **AllTutors**) above and a list of packages below. Scroll to the bottom of the page, click the **Load Zip** button near the bottom center, and browse to find your package's .zip file. TutorShop will create a package named for your .zip file (e.g., "Ames1"). If you're revising an existing package, TutorShop will just replace its files.
+3. Find and click on your package in the list; note the search box at the upper right.
+4. On your Package's detail screen (e.g., titled "Package: Ames1") first choose the **Problems** tab and define the problems in your package. For TutorShop, a _problem_ is a pairing of a student interface (.html file) with a behavior graph (.brd file). Within a package, any pairing is possible; often many .brd files are paired with a single student interface. All problems in a package can share any additional files, such as images and others found in the HTML/Assets subfolder. 
+5. On the **Problem Sets** tab, define a _problem set_, which is a group of problems sequenced by an outer loop mechanism (could be random, a fixed order, adaptive or custom). All problems in a problem set must be in a single package.
+
+Test your problem set by clicking on the green "play" button (triangular icon) under **Actions** in the Problem Sets table.
+
+## Other LMSs
 
 We highly encourage you to use the Export feature available in CTAT. This will bring up a wizard that will guide you through the process of packaging your tutor for a specific LMS. Please consult the platform specific notes below for any information that will help you once you've produced an LMS package with the wizard.
 
 ![Image](http://ctat.pact.cs.cmu.edu/images/wiki/lms-package-wizard.png)
-
-### TutorShop, a Custom LMS for CTAT tutors
-
-If you have content developer access to a TutorShop site, here is how you can upload individual files to create a package:
-
- 1. login and choose Packages at the left
- 2. a "package" is a directory having HTML/ and FinalBRDs/ subdirectories and holding all files
-    needed by a group of related problems; click New Package at the bottom right
- 3. fill in the New Package form:
-     1. for Package Name, some term that describes all the tutors in your
-        package; PythonTutors, for example
-     2. the Label and Description fields are optional; they will be filled in
-        from the Package Name if not entered explicitly
-     3. set Folder Name to be the same as the Package Name, so long as it
-        includes only letters, digits and underscores
-     4. for Tutor Engine, we recommend JavaScript for example-tracing tutors,
-        Java Server for Jess tutors
-     5. check Save State if you're using the JavaScript engine and you want
-        students to be able to resume work on partially-finished problems
-     6. click Create at the bottom right
- 4. click the Problems tab above the form
- 5. a "problem" is an HTML (.html) student interface paired with a CTAT Behavior
-    Recorder (.brd) file; for each problem you have, click New Problem at the
-    bottom right:
-     1. enter a name for the problem, e.g. DefiningFunctions1
-     2. the Label and Description fields are optional; they will be filled in
-        from the Problem Name if not entered explicitly
-     3. Selection Features is for specialized use; it can be left blank
-     4. beside Upload Problem File, click Choose File and upload your .brd file
-     5. beside Upload Student Interface, click Choose File and upload your .html
-        file
-     6. click Create at the bottom right
- 6. if your problems have other files, such as an image file "Photo1.jpg",
-     1. you typically should put these files in an Assets/ subdirectory of the
-        directory holding your .html files
-     2. you should be reference these files from your .html with a relative URL,
-        in this example "Assets/Photo1.jpg"
-     3. you upload these files to Tutorshop by clicking the Assets tab above the
-        Problems list; then for each asset file, click New Asset at the bottom
-        right:
-         1. for Asset Name, enter the file name
-         2. the Label and Description fields are optional; they will be filled
-            in from the Asset Name if not entered explicitly
-         3. for Asset Locator, enter a file path relative to the package's
-            top-level directory; in this example "HTML/Assets/Photo1.jpg"
-         4. beside Upload Asset File, click Choose File and upload your file
-         5. click Create at the bottom right
- 7. a problem set is a group of related problems that should be done in some
-    sequence; create problem sets by clicking the Problem Sets tab above the
-    Assets list
- 8. for each problem set, click New Problem Set at the bottom right:
-     1. enter a Problem Set Name describing the group, such as DefiningFunctions
-     2. you can leave other fields on this form unchanged for now
-     3. click Create at the bottom right
-     4. to add problems to the problem set, click the Problem Set:
-        DefiningFunctions form's Problems tab
-     5. click Add Problems at the bottom right
-     6. select any or all problems in the package
-     7. click Add at the bottom right
- 9.   to test the problem set,
-     1. return to the package's problem sets list using the navigation links
-        "Home >> Packages >> ..." at the top left, just beneath the site name
-     2. click on the green triangular arrow under Actions on your problem set's row
-     3. the first problem's student interface should appear in an internal frame
-
-### Local Deployment (e.g. Apache or other webserver)
-
-Most of the time you will want to use an LMS to run your tutor since it provides grading and better student tracking. For those who want to run experiments on their local machine, it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users, however, upload their tutors to an LMS such as Tutorshop, EdX, Coursera, etc. 
-
-> **WARNING!** It is very important to run your tutor from a an address in your browser that starts with **http://** or **https://**. You can not run a tutor by double-clicking on the .html file, which will open the file in a browser with a URL like file://tutor.html. This will cause security violations when the tutor tries to load a BRD file.
-
-![Image](http://ctat.pact.cs.cmu.edu/images/wiki/select-html-file.png)
 
 
 ### SCORM (Moodle, Blackboard)
@@ -101,17 +52,9 @@ Most of the time you will want to use an LMS to run your tutor since it provides
 Currently we support SCORM 1.2, which is compatible with most platforms that support SCORM packages. We have tested our code against Moodle and Blackboard but we expect any other system to behave similarly that supports SCORM.
 
 -   For blackboard please see [this page](https://en-us.help.blackboard.com/Learn/9.1_2014_04/Instructor/090_Course_Content/010_Create_Content/025_Add_Content_Packages) for detailed information
-
 -   For Moodle, please consult the following [documentation](https://docs.moodle.org/30/en/SCORM_FAQ)
 
 ### LTI
-
--   In TutorShop, upload your behavior graph (.brd) and user interface files using the Packages screens. For simplicity, use a package name that has no spaces or special characters.
--   In TutorShop, define the problem sets your package provides; again it's helpful to use problem set names that have no spaces or special characters.
--   In TutorShop, create or edit a school instance for your integration.  You need to fill in 2 items on the school Settings page; remember these values for use with the LMS:
-
-` 1. Consumer Key`\
-` 2. Consumer Secret `
 
 -   In Open edX (the LTI Consumer LMS), go to advanced options, then LTI Passports. Enter the Consumer Key and Secret in the following format: CTAT:client\_key:client\_secret.
 -   In the LTI Unit being added to the course, enter "CTAT" as the LTI ID and add the Provider URL in the following format:
@@ -166,5 +109,17 @@ You can also do this through a GUI based SVN tool such as TortoiseSVN or SmartSV
 10. You can now log into the OLI webserver and add your tutor do any course by finding it in the curriculum browser.
 
 ### OpenEdX (XBlock)
+
+_TBD_
+
+## Local Deployment (e.g. Apache or other web server)
+
+Most of the time you will want to use an LMS to run your tutor since it provides grading and better student tracking. For those who want to run experiments on their local machine, it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users, however, upload their tutors to an LMS such as TutorShop, EdX, Coursera, etc. 
+
+> **WARNING!** It is very important to run your tutor from a an address in your browser that starts with **http://** or **https://**. You can not run a tutor by double-clicking on the .html file, which will open the file in a browser with a URL like file://tutor.html. This will cause security violations when the tutor tries to load a BRD file.
+
+![Image](http://ctat.pact.cs.cmu.edu/images/wiki/select-html-file.png)
+
+
 
 <a href="https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics">Next Topic \>\> </a>
