@@ -80,10 +80,9 @@ The **problem\_state** parameter is an XML structure containing a number of **me
 
 ## Using a Tutoring Service
 
-Most users will prefer using what we call the onboard tracer, which is a javascript implementation of our original Java based tracer code. For some projects however you might choose to use the Java version, especially if you want to use a cognitive model written in Jess. The HTML5 tutors can use the Java tracer through a wrapper called the Tutoring Service. If you've installed CTAT from our release page you will have all the necessary tools to get started. Most importantly you will need:
+Most users will prefer using what we call the onboard tracer, which is a JavaScript implementation of our original Java based tracer code. For some projects however you might choose to use the Java version, especially if you want to use a cognitive model written in Jess. The HTML5 tutors can use the Java tracer through a wrapper called the Tutoring Service. If you've installed CTAT from our release page you will have all the necessary tools to get started. Most importantly you will need:
 
 -   A web accessible place to store your BRD file
-
 -   A batch file that starts the Tutoring Service with the appropriate
     command line arguments. For example the following template starts a
     generic Tutoring Service (on Windows):
@@ -91,7 +90,7 @@ Most users will prefer using what we call the onboard tracer, which is a javascr
     java -DDebugCodes=tsltsp,tsltstp,collab -cp ".;..;lib\ctat.jar" edu.cmu.pact.TutoringService.LauncherServer -t 1499 -h 8081
     ```
 
-Our Java code can work with both Flash and HTML5 tutors, which is why you see two port specifications. The one you will want to configure is the -h port, since that is what you will use in your Javascript tutor configuration.
+Our Java code can work with both Flash and HTML5 tutors, which is why you see two port specifications. The one you will want to configure is the -h port, since that is what you will use in your JavaScript tutor configuration.
 ```html
 <html>
 <head>
@@ -134,7 +133,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 
 ## <a name="configuration"></a>Tutor Configuration
 
-In the previous tutor examples and fragments you've seen how you can set some of the settings that determine how a tutor starts up and how it should behave. The relevant part in your page to do so would look like:
+In the previous tutor examples and fragments you've seen how you can set some of the parameters that determine how a tutor starts up and how it should behave. The relevant part in your page to do so would look like:
 ```javascript
 <script>
  var myVars = 
@@ -150,61 +149,73 @@ In the previous tutor examples and fragments you've seen how you can set some of
 </script>
 ```
 
-You can configure the tutor by providing values for predefined configuration parameters. In the example above we use two of them to tell the tutor where the brd file is located and how the tutor should communicate with the example tracer code. There are many available configuration parameters you can use to test and run your tutor in your own webserver. Please be advised though that when you run via an LMS (such as Moodle, EdX, Blackboard, etc) it is the LMS that will overwrite the parameters as it sees fit. *Note that, in the following table, only those parameters marked with :small_orange_diamond: will not be overwritten by the LMS. All other parameters will be overwritten.*
+You can configure the tutor by providing values for predefined configuration parameters. In the example above we use two of them to tell the tutor where the brd file is located and how the tutor should communicate with the example tracer code. There are many available configuration parameters you can use to test and run your tutor in your own web server. Please be advised though that, when you run via an LMS (such as Moodle, EdX, Blackboard, etc.), it is the LMS that will overwrite the parameters as it sees fit. *Note that, in the following table, only those parameters marked with :small_orange_diamond: will not be overwritten by the LMS. All other parameters will be overwritten.*
 
 In total we currently have the following configurable parameters available:
+
+### Tutoring Parameters
+
+**Parameter Name** | **Default Value** |  **Description**   
+------------------------ | -------------------- | --------------------- 
+BehaviorRecorderMode|"AuthorTimeTutoring"|The mode of the tutor when connected to Java. Possible values are: "AuthorTime" (for connecting to the Authoring Tools) and "AuthorTimeTutoring" (for connecting to a Java Tutoring Service).
+keyboard|'disabled'|Description
+remoteSocketPort|"80"|The port on which the Tutoring Service is listening.
+remoteSocketURL|"<http://localhost>"|The host name of the machine running the Tutoring Service. 
+tutoring\_service\_communication|'javascript'|'socket', 'javascript', 'http', 'https', 'applet', 'websocket'
+user\_guid|"qa-test"|Description
+ssl|"off"|Description
+sui|""|Description
+centerTutor|false|Description
+previewMode|false|Description
+
+### Logging Parameters
+
+**Parameter Name** | **Default Value** |  **Description**   
+------------------------ | -------------------- | --------------------- 
+auth\_token | "none" | A unique authorization token.
+dataset\_level\_name[1-9]| |**Required for logging.** Can specify multiple nested levels. _Example:_ "dataset_level_name1=Fractions" "dataset_level_type1=unit"
+dataset\_level\_type[1-9]| |**Required for logging.** Can specify multiple nested levels. _Example:_ "dataset_level_name2=FractionAddition" "dataset_level_type2=Section"
+dataset\_name|"none"|**Required for logging.** Appears in DataShop as the name of the dataset, e.g., "MyDataset".
+class\_name|"DefaultClass"|Name of the class
+instructor\_name|"none"|Name of the instructor
+Logging|"None"|**Required for logging.** Supported value is "ClientToLogServer"
+log\_service\_url|"<http://pslc-qa.andrew.cmu.edu/log/server>"|**Required for ClientToLogServer logging.** The URL of a web service for logging. The default value is the URL of the Pittsburgh Science of Learning Center (PSLC) DataShop QA logging server, which should be used for testing only. When logging for a PSLC study, log to the DataShop production machine: http://learnlab.web.cmu.edu/log/server
+log\_to\_disk\_directory|'.'|The path name for the directory in which disk logging files will be stored. If the value is a relative path, it is relative to the value of the Projects dir preference at LauncherServer startup.
+problem\_name|"none"|**Required for logging.** The name of the problem.
+question\_file| |The path to the behavior graph to load. Can be a relative path (if the BRD is located on the same machine as the interface), in which case the path is relative to the HTML file, or a full URL.
+SessionLog|"true"|'true' or 'false'. Determines whether or not to send a session log message at the beginning of a session. If true, Flash should send the session log, not the LMS.
+school\_name|"none"|School where these data will be collected.
+session\_id|"none"|Generated by the learner management system (LMS) and used in all log messages.
+skills|""|XML containing the set of skills of interest for the current tutor
+source\_id|"PACT\_CTAT\_HTML5"|"PACT\_CTAT\_HTML5" or "FLASH\_PSEUDO\_TUTOR" or "CTAT\_JAVA\_TUTOR"
+study\_condition\_name|""|Name to identify the study condition; can specify multiple conditions that apply to these data (e.g., study_condition_name1=mycondition).
+study\_condition\_type|""|Type of study condition; can specify multiple conditions that apply to these data.
+study\_condition\_description|""|A description of the study condition; can specify multiple conditions that apply to these data.
+study\_name|"Study1"|Description
+DeliverUsingOLI|false|If delivering the tutor outside of the OLI course delivery system, set this to false and specify values for the following parameters: user\_guid, session\_id, auth\_token, container\_id, source\_id and external\_object\_id. If DeliverUsingOLI is false, you are responsible for authentication and providing values for the above parameters.
+
+### LMS/Sequencing Parameters
 
 **Parameter Name** | **Default Value** |  **Description**   
 ------------------------ | -------------------- | --------------------- 
 admit\_code | "ies" | Description
 authenticity\_token | "none" | Description
-auth\_token | "none" | A unique authorization token.
-BehaviorRecorderMode|"AuthorTimeTutoring"|The mode of the tutor when connected to Java. Possible values are: "AuthorTime" (for connecting to the Authoring Tools) and "AuthorTimeTutoring" (for connecting to a Java Tutoring Service).
-class\_name|"DefaultClass"|Name of the class
 curriculum\_service\_url| |"[host]/process_problem_set/[parameters]" or "[host]/process_student_assignment/[parameters]". URL used to send the problem summary to an LMS (such as TutorShop) for processing.
-dataset\_level\_name[1-9]| |**Required for logging.** Can specify multiple nested levels. _Example:_ "dataset_level_name1=Fractions" "dataset_level_type1=unit"
-dataset\_level\_type[1-9]| |**Required for logging.** Can specify multiple nested levels. _Example:_ "dataset_level_name2=FractionAddition" "dataset_level_type2=Section"
-dataset\_name|"none"|**Required for logging.** Appears in DataShop as the name of the dataset, e.g., "MyDataset".
 expire\_logout\_url|"none"|'[host]/admin/logout?type=expire'. Command that logs the user out on session expiration.
 info|""|html containing the problem caption.
-instructor\_name|"none"|Name of the instructor
 instrumentation\_log|"off"|Debugging parameter. 'off', 'on' or 'verbose'
 lcId|"none"|Description
-Logging|"None"|**Required for logging.** Supported value is "ClientToLogServer"
-log\_service\_url|"<http://pslc-qa.andrew.cmu.edu/log/server>"|**Required for ClientToLogServer logging.** The URL of a web service for logging. The default value is the URL of the Pittsburgh Science of Learning Center (PSLC) DataShop QA logging server, which should be used for testing only. When logging for a PSLC study, log to the DataShop production machine: http://learnlab.web.cmu.edu/log/server
-log\_to\_disk\_directory|'.'|The path name for the directory in which disk logging files will be stored. If the value is a relative path, it is relative to the value of the Projects dir preference at LauncherServer startup.
-keyboard|'disabled'|Description
-problem\_name|"none"|**Required for logging.** The name of the problem.
 problem\_position|"none"|Description
 problem\_started\_url|"none"|Description
 problem\_state\_status|"empty"|'empty', 'complete', or 'incomplete'
-question\_file| |The path to the behavior graph to load. Can be a relative path (if the BRD is located on the same machine as the interface), in which case the path is relative to the HTML file, or a full URL.
 refresh\_session\_url|"none"|'[host]/admin/refresh_session'
-remoteSocketPort|"80"|The port on which the Tutoring Service is listening.
-remoteSocketURL|"<http://localhost>"|The host name of the machine running the Tutoring Service. 
 restore\_problem\_url|"none"|'[host]/restore_student_assignment/[parameters]'
 run\_problem\_url|"none"|'[host]/run_student_assignment/[parameters]' or '[host]/run_problem_set/[parameters]'. Command that starts the next tutor. Location from which to receive the next problem (as HTML).
-school\_name|"none"|School where these data will be collected.
-SessionLog|"true"|'true' or 'false'. Determines whether or not to send a session log message at the beginning of a session. If true, Flash should send the session log, not the LMS.
-session\_id|"none"|Generated by the learner management system (LMS) and used in all log messages.
 session\_timeout|"none"|number of seconds to wait before the session times out
-skills|""|XML containing the set of skills of interest for the current tutor
-source\_id|"PACT\_CTAT\_HTML5"|"PACT\_CTAT\_HTML5" or "FLASH\_PSEUDO\_TUTOR" or "CTAT\_JAVA\_TUTOR"
-student\_interface|"none"|current tutor's full .swf path. Used for loading assets given a relative path, and for reuse_swf.
 student\_problem\_id|"none"|Description
-study\_condition\_name|""|Name to identify the study condition; can specify multiple conditions that apply to these data (e.g., study_condition_name1=mycondition).
-study\_condition\_type|""|Type of study condition; can specify multiple conditions that apply to these data.
-study\_condition\_description|""|A description of the study condition; can specify multiple conditions that apply to these data.
-study\_name|"Study1"|Description
-target\_frame|"none"|name of html frame where tutor is runname of html frame where tutor is run
+student\_interface|"none"|current tutor's full .swf path. Used for loading assets given a relative path, and for reuse_swf.
+target\_frame|"none"|name of html frame where tutor is run
 TutorShopDeliveryMethod|"sendandload"|Description
-tutoring\_service\_communication|'javascript'|'socket', 'javascript', 'http', 'https', 'applet', 'websocket'
-user\_guid|"qa-test"|Description
-DeliverUsingOLI|false|If delivering the tutor outside of the OLI course delivery system, set this to false and specify values for the following parameters: user\_guid, session\_id, auth\_token, container\_id, source\_id and external\_object\_id. If DeliverUsingOLI is false, you are responsible for authentication and providing values for the above parameters.
-ssl|"off"|Description
-sui|""|Description
-centerTutor|false|Description
-previewMode|false|Description
 
 ## Embedding a BRD File
 
