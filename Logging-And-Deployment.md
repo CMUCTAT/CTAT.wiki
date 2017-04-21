@@ -17,7 +17,7 @@ Please take the following criteria into account if you want to deploy to one of 
 
 -   Always use an "https" source for external files, e.g. .css and .js files not bundled with your tutor. For example <https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js> is a valid url to use
     but <http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js> might not work in all environments. 
--   If you have added configuration parameters (such as logging parameters and the BRD file name) in your html file, they can be overwritten by the LMS. For example, if you have the question\_file parameter set in your .html file, it is only used when you run your tutor through your own web server. In every other case, the BRD file name will be provided by the LMS.
+-   If you have added configuration parameters (such as logging parameters and the BRD file name) in your html file, they can be overwritten by the LMS. For example, if you have the **question\_file** parameter set in your .html file, it is only used when you run your tutor through your own web server. In every other case, the BRD file name will be provided by the LMS.
 
 ## TutorShop, a Custom LMS for CTAT tutors
 TutorShop was designed to support deployment of CTAT tutors. You can upload a .zip file containing your interface, graphs, and other assets needed for your tutor, set some configuration parameters in TutorShop, and test your tutors.
@@ -82,11 +82,11 @@ Import the .ZIP file into your LMS. For example, if you are deploying to Moodle,
 
 
 ### LTI
-CTAT supports the Learning Tools Interoperability (LTI) standard, allowing tutors hosted on TutorShop to be used in an LMS that also supports LTI. TutorShop is an _LTI Tool Provider_ and OpenEdX (for example) is an _LTI Consumer. See [Learning Tools Interoperability](https://en.wikipedia.org/wiki/Learning_Tools_Interoperability) for more information on the LTI standard.
+CTAT supports the Learning Tools Interoperability (LTI) standard, allowing tutors hosted on TutorShop to be used in an LMS that also supports LTI. TutorShop is an _LTI Tool Provider_ and OpenEdX (for example) is an _LTI Consumer_. See [Learning Tools Interoperability](https://en.wikipedia.org/wiki/Learning_Tools_Interoperability) for more information on the LTI standard.
 
 -   In Open edX (the LTI Consumer LMS), go to advanced options, then LTI Passports. Enter the Consumer Key and Secret in the following format: CTAT:client\_key:client\_secret.
 -   In the LTI Unit being added to the course, enter "CTAT" as the LTI ID and add the Provider URL in the following format:
-    <https://tutorshop.web.cmu.edu/run_lti_problem_set/Package-Name/Problem-Set>.
+    `<https://tutorshop.web.cmu.edu/run_lti_problem_set/Package-Name/Problem-Set>`
 
 Note that you don't have to put "CTAT" as the first item in the passport. The idea is you have to choose an LTI ID, "CTAT" is a good default to make the passport unique and tracable to a tutor, it can be anything, you just need to make sure you use the same one in the LTI units afterwards. So an LTI passport is just a way edX created so you don't have to put the consumer key and secret on each LTI unit, you store them in the course settings associated with an ID and then just use the ID.  
 
@@ -139,11 +139,13 @@ You can also do this through a GUI based SVN tool such as TortoiseSVN or SmartSV
 
 _TBD_
 
-## Local Deployment (Apache or other web server)
+## Web Server Deployment (Apache or other web server)
 
-Most of the time you will want to use an LMS to run your tutor since it provides grading and better student tracking. For those who want to run experiments on their local machine, it is wise to install a version of the [Apache webserver](https://httpd.apache.org/). Most users, however, upload their tutors to an LMS such as TutorShop, EdX, Coursera, etc. 
+Most of the time you will want to use an LMS to run your tutor because an LMS provides grading and better student tracking. For those who want to run tutors on their own web site, you will need to install a web server such as the [Apache HTTP server](https://httpd.apache.org/). 
 
-> **WARNING!** It is very important to run your tutor from a an address in your browser that starts with **http://** or **https://**. You can not run a tutor by double-clicking on the .html file, which will open the file in a browser with a URL like file://tutor.html. This will cause security violations when the tutor tries to load a BRD file.
+For tutors deployed on a web server, the .html files for your tutors must include settings for configuration parameters. At a minimum, you must set the **question\_file** parameter to specify the BRD file. This means that, if you have multiple BRD files for the same tutor interface, you would need a separate .html file for each problem (or a way to set the BRD file dynamically). If you want your tutors to log to DataShop, you need to set configuration parameters for logging in the .html file and **user\_guid** parameter so you can distinguish one student from another. See the documentation for configuration parameters in [[Tutor Configuration|Advanced-Topics#tutor-configuration]]. 
+
+> **Note:** You must run your tutor from an address in your browser that starts with **http://** or **https://**. You can not run a tutor by double-clicking on the .html file, which will open the file in a browser with a URL like **file://tutor.html**. This will cause an error when the tutor tries to load a BRD file.
 
 ![Image](http://ctat.pact.cs.cmu.edu/images/wiki/select-html-file.png)
 
