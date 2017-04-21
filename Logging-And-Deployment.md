@@ -11,7 +11,7 @@ By default, HTML tutors transmit data to a logging service if logging is enabled
 # Deploying your Tutor
 CTAT tutors can be deployed in a variety of environments, ranging from our TutorShop site to common Learning Management Systems (LMSs) to your own simple web server. Our goal has been to make deployment as easy and as flexible as possible. Your tutors are not very useful if you can't get them in front of your students! 
 
-When providing your tutor to one of the many existing Learner Management Systems, you provide the same .html file you created with the CTAT HTML Editor (or a file you created manually). You do not need to change your interface file to specify configuration parameters; instead, the necessary parameters are set either within the LMS itself or from the LMS Package Wizard in CTAT, depending on the specific deployment environment.
+When providing your tutor to one of the many existing Learner Management Systems, you provide the same .html file you created with the CTAT HTML Editor (or a file you created manually). You do not need to change your interface file to specify configuration parameters; instead, the necessary parameters are set either within the LMS itself or from the **LMS Package Wizard** in CTAT, depending on the specific deployment environment.
 
 Please take the following criteria into account if you want to deploy to one of the listed LMSs:
 
@@ -20,21 +20,34 @@ Please take the following criteria into account if you want to deploy to one of 
 -   If you have added configuration parameters (such as logging parameters and the BRD file name) in your html file, they can be overwritten by the LMS. For example, if you have the question\_file parameter set in your .html file, it is only used when you run your tutor through your own web server. In every other case, the BRD file name will be provided by the LMS.
 
 ## TutorShop, a Custom LMS for CTAT tutors
-TutorShop was designed to support deployment of CTAT tutors. You can upload a .zip file containing you interface, graphs, and other assets need for your tutor, set some configuration parameters in TutorShop, and test your tutors.
+TutorShop was designed to support deployment of CTAT tutors. You can upload a .zip file containing your interface, graphs, and other assets needed for your tutor, set some configuration parameters in TutorShop, and test your tutors.
 
-In order to deploy to TutorShop, you will need a "content developer" account:
+In order to deploy to a TutorShop site, you will need a "content developer" account. If you do not have an account, you can request one:
 1. Open the [TutorShop](https://tutorshop.web.cmu.edu) web site.
 2. Click on the **Contact Us** button.
 3. In the contact form, choose "I'd like a developer account" for the **Message Type**.
 4. Fill out the remaining fields as appropriate. In the **Message** field, be sure to provide information describing your intended use of TutorShop.
 
-### Create package .zip
-Using the CTAT HTML Editor:
-1. To bundle all your tutor's files for deploying on a web server, first be sure you've saved your student interface to the package and your .brd files (created in CTAT) to the package's FinalBRDs subfolder. 
+### Create a package .zip file
+Before you can upload your tutor to TutorShop, you need to bundle all of your tutor's files into a .zip file. TutorShop expects files to be organized with the following directory structure:
+
+```
+<package-name>\
+  FinalBRDs\
+  HTML\
+    Assets\
+```
+
+This is the same directory structure that the CTAT HTML Editor uses by default.
+
+**To bundle your tutor with the CTAT HTML Editor:**
+1. First, be sure you've saved your student interface to the package and your .brd files (created in CTAT) to the package's FinalBRDs subfolder. 
 2. Then, in the CTAT HTML Editor, choose **File** > **Download Package**. Click on the package folder you want to download and click OK. This will download a .zip file named for your package ("MyTutor.zip", e.g.) to your browser's default **Download** folder (or prompt you for a destination folder, depending on your browser settings).
 
 ### Deploy to TutorShop
-To deploy the package on the TutorShop LMS: 
+Once you have an account on TutorShop and a package .zip file, you can deploy in to TutorShop.
+
+**To deploy the package on the TutorShop LMS:** 
 1. Log in to TutorShop, click on **Packages** in the menu, then click the **Import Packages** button at the lower right; wait a bit for TutorShop to revise its package list.
 2. After a pause, you'll see a split screen with a tree of folders (with root **AllTutors**) above and a list of packages below. Scroll to the bottom of the page, click the **Load Zip** button near the bottom center, and browse to find your package's .zip file. TutorShop will create a package named for your .zip file (e.g., "Ames1"). If you're revising an existing package, TutorShop will just replace its files.
 3. Find and click on your package in the list; note the search box at the upper right.
@@ -69,6 +82,7 @@ Import the .ZIP file into your LMS. For example, if you are deploying to Moodle,
 
 
 ### LTI
+CTAT supports the Learning Tools Interoperability (LTI) standard, allowing tutors hosted on TutorShop to be used in an LMS that also supports LTI. TutorShop is an _LTI Tool Provider_ and OpenEdX (for example) is an _LTI Consumer. See [Learning Tools Interoperability](https://en.wikipedia.org/wiki/Learning_Tools_Interoperability) for more information on the LTI standard.
 
 -   In Open edX (the LTI Consumer LMS), go to advanced options, then LTI Passports. Enter the Consumer Key and Secret in the following format: CTAT:client\_key:client\_secret.
 -   In the LTI Unit being added to the course, enter "CTAT" as the LTI ID and add the Provider URL in the following format:
@@ -78,15 +92,14 @@ Note that you don't have to put "CTAT" as the first item in the passport. The id
 
 ### OLI
 
-Integration with OLI can be quite elaborate if you start from a fresh new curriculum. The documentation for this process is therefore quite substantial. For information on how to import the generated tutor package, please navigate to the official [OLI deployment documentation](https://docs.google.com/document/d/12TFKL_atZnD___E0mRrGmK1RASxYm9LN6hQR0iOI7Uo/edit). 
+The [Open Learning Initiative (OLI)](https://oli.cmu.edu/) provides a platform for online courses.  Integration with OLI can be quite elaborate if you start from a fresh new curriculum. The documentation for this process is therefore quite substantial. For information on how to import the generated tutor package, please see the official [OLI deployment documentation](https://docs.google.com/document/d/12TFKL_atZnD___E0mRrGmK1RASxYm9LN6hQR0iOI7Uo/edit). 
 
-Importing CTAT tutors into OLI starts exactly the same as every other Learner Management System and you can therefore use the steps in the wizard shown above to produce an OLI ready zip file. Once you have this zip you will have to go through a number of OLI specific steps to upload and integrate your generated tutor package. The steps below are a rough guide; some additional steps might be needed for which you might need to contact the OLI team.
+Importing CTAT tutors into OLI starts exactly the same as every other Learner Management System and you can therefore use the steps in CTAT's LMS Package Wizard (shown above) to produce an OLI ready zip file. Once you have this zip you will have to go through a number of OLI-specific steps to upload and integrate your generated tutor package. The steps below are a rough guide; some additional steps might be needed for which you might need to contact the OLI team.
 
 1. First check out the content package generated for you by the OLI team. Upon request they will provide you will a template package that consists of a number of folders and files required to build a content package.
     
       Let's say that your package is called 'ctat_demo', then you would want to use SVN to check out a localcopy by issuing the following command on a command line shell:   
-     `svn checkout`
-           `https://svn.oli.cmu.edu/svn/content/oli/experimental/branches/ctat_demo`
+     `svn checkout https://svn.oli.cmu.edu/svn/content/oli/experimental/branches/ctat_demo`
 You can also do this through a GUI based SVN tool such as TortoiseSVN or SmartSVN.
 
 2.  Once you have your 'empty' content package checked out locally you should have a folder that has the following folders and files in it:
