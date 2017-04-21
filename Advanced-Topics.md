@@ -80,17 +80,24 @@ The **problem\_state** parameter is an XML structure containing a number of **me
 
 ## Using a Tutoring Service
 
-Most users will prefer using what we call the onboard tracer, which is a JavaScript implementation of our original Java based tracer code. For some projects however you might choose to use the Java version, especially if you want to use a cognitive model written in Jess. The HTML5 tutors can use the Java tracer through a wrapper called the Tutoring Service. If you've installed CTAT from our release page you will have all the necessary tools to get started. Most importantly you will need:
+Most users will prefer using the JavaScript example tracer, which is an implementation of our original Java-based example-tracer code. For some projects, however, you might choose to use the Java version, especially if you want to use a cognitive model written in Jess. HTML tutors can use the Java model tracer (or example tracer) by connecting to the Java **Tutoring Service**. If you've installed CTAT from our release page you will have all the necessary tools to get started.
 
--   A web accessible place to store your BRD file
--   A batch file that starts the Tutoring Service with the appropriate
-    command line arguments. For example the following template starts a
-    generic Tutoring Service (on Windows):
-    ```
-    java -DDebugCodes=tsltsp,tsltstp,collab -cp ".;..;lib\ctat.jar" edu.cmu.pact.TutoringService.LauncherServer -t 1499 -h 8081
-    ```
+Most importantly you will need:
 
-Our Java code can work with both Flash and HTML5 tutors, which is why you see two port specifications. The one you will want to configure is the -h port, since that is what you will use in your JavaScript tutor configuration.
+-   A web accessible place to store your .html and BRD files.
+-   The Tutoring Service executable installed with CTAT.
+
+The Tutoring Service listens for incoming connection requests on HTTP port 12022 by default.
+
+> **Note**
+>
+> The Tutoring Service also listens on port 12043 for HTTPS, port 20080 for websocket, port 20443 for secure websocket, and port 1502 for TCP connection requests.
+
+For HTML tutors you will want to configure them to use HTTP as shown in the example below. 
+- Set the communication type as "http". 
+- Set the host name of the machine running the Tutoring Service. You can use "http://localhost" only if your tutors and Tutoring Service are on the same machine.
+- Set the default HTTP port (12022) in your tutor configuration.
+
 ```html
 <html>
 <head>
@@ -111,7 +118,7 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
    question_file: "ctat-manual-tutor-creation-example-01.brd",
    tutoring_service_communication: "http",
    remoteSocketURL: 'http://localhost',
-   remoteSocketPort: '8081'
+   remoteSocketPort: '12022'
  };	
 
  function ctatOnload ()
@@ -122,18 +129,43 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 </script>
 </head>
 <body>
-
-<div id="container" style="margin: 0px; padding: 0px; text-align:center; border: 1px solid black;">
-	<div id="done-button" class="CTATDoneButton" style="position: absolute; top:0; left: 0; right: 0; bottom: 0; margin: auto;"></div>
-</div>
-
+   ...
 </body>
 </html>
 ```
 
+**To start the Tutoring Service:**
+- On Windows, double-click the TutoringService.exe file in the CTAT installation directory.
+- On Macs, double-click the TutoringService.command file in the CTAT installation directory.
+
+If you need to use a port other than the default, you can create a batch file that starts the Tutoring Service with the appropriate command line arguments. For example, the following command starts a Tutoring Service (on Windows) with HTTP port 8081:
+```
+java -cp ".;..;lib\ctat.jar" -DDebugCodes=tsltsp,tsltstp  edu.cmu.pact.TutoringService.LauncherServer -t 1499 -h 8081
+```
+
+The Tutoring Service can work with both Flash and HTML tutors, which is why you see two port specifications in the command-line arguments. For HTML tutors you want to configure the **-h** port and set that in your tutor configuration.
+```html
+<script>
+
+ var myVars = 
+ {
+   question_file: "ctat-manual-tutor-creation-example-01.brd",
+   tutoring_service_communication: "http",
+   remoteSocketURL: 'http://localhost',
+   remoteSocketPort: '8081'
+ };	
+
+ function ctatOnload ()
+ {
+   initTutor(myVars);
+ }
+
+</script>
+```
+
 ## <a name="configuration"></a>Tutor Configuration
 
-In the previous tutor examples and fragments you've seen how you can set some of the parameters that determine how a tutor starts up and how it should behave. The relevant part in your page to do so would look like:
+In some of the tutor examples and HTML fragments, you've seen how you can set parameters that determine how a tutor starts up and how it should behave. The relevant part in your .html file would look something like this:
 ```javascript
 <script>
  var myVars = 
@@ -149,9 +181,9 @@ In the previous tutor examples and fragments you've seen how you can set some of
 </script>
 ```
 
-You can configure the tutor by providing values for predefined configuration parameters. In the example above we use two of them to tell the tutor where the brd file is located and how the tutor should communicate with the example tracer code. There are many available configuration parameters you can use to test and run your tutor in your own web server. Please be advised though that, when you run via an LMS (such as Moodle, EdX, Blackboard, etc.), it is the LMS that will overwrite the parameters as it sees fit. *Note that, in the following table, only those parameters marked with :small_orange_diamond: will not be overwritten by the LMS. All other parameters will be overwritten.*
+You can configure a tutor to run in _standalone mode_ (in a web server like Apache, for example) by providing values for predefined configuration parameters. In the example above we use two of them to tell the tutor where the brd file is located and how the tutor should communicate with the example tracer code. There are many available configuration parameters you can use to test and run your tutor in your own web server. Please be advised though that, when you run via an LMS (such as TutorShop, Moodle, EdX, Blackboard, etc.), the LMS will overwrite the parameters as it sees fit. *Note that, in the following table, only those parameters marked with :small_orange_diamond: will not be overwritten by the LMS. All other parameters will be overwritten.*
 
-In total we currently have the following configurable parameters available:
+The following configurable parameters are available:
 
 ### Tutoring Parameters
 
@@ -161,10 +193,12 @@ BehaviorRecorderMode|"AuthorTimeTutoring"|The mode of the tutor when connected t
 remoteSocketPort|"20080"|The port on which the Java Tutoring Service is listening.
 remoteSocketURL|"<http://localhost>"|The host name of the machine running the Java Tutoring Service. 
 tutoring\_service\_communication|'javascript'|'socket' (Flash-Java), 'javascript' (HTML or Flash), 'http' (HTML-Java), 'https' (HTML-Java), 'applet', 'websocket' (HTML-CTAT)
+question\_file| |The path to the behavior graph to load. Can be a relative path (if the BRD is located on the same machine as the interface), in which case the path is relative to the HTML file, or a full URL.
 ssl|"off"|_Not used._
 sui|""|_Not used._
 centerTutor|false|_Not used._
 previewMode|false|_Not used._
+keyboard|"disabled"|_Not used._
 
 ### Logging Parameters
 
@@ -180,7 +214,6 @@ Logging|"None"|**Required for logging.** Supported value is "ClientToLogServer"
 log\_service\_url|"<http://pslc-qa.andrew.cmu.edu/log/server>"|**Required for ClientToLogServer logging.** The URL of a web service for logging. The default value is the URL of the Pittsburgh Science of Learning Center (PSLC) DataShop QA logging server, which should be used for testing only. When logging for a PSLC study, log to the DataShop production machine: http://learnlab.web.cmu.edu/log/server
 log\_to\_disk\_directory|'.'|**Not supported for HTML tutors.** The path name for the directory in which disk logging files will be stored. If the value is a relative path, it is relative to the Java Tutoring Service executable.
 problem\_name|"none"|**Required for logging.** The name of the problem.
-question\_file| |The path to the behavior graph to load. Can be a relative path (if the BRD is located on the same machine as the interface), in which case the path is relative to the HTML file, or a full URL.
 SessionLog|"true"|'true' or 'false'. Determines whether or not to send a session log message at the beginning of a session. If true, the tutor should send the session log, not the LMS.
 school\_name|"none"|School where these data will be collected.
 session\_id|"none"|Generated by the learner management system (LMS) and used in all log messages.
