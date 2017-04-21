@@ -15,8 +15,8 @@ When providing your tutor to one of the many existing Learner Management Systems
 
 Please take the following criteria into account if you want to deploy to one of the listed LMSs:
 
--   Always use an "https" source for external files, e.g. .css and .js files not bundled with your tutor. For example <https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js> is a valid url to use
-    but <http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js> might not work in all environments. 
+-   Always use an "https" source for external files, e.g. .css and .js files not bundled with your tutor. For example `<https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js>` is a valid url to use
+    but `<http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js>` might not work in all environments. 
 -   If you have added configuration parameters (such as logging parameters and the BRD file name) in your html file, they can be overwritten by the LMS. For example, if you have the **question\_file** parameter set in your .html file, it is only used when you run your tutor through your own web server. In every other case, the BRD file name will be provided by the LMS.
 
 ## TutorShop, a Custom LMS for CTAT tutors
@@ -70,7 +70,7 @@ CTAT currently supports SCORM 1.2, which is compatible with most platforms that 
 
 To create a single-tutor package for a SCORM-compliant LMS such as Moodle:
 1. In CTAT, choose **File > Export** from the menu, and click **Next** in the **LMS Package Wizard** dialog.
-2. On page 2 of the dialog, choose Tutor Type “HTML5 Tutor,” specify your problem’s BRD file and HTML file (_the **.html** file, not the **.ed.html** file_), choose "Built-in Javascript Tracer" as the **Tutor Engine**. _Optional:_ Enable logging if desired and specify a **DataShop URL** (https://pslc-qa.andrew.cmu.edu/log/server is okay for testing, not for production) and set a **Dataset Name** that is descriptive of your tutor or research study; do **not** leave the default name. Click **Next**.
+2. On page 2 of the dialog, choose Tutor Type “HTML5 Tutor,” specify your problem’s BRD file and HTML file (_the **.html** file, not the **.ed.html** file_), choose "Built-in Javascript Tracer" as the **Tutor Engine**. _Optional:_ Enable logging if desired and specify a **DataShop URL** (`https://pslc-qa.andrew.cmu.edu/log/server` is okay for testing, not for production) and set a **Dataset Name** that is descriptive of your tutor or research study; do **not** leave the default name. Click **Next**.
 3. On page 3 of the dialog, list any files other than the BRD and HTML that are part of your tutor. These are typically CSS, JS and image files which, by convention, are in the HTML/Assets/ subdirectory of your tutor; you can simply add the whole directory. Click **Next**.
 4. On page 4 of the dialog, choose the "SCORM" option and click **Next**.
 5. On page 5 of the dialog, enter a description and a name for the output ZIP file.
