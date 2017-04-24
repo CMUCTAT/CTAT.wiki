@@ -6,7 +6,7 @@ Getting Started with Behavior Graphs
 ------------------------------------
 As we explore the features and options of CTAT behavior graphs, you will find it helpful to have CTAT and a CTAT student interface open. 
 
-> **Note** If you have not created a CTAT interface and behavior graph, you can try using one of the HTML example student interfaces installed with CTAT as a starting point to familiarize yourself with the tools.
+> **Note:** If you have not created a CTAT interface and behavior graph, you can try using one of the HTML example student interfaces installed with CTAT as a starting point to familiarize yourself with the tools.
 
 1.  To work with an HTML tutor:
     -   Open CTAT for HTML and Flash.
