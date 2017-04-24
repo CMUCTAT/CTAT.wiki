@@ -133,7 +133,7 @@ In a tutorable activity, you may want to specify which problem-solving steps com
 
 You can specify ordering constraints in CTAT by grouping steps, and specifying whether each group of steps can be completed in any order or sequential order. In addition, you can nest groups of steps. Using these basic tools, you can construct complex step-ordering constraints in your tutor.
 
-The most basic example of an ordering constraint is when all steps in a problem or activity make up a single group of steps and that group is either [*ordered* or *unordered*](#ordered-or-unordered). When you create a new behavior graph, all steps are considered part of this group by default.
+The most basic example of an ordering constraint is when all steps in a problem or activity make up a single group of steps and that group is either _ordered_ or _unordered_. When you create a new behavior graph, all steps are considered part of this group by default.
 
 The Group Editor window (show below on the left) is used to create groups and specify ordering constraints.
 
