@@ -44,7 +44,7 @@ You can also specify the order in which the steps in the graph can be performed;
 
 > **Note**
 >
-> The group editor allows you to create multiple groups of steps that are either ordered or unordered, and groups can be "nested" withing other groups. Groups are covered in more detail in [[Example-Tracing-Tutors]].
+> The group editor allows you to create multiple groups of steps that are either ordered or unordered, and groups can be "nested" withing other groups. Groups are covered in more detail in [[Example-tracing Tutors]].
 
 These settings are stored as properties of the graph in the BRD file, and therefore affect the current graph only. The available behavior graph options are described in [[CTAT Preferences|ctat-basics#new-graphs]]. 
 
