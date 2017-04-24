@@ -1,6 +1,6 @@
 # Example-tracing Tutors
 
-This section will walk you through the main phases of authoring an Example-tracing Tutor with CTAT. For a full, example-based tutorial, see [[Creating an Example-tracing Tutor]].
+This section will walk you through the main phases of authoring an Example-tracing tutor with CTAT. For a full, example-based tutorial, see [[Creating an Example-tracing Tutor]].
 
 There are four main phases for authoring an Example-tracing tutor:
 
@@ -14,33 +14,31 @@ There are four main phases for authoring an Example-tracing tutor:
 
 > **Note**
 >
-> When working with an Example-tracing tutor, set Tutor Type to Example-tracing Tutor.
+> When working with an Example-tracing tutor, set Tutor Type to **Example-tracing Tutor**.
 
 ## Demonstrate
 
 Authoring a single problem is done by demonstrating (performing) problem-solving actions. During this phase of authoring, you will commonly have the graph showing in CTAT along with a student interface with which you'll interact.
 
-Select File &gt; New Graph.
-
-Set Author Mode to Set Start State.
-
-In the student interface, enter values and/or manipulate the interface to represent the starting state for that problem.
-
-Select Graph &gt; Set Start State.
+**To set an initial problem state (the start state):**
+1. Select **File > New > New Graph**.
+2. Set Author Mode to **Set Start State**.
+3. In the student interface, enter values and/or manipulate the interface to represent the starting state for that problem. **Note:** Depending on your interface
+4. Select **Graph > Create Start State**.
 
 After creating a start state for the problem, you can demonstrate problem-solving steps.
 
-Set Author Mode to Demonstrate.
+**To demonstrate problem-solving steps:**
+1. Set Author Mode to **Demonstrate**.
+2. Interact with the student interface. Each action will be recorded as a step in the behavior graph displayed in the graph window.
 
-Interact with the student interface. Each action will be recorded as a step in the behavior graph displayed in the graph window.
+**To set an arbitrary state as the student start state:**
+1. Right-click (Windows) or Control+Click (Mac) on a state in the behavior graph that represents a point in the problem where the student should start working.
+2. Select **Start State**. This state, as it appears in the student interface, will be the state the student sees when they start the problem.
 
-Right-click (Windows) or <span class="keycombo"> +Control+ +Click+ </span> (Mac) on a state in the behavior graph that represents a point in the problem where the student should start working.
-
-Select Start State. This state, as it appears in the student interface, will be the state the student sees when they start the problem.
-
-> **Note**
+> **Tip**
 >
-> Setting a state other than the first state in the graph to be the "start state" can be used to provide partially worked problems or to execute untutored steps that modify the student interface. (See [section\_title](#tool-performed_actions) for more on defining untutored steps.)
+> Setting a state other than the first state in the graph to be the "start state" can be used to provide partially worked problems or to execute untutored steps that modify the student interface. (See [Dynamic Interfaces] for more on defining untutored steps.)
 
 Generally, you will demonstrate a preferred, correct solution path, and revisit states in the graph to add common student misconceptions in the form of both incorrect and suboptimal actions, as well as alternative correct paths. To jump to a state in the graph, click the state node.
 
@@ -48,93 +46,86 @@ Generally, you will demonstrate a preferred, correct solution path, and revisit 
 >
 > When demonstrating steps, links are always added to the current state (the state in the graph with the bold text and outline).
 
-When in Demonstrate mode, all steps are initially created as Correct Action links. To mark an action as incorrect or suboptimal, right-click the link's label and select an option from the menu Change Action Type.
+When in Demonstrate mode, all steps are initially created as "Correct Action" links. To mark an action as incorrect or suboptimal, right-click the link's label and select an option from the menu **Change Action Type**.
 
 The last step of a demonstration should be a done step, that is, a step where the student signals completion of the problem by pressing a Done button.
 
-Save your graph by selecting File &gt; Save Graph As.
+Save your graph by selecting **File > Save Graph As**.
 
 ## Generalize
 
 You can generalize a complete graph to account for various problem-solving strategies, as well as a varieties of student input and step order. By generalizing, you're adding flexibility to a single graph structure to allow for a greater variety of student behavior.
 
 Generalizing a behavior graph enables you to:
-
--   Specify a range or set of student input values to match on a given step;
-
--   Enable the tutor to perform some steps;
-
--   Constrain the order in which steps should be performed by the student.
+- Specify a range or set of student input values to match on a given step;
+- Enable the tutor to perform some steps;
+- Constrain the order in which steps should be performed by the student.
 
 ### Input Matching
 
-In an Example-tracing Tutor, each action that a student performs is compared by the tutor against the set of potential actions described in the graph. Specifically, the tutor compares the student's 'selection' (widget), 'action' (interaction type), and 'input' (entered value) with those on the links of the graph. Whether this comparison is against all links in the graph or a specific subset of links depends on the graph's ordering constraints (see [section\_title](#link_groups_and_ordering_constraints)).
+In an Example-tracing tutor, each action that a student performs is compared by the tutor against the set of potential actions described in the graph. Specifically, the tutor compares the student's "selection" (component name), "action" (interaction type), and "input" (entered value) with those on the links of the graph. Whether this comparison is against all links in the graph or a specific subset of links depends on the graph's ordering constraints (see [Ordering Constraints](#ordering-constraints)).
 
-You commonly edit student-input matching to match a wider range of student input (i.e, beyond the input you demonstrated), but you can also generalize matching on widget selection and action.
+You commonly edit student-input matching to match a wider range of student input (i.e, beyond the input you demonstrated), but you can also generalize matching on component selection and action.
 
-Double-click a link's label in the graph.
+**To edit student-input matching:**
+- Double-click a link's label in the graph.
 
-![Edit Student Input Matching dialog](images/edit_student_input_matching.png)
+![Edit Student Input Matching dialog](http://ctat.pact.cs.cmu.edu/images/wiki/edit_sai-exact-match.png)
 
-When CTAT compares a student action with that defined on a link, it can do so precisely (an exact match), or by another method (eg, a regular expression, range, wildcard, or any value). The type of comparison is specified on each link in the graph. By default, the type of comparison is an 'exact' match. Other types of input matching can be specified for a link:
+_Figure 1: Edit Student Input Matching dialog._
 
-Exact Match  
-The default matching type. Requires that the student's selection, action, and input match exactly with that specified on the link.
+When CTAT compares a student action with that defined on a link, it can do so precisely (an exact match), or by another method (e.g., a regular expression, range, wildcard, or any value). The type of comparison is specified on each link in the graph. By default, the type of comparison is an _exact_ match. Other types of input matching can be specified for a link:
 
-Any Match  
-Any input value for the specified selection and action is considered a match.
+**Exact Match**  
+  The default matching type. Requires that the student's selection, action, and input match exactly with that specified on the link.
 
-Range Match  
-A value within the specified numeric range is considered a match. Includes the minimum and maximum values (eg, 0-100 would match inputs of 0, 2, 10.12, or 100).
+**Any Match**  
+  Any input value for the specified selection and action is considered a match.
 
-Wildcard Match  
-A value that matches the wildcard pattern is considered a match. A wildcard \* denotes any number of characters. Special characters such as {, \\, or & should be avoidedâ€”for these, use a regular expression match. A wildcard expression can be used for selection, action, and/or input.
+**Range Match**  
+  A value within the specified numeric range is considered a match. Includes the minimum and maximum values (e.g, 0-100 would match inputs of 0, 2, 10.12, or 100).
+
+**Wildcard Match**  
+  A value that matches the wildcard pattern is considered a match. A wildcard \* denotes any number of characters. Special characters such as `{`, `\`, or `&` should be avoided; for these, use a regular expression match. A wildcard expression can be used for selection, action, and/or input.
 
 Example 1: "\*\_text" would match "\_text", "this\_text", or "123abc\_text".
 
 Example 2: "abc\*xyz" would match "abcxyz", or "abc123xyz".
 
-Regular Expression Match  
-A value that matches the regular expression is considered a match. Uses the Java regular expression engine. A regular expression can be used for selection, action, and/or input. Regular expression matching is the most powerful type of matching in CTAT.
+**Regular Expression Match**  
+  A value that matches the regular expression is considered a match. Uses the Java regular expression engine. A regular expression can be used for selection, action, and/or input. Regular expression matching is the most powerful type of matching in CTAT.
 
-Below are six examples that illustrate some of the regular expression conventions. For a complete reference and tutorial, see [Sun's Java Regular Expression Lesson](http://java.sun.com/docs/books/tutorial/essential/regex/).
+Below are six examples that illustrate some of the regular expression conventions. For a complete reference and tutorial, see [Oracle's Java Regular Expression Lesson](http://docs.oracle.com/javase/tutorial/essential/regex/).
 
-Example 1: The regular expression `^cat$` would match 'cat', but not 'a cat', 'cat one', or 'Cat'; the '^' character specifies beginning of a line, and '$' specifies end of a line.
+_Example 1_: The regular expression `^cat$` would match "cat", but not "a cat", "cat one", or "Cat"; the `^` character specifies beginning of a line, and `$` specifies end of a line.
 
-Example 2: The regular expression `animal.` would match 'animals' or animale', but not 'animal' or 'animales'; the '.' character represents any single character.
+_Example 2_: The regular expression `animal.` would match "animals" or "animale", but not "animal" or "animales"; the `.` character represents any single character.
 
-Example 3: The regular expression `[THK]im` would match 'Tim', 'Him', or 'Kim', but not 'Jim'; any single character from the set of characters between the square brackets can be used in the match.
+_Example 3_: The regular expression `[THK]im` would match "Tim", "Him", or "Kim", but not "Jim"; any single character from the set of characters between the square brackets can be used in the match.
 
-Example 4: The regular expression `a{3}` would match 'aaa' or 'aaaaaa' (it would match this twice), but not 'aa'; the number between the braces specifies the number of times the preceding character must occur to match.
+_Example 4_: The regular expression `a{3}` would match "aaa" or "aaaaaa" (it would match this twice), but not "aa"; the number between the braces specifies the number of times the preceding character must occur to match.
 
-Example 5: The regular expression `.*hello` would match 'hi hello', 'xhello', or 'hello'; the '\*' character represents zero or more occurrences of the preceding character, and '.' represents any character.
+_Example 5_: The regular expression `.*hello` would match "hi hello", "xhello", or "hello"; the `*` character represents zero or more occurrences of the preceding character, and `.` represents any character.
 
-Example 6: The regular expression `\d\w\W` would match '0z!' or '09@', but not 'b1+' or '4!!'; \\d represents a digit (0-9), \\w represents a word character (a-zA-Z\_0-9), and \\W represents a non-word character.
+_Example 6_: The regular expression `\d\w\W` would match "0z!" or "09@", but not "b1+" or "4!!"; `\d` represents a digit (0-9), `\w` represents a word character (a-zA-Z\_0-9), and `\W` represents a non-word character.
 
-Formula Match  
-An expression that can calculate a value (or set of values) used to test against the student's input. (see [???](#formulas))
+**Formula Match**  
+  An expression that can calculate a value (or set of values) used to test against the student's input. See [[Generalizing an example-tracing tutor with formulas|Using Formulas]].
 
 ### Student- and Tutor-Performed Actions
+Most steps in a behavior graph are steps that the student should perform while using the tutor. In certain cases, you might want the tutor itself to perform actions on the interface; these are *tutor-performed* steps (also referred to as "tutor-performed actions" or TPAs). 
 
-Steps in a behavior graph can be either *student-performed* (steps the student should perform) or *tutor-performed* (steps that the tutor itself should perform). While a student-performed step specifies behavior the student should perform while using the tutor, a tutor-performed step specifies an action that the tutor software will perform on the interface. Tutor-performed steps are therefore powerful links that can be used to complete problem-solving steps, make changes to the student interface such as hiding or showing a widget, or perform other actions that you specify.
+There are two types of tutor-performed steps: "evaluated" and "unevaluated".
+- Use evaluated tutor-performed steps when you want the tutor to enter input as if the student had done so. For example, given a fraction-addition tutor that requires converting two fractions to use the least-common denominator, if the student correctly enters the correct denominator for the first conversion, the tutor could enter the correct denominator for the second conversion.
+- Use unevaluated tutor-performed steps when you want the tutor to perform actions on the student interface. For example, you might want to hide a group of interface components initially and show them only when the student reaches a certain point in the problem. 
 
-By default, demonstrated steps are stored in the behavior graph as correct steps that a student should perform when using the tutor. Steps such as these have an *actor* of student; that is, they are performed by the student. For steps where the tutor performs the step, the actor is the tutor itselfâ€”a tutor-performed action.
+In the **Edit Student Input Matching** dialog, set the "Actor" to **Tutor** for evaluated TPAs or **Tutor (unevaluated)** for unevaluated TPAs.
 
-*Create a new link* (optional) - while in Demonstrate mode, demonstrate a step in the student interface. For steps that cannot be demonstrated (e.g., hiding an interface widget), create a blank step in the graph by right-clicking a node in the graph and choosing Add Blank Step.
+![Setting the Actor](http://ctat.pact.cs.cmu.edu/images/wiki/edit_tpa-actors.png)
 
-Right-click (Windows) or <span class="keycombo"> +Control+ +Click+ </span> (Mac) on the action label of the link in the graph for which you'd like to specify a tutor-performed action.
+_Figure 2: Setting the actor for a tutor-performed step._
 
-Select Edit Student Input Matching.
-
-To the right of Actor, select Tutor (see [figure\_title](#edit_sai-tutor)).
-
-![Specifying a tutor-performed action](images/edit_sai-tutor.png)
-
-> **Note**
->
-> A tutor-performed action (TPA) can be evaluated or unevaluated. An evaluated TPA is performed by the tutor as if the student performed the step, while an unevaluated TPA means that the tutor will perform the step but will not evaluate the specified input or lock the widget. Use unevaluated TPAs for steps that cannot be demonstrated, such as hiding, locking and highlighting widgets, and for configuring the initial settings of a component (e.g., CTATNumberLine) at the beginning of a problem. Tutor-performed actions can only be specified for links where the matching type is Exact Match.
-
-A tutor-performed action link in a graph is activated by the tutor whenever the state before the tutor-performed link becomes the current state. In an ordered group of links, this process is intuitive: when the state preceding the tutor-performed action link becomes the current state, the tutor-performed action link is then activated. Slightly less intuitive is that this criterionâ€”that a state with a single outgoing tutor-performed action link becomes the current stateâ€”applies for unordered groups of links as well (see [section\_title](#link_groups_and_ordering_constraints) below).
+Tutor-performed steps are covered in more detail in [[Dynamic Interfaces]].
 
 ### Ordering Constraints
 
@@ -142,41 +133,42 @@ In a tutorable activity, you may want to specify which problem-solving steps com
 
 You can specify ordering constraints in CTAT by grouping steps, and specifying whether each group of steps can be completed in any order or sequential order. In addition, you can nest groups of steps. Using these basic tools, you can construct complex step-ordering constraints in your tutor.
 
-The most basic example of an ordering constraint is when all steps in a problem or activity make up a single group of steps and that group is either [*ordered* or *unordered*](#ordered_or_unordered_group). When you create a new behavior graph, all steps are considered part of this group by default.
+The most basic example of an ordering constraint is when all steps in a problem or activity make up a single group of steps and that group is either [*ordered* or *unordered*](#ordered-or-unordered). When you create a new behavior graph, all steps are considered part of this group by default.
 
-Display both the Group Editor and Group Creator windows by selecting them each from the menu Windows &gt; Show Window.
+The Group Editor window (show below on the left) is used to create groups and specify ordering constraints.
 
-![The Group Editor and Group Creator windows](images/group_windows-highlighted.png)
+![The Group Editor window](http://ctat.pact.cs.cmu.edu/images/wiki/ctat-group-editor.png)
 
-Select links from the behavior graph by holding CTRL or SHIFT and clicking each of the links (the arrows). (Alternatively, you can click and drag to draw a bounding box around the desired links.)
+_Figure 3: The Group Editor window._
 
-In the Group Creator, click Create Group. Enter a name for your group.
+**To create a group of steps (links):**
+1. Select links from the behavior graph by holding CTRL or SHIFT and clicking each of the links (the arrows). (Alternatively, you can click and drag to draw a bounding box around the desired links.)
+2. In the Group Editor, click **Create Group**. Enter a name for your group.
 
-Traversal Count (optional)
+**To add or remove links from a group:**
+1. In the Group Editor, select the group to modify.
+2. Select links in the behavior graph to add or remove.
+3. In the Group Editor, click **Add/Remove Links**.
 
-In the Group Editor, select the group to modify.
-
-Select links in the behavior graph to add or remove.
-
-In the Group Creator, click Add/Remove Links.
-
-In the Group Editor, you can also rename a group, delete a group, or choose whether its should be visualized in the behavior graph (Displayed On Graph).
+In the Group Editor, you can also rename a group, delete a group, or choose whether it should be visualized in the behavior graph (Displayed On Graph).
 
 > **Note**
 >
 > Deleting a group places its links in the group above it; it does not delete steps from the behavior graph.
 
+**Ordered or Unordered**
+
 A group of steps is either ordered or unordered.
 
-Ordered  
-The student has to perform the entire series of steps in the order they appear in the graph, from the start state node toward the final "done" step, for the problem-solving behavior to be considered correct.
+**Ordered**: The student has to perform the entire series of steps in the order they appear in the graph, from the start state node toward the final "done" step, for the problem-solving behavior to be considered correct.
 
-Unordered  
-The student can perform the steps in any order for the behavior to be considered correct.
+**Unordered**: The student can perform the steps in any order for the behavior to be considered correct.
 
 Ordered and unordered groups are visualized in the current behavior graph as rectangles and ovals, respectively.
 
-![Behavior graph visualization of ordering constraints on groups of steps](images/groups-boxes.png)
+![Visualization of ordering constraints on groups of steps](http://ctat.pact.cs.cmu.edu/images/wiki/groups-boxes.png)
+
+_Figure 4: Behavior graph visualization of ordering constraints on groups of steps._
 
 A group of steps is either "reenterable" or "not reenterable". "Reenterable" means that once the student starts working on a step in the group, the student may "leave" that group of steps to work on others, returning to it (reentering it) later. If a group is "not reenterable", the student *must* complete that group of steps once she starts it.
 
@@ -184,7 +176,7 @@ Another way of thinking about "not reenterable" is the phrase "you start, you fi
 
 Experiment with ordering constraints in your tutor, modifying the ordered/unordered and "reenterable" settings for each group.
 
-Try combining ordering constraints with [optional steps](#optional_steps), [formulas](#formulas), and/or other types of [student-input matching](#input_matching).
+Try combining ordering constraints with [optional steps](#optional-steps-and-minimum-maximum-traversals), [[formulas|using-formulas]], and/or other types of [student-input matching](#input-matching).
 
 ### Optional Steps and Minimum/Maximum Traversals
 
