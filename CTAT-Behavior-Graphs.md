@@ -1,34 +1,33 @@
-Using the Authoring Tools
-=========================
+CTAT Behavior Graphs
+====================
+In this section we will cover the basics of the behavior graphs you create to provide tutoring for a student interface.
 
-This section .
+Getting Started with Behavior Graphs
+------------------------------------
+As we explore the features and options of CTAT behavior graphs, you will find it helpful to have CTAT and a CTAT student interface open. 
 
-Getting Started with CTAT
--------------------------
+> **Note** If you have not created a CTAT interface and behavior graph, you can try using one of the HTML example student interfaces installed with CTAT as a starting point to familiarize yourself with the tools.
 
-To create a new tutor, or to work with an existing tutor, start by opening CTAT. You can try using one of the example student interfaces installed with CTAT as a starting point to familiarize yourself with the tools.
-
-1.  To work with an HTML tutor or a Flash tutor:
+1.  To work with an HTML tutor:
     -   Open CTAT for HTML and Flash.
 2.  Open the student interface:
     -   To open an HTML student interface from CTAT, select **File > Launch HTML Interface**, and select the **.html** file representing the student interface.
     -   To open an HTML student interface from the CTAT HTML Editor, select **View > Launch Interface**, and select the **.ed.html** file representing the student interface.
-    -   To open a Flash student interface, either open the Flash source file (.FLA) in the Flash IDE and test the Flash movie or open the Flash movie (.SWF) in the Flash Player directly.
-3.  With the student interface connected to a new Graph window, enter a start state in the student interface for the problem to be solved. For example, in the Fraction Addition student interface, you might enter the values for the two given fractions. When you are done, select **Graph > Create Start State**. When prompted, enter a name for the start state node to create the top-level node for your graph.
+3.  With the student interface connected to a new **Graph** window, enter a start state in the student interface for the problem to be solved. For example, in the Fraction Addition student interface, you might enter the values for the two given fractions. When you are done, select **Graph > Create Start State**. When prompted, enter a name for the start state node to create the top-level node for your graph.
 4.  For an Example-tracing tutor, you should demonstrate the solution steps for the problem. See [[Example-tracing Tutors]] for more information on building an Example-tracing tutor.
 
     For a Cognitive Tutor, you will examine working memory, modifying it if necessary, and write production rules. See [[Cognitive Tutors (Jess)|Cognitive-Tutors-Jess]] for more information on building a Cognitive Tutor.
 
 > **Note:** If you are new to building tutors with CTAT, you may want to explore the example-based [[tutorial|Creating-an-example-tracing-tutor]].
 
-To create a new student interface for your tutor, you will work in either an HTML editor or the Flash IDE. When you would like to add behavior to the tutor, you will launch both the student interface and the CTAT program as described above.
+To create a new student interface for your tutor, you will work in either an HTML editor or the CTAT HTML Editor. When you would like to add behavior to the tutor, you will launch both the student interface and the CTAT program as described above.
 
 Working with Behavior Graph (BRD) Files
 ---------------------------------------
 
 A problem for a student to solve is described in a behavior recorder data file, or BRD file. It describes the initial state of the problem (also known as the "start state" or the problem statement) that defines the problem; the initial state is stored in the top-level node of the graph. The BRD file also describes the steps students should take (or shouldn't take) as links in a node-link graph. Links in the graph represent actions that can be taken by the student or the tutor (in the case of a tutor-performed action). Nodes in the graph represent stopping points between actions; they store no information about problem-solving. In addition, the BRD file describes the graph properties that control behavior such as whether or not to show hints and other feedback to the student.
 
-[Link Types](#link-types) describes the different link types represented in a behavior graph. [Navigating a BRD](#navigating-a-behavior-graph-brd-in-the-behavior-recorder) explains how to navigate a behavior graph.
+[Link Types](#link-types) describes the different link types represented in a behavior graph. [Navigating a BRD](#navigating-a-behavior-graph-brd-in-the-behavior-recorder) explains how to navigate a behavior graph. [Behavior Graph Editing](#behavior-graph-editing) gives an overview of CTAT's graph editing features.
 
 ### Behavior Graph Options
 
@@ -40,7 +39,7 @@ CTAT provides a number of options that affect Example-tracing tutor behavior for
 You can also specify the order in which the steps in the graph can be performed; steps can be "Ordered" or "Unordered". By default, steps are "Ordered". That is, the student must perform the steps in the order you demonstrated them in the graph. Ordering of steps is controlled in the **Group Editor** window.
 
 **To change the order to "Unordered" for the entire graph:**
-- Right-click (Windows) or **Control+Click** on "Top Level" in the **Group Editor** window. When you create a new behavior graph, all steps are considered part of the "Top Level" group by default.
+- **Right-click** (Windows) or **Control+Click** on "Top Level" in the **Group Editor** window. When you create a new behavior graph, all steps are considered part of the "Top Level" group by default.
 - Select **Ordered** from the pop-up menu to disable it.
 
 > **Note**
@@ -87,6 +86,14 @@ As you create links and nodes in the graph, you may want to jump to a particular
 - Press **Alt+Left Arrow** with the Graph window as the currently focused window, or select **Graph > Retract Last Step**. The Behavior Recorder retracts the last step and updates the student interface.
 
 ### Behavior Graph Editing
+In CTAT, there a many options that allow you to modify the structure and layout of a behavior graph. Many of these options appear on pop-up menus when you Right-click (Windows) or **Control+Click** (Mac) on a state or link label in the graph. You can delete nodes and links, add new nodes, copy the contents of one link to another link, and so on. 
 
-Rewiring
-: change the structure of a graph by dragging and dropping the end of a link to point to another node.
+You can also manipulate the graph directly.
+- **Dragging states**: Drag a node and its subgraph to a new position, or use **Control+Click** to drag an individual node.
+- **Merging states**: Drag a node on top of another node to merge the two states. When the node being dragged disappears, drop it on the destination node and click OK at the prompt.
+- **Copying links**: Select several links to copy and paste. To select, hold down the **Control** key and click each of the links to select them, or click and hold the mouse on the background of the Graph window and drag to select the links. Then select **Edit > Copy Links** and **Edit > Paste Links**. Note that, when the links are pasted, they are _not_ connected to the existing graph. Merge the first node of the pasted links to another node to attach the links.
+- **Rewiring Links**: Drag and drop the end of a link (indicated in red) to point to another node. If rewiring leaves "orphaned" nodes, it's wise to delete them to prevent cluttering up your graph.
+
+> **Tip**
+>
+> As in most editors, CTAT supports the standard keyboard shortcuts for editing, such as copy, paste, undo, and redo.
