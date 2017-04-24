@@ -35,9 +35,9 @@ For more information on the different types of tutors, see the [Tutor Types page
 
 ### Example-tracing Tutor
 
-An Example-tracing Tutor is based on a single problem representation stored in a behavior graph (a BRD file, or behavior recorder data, file). You create a behavior graph by first defining the problem's initial state in the student interface and storing the initial state in the "start state" (that is, by creating the first node in the behavior graph. Then, using CTAT's built-in Behavior Recorder, you demonstrate problem-solving steps in the student interface, creating links and states that correspond to each step. (See [Example-tracing Tutors](#example-tracing-tutors) for more on creating an Example-tracing Tutor.)
+An Example-tracing Tutor is based on a single problem representation stored in a behavior graph (a BRD file, or behavior recorder data, file). You create a behavior graph by first defining the problem's initial state in the student interface and storing the initial state in the "start state" (that is, by creating the first node in the behavior graph. Then, using CTAT's built-in Behavior Recorder, you demonstrate problem-solving steps in the student interface, creating links and states that correspond to each step. (See [[Example-tracing Tutors]] for more on creating an Example-tracing Tutor.)
 
-An Example-tracing Tutor works by comparing student actions to steps recorded in a graph. If the student action is represented in the graph as a correct action, the tutor marks the student action as correct; if the student action is represented in the graph as an incorrect action, or if the student action is not in the graph, the tutor marks the student action as incorrect. In addition to storing whether or not a student action is correct, the behavior graph stores a representation of step order, hint messages, error feedback messages, and other parameters. For more information on behavior graph (BRD) files, see [Working with BRDs](#working-with-brds).
+An Example-tracing Tutor works by comparing student actions to steps recorded in a graph. If the student action is represented in the graph as a correct action, the tutor marks the student action as correct; if the student action is represented in the graph as an incorrect action, or if the student action is not in the graph, the tutor marks the student action as incorrect. In addition to storing whether or not a student action is correct, the behavior graph stores a representation of step order, hint messages, error feedback messages, and other parameters. For more information on behavior graph (BRD) files, see [[CTAT Behavior Graphs]].
 
 By default, the following tools are shown when the Example-tracing Tutor type is selected:
 
@@ -46,7 +46,7 @@ By default, the following tools are shown when the Example-tracing Tutor type is
 
 A Graph window is the only tool window required to create an Example-tracing Tutor. In addition, you will need a student interface built in HTML, Java or Flash in which to demonstrate behavior. (The Group Editor allows you to specify whether steps can be completed in any order or sequential order.)
 
-To start creating an Example-tracing tutor, see [Example-tracing Tutors](#example-tracing-tutors), or try the CTAT tutorial on [creating an example-tracing tutor for the domain of fraction addition](Creating-an-example-tracing-tutor).
+To start creating an Example-tracing tutor, see [[Example-tracing Tutors]], or try the CTAT tutorial on [creating an example-tracing tutor for the domain of fraction addition](Creating-an-example-tracing-tutor).
 
 ### Cognitive Tutor (Jess)
 
@@ -60,7 +60,7 @@ By default, the following tools are shown when the Cognitive Tutor (Jess) type i
 -   WME Editor
 -   Jess Console
 
-These tools are explained in detail in the section [Cognitive Tutor (Jess) Tools](#cog_tutor_jess_tools).
+These tools are explained in detail in the section [[Cognitive Tutor (Jess) Tools]].
 
 ### Cognitive Tutor (TDK)
 
@@ -122,7 +122,7 @@ These preferences control the behavior of the Authoring Tools environment. All p
 
 ### Workspace
 
-This setting defines the folder in which you store your tutors. Typically, you would set your "workspace" to be the **CTAT** folder of your synced folder for Google Drive or Dropbox.
+This setting defines the folder in which you store your tutors. Typically, you would set your workspace to be the **CTAT** folder of your synced folder for Google Drive or Dropbox.
 
 - **Select a workspace**: The default top-level folder for files created while authoring. Relative paths are relative to the folder from which the current student interface was loaded. If the value is empty or no interface is loaded, the location is relative to the current working directory. 
 
@@ -148,7 +148,7 @@ These options define the default settings to be used for all new behavior graphs
 
 > **Note**
 >
-> Individual graphs can have settings that override the preferences if desired. To change any of these settings for a single graph, see [section\_title](#behavior_graph_options)
+> Individual graphs can have settings that override the preferences if desired. To change any of these settings for a single graph, see [[CTAT Behavior Graphs|CTAT-Behavior-Graphs#behavior-graph-options]].
 
 - **Case Sensitive Exact Matching**: If enabled, student input during tutoring must match the case of the input recorded in the graph for the input to be considered correct. This setting applies to Exact Matches only; other types of input matching (e.g., wildcard, regular expression) are not affected. _Disabled by default._
 - **Unordered Mode**: If enabled, the top-level group of the behavior graph is 'unordered'. In a graph with no other ordering constraints (i.e., groups), this means that a student can perform the actions recorded in the graph in any order; otherwise the actions must be performed in the order shown in the graph, from start state to done state. See [section\_title](#link_groups_and_ordering_constraints) for more information. _Disabled by default._
