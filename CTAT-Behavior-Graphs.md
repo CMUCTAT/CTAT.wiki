@@ -86,7 +86,7 @@ As you create links and nodes in the graph, you may want to jump to a particular
 - Press **Alt+Left Arrow** with the Graph window as the currently focused window, or select **Graph > Retract Last Step**. The Behavior Recorder retracts the last step and updates the student interface.
 
 ### Behavior Graph Editing
-In CTAT, there a many options that allow you to modify the structure and layout of a behavior graph. Many of these options appear on pop-up menus when you Right-click (Windows) or **Control+Click** (Mac) on a state or link label in the graph. You can delete nodes and links, add new nodes, copy the contents of one link to another link, and so on. 
+In CTAT, there a many options that allow you to modify the structure and layout of a behavior graph. Many of these options appear on pop-up menus when you **Right-click** (Windows) or **Control+Click** (Mac) on a state or link label in the graph. You can delete nodes and links, add new nodes, copy the contents of one link to another link, and so on. 
 
 You can also manipulate the graph directly.
 - **Dragging states**: Drag a node and its subgraph to a new position, or use **Control+Click** to drag an individual node.
