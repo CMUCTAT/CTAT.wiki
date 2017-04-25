@@ -87,27 +87,19 @@ When CTAT compares a student action with that defined on a link, it can do so pr
 
 **Wildcard Match**  
   A value that matches the wildcard pattern is considered a match. A wildcard \* denotes any number of characters. Special characters such as `{`, `\`, or `&` should be avoided; for these, use a regular expression match. A wildcard expression can be used for selection, action, and/or input.
-
-Example 1: "\*\_text" would match "\_text", "this\_text", or "123abc\_text".
-
-Example 2: "abc\*xyz" would match "abcxyz", or "abc123xyz".
+- Example 1: "\*\_text" would match "\_text", "this\_text", or "123abc\_text".
+- Example 2: "abc\*xyz" would match "abcxyz", or "abc123xyz".
 
 **Regular Expression Match**  
   A value that matches the regular expression is considered a match. Uses the Java regular expression engine. A regular expression can be used for selection, action, and/or input. Regular expression matching is the most powerful type of matching in CTAT.
 
 Below are six examples that illustrate some of the regular expression conventions. For a complete reference and tutorial, see [Oracle's Java Regular Expression Lesson](http://docs.oracle.com/javase/tutorial/essential/regex/).
-
-_Example 1_: The regular expression `^cat$` would match "cat", but not "a cat", "cat one", or "Cat"; the `^` character specifies beginning of a line, and `$` specifies end of a line.
-
-_Example 2_: The regular expression `animal.` would match "animals" or "animale", but not "animal" or "animales"; the `.` character represents any single character.
-
-_Example 3_: The regular expression `[THK]im` would match "Tim", "Him", or "Kim", but not "Jim"; any single character from the set of characters between the square brackets can be used in the match.
-
-_Example 4_: The regular expression `a{3}` would match "aaa" or "aaaaaa" (it would match this twice), but not "aa"; the number between the braces specifies the number of times the preceding character must occur to match.
-
-_Example 5_: The regular expression `.*hello` would match "hi hello", "xhello", or "hello"; the `*` character represents zero or more occurrences of the preceding character, and `.` represents any character.
-
-_Example 6_: The regular expression `\d\w\W` would match "0z!" or "09@", but not "b1+" or "4!!"; `\d` represents a digit (0-9), `\w` represents a word character (a-zA-Z\_0-9), and `\W` represents a non-word character.
+- _Example 1_: The regular expression `^cat$` would match "cat", but not "a cat", "cat one", or "Cat"; the `^` character specifies beginning of a line, and `$` specifies end of a line.
+- _Example 2_: The regular expression `animal.` would match "animals" or "animale", but not "animal" or "animales"; the `.` character represents any single character.
+- _Example 3_: The regular expression `[THK]im` would match "Tim", "Him", or "Kim", but not "Jim"; any single character from the set of characters between the square brackets can be used in the match.
+- _Example 4_: The regular expression `a{3}` would match "aaa" or "aaaaaa" (it would match this twice), but not "aa"; the number between the braces specifies the number of times the preceding character must occur to match.
+- _Example 5_: The regular expression `.*hello` would match "hi hello", "xhello", or "hello"; the `*` character represents zero or more occurrences of the preceding character, and `.` represents any character.
+- _Example 6_: The regular expression `\d\w\W` would match "0z!" or "09@", but not "b1+" or "4!!"; `\d` represents a digit (0-9), `\w` represents a word character (a-zA-Z\_0-9), and `\W` represents a non-word character.
 
 **Formula Match**  
   An expression that can calculate a value (or set of values) used to test against the student's input. See [[Generalizing an example-tracing tutor with formulas|Using Formulas]].
@@ -115,9 +107,9 @@ _Example 6_: The regular expression `\d\w\W` would match "0z!" or "09@", but not
 ### Student- and Tutor-Performed Actions
 Most steps in a behavior graph are steps that the student should perform while using the tutor. In certain cases, you might want the tutor itself to perform actions on the interface; these are *tutor-performed* steps (also referred to as "tutor-performed actions" or TPAs). 
 
-There are two types of tutor-performed steps: "evaluated" and "unevaluated".
-- Use evaluated tutor-performed steps when you want the tutor to enter input as if the student had done so. For example, given a fraction-addition tutor that requires converting two fractions to use the least-common denominator, if the student correctly enters the correct denominator for the first conversion, the tutor could enter the correct denominator for the second conversion.
-- Use unevaluated tutor-performed steps when you want the tutor to perform actions on the student interface. For example, you might want to hide a group of interface components initially and show them only when the student reaches a certain point in the problem. 
+There are two types of tutor-performed steps: _evaluated_ and _unevaluated_.
+- Use "evaluated" tutor-performed steps when you want the tutor to enter input as if the student had done so. For example, given a fraction-addition tutor that requires converting two fractions to use the least-common denominator, if the student correctly enters the correct denominator for the first conversion, the tutor could enter the correct denominator for the second conversion.
+- Use "unevaluated" tutor-performed steps when you want the tutor to perform actions on the student interface. For example, you might want to hide a group of interface components initially and show them only when the student reaches a certain point in the problem. 
 
 In the **Edit Student Input Matching** dialog, set the "Actor" to **Tutor** for evaluated TPAs or **Tutor (unevaluated)** for unevaluated TPAs.
 
@@ -156,7 +148,7 @@ In the Group Editor, you can also rename a group, delete a group, or choose whet
 >
 > Deleting a group places its links in the group above it; it does not delete steps from the behavior graph.
 
-**Ordered or Unordered**
+#### _Ordered or Unordered_
 
 A group of steps is either ordered or unordered.
 
