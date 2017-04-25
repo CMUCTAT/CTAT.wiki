@@ -180,19 +180,20 @@ Try combining ordering constraints with [optional steps](#optional-steps-and-min
 
 ### Optional Steps and Minimum/Maximum Traversals
 
-You can set a mimum and/or maximum number of a times a step should be performed by a student. CTAT refers to these events as "traversals"â€•that is, a successful match, by the tutor, on a student's action.
+You can set a minimum and/or maximum number of a times a step should be performed by a student. CTAT refers to these events as "traversals"―that is, a successful match, by the tutor, on a student's action.
 
 By default, the minimum and maximum traversals for a step are both set to "1": the student should perform the step once, but not more than once. You can use this feature to designate a step as optional by setting its minimum required traversals to "0".
 
 Minimum and maximum traversals can be set on any correct or suboptimal-action step in an example-tracing tutor.
 
-Click a link's action label in a behavior graph and select Set min/max traversals.
-
-Modify the values and press Ok.
+**To set minimum and maximum traversals:**
+1. Click a link's action label in a behavior graph and select **Set min/max traversals**.
+2. Modify the values and press Ok.
 
 Test your tutor to see if the change has the desired effect on your tutor's behavior.
 
 ## Annotate
+Behavior graphs can be annotated with hints, feedback, and skills.
 
 ### Hints
 
@@ -200,23 +201,22 @@ When a student requests a hint, the first (top-level) hint from the relevant lin
 
 > **Tip**
 >
-> The last hint is commonly a 'bottom-out' hint, a hint that informs the student of the correct answer so that they can continue. This approach, however, can facilitate students 'gaming' of the tutoring system by clicking through to the final hint for each step of the problem.
+> The last hint is commonly a _bottom-out_ hint, a hint that informs the student of the correct answer so that they can continue. This approach, however, can facilitate students "gaming" of the tutoring system by clicking through to the final hint for each step of the problem.
 
 > **Note**
 >
 > Only correct action links can have hints associated with them. If you switch the action type of a correct action link to one of the other types, you will be prompted to choose what to do with the existing hintsâ€”you can convert them to buggy (error) messages or remove them from the link.
 
-Click a correct action link in the Behavior Recorder.
+To define hints for a correct action link:
+1. Click a correct action link in the Graph window.
+2. Select **Edit Hint and Success Messages**.
+3. Enter hints into the hint message text areas. Alternatively, you can copy hints from another link or rule by selecting the link or rule name from the drop-down boxes at the bottom of the **Edit Hint and Success Messages** dialog box.
+4. (_Optional_) Click **Add Hint Level** to define more than three levels of hints.
+5. Click Done.
 
-Select Edit Hint and Success Messages.
+![Edit Hint and Success Messages dialog](http://ctat.pact.cs.cmu.edu/images/wiki/edit_hint_and_success_messages.png)
 
-Enter hints into the hint message text areas. Alternatively, you can copy hints from another link or rule by selecting the link or rule name from the combo boxes at the bottom of the Edit Hint and Success Messages dialog box.
-
-(Optional) Click Add Hint Level to define more than three levels of hints.
-
-Click Done.
-
-![Edit Hint and Success Messages dialog](images/edit_hint_and_success_messages.png)
+_Figure: Edit Hint and Success Messages dialog._
 
 ### Feedback
 
@@ -224,81 +224,75 @@ Feedback for a student action can be specified on all types of links. It is give
 
 For correct action links, feedback is a success message. For an incorrect or suboptimal action, feedback is an error ("buggy") message.
 
-Click a correct action link in the Behavior Recorder.
+**To define a success message:**
+1. Click a correct action link in the Graph window.
+2. Select **Edit Hint and Success Messages**.
+3. Click **More Options**.
+4. Enter a success message in the **Please Edit Success Message** text area.
+5. (_Optional_) Choose whether or not the success message should be copied to links with a) the same selection/action/input, and/or b) the same production rule.
+6. Click Done.
 
-Select Edit Hint and Success Messages.
+**To define a 'buggy' (error) message:**
+1. Click an incorrect or suboptimal action link in the Graph window.
+2. Select **Edit Bug Message**.
+3. Enter a buggy (error) message in the text area of the dialog box. Alternatively, you can copy the buggy message from another link in the graph by selecting the link's description from the drop-down box.
+4. (_Optional_) Choose whether or not to copy the buggy message to all links with the same selection/action/input.
+5. Click OK.
 
-Click More Options.
-
-Enter a success message in the Please Edit Success Message text area.
-
-(Optional) Choose whether or not the success message should be copied to links with a) the same selection/action/input, and/or b) the same production rule.
-
-Click Done.
-
-Click an incorrect or suboptimal action link in the Behavior Recorder.
-
-Select Edit Bug Message.
-
-Enter a buggy (error) message in the text area of the dialog box. Alternatively, you can copy the buggy message from another link in the graph by selecting the link's description from the combo box.
-
-(Optional) Choose whether or not to copy the buggy message to all links with the same selection/action/input.
-
-Click OK.
-
-![Edit buggy message dialog](images/edit_buggy_message.png)
+![Edit buggy message dialog](http://ctat.pact.cs.cmu.edu/images/wiki/edit_buggy_message.png)
 
 ### Skills
 
 Each link on a behavior graph can have any number of skill labels associated with it. A skill label is a tag used to describe a piece of acquired knowledge that is associated with a step (link) in the graph. When applied consistently to steps in a problem, skill labels facilitate many types of analysis on the data generated by student use of the tutor. Such analysis based on knowledge components can be accomplished using the [PSLC DataShop](https://pslcdatashop.web.cmu.edu/), a web application that facilitates learning science research through advanced reports and queries. Using the DataShop, you can easily produce learning curves and other reports from log data coded with knowledge component labels.
 
-To collect this data for later analysis, logging must be turned on for the tutor. See [Logging](#logging) for instructions on configuring and enabling logging, including logging to the PSLC DataShop.
+To collect this data for later analysis, logging must be turned on for the tutor. See [[Logging and Deployment]] for instructions on configuring and enabling logging, including logging to the PSLC DataShop.
 
 > **Note**
 >
-> If Knowledge Component labels are not visible in the graph, click Graph &gt; Show Skill Labels.
+> If Knowledge Component labels are not visible in the graph, click **Graph > Show Skill Labels**.
 
-Single-click the default skill ('unnamed') or another existing skill that you'd like to change.
+**To associate a knowledge component (skill) with a step:**
+1. Single-click the default skill ("unnamed") or another existing skill that you'd like to change.
+2. Select **Edit Skill Name**.
+3. In the **Edit Skill Name** dialog (figure below), enter a new skill name in the drop-down box or select an existing skill name from the drop-down menu.
+4. (_Optional_) Enter a new skill set name or select an existing one from the drop-down menu.
+5. Click OK.
 
-Select Edit Skill Name.
+![Edit Skill Name](http://ctat.pact.cs.cmu.edu/images/wiki/edit_skill_name_gui.png)
 
-In the Edit Skill Name dialog (figure below), enter a new skill name in the combo box or select an existing skill name from the drop-down menu.
+_Figure: Edit Skill Name_
 
-(Optional) Enter a new skill set name or select an existing one from the drop-down menu.
-
-Click OK.
-
-![Edit Skill Name](images/edit_skill_name_gui.png)
-
-Single-click the knowledge component that you'd like to disassociate from the step.
-
-Select Delete Skill Name from Link. You'll be asked whether or not you'd like to delete the skill name.
-
-Click Yes to remove the skill name from the link; to leave the skill association as is, click No.
+**To disassociate a knowledge component from a step:**
+1. Single-click the knowledge component that you'd like to disassociate from the step.
+2. Select **Delete Skill Name from Link**. You'll be asked whether or not you'd like to delete the skill name.
+3. Click Yes to remove the skill name from the link; to leave the skill association as is, click No.
 
 With knowledge component labels applied, you can view a matrix of knowledge component usage by problem.
 
-Select Windows &gt; Skill Matrix.
-
-Select a directory containing problems to scan.
-
-Click Open to view the skill matrix for the problems you've selected.
+**To view a knowledge component matrix:**
+1. Select **Windows > Skill Matrix**.
+2. Select a directory containing problems to scan.
+3. Click **Open** to view the skill matrix for the problems you've selected.
 
 The Skill Matrix (pictured below) shows problem names vertically along the left-hand side of the table and skill names horizontally across the top. As skill names are often long, shortened identifiers are used (S1, S2 ...) to represent skills; these are defined below the table. The numbers in the table are counts of the number of times each skill appears in each problem.
 
-![Skill Matrix (Knowledge Component Matrix)](images/skill_matrix.png)
+![Skill Matrix (Knowledge Component Matrix)](http://ctat.pact.cs.cmu.edu/images/wiki/skill_matrix.png)
+
+_Figure: Skill Matrix (Knowledge Component Matrix_
 
 ## Test
 
-At any time during tutor authoring, you can test the behavior of your Example-tracing tutor. To do so, make sure the Tutor Type is set to Example-tracing Tutor and Author Mode is Test Tutor (see [figure\_title](#e-t_t-t) below).
+At any time during tutor authoring, you can test the behavior of your Example-tracing tutor. To do so, make sure the **Tutor Type** is set to Example-tracing Tutor and **Author Mode** is Test Tutor (see figure below).
 
-![Tutor Type and Author Mode for testing an Example-tracing Tutor](images/et-tt.png)
+![Tutor Type and Author Mode for testing an Example-tracing tutor](http://ctat.pact.cs.cmu.edu/images/wiki/et-tt.png)
+
+_Figure: Tutor Type and Author Mode for testing an Example-tracing tutor_
 
 In this mode, you can use the tutor, playing the role of a student attempting to solve a problem. Feedback, hints, and other messages will be enabled.
 
-To jump to a state of the problemâ€”partially solved, for exampleâ€”click a node in the behavior graph. The student interface will update to reflect that state. You can then continue testing the tutor from that state.
+To jump to a state of the problem—partially solved, for example—click a node in the behavior graph. The student interface will update to reflect that state. You can then continue testing the tutor from that state.
 
 To reset the problem, click on the start state of the behavior graph (the first node in the graph).
 
-Changing the tutor's feedback and hint messages can be done while in Test Tutor mode. To demonstrate new behavior for the problem, you will need to switch to Demonstrate mode
+Changing the tutor's feedback and hint messages can be done while in Test Tutor mode. To demonstrate new behavior for the problem, you will need to switch to Demonstrate mode.
 
