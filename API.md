@@ -31,7 +31,7 @@ Sometimes you might want to change something in the interface dynamically or you
 ## CTAT Components
 
 For all the methods documented below they should be called on a component instance. For example:
-```
+```javascript
 var aComponent=CTATShellTools.findComponentInstance("mytextbox");
 aComponent.move(10,20);
 ```
@@ -89,11 +89,11 @@ aComponent.move(10,20);
 ## CTATCommShell (class) Manually Grading and Processing Feedback
 
 All of the functions in this section are methods in the **CTATCommShell** class and can be accessed through the **commShell** object. So, for example, the **gradeSAI** function below would be called as:
-```
+```javascript
 CTATCommShell.commShell.gradeSAI("button1","ButtonPressed","-1");
 ```
 The handler functions require a function that takes two arguments. For example, to add a grading handler to a non-CTAT button:
-```
+```html
 <head>
   ...
   <script>
@@ -154,21 +154,21 @@ The handler functions require a function that takes two arguments. For example, 
    * **Description**: Use this method to provide CTAT with a means to give you feedback when the student has completed a problem. 
    * **Example**:
 ```html
-<head>
- ...
- <script>
-   function processDone(msg)
-   {
-     console.log("processDone: "+msg);
-     window.location.replace("../index.html");
-   };
- </script>
-</head>
-<body onload="CTATCommShell.commShell.assignDoneProcessor(processDone); ">
-  ...
-  <div id="done" class="CTATDoneButton" tabindex="9"></div>
-  ...
-</body>
+   <head>
+     ...
+      <script>
+        function processDone(msg)
+        {
+          console.log("processDone: "+msg);
+          window.location.replace("../index.html");
+        };
+      </script>
+    </head>
+    <body onload="CTATCommShell.commShell.assignDoneProcessor(processDone); ">
+      ...
+      <div id="done" class="CTATDoneButton" tabindex="9"></div>
+      ...
+    </body>
 ```
 
 ## CTATShellTools (class)
@@ -196,11 +196,11 @@ The handler functions require a function that takes two arguments. For example, 
 
 ## CTATConfiguration (class)
 The CTATConfiguration class enables you to configure and retrieve settings for your tutor. See [Tutor Configuration](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#tutor-configuration) for more information on the values you can get and set.
-```
+```javascript
 CTATConfiguration.set("dataset_name", "MyDataset");
 CTATConfiguration.get("dataset_name");
 ```
-```
+```javascript
 var myConfig = CTATConfiguration.generateDefaultConfigurationObject();
 myConfig.get("problem_name");
 ```
@@ -240,7 +240,7 @@ myConfig.get("problem_name");
 ## CTATScrim (class)
 
 A class with only static methods that can be used to either block the tutor for important feedback, ask the user an out-of-tutoring question or show a warning. Typical usage is:
-```
+```javascript
 var myScrim = new CTATScrim();
 myScrim.scrimUp('The scrim is up');
 ```
@@ -301,7 +301,7 @@ myScrim.scrimUp('The scrim is up');
 Through our event mechanism developers can augment their tutor by listening for either message traffic between the interface and the tracer (or cognitive model) or be informed of important events that arise from within the interface itself. Events are added through the CommShell instance. Please note that you will only be notified of an event, you will not be able to intercept or block these events (yet).
 
 Example using a listener for message traffic:
-```
+```javascript
 CTATCommShell.commShell.addGlobalEventListener(startStateEndListener);
 
 startStateEndListener =
@@ -316,7 +316,7 @@ startStateEndListener =
 };
 ```
 Here is a more elaborate example showing one use of the AssociatedRules message. This message provides the selection-action-input of the tutor engine's answer to the last step attempted by the student. The code below will show this answer in a call to alert() when the tutor evaluates the student's entry as incorrect.
-```
+```javascript
 CTATCommShell.commShell.addGlobalEventListener(assocRulesListener);
 
 assocRulesListener =
