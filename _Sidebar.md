@@ -17,6 +17,7 @@
 + [[Advanced Topics]]
 + [[Examples]]
 + [[FAQ]]
++ [[Glossary]]
 
 ### Component Documentation
 + [[CTATAudioButton]]
