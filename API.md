@@ -153,19 +153,23 @@ The handler functions require a function that takes two arguments. For example, 
       * None
    * **Description**: Use this method to provide CTAT with a means to give you feedback when the student has completed a problem. 
    * **Example**:
-   ```javascript
+```html
+<head>
+ ...
+ <script>
    function processDone(msg)
    {
      console.log("processDone: "+msg);
      window.location.replace("../index.html");
    };
-
-  <body onload="CTATCommShell.commShell.assignDoneProcessor(processDone); ">
-    ...
-    <div id="done" class="CTATDoneButton" tabindex="9"></div>
-    ...
-  </body>
-   ```
+ </script>
+</head>
+<body onload="CTATCommShell.commShell.assignDoneProcessor(processDone); ">
+  ...
+  <div id="done" class="CTATDoneButton" tabindex="9"></div>
+  ...
+</body>
+```
 
 ## CTATShellTools (class)
 
