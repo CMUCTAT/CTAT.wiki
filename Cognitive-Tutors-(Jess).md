@@ -14,6 +14,19 @@ Besides the student interface, a CTAT cognitive tutor problem consists of the fo
 
 -   [**_problem-name_.brd**](#behavior-graph-file): the behavior graph for the problem; need only contain a start state node that describes the initial state of the problem: for tutoring, a full problem-solving graph is superfluous—the tutoring is provided by the model-tracing algorithm—but such a graph can be used for semi-automated testing and problem state navigation.
 
+By default, CTAT looks for these files in a directory named "CognitiveModel", which should be a subfolder in your _package_ folder. For example, if your CTAT workspace folder is "CTAT", you might have a package folder with the following layout:
+```
+CTAT\
+  MyJessTutor\
+    CognitiveModel\
+    FinalBRDs\
+    HTML\
+```
+
+> **Note**
+> 
+> The "CognitiveModel" directory is not created automatically when you create a package (from CTAT or the CTAT HTML Editor). If you are creating a cognitive tutor, you will need to add the directory to your package manually.
+
 ### Production Rules file
 
 The production rules file, **productionRules.pr**, contains the Jess production rules that model student procedural knowledge and misconceptions.
@@ -23,7 +36,7 @@ Jess functions are typically defined at the top of the production rules file so 
 CTAT loads the production rules file whenever a new behavior graph is loaded, or when the start state of a loaded behavior graph is clicked. You can also load the production rules file at any time while in CTAT.
 
 **To load (or reload) the production rules file:**
-- Click **Cognitive Model > Load Production Rules**, or press CTRL L on the keyboard.
+- Click **Cognitive Model > Load Production Rules**, or press CTRL-L on the keyboard.
 
 ### Jess Templates file (.clp)
 
@@ -71,7 +84,7 @@ CTAT provides a number of tools for planning, testing, and debugging cognitive m
 
 -   [Conflict Tree](#conflict-tree): debugging tool that provides information on activation paths explored by the model-tracing algorithm, including partial activations; displays the rule-predicted and observed selection, action, input values.
 
--   [Why Not?](#why-not): launched from the Conflict Tree; debugging tool that provides detailed information on rule activations and partial activations by displaying the values of variables referenced in the rule; includes an embedded Working Memory (WME) Editor for examining the values of working memory slots and facts.
+-   [Why Not?](#why-not-window): launched from the Conflict Tree; debugging tool that provides detailed information on rule activations and partial activations by displaying the values of variables referenced in the rule; includes an embedded Working Memory (WME) Editor for examining the values of working memory slots and facts.
 
 -   [Jess Console](#jess-console): command line for interacting directly with the Jess interpreter; helpful for carrying out debugging strategies not directly supported by CTAT.
 
@@ -94,13 +107,13 @@ As a testing tool, the Behavior Recorder allows you to:
 -   perform semi-automated regression testing by checking a cognitive model against all states of the behavior graph; and
 -   jump to states in the graph, moving both working memory and the student interface to the recorded state.
 
-#### Planning with the Behavior Recorder
+#### _Planning with the Behavior Recorder_
 
 Before developing your cognitive model, consider creating a few representative Example-tracing problems with the student interface you're planning to use for the cognitive tutor. These graphs can be used for planning and testing as described below.
 
 Annotate the steps of a behavior graph using knowledge component labels. By labelling the steps in the graph, you are performing a form of cognitive task analysis; you are determining how the overall problem-solving skill breaks down into smaller knowledge components. These knowledge components are also likely to be formalized as production rules you will write, with each knowledge component corresponding to a production rule. By annotating the graph with knowledge component labels, you've identified the set of skills for which your model must account. (See [Skills](Example-tracing-Tutors#skills) for more on creating knowledge component labels and viewing a knowledge component matrix.)
 
-#### Testing with the Behavior Recorder
+#### _Testing with the Behavior Recorder_
 
 Behavior graphs can also serve as test cases for a cognitive model. In this way, a behavior graph is a specification for how the model should behave on the steps of the problem.
 
@@ -121,97 +134,109 @@ The test operates by first determining the possible paths (or path) from start s
 
 The report also references *good* and *bad* changes. As the report indicates, a _good_ change is from inconsistent to consistent; a _bad_ change is from consistent to inconsistent. This comparison is presented if the **Test Cognitive Model on All Steps** command has been run previously during the authoring session. Typically, you run the test and upon finding inconsistencies, modify the production rules and run the test again.
 
+A second indicator is the "last cognitive model check label". These labels can be displayed by selecting **View > Last Cog. Model Check Label**. Each label shows the link number followed by a letter that indicates the result of the last check.
+- **C**: Correct
+- **U**: No model
+- **B**: Buggy
+- **F**: Fireable bug
+- **N**: Not applicable
+
+![Last Cognitive Model Check labels on links](http://ctat.pact.cs.cmu.edu/images/wiki/cog-model-check-labels.png)
+
+_Figure: Last Cognitive Model Check labels on links_
+
 Lastly, the Behavior Recorder allows you to jump to recorded states, moving both working memory and the student interface to the desired state. To jump to a recorded state, click the desired state in the behavior graph. Note the updates to the student interface, to the working memory window, and to the conflict tree as the cognitive model is traced against the steps outlined in the graph.
 
 ### Working Memory (WME) Editor
 
 The working memory (WME) editor allows you to inspect and modify a cognitive model's working memory at any time. At any given state of a problem, the templates and facts shown in the WME Editor reflect the contents of working memory *after* the step is model-traced.
 
+![Working Memory (WME) Editor](http://ctat.pact.cs.cmu.edu/images/wiki/working-memory-editor-fraction.png)
+
+_Figure: Working Memory (WME) Editor_
+
 > **Tip**
 >
-> Don't see the Working Memory (WME) Editor? Show it by selecting Windows &gt; Show Window &gt; WME Editor.
+> Don't see the Working Memory (WME) Editor? Show it by selecting **Windows > Show Window > WME Editor**.
 
-![Working Memory (WME) Editor](images/wme_editor.png)
-
-#### Initial working memory contents
+#### _Initial working memory contents_
 
 When you create or enter the start state of a problem, CTAT determines the contents of working memory and displays the results in the Working Memory (WME) Editor.
 
-CTAT determines the intial contents of working memory in one of two ways: if a .WME file (with same name as the problem) and/or a `wmeTypes.CLP` file exist, CTAT will parse them and display working memory contents in the WME Editor. If either of these files is missing, CTAT uses templates and facts that it has generated for the given problem. This generated content is based on the widgets or components in the student interface at the time you create the problem start state.
-
-> **Note**
->
-> Initial working memory contents are generated for CTAT student interfaces only.
+CTAT determines the intial contents of working memory in one of two ways: if a .WME file (with same name as the problem) and/or a **wmeTypes.clp** file exist, CTAT will parse them and display working memory contents in the WME Editor. If either of these files is missing, CTAT uses templates and facts that it has generated for the given problem. This generated content is based on the widgets or components in the student interface at the time you create the problem start state.
 
 Working memory generated by CTAT contains:
-
--   a Jess template for each widget or component class (type) in the student interface;
-
--   a Jess fact for each widget or component in the student interface;
-
 -   a Jess template that represents the problem;
+-   a single Jess fact of type **problem**, described below.
+-   a Jess template that represents a hint request;
+-   a single Jess fact of type **hint**, described below.
 
--   a single Jess fact of type problem, described below.
-
-The problem fact contains the following:
-
+The **problem** fact contains the following:
 -   `(slot name)`: a name of the problem. The default is the name of the start state of the problem.
-
--   `(multislot interface-elements)`: contains references to interface-element facts. By default, includes references to all facts that represent interface elements in the student interface, including the 'Done' and 'Hint' buttons.
-
+-   `(multislot interface-elements)`: contains references to interface-element facts. Empty by default.
 -   `(multislot subgoals)`: can be used to maintain references to goal facts. Empty by default.
+-   `(slot done)`: can be used by the done rule to access a value that is stored there when the problem is completed. "nil" by default.
+-   `(slot description)`: a description of the problem. "nil" by default.
 
--   `(slot done)`: can be used by the done rule to access a value that is stored there when the problem is completed. Empty by default.
-
--   `(slot description)`: a description of the problem. Empty by default.
+The **hint** fact contains the following:
+-   `(slot now)`: can be used to determine if a hint has been requested. The default is `FALSE`.
 
 > **Tip**
 >
-> It's often useful to use the initial working memory representation created by CTAT as a starting point for your cognitive model. This initial structure is typically expanded to account for non-visual structures or more complex facts (eg, facts composed of other facts). To do so, first [save the facts and templates](#saving_wme) to files for editing. (The initial working memory contents are not saved to file, but loaded into working memory.)
+> It's often useful to use the initial working memory representation created by CTAT as a starting point for your cognitive model. This initial structure is typically expanded to include interface components and to account for non-visual structures or more complex facts (e.g., facts composed of other facts). To do so, first [save the facts and templates](#saving-working-memory) to files for editing. (The initial working memory contents are not saved to file, but loaded into working memory.)
 
 > **Tip**
 >
 > In Jess, it is also possible to match interface and subgoal facts directly, without using the problem fact.
 
-You can modify working memory using the Working Memory (WME) Editor. We recommend, however, that you first save the initial working memory representation created by CTAT, and make any changes to working memory in the problem WME file and wmeTypes.CLP templates file.
+#### _Modifying working memory with the WME Editor_
 
-Right-click (Windows) or CTRL+click (Mac) anywhere in the Working Memory (WME) Editor's list of templates and facts.
+You can modify working memory using the Working Memory (WME) Editor. We recommend, however, that you first save the initial working memory representation created by CTAT, and make any changes to working memory in the problem .WME file and wmeTypes.clp templates file.
 
-Select New Template.
+**To add a template to working memory:**
+1. Right-click (Windows) or CTRL+click (Mac) anywhere in the Working Memory (WME) Editor's list of templates and facts.
+2. Select **New Template**.
 
-Single-click the template that you'd like to rename.
+A template named "New Template" is added containing one `(slot name)`. 
 
-Enter a new name in the text field to the right of the world 'Template:'.
+**To rename a template in working memory:**
+1. Click the template in the list of templates to select it.
+2. In the bottom half of the window, enter a new name in the text field to the right of the world 'Template:'.
+3. Press the **Enter** key. The template listed in working memory will update to reflect the new name.
 
-Press the Enter key. The template listed in working memory will update to reflect the new name.
-
-Right-click (Windows) or CTRL+click (Mac) the template for which your new fact will be a member.
-
-Select New Fact.
+**To add a fact to working memory:**
+1. Right-click (Windows) or CTRL+click (Mac) the template for which your new fact will be a member.
+2. Select **New Fact**.
 
 > **Caution**
 >
-> Changing a fact's Slot or Type value may have unexpected effects as slot and type are attributes defined by the *template*, not the fact. We recommend that you edit and save the templates or even the initial set of facts, but leave CTAT to manage the facts of a tutor problem.
+> Changing a **fact's** Slot or Type value may have unexpected effects as slot and type are attributes defined by the _template_, not the fact. We recommend that you edit and save the templates or even the initial set of facts, but leave CTAT to manage the facts of a tutor problem.
 
-Single-click the fact in working memory that you'd like to edit.
+**To edit a fact in working memory:**
+1. Click the fact in working memory that you'd like to edit in the list of templates and facts.
+2. Enter a new value in the Slot Value column.
+3. Press the **Enter** key.
 
-Enter a new value in the Slot Value column.
-
-Press the Enter key.
+#### _Saving working memory_
 
 Use the commands below to save working memory.
 
 > **Caution**
 >
-> Executing Save Jess Templates will save a Jess templates file named `wmeTypes.clp`, overwriting (if it exists) the current `wmeTypes.clp` file in the cognitive model folder. If you wish to preserve the existing `wmeTypes.clp` file, create a copy in another directory or rename the file before executing this command.
+> Executing **Save Jess Templates** will save a Jess templates file named `wmeTypes.clp`, overwriting (if it exists) the current `wmeTypes.clp` file in the cognitive model folder. If you wish to preserve the existing `wmeTypes.clp` file, create a copy in another directory or rename the file before executing this command.
 
-Select File &gt; Save Jess Templates.
+To save the Jess templates:
+- Select **File > Save Jess Templates**.
+
+A message is displayed showing the location where the wmeTypes.clp file was saved, which should be the "CognitiveModel" folder of your package.
 
 > **Caution**
 >
 > Only save facts when you are in the start state of the problem. If you save facts while in a different state, the student interface may become out of sync with the working memory representation. This is because the saved facts file is automatically loaded when CTAT enters the start state. If the working memory contents describe a partially completed problem, they won't match the student interface's description of the start state of the problem, which is stored in the behavior graph.
 
-Select File &gt; Save Jess Facts.
+**To save the Jess facts:**
+- Select **File > Save Jess Facts**.
+- Save the .wme file to the "CognitiveModel" folder of your package. Ensure that the default name given to the .wme file is the same as the name of your .brd file.
 
 ### Conflict Tree
 
@@ -279,7 +304,7 @@ You may have a rule that was partially activated (i.e., an instance of a rule wh
 
 For a rule that partially or fully activated, click its name in the Conflict Tree. For a rule that did not activate at all, click the node labeled Chain, and select its name.
 
-#### Interpreting the Why Not? Window
+#### _Interpreting the Why Not? Window_
 
 The top third of the Why Not? window ([figure\_title](#why_not-top)) displays the production rule that you're examining. Here, all variables are given a background color, which corresponds to the color used in the table below the rule definition ([figure\_title](#why_not-mid)).
 
