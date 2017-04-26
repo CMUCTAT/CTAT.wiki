@@ -208,7 +208,7 @@ A template named "New Template" is added containing one `(slot name)`.
 1. Right-click (Windows) or CTRL+click (Mac) the template for which your new fact will be a member.
 2. Select **New Fact**.
 
-> **Caution**
+> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Caution**
 >
 > Changing a **fact's** Slot or Type value may have unexpected effects as slot and type are attributes defined by the _template_, not the fact. We recommend that you edit and save the templates or even the initial set of facts, but leave CTAT to manage the facts of a tutor problem.
 
@@ -221,7 +221,7 @@ A template named "New Template" is added containing one `(slot name)`.
 
 Use the commands below to save working memory.
 
-> **Caution**
+> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Caution**
 >
 > Executing **Save Jess Templates** will save a Jess templates file named `wmeTypes.clp`, overwriting (if it exists) the current `wmeTypes.clp` file in the cognitive model folder. If you wish to preserve the existing `wmeTypes.clp` file, create a copy in another directory or rename the file before executing this command.
 
@@ -230,7 +230,7 @@ To save the Jess templates:
 
 A message is displayed showing the location where the wmeTypes.clp file was saved, which should be the "CognitiveModel" folder of your package.
 
-> **Caution**
+> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Caution**
 >
 > Only save facts when you are in the start state of the problem. If you save facts while in a different state, the student interface may become out of sync with the working memory representation. This is because the saved facts file is automatically loaded when CTAT enters the start state. If the working memory contents describe a partially completed problem, they won't match the student interface's description of the start state of the problem, which is stored in the behavior graph.
 
