@@ -242,45 +242,44 @@ A message is displayed showing the location where the wmeTypes.clp file was save
 
 The Conflict Tree is a debugging tool that shows you which rules correctly predicted the student's selection/action/input (S/A/I) and which rules fired, but only partially activated. Its purpose is to show the space of rules that were explored by the production system interpreter as it tried to find a "chain" or "path" of rules that correctly predicted the S/A/I. This space is always in the form of a tree.
 
-The Conflict Tree displays rule activations in terms of 'chains' of rules formed during the model trace. In Jess model tracing, a chain is a point in the model-tracing search where the effects of one rule's activation to working memory cause another rule to fire. The chaining point is represented by a folder icon in the tree.
+The Conflict Tree displays rule activations in terms of _chains_ of rules formed during the model trace. In Jess model tracing, a chain is a point in the model-tracing search where the effects of one rule's activation to working memory cause another rule to fire. The chaining point is represented by a folder icon in the tree.
 
-In addition, the Conflict Tree is the launching point for 'Why Not?' inquiries (e.g., 'I see that a rule did not fire at all, but why not?').
+![Jess Conflict Tree](http://ctat.pact.cs.cmu.edu/images/wiki/jess-conflict-tree.png)
+
+_Figure: The Jess Conflict Tree_
+
+In addition, the Conflict Tree is the launching point for 'Why Not?' inquiries (e.g., "I see that a rule did not fire at all, but why not?").
 
 For a rule that predicts student S/A/I (via the test-SAI function on the right-hand side of the rule), the results of that prediction are shown to the left of the rule name in the columns S, A, and I. A green checkmark indicates that the selection, action or input was predicted correctly. A red X signifies that the selection, action or input was not predicted correctly. As soon as the production engine encounters a rule activation where the left-hand side (LHS) matches the asserted facts and the selection/action/input (S/A/I) were all correctly predicted, it fires that rule and stops in that state. Hence an entry in the conflict tree having three green checkmarks signifies the rule activation that fired and ended a successful model-tracing search for the student's action; the production engine's current state should reflect the actions of that rule's RHS.
 
-Click in any of the S, A, or I columns of the row displaying the production rule name you're interested in.
+**To display predicted and observed selection, action, and input:**
+1. Click in any of the S, A, or I columns of the row displaying the production rule name you're interested in.
 
-A window will appear similar to the one depicted below. The first row shows values predicted by the production rule; the second row shows actual values observed in the student interface and performed by either the student or author.
+   A window will appear similar to the one depicted below. The first row shows values predicted by the production rule; the second row shows actual values observed in the student interface and performed by either the student or author.
 
-![Conflict Tree: Rule's predicted SAI vs. student's actual SAI](images/sai_predicted-observed.png)
+![Conflict Tree: Rule's predicted SAI vs. student's actual SAI](http://ctat.pact.cs.cmu.edu/images/wiki/sai_predicted-observed.png)
+
+_Figure: Conflict Tree: Rule's predicted SAI vs. student's actual SAI_
 
 A rule can be in any of the following states at a given point in Conflict Tree:
 
-Disabled  
-This applies only to buggy rules during that part of the search where the tools are only trying for a successful match, when the buggy rules are actually removed using the rule engine's undefrule command.
+**Disabled**:  This applies only to buggy rules during that part of the search where the tools are only trying for a successful match, when the buggy rules are actually removed using the rule engine's undefrule command.
 
-Not Activated  
-The LHS did not match.
+**Not Activated**:  The LHS did not match.
 
-Activated, But Not Fired  
-The LHS matched, but the search ended before model-tracing algorithm reached this rule.This can be confusing at first because these rule activations do not show up in the Conflict Tree, but you will see them when you do a Why Not? and it will say "LHS matched successfully"
+**Activated, But Not Fired**:  The LHS matched, but the search ended before model-tracing algorithm reached this rule.This can be confusing at first because these rule activations do not show up in the Conflict Tree, but you will see them when you do a Why Not? and it will say "LHS matched successfully"
 
-Fired, Chained  
-The LHS matched and CTAT fired the rule, but its RHS did not generate a complete prediction for the student's S/A/I. If a partial prediction was made, it was correct; after one of these rule firings, it "chains" (a term inherited from TDK) â€” that is, they descend one more level in the search. Depending on the result of that search, we distinguish between the following two types.
+**Fired, Chained**:  The LHS matched and CTAT fired the rule, but its RHS did not generate a complete prediction for the student's S/A/I. If a partial prediction was made, it was correct; after one of these rule firings, it "chains" (a term inherited from TDK)—that is, they descend one more level in the search. Depending on the result of that search, we distinguish between the following two types.
 
-Fired, Chained, Kept  
-The search is successful and the results of the rule's firing (i.e., the changes it made to working memory) are kept.
+**Fired, Chained, Kept**:  The search is successful and the results of the rule's firing (i.e., the changes it made to working memory) are kept.
 
-Fired, Chained, Undone  
-The search fails at a lower level and the effects of the rule's firing are undone (i.e., working memory changes are reverted).
+**Fired, Chained, Undone**:  The search fails at a lower level and the effects of the rule's firing are undone (i.e., working memory changes are reverted).
 
-Fired but Incorrect S/A/I prediction  
-CTAT has to undo the effects of this rule's firing since the S/A/I prediction was incorrect.
+**Fired but Incorrect S/A/I prediction**:  CTAT has to undo the effects of this rule's firing since the S/A/I prediction was incorrect.
 
-Fired, Correct and Complete S/A/I Prediction  
-This ends the search. The effect of the rules firing is kept.
+**Fired, Correct and Complete S/A/I Prediction**:  This ends the search. The effect of the rules firing is kept.
 
-The Conflict Tree distinguishes only Not Activated ("Failure to match LHS"), Activated But Not Fired ("SUCCESSFUL MATCH OF THE LHS"), Fired But Incorrect S/A/I prediction ("Failed to Match SAI"), and Fired, Correct and Complete S/A/I Prediction.
+The Conflict Tree distinguishes only **Not Activated** ("Failure to match LHS"), **Activated But Not Fired** ("SUCCESSFUL MATCH OF THE LHS"), **Fired But Incorrect S/A/I prediction** ("Failed to Match SAI"), and **Fired, Correct and Complete S/A/I Prediction**.
 
 > **Note**
 >
@@ -292,11 +291,10 @@ The Conflict Tree distinguishes only Not Activated ("Failure to match LHS"), Act
 >
 > -   It is possible that rules at the beginning of a chain fire but rules at the end of the chain do not fire. In that case, you would get a window with rules shown in the Conflict Tree, but there would be no path of green rules from root to leaf node.
 >
-There are two ways tutor can fail to match what the student did:
 
+There are two ways the tutor can fail to match what the student did:
 -   CTAT finds no applicable rules, or it finds rules you expect will match working memory but do not (see Why Not? Window below).
-
--   Your rules did match working memory, but your predictions (as specified via test-SAI) did not correspond to student action. In other words, your rule matches working memoryâ€”the action you predicted would be appropriate at that momentâ€”but the student didn't take that action, so the student action doesn't match your production rule.
+-   Your rules did match working memory, but your predictions (as specified via test-SAI) did not correspond to student action. In other words, your rule matches working memory—the action you predicted would be appropriate at that moment—but the student didn't take that action, so the student action doesn't match your production rule.
 
 ### Why Not? Window
 
