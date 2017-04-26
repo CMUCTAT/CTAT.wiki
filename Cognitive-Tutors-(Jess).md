@@ -156,8 +156,22 @@ _Figure: Working Memory (WME) Editor_
 >
 > Don't see the Working Memory (WME) Editor? Ensure that the **Tutor Type** is set to "Cognitive Tutor (Jess)". If you still do not see the WME Editor, show it by selecting **Windows > Show Window > WME Editor**.
 
-The Working Memory Editor consists of two panels. The top panel shows a tree of all of the templates and facts in working memory. Above the tree are two text fields that allow you to search for and filter facts shown in the tree.
-- Search by name: For any fact that has a "name" slot value,  
+The Working Memory Editor consists of two panels. The top panel shows a tree of all of the templates and facts in working memory and, above the tree, are two text fields. The bottom panel shows details of the template or fact selected in the tree.
+
+The tree displays Jess templates as folder icons with facts being contained in those folders. You can click on a template or fact to select it. Right-click (Windows) or Control-click (Mac) on the background of the panel to show a menu of actions you can perform. In addition to actions that refresh, expand, and collapse the tree, the actions specific to working memory are:
+- **Go To Problem Fact**: Select the problem fact in the tree.
+- **Back**: Select the fact that was selected prior to the currently selected fact.
+- **Forward**: Select the fact that was selected prior to the currently selected fact.
+- **New Template**: Create a new, empty template.
+- **New Fact**: Create a new fact for the selected template (or the template of the selected fact).
+- **New Slot**: Create a new slot in the selected template (or the template of the selected fact). 
+- **Delete**: Delete the selected template or fact. 
+  > **Warning!** Deleting can not be undone. Make sure you have selected the template or fact that you really want to delete. 
+
+The text fields above the tree allow you to search for and filter facts shown in the tree:
+- **Search by name**: For any fact that has a "name" slot value, you can enter the name. As you enter each character, the tree updates to show only the facts that match.
+  > **Tip:** Remember to clear the **Search by name** field after you find the fact your searched for so that all facts are displayed again.
+- **Search by fact ID**: Type a fact number and press Enter. If a fact with that number exists in working memory, the fact will be selected in the tree. 
 
 #### _Initial working memory contents_
 
@@ -261,7 +275,7 @@ For a rule that predicts student S/A/I (via the test-SAI function on the right-h
 
 _Figure: Conflict Tree: Rule's predicted SAI vs. student's actual SAI_
 
-A rule can be in any of the following states at a given point in Conflict Tree:
+Here is an explanation of the types of rows that can appear in the Conflict Tree. Most rows are named for rules and represent individual activations of those rules during the tracing of the last student step. A rule can be in any of the following states at a given point in the Conflict Tree:
 
 **Disabled**:  This applies only to buggy rules during that part of the search where the tools are only trying for a successful match, when the buggy rules are actually removed using the rule engine's undefrule command.
 
@@ -283,18 +297,14 @@ The Conflict Tree distinguishes only **Not Activated** ("Failure to match LHS"),
 
 > **Note**
 >
-> -   A rule can be in a different state at different levels in the tree. In the addition tutor, the rule must-carry is Not Activated at the top but may be Fired, Correct and Complete S/A/I Prediction at the bottom of the tree.
->
+> -   A rule can be in a different state at different levels in the tree. For example, in the addition tutor, the rule `must-carry` is Not Activated at the top but may be Fired, Correct and Complete S/A/I Prediction at the bottom of the tree.
 > -   There can be multiple activations for a rule at a single node. These correspond to multiple different fact combinations that matched the rule's LHS.
->
 > -   Just because a rule fires successfully does not mean the rule is correct. A rule may evaluate successfully and fire but have a logic error in it.
->
 > -   It is possible that rules at the beginning of a chain fire but rules at the end of the chain do not fire. In that case, you would get a window with rules shown in the Conflict Tree, but there would be no path of green rules from root to leaf node.
->
 
 There are two ways the tutor can fail to match what the student did:
 -   CTAT finds no applicable rules, or it finds rules you expect will match working memory but do not (see Why Not? Window below).
--   Your rules did match working memory, but your predictions (as specified via test-SAI) did not correspond to student action. In other words, your rule matches working memory—the action you predicted would be appropriate at that moment—but the student didn't take that action, so the student action doesn't match your production rule.
+-   Your rules did match working memory, but your predictions (as specified via `predict-observable-action`) did not correspond to student action. In other words, your rule matches working memory—the action you predicted would be appropriate at that moment—but the student didn't take that action, so the student action doesn't match your production rule.
 
 ### Why Not? Window
 
