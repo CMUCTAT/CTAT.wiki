@@ -1,6 +1,6 @@
 # Cognitive Tutors (Jess)
 
-This section describes the files that form a cognitive model and tutor, and the programming and debugging tools available in CTAT for working with a cognitive tutor.
+This section describes the files that form a cognitive model and tutor, and the programming and debugging tools available in CTAT for working with a cognitive tutor. For a full tutorial, see [[Creating a Cognitive Tutor for fraction addition|Creating a Cognitive Tutor]].
 
 ## Files and file types
 
@@ -33,16 +33,13 @@ The production rules file, **productionRules.pr**, contains the Jess production 
 
 Jess functions are typically defined at the top of the production rules file so that production rules can use them. Alternatively, functions can be defined in the Jess templates file, or in a separate file which is referenced via a `(require*)` function that appears at the bottom of the templates file. See the Jess manual for more on the `require*` function and its reciprocal function, `provide`.
 
-CTAT loads the production rules file whenever a new behavior graph is loaded, or when the start state of a loaded behavior graph is clicked. You can also load the production rules file at any time while in CTAT.
-
-**To load (or reload) the production rules file:**
-- Click **Cognitive Model > Load Production Rules**, or press CTRL-L on the keyboard.
+CTAT loads the production rules file whenever a new behavior graph is loaded, or when the start state of a loaded behavior graph is clicked. 
 
 ### Jess Templates file (.clp)
 
 The templates file, **wmeTypes.clp**, contains definitions of Jess templates. A template in Jess is a description of a fact type. Every fact in working memory has a template. See the [Jess reference documentation on templates](http://herzberg.ca.sandia.gov/jess/docs/70/memory.html#templates) for more on this construct.
 
-CTAT loads this file when a behavior graph is loaded; or when the start state of a behavior graph is loaded.
+CTAT loads this file when a behavior graph is loaded; or when the start state of a behavior graph is created.
 
 The templates file typically ends with the following line to notify CTAT that Jess templates have been parsed:
 
@@ -54,7 +51,7 @@ CTAT creates an initial set of Jess templates for you to use. See [Initial worki
 
 ### Jess Facts file (.wme)
 
-The facts file contains the Jess facts that make up working memory for a given problem. CTAT loads this file (if it exists) when a behavior graph is loaded; otherwise, CTAT creates facts based on the current student interface. See [Initial working memory contents](#initial-working-memory-contents) for more information on this process.
+The facts file contains the Jess facts that make up working memory for a given problem. CTAT loads this file (if it exists) when a behavior graph is loaded; otherwise, CTAT creates default facts for the problem. See [Initial working memory contents](#initial-working-memory-contents) for more information on this process.
 
 One facts file (with file extension .WME) should exist for each behavior graph (with file extension .BRD).
 
@@ -77,16 +74,16 @@ In a cognitive tutor (Jess), the start state of the behavior graph is the only r
 ## Cognitive Tutor (Jess) Tools
 
 CTAT provides a number of tools for planning, testing, and debugging cognitive models authored in Jess. These tools are:
-
 -   [Behavior Recorder](#behavior-recorder): supports planning and testing cognitive models.
-
 -   [Working Memory (WME) Editor](#working-memory-wme-editor): used for cognitive model development; allows an author to inspect and modify the contents of the cognitive model's _working memory_.
-
 -   [Conflict Tree](#conflict-tree): debugging tool that provides information on activation paths explored by the model-tracing algorithm, including partial activations; displays the rule-predicted and observed selection, action, input values.
-
 -   [Why Not?](#why-not-window): launched from the Conflict Tree; debugging tool that provides detailed information on rule activations and partial activations by displaying the values of variables referenced in the rule; includes an embedded Working Memory (WME) Editor for examining the values of working memory slots and facts.
-
 -   [Jess Console](#jess-console): command line for interacting directly with the Jess interpreter; helpful for carrying out debugging strategies not directly supported by CTAT.
+
+**To see the Jess tools in CTAT:**
+- Select "Cognitive Tutor (Jess)" in the **Tutor Type** drop-down box at the top-left of the CTAT window.
+
+  The Working Memory (WME) Editor, Conflict Tree, and Jess Console windows should display along with a Graph window.
 
 Other features:
 
@@ -134,7 +131,7 @@ The test operates by first determining the possible paths (or path) from start s
 
 The report also references *good* and *bad* changes. As the report indicates, a _good_ change is from inconsistent to consistent; a _bad_ change is from consistent to inconsistent. This comparison is presented if the **Test Cognitive Model on All Steps** command has been run previously during the authoring session. Typically, you run the test and upon finding inconsistencies, modify the production rules and run the test again.
 
-A second indicator is the "last cognitive model check label". These labels can be displayed by selecting **View > Last Cog. Model Check Label**. Each label shows the link number followed by a letter that indicates the result of the last check.
+A second indicator is the "last cognitive model check" label on graph links. These labels can be displayed by selecting **View > Last Cog. Model Check Label**. Each label shows the link number followed by a letter that indicates the result of the last check.
 - **C**: Correct
 - **U**: No model
 - **B**: Buggy
@@ -157,13 +154,16 @@ _Figure: Working Memory (WME) Editor_
 
 > **Tip**
 >
-> Don't see the Working Memory (WME) Editor? Show it by selecting **Windows > Show Window > WME Editor**.
+> Don't see the Working Memory (WME) Editor? Ensure that the **Tutor Type** is set to "Cognitive Tutor (Jess)". If you still do not see the WME Editor, show it by selecting **Windows > Show Window > WME Editor**.
+
+The Working Memory Editor consists of two panels. The top panel shows a tree of all of the templates and facts in working memory. Above the tree are two text fields that allow you to search for and filter facts shown in the tree.
+- Search by name: For any fact that has a "name" slot value,  
 
 #### _Initial working memory contents_
 
 When you create or enter the start state of a problem, CTAT determines the contents of working memory and displays the results in the Working Memory (WME) Editor.
 
-CTAT determines the intial contents of working memory in one of two ways: if a .WME file (with same name as the problem) and/or a **wmeTypes.clp** file exist, CTAT will parse them and display working memory contents in the WME Editor. If either of these files is missing, CTAT uses templates and facts that it has generated for the given problem. This generated content is based on the widgets or components in the student interface at the time you create the problem start state.
+CTAT determines the intial contents of working memory in one of two ways: if a .WME file (with same name as the problem) and/or a **wmeTypes.clp** file exist, CTAT will parse them and display working memory contents in the WME Editor. If either of these files is missing, CTAT uses templates and facts that it has generated for the given problem. This content is generated at the time you create the problem start state.
 
 Working memory generated by CTAT contains:
 -   a Jess template that represents the problem;
