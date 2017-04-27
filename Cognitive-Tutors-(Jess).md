@@ -2,6 +2,29 @@
 
 This section describes the files that form a cognitive model and tutor, and the programming and debugging tools available in CTAT for working with a cognitive tutor. For a full tutorial, see [[Creating a Cognitive Tutor for fraction addition|Creating a Cognitive Tutor]].
 
+## Table of Contents
+1. [Files and file types](#files-and-file-types)
+   1. [Production Rules file](#production-rules-file)
+   2. [Jess Templates file (.clp)](#jess-templates-file-clp)
+   3. [Jess Facts file (.wme)](#jess-facts-file-wme)
+   4. [Behavior Graph file](#behavior-graph-file)
+2. [Cognitive Tutor (Jess) Tools](#cognitive-tutor-jess-tools)
+   1. [Behavior Recorder](#behavior-recorder)
+   2. [Working Memory (WME) Editor](#working-memory-wme-editor)
+   3. [Conflict Tree](#conflict-tree)
+   4. [Why Not? Window](#why-not-window)
+   5. [Jess Console](#jess-console)
+   6. [Breakpoints](#breakpoints)
+3. [Writing Jess Production Rules](#writing-jess-production-rules)
+   1. [Anatomy of a production rule](#anatomy-of-a-production-rule)
+   2. [Naming a production rule](#naming-a-production-rule)
+   3. [Predicting a student action](#predicting-a-student-action)
+   4. [Providing hints or feedback messages](#providing-hints-or-feedback-messages)
+   5. [Jess Resources](#jess-resources)
+4. [Writing Jess Functions](#writing-jess-functions)
+   1. [Writing a matcher function](#writing-a-matcher-function)
+   2. [Evaluating the result of a function in a production rule](#evaluating-the-result-of-a-function-in-a-production-rule)
+
 ## Files and file types
 
 Besides the student interface, a CTAT cognitive tutor problem consists of the following required files:
@@ -394,87 +417,84 @@ In a Cognitive Tutor, production rules in Jess model student procedural knowledg
 
 A production rule begins with the Jess construct `defrule`. For example:
 
-    (defrule write-answer ...
+```
+(defrule write-answer ...
+```
 
-In a single rule, a left-hand side (LHS) portion of the rule specifies a pattern to match against the contents of working memory. The right-hand side (RHS) portion of the rule specifies a function or functions to call when the LHS matches. This division is common to all Jess productions rules, not just rules in CTAT. The '=&gt;' symbol separates the LHS (above the '=&gt;') from the RHS (below the '=&gt;').
+In a single rule, a left-hand side (LHS) portion of the rule specifies a pattern to match against the contents of working memory. The right-hand side (RHS) portion of the rule specifies a function or functions to call when the LHS matches. This division is common to all Jess productions rules, not just rules in CTAT. The "=>;" symbol separates the LHS (above the "=>;") from the RHS (below the "=>;").
 
-    (defrule add-first-column-no-carry
-      ?problem <- (problem
-        (interface-elements $? ?table $?)
-        (subgoals ))
-      ...
-    =>
-      (bind ?sum (+ ?num1 ?num2))
-      (modify ?result (value ?sum))
-      ...
-    ) 
+```
+(defrule add-numerators
+  ?problem <- (problem 
+    (subgoals $? ?sub $?)
+    (answer-fractions ?answer ?))
+  ...
+=>
+  (bind ?sum (+ ?n1 ?n2))
+  (predict-observable-action ?field-name UpdateTextField ?sum)
+    (modify ?num-ans (value ?sum))
+  ...
+) 
+```
 
 ### Naming a production rule
 
 Rules that model correct knowledge can be named anything you'd like. Ideally, they should reflect the production the student is to learn. Some example production rule names:
 
 -   `add-first-column-no-carry`
-
 -   `determine-lcd`
-
 -   `determine-reduction-factor`
 
-Rules that model a student misconception, however, must be named with the text `bug+` (where "+" is any non-alphabetic character) or `buggy` at the beginning of the rule name. Some example incorrect, or buggy, production rule names:
+Rules that model a student misconception, however, _must_ be named with the text `bug+` (where "+" is any non-alphabetic character) or `buggy` at the beginning of the rule name. Some example incorrect, or buggy, production rule names:
 
 -   `BUG-reduce-numerator`
-
 -   `buggy-add-next-column-did-not-write-carry`
-
 -   `buggy-done`
 
 ### Predicting a student action
 
 To predict an action that a student should take for a production rule to be fully activated, use the `predict-observable-action` function in the RHS of your production rule. The syntax of this function is:
 
-    (predict-observable-action <selection> <action> <input> <matcherType>?)
+```
+(predict-observable-action <selection> <action> <input> <matcherType>?)
+```
 
 &lt;matcherType&gt; is optional. If omitted, an exact match will be used.
 
 This function can also be invoked more concisely as `(predict <selection> <action> <input>
           <matcherType>?)`.
 
-`Predict` is a special Jess function provided by CTAT that limits whether or not a production rule can make changes to working memory. If predict returns falseâ€”if the student does not take the predicted actionâ€”then the rule will not modify working memory, the effects of other function calls on the RHS of that rule will be undone, and the student's input will be marked as incorrect. If predict returns trueâ€”if the model correctly predicts the student's actionâ€”then the rule will be allowed to make changes to working memory, and the student's input will be marked as correct.
+`predict` is a special Jess function provided by CTAT that limits whether or not a production rule can make changes to working memory. If `predict` returns false—if the student does not take the predicted action—then the rule will not modify working memory, the effects of other function calls on the RHS of that rule will be undone, and the student's input will be marked as incorrect. If `predict` returns true—if the model correctly predicts the student's action—then the rule will be allowed to make changes to working memory, and the student's input will be marked as correct.
 
 You suspect that for a given production to be true, the student must enter the number '5' in the field called 'firstNum'. You'd call this function in the RHS of the rule as follows:
 
-    (predict-observable-action firstNum UpdateTable 5)
+```
+(predict-observable-action firstNum UpdateTextField 5)
+```
 
 In the above example, the &lt;matcherType&gt; argument is omitted.
 
-A matcher is a type of comparison used when determining whether or not the student input matched the predicted input. When the matcherType argument is omitted, an 'exact' match will be used (ie, the predicted input must exactly match that entered by the student).
+A matcher is a type of comparison used when determining whether or not the student input matched the predicted input. When the matcherType argument is omitted, an "exact" match will be used (i.e., the predicted input must exactly match that entered by the student).
 
-Other types of matching, defined in [section\_title](#input_matching), are specified by using one of the names below:
+Other types of matching, defined in [[Input Matching|Example-tracing-Tutors#input-matching]], are specified by using one of the names below:
 
 -   `AnyMatcher`
-
 -   `ExactMatcher` (default when matcherType is omitted)
-
 -   `RangeMatcher`
-
 -   `RegexMatcher`
-
 -   `WildcardMatcher`
 
 As each matcher takes different input parameters, the syntax for each matcher in `(predict)` is slightly different:
 
 -   `(predict <selection> <action>
                   <dummyInput> AnyMatcher)`
-
 -   `(predict <selection> <action>
                   <input> ExactMatcher)`
-
 -   `(predict <selection> <action> <input
                   minimum> <input maximum> RangeMatcher)`
-
 -   `(predict <selection> <action>
                   <regular expression string for input>
                   RegexMatcher)`
-
 -   `(predict <selection> <action> <input
                   containing wildcards> WildcardMatcher)`
 
@@ -482,24 +502,20 @@ An example of calling each matcher is shown below:
 
 -   `(predict ?cell-name "UpdateTable" 999
                   AnyMatcher)`
-
 -   `(predict ?cell-name "UpdateTable" 2
                   ExactMatcher)`
-
 -   `(predict ?cell-name "UpdateTable" 12 14
                   RangeMatcher)`
-
 -   `(predict ?cell-name "UpdateTable" "2[x,y,z]"
                   RegexMatcher)`
-
 -   `(predict ?cell-name "UpdateTable" "The quick brown
                   fox * the lazy dog." WildcardMatcher)`
 
-In addition, you can create your own matcher as a Jess function. For details and an example for defining a new matcher as a Jess function, see [section\_title](#writing_a_matcher_function).
+In addition, you can create your own matcher as a Jess function. For details and an example for defining a new matcher as a Jess function, see [Writing a matcher function](#writing-a-matcher-function).
 
-(Predict) returns false or throws an exception to halt Rete, the Jess pattern matching algorithm, if the student's action doesn't match the function's three arguments.
+`(predict)` returns false or throws an exception to halt the Rete, the Jess pattern matching algorithm, if the student's action doesn't match the function's three arguments.
 
-Special arguments to (predict) are values `DONT-CARE` (matches any student value for this selection, action, or input element) and `NotSpecified` (skips a check of this selection, action, or input element).
+Special arguments to `(predict)` are values `DONT-CARE` (matches any student value for this selection, action, or input element) and `NotSpecified` (skips a check of this selection, action, or input element).
 
 ### Providing hints or feedback messages
 
@@ -509,28 +525,30 @@ To add one or more messages to the list of hint or feedback messages available t
 
 Below, we add a sequence of four hint messages for the student who is stuck on this rule:
 
-    (defrule done
-     ?problem <- (problem (answer-fractions $? ?unreduced-answer $?))
-        ?unreduced-answer <- (fraction (numerator ?num) (denominator ?denom))
-     ?num <- (textField (value ?n&:(neq ?n nil)))
-     ?denom <- (textField (value ?d&:(neq ?d nil)))
-     (test (eq (gcd ?d ?n) 1))
-    =>
-    (predict done ButtonPressed -1)
-        (construct-message
-           [ Is there anything else to do?]
-           [ If the greatest common divisor of a numerator and a denominator is 1, 
-               then the fraction cannot be further reduced.]
-           "[The greatest common divisor of " ?d " and " ?n " is 1.]"
-           [ You are done. Press the done button.]
-        )
-    )
+```
+(defrule done
+   ?problem <- (problem (answer-fractions $? ?unreduced-answer $?))
+   ?unreduced-answer <- (fraction (numerator ?num) (denominator ?denom))
+   ?num <- (textField (value ?n&:(neq ?n nil)))
+   ?denom <- (textField (value ?d&:(neq ?d nil)))
+   (test (eq (gcd ?d ?n) 1))
+=>
+   (predict done ButtonPressed -1)
+   (construct-message
+      [ Is there anything else to do?]
+      [ If the greatest common divisor of a numerator and a denominator is 1, 
+        then the fraction cannot be further reduced.]
+      "[The greatest common divisor of " ?d " and " ?n " is 1.]"
+      [ You are done. Press the done button.]
+   )
+)
+```
 
 > **Note**
 >
 > To reference variables in the `construct-message` function (as in the example above), explicitly set the surrounding message text as a string by using double-quotes.
 
-To create a feedback message for an incorrect action by the student, use the same syntax of (construct-message), but in a buggy rule.
+To create a feedback message for an incorrect action by the student, use the same syntax of `construct-message`, but in a buggy rule.
 
 > **Note**
 >
@@ -556,30 +574,36 @@ The process of writing Jess functions is explained in detail in [Chapter 4, "Def
 
 ### Writing a matcher function
 
-A matcher function is a function that compares observed student input to a predicted value in a unique way. As described in [section\_title](#input_matching), CTAT provides a number of basic matcher functions for use in Jess rules. If none of the existing functions perform matching in the desired way, you may want to write a new matcher function.
+A _matcher_ function is a function that compares observed student input to a predicted value in a unique way. As described in [[Input Matching|Example-tracing-Tutors#input-matching]], CTAT provides a number of basic matcher functions for use in Jess rules. If none of the existing functions perform matching in the desired way, you may want to write a new matcher function.
 
 A matcher function in CTAT has a few characteristics. First, it should return a boolean value (true or false). This is so the `(predict)` function, which calls it, can itself return a boolean value. Second, the matcher function should consider both the predicted input (specified in the predict function) and student's input, both of which are provided as arguments to the matcher function. The example function below illustrates both of these characteristics:
 
-    (deffunction equal-with-precision (?predictedInput ?studentInput)
-      (< (abs (- ?predictedInput ?studentInput)) 0.02)
-    )
-    ...
-    (predict newTextField DONT-CARE 2 equal-with-precision)
+```
+(deffunction equal-with-precision (?predictedInput ?studentInput)
+    (< (abs (- ?predictedInput ?studentInput)) 0.02)
+)
+...
+(predict newTextField DONT-CARE 2 equal-with-precision)
+```
 
 In this function, `equal-with-precision`, the student's input is first subtracted from the predicted input. If the absolute value of the resulting number is less than .02, the function returns true; otherwise, it returns false. The predict function is then used to see if the rule's predicted value ("2") is equal (within .02) to the student's value.
 
 > **Note**
 >
-> To reference the matcher function, the function must be defined in either the [wmeTypes.clp](#jess_templates_file) file or production rules file before the matcher is called.
+> To reference the matcher function, the function must be defined in either the [wmeTypes.clp](#jess-templates-file-clp) file or production rules file before the matcher is called.
 
 ### Evaluating the result of a function in a production rule
 
 To evaluate the result of a function in a production rule, use the Jess function `eval`:
 
-    (deffunction sum (?a ?b)
-      (+ ?a ?b)
-    )
-    ...
-    (predict-observable-action ?cell-name "UpdateTable" (eval sum 2 3) )
+```
+(deffunction sum (?a ?b)
+    (+ ?a ?b)
+)
+...
+(predict-observable-action ?cell-name "UpdateTable" (eval sum 2 3) )
+```
 
-In this example, the result of adding '2' and '3' is passed as an argument to the `(predict-observable-action)` function. When the rule containing this call to `(predict)` is activated, CTAT determines if the selection (the value of ?cell-name), action ('UpdateTable'), and input ('5', the sum of '2' and '3') match the student's selection, action, and input exactly.
+In this example, the result of adding "2" and "3" is passed as an argument to the `(predict-observable-action)` function. When the rule containing this call to `(predict)` is activated, CTAT determines if the selection (the value of ?cell-name), action ("UpdateTable"), and input ("5", the sum of "2" and "3") match the student's selection, action, and input exactly.
+
+### [Back to top](#table-of-contents)
