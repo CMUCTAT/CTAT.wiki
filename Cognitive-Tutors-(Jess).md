@@ -348,34 +348,43 @@ In the bottom third of the Why Not? Window is an embedded read-only [Working Mem
 
 ### Jess Console
 
-The Jess console is a text window and command line for interacting directly with the Jess interpreter.
+The Jess console is a message window and command line for interacting directly with the Jess interpreter. Output from the model tracer, production rules, and commands (such as `(agenda)` and `(facts)`) are displayed in the message window.
+
+![Jess Console Window](http://ctat.pact.cs.cmu.edu/images/wiki/jess-console.png)
+
+_Figure: Jess Console Window_
+
+See the [Jess Function List](http://herzberg.ca.sandia.gov/jess/docs/70/function_index.html) of the Jess language reference.
 
 ### Breakpoints
 
-You can define breakpoints for debugging a cognitive model. A breakpoint halts the pattern matching algorithm after the specified rule fires, and prevents the firing of more rules or changes to working memory.
+You can define breakpoints for debugging a cognitive model. A _breakpoint_ halts the pattern matching algorithm after the specified rule fires, and prevents the firing of more rules or changes to working memory.
+
+**To set breakpoints:**
+- Select **Cognitive Model > Set Breakpoints** from the menu.
+- Select a rule name on the left side of the Breakpoints window and use the **>** button to add a breakpoint for the rule.
+  Remove breakpoints by selecting rule names on the right side of the Breakpoints window and use the **<** button to remove that breakpoint.
+- Click the **Set** button to set the breakpoints.
+
+![Defining Breakpoints](http://ctat.pact.cs.cmu.edu/images/wiki/jess-set-breakpoints.png)
+
+_Figure: _Defining Breakpoints_
 
 When a breakpoint is encountered, a message will appear in the Jess console:
 
-    Iteration: 1
-      1. MAIN::determine-lcd
-    Breakpoint on rule MAIN::determine-lcd reached. 
-    Select "Resume" from the Cognitive Model menu to continue.
+```
+Iteration: 1
+  1. MAIN::determine-lcd
+Breakpoint on rule MAIN::determine-lcd reached. 
+Select "Resume" from the Cognitive Model menu to continue.
+```
 
-At this point, you can inspect working memory using the Working Memory (WME) Editor.
+At this point, you can inspect working memory using the WME Editor.
 
-To resume model tracing, select Cognitive Model &gt; Resume.
+To resume model tracing, select **Cognitive Model > Resume**.
 
-Click Cognitive Model &gt; Set Breakpoints.
-
-Select rule names on the left side of the Breakpoints window and use the &gt; button to add that breakpoint.
-
-Remove breakpoints by selecting rule names on the right side of the Breakpoints window and use the &lt; button to remove that breakpoint.
-
-Click Set to set the breakpoints.
-
-Click Cognitive Model &gt; Clear Breakpoints.
-
-![Defining Breakpoints](images/set_breakpoints.png)
+**To clear all breakpoints:**
+- Click **Cognitive Model > Clear Breakpoints**.
 
 ## Writing Jess Production Rules
 
