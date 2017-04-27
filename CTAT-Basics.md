@@ -1,12 +1,10 @@
-CTAT Basics
-===========
+# CTAT Basics
 
-Interface Overview
-------------------
+## CTAT Interface Overview
 
-The Cognitive Tutor Authoring Tools (CTAT) interface is composed of modular windows that are grouped and arranged to form 'views'. A view is a collection of windows arranged in a specific layout. Depending on your task, you may only want to see a subset of all available windows in your 'view'.
+The Cognitive Tutor Authoring Tools (CTAT) interface is composed of modular windows that are grouped and arranged to form _views_. A view (also called a "perspective") is a collection of windows arranged in a specific layout for a specific task. Depending on your task, you may want to see a some windows but not others in your view.
 
-By default, CTAT has grouped and arranged the windows that are likely to be useful for the given tutor type you're working on. This means that when you switch tutor types, your view will automatically switch for you. To switch views, select a new tutor type from the [Tutor Types](#tutor-types) drop-down box. Your view should update to reflect the change.
+By default, CTAT has grouped and arranged the windows that are likely to be useful for the given type of tutor you're working on. This means that when you select a tutor type, your view will automatically switch for you to display to the tool windows most commonly used for the selected type of tutor. To switch views, select a new tutor type from the [Tutor Types](#tutor-types) drop-down box. Your view should update to reflect the change.
 
 To modify your current view, you can add or remove windows, resize the current windows, and/or position the windows differently in or out of the main CTAT window. (**Graph** windows cannot be moved out of the main CTAT window.) After customizing your view, the new view will be saved in your preferences file for that tutor type so that opening CTAT again shows the same customized view. You can customize the view for each of CTAT's tutor types.
 
@@ -16,17 +14,11 @@ Tutor Types
 CTAT enables you to create two main types of tutors: Example-tracing Tutors, which can be created without programming, but require problem-specific authoring; and Cognitive Tutors, which require programming a cognitive model of student problem solving, but support tutoring across a range of similar problems.
 
 There are a few factors that may influence your decision regarding which tutor type to build:
-
 -   the complexity of the tutor problems (i.e., the problems that students solve as they work with the tutor);
-
 -   whether many problems of the same type need to be developed;
-
 -   how many alternative solutions paths exist for each problem;
-
 -   whether subtle ordering constraints exist on the steps within the tutor problems;
-
 -   whether later steps in a problem depend on earlier steps; and
-
 -   whether in-house expertise in AI programming is available to develop a cognitive model.
 
 If you are new to the process of creating a tutor, we recommend that you start with an Example-tracing Tutor.
@@ -60,7 +52,7 @@ By default, the following tools are shown when the Cognitive Tutor (Jess) type i
 -   WME Editor
 -   Jess Console
 
-These tools are explained in detail in the section [[Cognitive Tutor (Jess) Tools]].
+These tools are explained in detail in the section [[Cognitive Tutor (Jess) Tools|Cognitive-Tutors-(Jess)#cognitive-tutor-jess-tools]].
 
 ### Cognitive Tutor (TDK)
 
