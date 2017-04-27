@@ -268,12 +268,14 @@ The Conflict Tree displays rule activations in terms of _chains_ of rules formed
 
 _Figure: The Jess Conflict Tree_
 
-In addition, the Conflict Tree is the launching point for 'Why Not?' inquiries (e.g., "I see that a rule did not fire at all, but why not?").
+In addition, the Conflict Tree is the launching point for "Why Not?" inquiries (e.g., "I see that a rule did not fire at all, but why not?"). In the **Rule** column, you can click on a "Chain" in the tree to display a list of all the rules. (Clicking on a rule name opens the "Why Not?" window for that rule.)  
 
-For a rule that predicts student S/A/I (via the test-SAI function on the right-hand side of the rule), the results of that prediction are shown to the left of the rule name in the columns S, A, and I. A green checkmark indicates that the selection, action or input was predicted correctly. A red X signifies that the selection, action or input was not predicted correctly. As soon as the production engine encounters a rule activation where the left-hand side (LHS) matches the asserted facts and the selection/action/input (S/A/I) were all correctly predicted, it fires that rule and stops in that state. Hence an entry in the conflict tree having three green checkmarks signifies the rule activation that fired and ended a successful model-tracing search for the student's action; the production engine's current state should reflect the actions of that rule's RHS.
+For a rule that predicts student S/A/I (via the `predict-observable-action` function on the right-hand side of the rule), the results of that prediction are shown to the left of the rule name in the columns **S**, **A**, and **I**. A green check mark indicates that the selection, action or input was predicted correctly. A red "**X**" signifies that the selection, action or input was not predicted correctly. As soon as the production engine encounters a rule activation where the left-hand side (LHS) matches the asserted facts and the selection/action/input (S/A/I) were all correctly predicted, it fires that rule and stops in that state. Hence an entry in the conflict tree having three green check marks signifies the rule activation that fired and ended a successful model-tracing search for the student's action; the production engine's current state should reflect the actions of that rule's RHS.
 
-**To display predicted and observed selection, action, and input:**
-1. Click in any of the S, A, or I columns of the row displaying the production rule name you're interested in.
+In the Conflict Tree window, clicking on any of the **S**, **A**, or **I** columns that contain a green check mark or "X" allows you to see the predicted and observed selection, action, and input.
+
+**To compare the predicted and observed values:**
+1. Click on any check mark or "X" in the row displaying the production rule name you're interested in.
 
    A window will appear similar to the one depicted below. The first row shows values predicted by the production rule; the second row shows actual values observed in the student interface and performed by either the student or author.
 
@@ -281,7 +283,7 @@ For a rule that predicts student S/A/I (via the test-SAI function on the right-h
 
 _Figure: Conflict Tree: Rule's predicted SAI vs. student's actual SAI_
 
-Here is an explanation of the types of rows that can appear in the Conflict Tree. Most rows are named for rules and represent individual activations of those rules during the tracing of the last student step. A rule can be in any of the following states at a given point in the Conflict Tree:
+For a better understanding of the Conflict Tree, here is an explanation of the types of rows that can appear in the Conflict Tree. Most rows are named for rules and represent individual activations of those rules during the tracing of the last student step. A rule can be in any of the following states at a given point in the Conflict Tree:
 
 **Disabled**:  This applies only to buggy rules during that part of the search where the tools are only trying for a successful match, when the buggy rules are actually removed using the rule engine's undefrule command.
 
@@ -299,7 +301,7 @@ Here is an explanation of the types of rows that can appear in the Conflict Tree
 
 **Fired, Correct and Complete S/A/I Prediction**:  This ends the search. The effect of the rules firing is kept.
 
-The Conflict Tree distinguishes only **Not Activated** ("Failure to match LHS"), **Activated But Not Fired** ("SUCCESSFUL MATCH OF THE LHS"), **Fired But Incorrect S/A/I prediction** ("Failed to Match SAI"), and **Fired, Correct and Complete S/A/I Prediction**.
+The Conflict Tree distinguishes only **Not Activated** ("Failure to match LHS"), **Activated But Not Fired** ("Successful match of the LHS"), **Fired But Incorrect S/A/I prediction** ("Failed to Match SAI"), and **Fired, Correct and Complete S/A/I Prediction**.
 
 > **Note**
 >
@@ -320,25 +322,29 @@ For a rule that partially or fully activated, click its name in the Conflict Tre
 
 #### _Interpreting the Why Not? Window_
 
-The top third of the Why Not? window ([figure\_title](#why_not-top)) displays the production rule that you're examining. Here, all variables are given a background color, which corresponds to the color used in the table below the rule definition ([figure\_title](#why_not-mid)).
+The top third of the **Why Not?** window (shown below) displays the production rule that you're examining. Here, all variables are given a background color, which corresponds to the color used in the table below the rule definition.
 
 If you hover over a variable in the top window with your mouse cursor, a tooltip will appear displaying the variable's value (in the case of a simple variable) or table of fact information (in the case of a fact reference). Simultaneously, a black outline will appear around the corresponding variable row in the middle area.
 
-![Why Not? Window: rule definition](images/why_not_write_sum-top.png)
+![Why Not? Window: rule definition](http://ctat.pact.cs.cmu.edu/images/wiki/why_not_write_sum-top.png)
 
-Partial Activations shows the various activation attempts by Jess. Each activation is an attempt to match the LHS of the rule with the facts in working memory; and all variables must be 'bound' (matched) to activate the rule. If all variables could not be bound for a given attempt, that attempt results in a partial activation. Green indicates that all variables were bound successfully; red indicates that some variables were not bound.
+_Figure: Why Not? Window: rule definition_
+
+**Partial Activations** shows the various activation attempts by Jess. Each activation is an attempt to match the LHS of the rule with the facts in working memory; and all variables must be _bound_ (matched) to activate the rule. If all variables could not be bound for a given attempt, that attempt results in a partial activation. Green indicates that all variables were bound successfully; red indicates that some variables were not bound.
 
 Click a partial activation in the list box on the left to see the alternate mappings; the variables table to the right will update to reflect the particular activation, as will the highlighting in the rule definition window above.
 
-Of particular importance is the line to the right of Partial Activations (depicted in [figure\_title](#why_not-mid)). Below, this line reads 'LHS matched'. When you click on a partial activation, this line will update to reflect the first disparity in the comparison between the rule's LHS definition and working memory.
+Of particular importance is the line to the right of **Partial Activations** (shown in the figure below). Below, this line reads 'LHS matched'. When you click on a partial activation, this line will update to reflect the first disparity in the comparison between the rule's LHS definition and working memory.
 
-![Why Not? Window: variable values](images/why_not_write_sum-mid.png)
+![Why Not? Window: variable values](http://ctat.pact.cs.cmu.edu/images/wiki/why_not_write_sum-mid.png)
+
+_Figure: Why Not? Window: variable values_
 
 > **Note**
 >
 > You will often see more than one activation listed in Why Not? because the pattern-matching algorithm in the Jess rule engine almost always makes multiple attempts to bind variables, as it has to try different values for those variables.
 
-In the bottom third of the Why Not? Window is an embedded read-only [Working Memory Editor](#working_memory_editor). Similar to the standard Working Memory Editor, it allows you to view the contents of working memory. In addition, it allows you to examine working memory *before* the rule fires or *after* the rule fires. You can switch between before and after states by clicking the radio buttons labeled Show Pre and Show Post.
+In the bottom third of the Why Not? Window is an embedded read-only [Working Memory Editor](#working-memory-wme-editor). Similar to the standard Working Memory Editor, it allows you to view the contents of working memory. In addition, it allows you to examine working memory *before* the rule fires or *after* the rule fires. You can switch between before and after states by clicking the radio buttons labeled **Show Pre** and **Show Post**.
 
 ### Jess Console
 
