@@ -1,6 +1,21 @@
 # Example-tracing Tutors
 
-This section will walk you through the main phases of authoring an Example-tracing tutor with CTAT. For a full, example-based tutorial, see [[Creating an Example-tracing Tutor]].
+## Table of Contents
+1. [Overview](#overview)
+2. [Demonstrate](#demonstrate)
+3. [Generalize](#generalize)
+   1. [Input Matching](#input-matching)
+   2. [Student- and Tutor-Performed Actions](#student--and-tutor-performed-actions)
+   2. [Ordering Constraints](#ordering-constraints)
+   4. [Optional Steps and Minimum/Maximum Traversals](#optional-steps-and-minimummaximum-traversals)
+4. [Annotate](#annotate)
+   1. [Hints](#hints)
+   2. [Feedback](#feedback)
+   3. [Skills](#skills)
+5. [Test](#test)
+
+## Overview
+This section will walk you through the main phases of authoring an Example-tracing tutor with CTAT. For a full, example-based tutorial, see [[Creating an Example-tracing Tutor for fraction addition|Creating an Example-tracing Tutor]].
 
 There are four main phases for authoring an Example-tracing tutor:
 
@@ -288,3 +303,4 @@ To reset the problem, click on the start state of the behavior graph (the first 
 
 Changing the tutor's feedback and hint messages can be done while in Test Tutor mode. To demonstrate new behavior for the problem, you will need to switch to Demonstrate mode.
 
+### [Back to top](#table-of-contents)
