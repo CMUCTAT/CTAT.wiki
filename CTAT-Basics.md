@@ -11,7 +11,7 @@
    1. [Demonstrate](#demonstrate)
    1. [Test Tutor](#test-tutor)
 4. [CTAT Preferences](#ctat-preferences)
-   1. [Workspace](#workspace)
+   1. [CTAT Workspace](#ctat-workspace)
    1. [General](#general)
    1. [Graph Window](#graph-window)
    1. [New Graphs](#new-graphs)
@@ -143,8 +143,7 @@ Any sequence of demonstrated actions will be recorded in the graph as a single b
 CTAT Preferences
 ----------------
 
-CTAT preferences control the behavior of the Authoring Tools environment. The preferences are divided into functional categories:
-- [Workspace](#workspace)
+CTAT preferences control the behavior of the Authoring Tools environment. Set or change your default "CTAT workspace" at the top of the preferences window; the other preferences are divided into functional categories:
 - [General](#general)
 - [Graph Window](#graph-window)
 - [New Graphs](#new-graphs)
@@ -159,7 +158,7 @@ You can change the default settings of these preferences to define how you want 
 
 _Figure: CTAT Preferences window_
 
-### Workspace
+### CTAT Workspace
 This setting defines the folder in which you store your tutors. Typically, you would set your workspace to be the **CTAT** folder of your synced folder for Google Drive or Dropbox.
 
 - **Select a workspace**: The default top-level folder for files created while authoring. Relative paths are relative to the folder from which the current student interface was loaded. If the value is empty or no interface is loaded, the location is relative to the current working directory. 
