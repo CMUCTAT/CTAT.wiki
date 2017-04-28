@@ -1,42 +1,55 @@
-CTAT Behavior Graphs
-====================
+# CTAT Behavior Graphs
+
+## Table of Contents
+1. [Getting Started with Behavior Graphs](#getting-started-with-behavior-graphs)
+1. [Working with Behavior Graph (BRD) Files](#working-with-behavior-graph-brd-files)
+   1. [Behavior Graph Properties](#behavior-graph-properties)
+   1. [Behavior Graph Links](#behavior-graph-links)
+   1. [Navigating a Behavior Graph (BRD) in the Behavior Recorder](#navigating-a-behavior-graph-brd)
+   1. [Behavior Graph Editing](#behavior-graph-editing)
+
 In this section we will cover the basics of the behavior graphs you create to provide tutoring for a student interface.
 
-Getting Started with Behavior Graphs
-------------------------------------
+## Getting Started with Behavior Graphs
 As we explore the features and options of CTAT behavior graphs, you will find it helpful to have CTAT and a CTAT student interface open. 
 
 > **Note:** If you have not created a CTAT interface and behavior graph, you can try using one of the HTML example student interfaces installed with CTAT as a starting point to familiarize yourself with the tools.
 
-1.  To work with an HTML tutor:
-    -   Open CTAT for HTML and Flash.
+1.  Open **CTAT for HTML and Flash**.
 2.  Open the student interface:
     -   To open an HTML student interface from CTAT, select **File > Launch HTML Interface**, and select the **.html** file representing the student interface.
     -   To open an HTML student interface from the CTAT HTML Editor, select **View > Launch Interface**, and select the **.ed.html** file representing the student interface.
 3.  With the student interface connected to a new **Graph** window, enter a start state in the student interface for the problem to be solved. For example, in the Fraction Addition student interface, you might enter the values for the two given fractions. When you are done, select **Graph > Create Start State**. When prompted, enter a name for the start state node to create the top-level node for your graph.
 4.  For an Example-tracing tutor, you should demonstrate the solution steps for the problem. See [[Example-tracing Tutors]] for more information on building an Example-tracing tutor.
 
-    For a Cognitive Tutor, you will examine working memory, modifying it if necessary, and write production rules. See [[Cognitive Tutors (Jess)|Cognitive-Tutors-Jess]] for more information on building a Cognitive Tutor.
+    For a Cognitive Tutor, you will examine working memory, modifying it if necessary, and write production rules. See [[Cognitive Tutors (Jess)]] for more information on building a Cognitive Tutor.
 
 > **Note:** If you are new to building tutors with CTAT, you may want to explore the example-based [[tutorial|Creating-an-example-tracing-tutor]].
 
 To create a new student interface for your tutor, you will work in either an HTML editor or the CTAT HTML Editor. When you would like to add behavior to the tutor, you will launch both the student interface and the CTAT program as described above.
 
-Working with Behavior Graph (BRD) Files
----------------------------------------
+## Working with Behavior Graph (BRD) Files
 
-A problem for a student to solve is described in a behavior recorder data file, or BRD file. It describes the initial state of the problem (also known as the "start state" or the problem statement) that defines the problem; the initial state is stored in the top-level node of the graph. The BRD file also describes the steps students should take (or shouldn't take) as links in a node-link graph. Links in the graph represent actions that can be taken by the student or the tutor (in the case of a tutor-performed action). Nodes in the graph represent stopping points between actions; they store no information about problem-solving. In addition, the BRD file describes the graph properties that control behavior such as whether or not to show hints and other feedback to the student.
+A problem for a student to solve is described in a behavior recorder data file, or BRD file. It describes the initial state of the problem (also known as the "start state" or the problem statement) that defines the problem; the initial state is stored in the top-level node of the graph. The callout in the figure below shows the four values that are stored in the start state of the BRD file for the fraction addition problem 1/4 + 1/6.
 
-[Link Types](#link-types) describes the different link types represented in a behavior graph. [Navigating a BRD](#navigating-a-behavior-graph-brd-in-the-behavior-recorder) explains how to navigate a behavior graph. [Behavior Graph Editing](#behavior-graph-editing) gives an overview of CTAT's graph editing features.
+![Behavior graph start state](http://ctat.pact.cs.cmu.edu/images/wiki/brd-start-state.png)
 
-### Behavior Graph Options
+_Figure: Behavior graph start state for fraction addition problem 1/4 + 1/6_
 
-CTAT provides a number of options that affect Example-tracing tutor behavior for a single behavior graph (BRD) file. For a given graph, each option is either true (checked) or false (unchecked).
+The BRD file also describes the steps students should take (or shouldn't take) as links in a node-link graph. Links in the graph represent actions that can be taken by the student or the tutor (in the case of a tutor-performed action). Nodes (or "states") in the graph represent stopping points between actions; they store no information about problem-solving. In addition, the BRD file describes the graph properties that control behavior such as whether or not to show hints and other feedback to the student.
 
-1. Click the **Graph** menu from the menu bar.
-2. Toggle one of the graph options by selecting it from the bottom of the menu.
+### Behavior Graph Properties
 
-You can also specify the order in which the steps in the graph can be performed; steps can be "Ordered" or "Unordered". By default, steps are "Ordered". That is, the student must perform the steps in the order you demonstrated them in the graph. Ordering of steps is controlled in the **Group Editor** window.
+CTAT behavior graphs can have a number of _properties_ that affect Example-tracing tutor behavior for a single behavior graph (BRD) file. (Properties are settings that apply to the graph.) For a given graph, the following properties can be set from the **Graph** menu in CTAT:
+- **Case Sensitive Exact Matching**: Whether student input must match the case of the demonstrated input.
+- **Lock Widgets on Correct Action**: Whether a student's correct input to a component will lock that component.
+- **Feedback Policy**: Policy for displaying feedback to the student.
+- **Hint Policy**: Policy for how hints are chosen in example-tracing tutors.
+- **Confirm Done**: Whether the tutor should prompt the student to confirm that they are done. (Typically only used when feedback is disabled, as in a quiz.)
+- **Highlight Right Selection**: Whether to notify the student to work on a different step if the step they are working on is out of order.
+- **Edit Out of Order Message...**: Allows you to change the notification message displayed when Highlight Right Selection is enabled.
+
+One other important graph property you can specify is the order in which the steps in the graph can be performed; steps can be "Ordered" or "Unordered". By default, steps are "Ordered". That is, the student must perform the steps in the order you demonstrated them in the graph. Ordering of steps is controlled in the **Group Editor** window.
 
 **To change the order to "Unordered" for the entire graph:**
 - **Right-click** (Windows) or **Control+Click** on "Top Level" in the **Group Editor** window. When you create a new behavior graph, all steps are considered part of the "Top Level" group by default.
@@ -46,23 +59,26 @@ You can also specify the order in which the steps in the graph can be performed;
 >
 > The group editor allows you to create multiple groups of steps that are either ordered or unordered, and groups can be "nested" withing other groups. Groups are covered in more detail in [[Example-tracing Tutors]].
 
-These settings are stored as properties of the graph in the BRD file, and therefore affect the current graph only. The available behavior graph options are described in [[CTAT Preferences|ctat-basics#new-graphs]]. 
+These settings are stored as properties of the graph in the BRD file, and therefore affect the current graph only. Most of the available behavior graph properties are described in more detail in [[CTAT Preferences|ctat-basics#new-graphs]]. 
 
-### Link Types
+### Behavior Graph Links
+The links between states in a graph encompass the behavior of a step in the tutor. Each link has a unique ID number, which is displayed in the link's "Action" label. The label also shows the name of the component and the expected input for that step. The color of the text on the label indicates the link type (e.g., correct steps have green text, while incorrect steps have red text). Hovering over an action label displays a tool tip showing details of the link.
+
+> **Tip**
+>
+> Action labels for links can be shown or hidden by toggling the **View > Show Action Labels** menu option in CTAT.
 
 A link can represent one of four different action types: "correct", "incorrect", "suboptimal", and "incorrect, but not modeled". These terms are defined below.
 
-**Correct Action**  
-A preferred, correct action. This type of link is traversed when matched with a student's action. A correct action link can have feedback associated with it that is displayed to the student when the link is matched; it can also have a variable number of hints that are displayed sequentially when the student requests a hint. Visual feedback to the student is commonly a green outline or green text on the component specified as the selection of the correct action.
+**Correct Action**: A preferred, correct action. This type of link is traversed when matched with a student's action. A correct action link can have feedback associated with it that is displayed to the student when the link is matched; it can also have a variable number of hints that are displayed sequentially when the student requests a hint. Visual feedback to the student is commonly a green outline or green text on the component specified as the selection of the correct action.
 
-**Incorrect Action (Bug)**  
-An incorrect action. This type of link is not traversed when matched. As one cannot progress _through_ an incorrect action link, it is not possible to have links beyond an incorrect action link. This type of link can have a variable number of _bug_ messages that are displayed to the student when they perform the incorrect action specified on the link. Visual feedback to the student is commonly a red outline or red text on the component specified as the selection of the incorrect action.
+**Incorrect Action (Bug)**:  An incorrect action. This type of link is not traversed when matched. As one cannot progress _through_ an incorrect action link, it is not possible to have links beyond an incorrect action link. This type of link can have a variable number of _bug_ messages that are displayed to the student when they perform the incorrect action specified on the link. Visual feedback to the student is commonly a red outline or red text on the component specified as the selection of the incorrect action.
 
-**Suboptimal Action (Fireable Bug)**  
-A correct action that is suboptimal. Unlike the incorrect action link, a suboptimal action link _is_ traversed when performed; a student can travel down a "suboptimal path". This type of link can have a variable number of "bug" messages that are displayed to the student when they perform the action specified on the link. Visual feedback to the student is commonly a red outline or red text on the component specified as the selection of the suboptimal action.
+**Suboptimal Action (Fireable Bug)**:  A correct action that is suboptimal. Unlike the incorrect action link, a suboptimal action link _is_ traversed when performed; a student can travel down a "suboptimal path". This type of link can have a variable number of "bug" messages that are displayed to the student when they perform the action specified on the link. Visual feedback to the student is commonly a red outline or red text on the component specified as the selection of the suboptimal action.
 
-**Incorrect Action not in Model (Untraceable Error)**  
-An incorrect action that is not modeled by the cognitive model. This type of link is used to identify errors that should not be traced by Jess, the rule engine used in **Cognitive Tutor (Jess)** mode, when running an automated test with the graph (i.e., **Test Cognitive Model on All Steps**).
+**Incorrect Action not in Model (Untraceable Error)**:  An incorrect action that is not modeled by the cognitive model. This type of link is used to identify errors that should not be traced by Jess, the rule engine used in **Cognitive Tutor (Jess)** mode, when running an automated test with the graph (i.e., **Test Cognitive Model on All Steps**).
+
+The link type (or "action" type) can be set by right-clicking (Windows) or control-clicking (Mac) on an "action" label on a link and selecting **Change Action Type** from the pop-up menu.
 
 ### Navigating a Behavior Graph (BRD) in the Behavior Recorder
 
@@ -97,3 +113,8 @@ You can also manipulate the graph directly.
 > **Tip**
 >
 > As in most editors, CTAT supports the standard keyboard shortcuts for editing, such as copy, paste, undo, and redo.
+
+
+[[Back to top|CTAT Behavior Graphs]]
+
+**[[Next >> Example-tracing Tutors|Example-tracing Tutors]]**
