@@ -606,4 +606,4 @@ To evaluate the result of a function in a production rule, use the Jess function
 
 In this example, the result of adding "2" and "3" is passed as an argument to the `(predict-observable-action)` function. When the rule containing this call to `(predict)` is activated, CTAT determines if the selection (the value of ?cell-name), action ("UpdateTable"), and input ("5", the sum of "2" and "3") match the student's selection, action, and input exactly.
 
-### [Back to top](#table-of-contents)
+**[[Back to top|Cognitive Tutors (Jess)]]**
