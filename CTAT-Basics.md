@@ -239,4 +239,8 @@ Default preferences for external systems.
 - **Invoke Browser on External URL**: Invokes the computer's default browser whenever the student traverses a link marked with a URL in the Attach Dialogue dialog. The URL is formed by combining the External URL for Link Traversal (defined below) and link-specific data. _Disabled by default._
 - **External URL for Link Traversal**: The base URL used for links that specify invoking a web browser. This URL is only valid if the Invoke Browser on External URL option is turned on. _Disabled by default._
 
-### [[Back to top|CTAT Basics]]
+[[Back to top|CTAT Basics]]
+
+
+**[[Next >> CTAT Behavior Graphs |CTAT Behavior Graphs]]**
+
