@@ -33,9 +33,9 @@ The first step in building a student interface is to open the [**CTAT HTML Edito
 Once you've launched the editor, create a new package for your interface:
 
 1.  Select **File &gt; New Package** from the menu.
-2.  Enter **FractionAddition** as the package name and click OK.
+2.  Enter **MyFractionAddition** as the package name and click OK.
 
-A package folder named FractionAddition is created in the **CTAT** folder in Google Drive or Dropbox. A _package_ is a folder with a specific layout that will hold all of the HTML files, behavior graph files, and other assets (such as images) for one or more tutors. 
+A package folder named MyFractionAddition is created in the **CTAT** folder in Google Drive or Dropbox. A _package_ is a folder with a specific layout that will hold all of the HTML files, behavior graph files, and other assets (such as images) for one or more tutors. 
 
 The empty white area in the middle of the editor is the background of your new interface. You are now ready to add CTAT components to your interface. All CTAT components are available in the Components panel at the top-left of the editor window.
 
@@ -183,15 +183,15 @@ _Previewing the student interface_
 
 ## Save your Tutor Interface
 
-1. In the editor, choose **File** > **Save** to save it to the **FractionAddition** package you created earlier.
+1. In the editor, choose **File** > **Save** to save it to the **MyFractionAddition** package you created earlier.
 2. Select your package name from the drop-down list in the **Save to Package** dialog.
 3. Enter the name **fractionAddition** in the **Interface Name** field, and save click OK.
-    - The interface file is saved to the HTML folder of the FractionAddition package folder.
+    - The interface file is saved to the HTML folder of the MyFractionAddition package folder.
     - A CSS (Cascading Style Sheet) file named **fractionAddition-styles.css** is saved to the HTML/Assets folder of your package. This style sheet file contains information about the fonts, borders, and other visual attributes set for the components in your interface.
 
 ![](http://ctat.pact.cs.cmu.edu/images/wiki/save-to-package-dialog.png)
 
-_Saving the student interface to the FractionAddition package._
+_Saving the student interface to the MyFractionAddition package._
 
 > ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important:** 
 >    
