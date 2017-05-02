@@ -294,6 +294,8 @@ CORS defines a way in which a browser and server can interact to safely determin
 
 ## Tool Tutor Interaction Details
 
+
+
 <a href="https://github.com/CMUCTAT/CTAT/wiki/Examples">Next Topic \>\> </a>
 
 
