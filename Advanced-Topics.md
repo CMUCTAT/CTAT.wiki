@@ -81,9 +81,13 @@ The **problem\_state** parameter is an XML structure containing a number of **me
 
 ## Using a Tutoring Service
 
-Most users will prefer using the JavaScript example tracer, which is an implementation of our original Java-based example-tracer code. For some projects, however, you might choose to use the Java version, especially if you want to use a cognitive model written in Jess. HTML tutors can use the Java model tracer (or example tracer) by connecting to the Java **Tutoring Service**. If you've installed CTAT from our release page you will have all the necessary tools to get started.
+You can split a tutor's functionality into 1) the user interface the student interacts with, and 2) the software that generates the customized instruction and feedback. We call that second piece of functionality the _tutoring engine_. The tutoring engine is available in JavaScript (for example-tracing tutors only) and in Java (for example-tracing and cognitive tutors).
 
-Most importantly you will need:
+![CTAT Tutor Overview](http://ctat.pact.cs.cmu.edu/images/wiki/ctat-tutoring-engine.png)
+
+By default, deployed HTML interfaces use the JavaScript tutoring engine. For some projects, however, you might choose to use the Java version, especially if you want to use a cognitive model written in Jess. HTML tutors can use the Java tutoring engine by connecting to the Java **Tutoring Service**. If you deploy your tutor to TutorShop, the TutorShop server runs a tutoring service that tutors can connect to.
+
+If you want to run your own tutoring service, you will need:
 
 -   A web accessible place to store your .html and BRD files.
 -   The Tutoring Service executable installed with CTAT.
