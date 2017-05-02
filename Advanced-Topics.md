@@ -6,7 +6,7 @@
 * [Embedding a BRD File](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#embedding-a-brd-file)
 * [Dynamically Creating CTAT Components](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#dynamically-generating-ctat-components)
 * [CORS Headers](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#cors-headers)
-* [Tool Tutor Interaction Details](Tool Tutor Interaction Details)
+* [Tool Tutor Interaction Details](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#Tool-Tutor-Interaction-Details)
 
 ## Adding Internationalization Support
 
@@ -290,8 +290,10 @@ Cross-origin resource sharing (CORS) is a mechanism that allows restricted resou
 
 A web page may freely embed images, stylesheets, scripts, iframes, videos and some plugin content (such as Adobe Flash) from any other domain. However embedded web fonts and AJAX (XMLHttpRequest) requests have traditionally been limited to accessing the same domain as the parent web page (as per the same-origin security policy). "Cross-domain" AJAX requests are forbidden by default because of their ability to perform advanced requests (POST, PUT, DELETE and other types of HTTP requests, along with specifying custom HTTP headers) that introduce many cross-site scripting security issues.
 
-CORS defines a way in which a browser and server can interact to safely determine whether or not to allow the cross-origin request. It allows for more freedom and functionality than purely same-origin requests, but is more secure than simply allowing all cross-origin requests. It is a recommended standard of the W3C.
+CORS defines a way in which a browser and server can interact to safely determine whether or not to allow the cross-origin request. It allows for more freedom and functionality than purely same-origin requests, but is more secure than  simply allowing all cross-origin requests. It is a recommended standard of the W3C.
+
+## Tool Tutor Interaction Details
 
 <a href="https://github.com/CMUCTAT/CTAT/wiki/Examples">Next Topic \>\> </a>
 
-## Tool Tutor Interaction Details
+
