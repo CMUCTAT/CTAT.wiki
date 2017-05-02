@@ -2,6 +2,8 @@
 ### Getting Started
 + [[Home|Home]]
 + [[Introduction]]
++ [[CTAT Requirements]]
++ [[Install CTAT]]
 + [[Building A Tutor]]
   + [[CTAT HTML Editor]] 
   + [[Building an HTML student interface|Building-an-html-student-interface]]
