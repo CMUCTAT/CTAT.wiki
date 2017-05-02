@@ -20,7 +20,7 @@ Table of Contents
 -  CTAT 4.2+
 -  A completed HTML interface for fraction addition:
     -  If you have built your own Fraction Addition interface by following the steps in [[Building an HTML student interface for fraction addition|Building-an-HTML-student-interface]], you can use your own interface; or
-    -  An example version of a Fraction Addition interface is available for download [here](https://github.com/CMUCTAT/CTAT/blob/master/Examples/FractionAddition.html). Click on the **Raw** button, then save the browser page to a package folder in your CTAT Workspace (e.g., `<ctatworkspace>\FractionAddition\HTML\FractionAddition.html`).
+    -  An example version of a Fraction Addition interface is available for download [here](https://github.com/CMUCTAT/CTAT/blob/master/Examples/FractionAddition.html). Click on the **Raw** button, then save the browser page to a package folder in your CTAT Workspace (e.g., `<ctatworkspace>\MyFractionAddition\HTML\FractionAddition.html`).
 
 
 Introduction
@@ -168,7 +168,7 @@ Subsequent skill name dialogs will allow you to choose from a list of existing s
 
 ### Save your changes
 
-Select **File &gt; Save Graph** (or use the keyboard shortcut Ctrl-S or Cmd-S) to save the behavior graph to a directory in your CTAT Workspace (e.g., `<ctatworkspace>\FractionAddition\FinalBRDs\`).
+Select **File &gt; Save Graph** (or use the keyboard shortcut Ctrl-S or Cmd-S) to save the behavior graph to a directory in your CTAT Workspace (e.g., `<ctatworkspace>\MyFractionAddition\FinalBRDs\`).
 
 Test your tutor
 ---------------
