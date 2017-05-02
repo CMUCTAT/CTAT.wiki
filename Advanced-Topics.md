@@ -6,7 +6,7 @@
 * [Embedding a BRD File](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#embedding-a-brd-file)
 * [Dynamically Creating CTAT Components](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#dynamically-generating-ctat-components)
 * [CORS Headers](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#cors-headers)
-* [Tool Tutor Interaction Details]
+* [Tool Tutor Interaction Details](Tool Tutor Interaction Details)
 
 ## Adding Internationalization Support
 
