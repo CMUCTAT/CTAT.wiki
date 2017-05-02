@@ -10,18 +10,24 @@
   + [[Creating an Example-Tracing tutor|Creating-an-example-tracing-tutor]] 
   + [[Creating a Quiz]]
 + [[Component Overview]]
-+ Tutor Authoring
++ [[Examples]]
++ [[FAQ]]
+
+### Using CTAT
++ CTAT Users Guide
+  + [[CTAT Basics]]
+  + [[CTAT Behavior Graphs]]
+  + [[Example-tracing Tutors]]
+  + [[Cognitive Tutors (Jess)]]
   + [[Dynamic Interfaces]]
   + [[Mass Production]]
   + [[Using Formulas]]
   + [[Formula Functions]]
 + [[Logging And Deployment]]
 + [[Advanced Topics]]
-+ [[Examples]]
-+ [[FAQ]]
 + [[Glossary]]
 
-### Component Documentation
+### HTML Component Documentation
 + [[CTATAudioButton]]
 + [[CTATButton]]
 + [[CTATCheckBox]]
