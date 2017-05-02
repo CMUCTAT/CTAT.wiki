@@ -1,7 +1,7 @@
 # CTAT Documentation
 ### Getting Started
 + [[Home|Home]]
-+ [[Intro]]
++ [[Introduction]]
 + [[Building A Tutor]]
   + [[CTAT HTML Editor]] 
   + [[Building an HTML student interface|Building-an-html-student-interface]]
