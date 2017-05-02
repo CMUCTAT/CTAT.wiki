@@ -1,16 +1,10 @@
 # Component Overview
+## Table of Contents
+1. [Standard Components](#standard-components)
+1. [Parameters of all tutorable components](#parameters-of-all-tutorable-components)
 
-## Parameters of all tutorable components
-
-- `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
-
-- `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
-
-- `data-ctat-show-feedback`: `true` or `false`. Default is `true` unless `data-ctat-tutor="false"`. Determines if grading feedback is shown on the component. 
-
-- `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
-
-- `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
+Below are the HTML components provided by CTAT. Each shows a small snippet of HTML code to give you an idea of how to define the components in an .html file if you are creating an interface manually rather than using the CTAT HTML Editor.
+The parameters section shows the attributes you can set in HTML on a CTAT component that are common to all components.
 
 ## Standard Components
 For detailed usage information on these components, click the component name. 
@@ -264,6 +258,17 @@ Quick Example:
 `<div id="videoplayer" class="CTATVideo" src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYceWtUUE9LTUtWZ28">`
 `</div>`
 
+## Parameters of all tutorable components
+
+- `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
+
+- `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
+
+- `data-ctat-show-feedback`: `true` or `false`. Default is `true` unless `data-ctat-tutor="false"`. Determines if grading feedback is shown on the component. 
+
+- `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
+
+- `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 
 
-<a href="https://github.com/CMUCTAT/CTAT/wiki/Tutor-Authoring">Next Topic \>\> </a>
+<a href="https://github.com/CMUCTAT/CTAT/wiki/Examples">Next Topic \>\> </a>
