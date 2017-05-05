@@ -6,13 +6,11 @@
 + [[HTML Component Overview|Component Overview]]
 + [[FAQ]]
 
-### Tutorials
+### Using CTAT
 + [[CTAT Tutorials]]
   + [[Building an HTML student interface|Building-an-html-student-interface]]
   + [[Creating an Example-Tracing tutor|Creating-an-example-tracing-tutor]] 
   + [[Creating a Quiz]]
-
-### Using CTAT
 + CTAT Users Guide
   + [[CTAT Basics]]
   + [[CTAT Behavior Graphs]]
@@ -26,7 +24,7 @@
 + [[Advanced Topics]]
 + [[Glossary]]
 
-### HTML Component Documentation
+### HTML Components
 + [[CTATAudioButton]]
 + [[CTATButton]]
 + [[CTATCheckBox]]
@@ -50,8 +48,8 @@
 + [[CTATTextField]]
 + [[CTATTextInput]]
 + [[CTATVideo]]
-+ [[Examples]]
 
 ### Additional Documentation
++ [[HTML Examples|Examples]]
 + [[API]]
 + [[Logging Documentation]]
