@@ -2,16 +2,15 @@
 ### Getting Started
 + [[Home|Home]]
 + [[Introduction]]
-+ [[CTAT Requirements]]
-+ [[Install CTAT]]
-+ [[Building A Tutor]]
-  + [[CTAT HTML Editor]] 
++ [[Quick Start]]
++ [[HTML Component Overview|Component Overview]]
++ [[FAQ]]
+
+### Tutorials
++ [[CTAT Tutorials]]
   + [[Building an HTML student interface|Building-an-html-student-interface]]
   + [[Creating an Example-Tracing tutor|Creating-an-example-tracing-tutor]] 
   + [[Creating a Quiz]]
-+ [[Component Overview]]
-+ [[Examples]]
-+ [[FAQ]]
 
 ### Using CTAT
 + CTAT Users Guide
@@ -22,7 +21,7 @@
   + [[Dynamic Interfaces]]
   + [[Mass Production]]
   + [[Using Formulas]]
-  + [[Formula Functions]]
++ [[Formula Functions]]
 + [[Logging And Deployment]]
 + [[Advanced Topics]]
 + [[Glossary]]
@@ -51,6 +50,7 @@
 + [[CTATTextField]]
 + [[CTATTextInput]]
 + [[CTATVideo]]
++ [[Examples]]
 
 ### Additional Documentation
 + [[API]]
