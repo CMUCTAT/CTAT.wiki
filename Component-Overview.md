@@ -1,15 +1,15 @@
-# Component Overview
+# HTML Component Overview
 ## Table of Contents
-1. [Standard Components](#standard-components)
+1. [Standard HTML Components](#standard-html-components)
 1. [Parameters of all tutorable components](#parameters-of-all-tutorable-components)
 
 Below are the HTML components provided by CTAT. Each shows a small snippet of HTML code to give you an idea of how to define the components in an .html file if you are creating an interface manually rather than using the CTAT HTML Editor.
 The parameters section shows the attributes you can set in HTML on a CTAT component that are common to all components.
 
-## Standard Components
+## Standard HTML Components
 For detailed usage information on these components, click the component name. 
 
-### [CTATAudioButton](https://github.com/CMUCTAT/CTAT/wiki/CTATAudioButton)
+### [[CTATAudioButton]]
 
 ![Image of CTAT Audio Button](http://ctat.pact.cs.cmu.edu/images/commaudiobutton-as3.png)
 
@@ -18,7 +18,7 @@ Quick Example:
 `<div id="audiobutton" class="CTATAudioButton" data-ctat-src="https://drive.google.com/uc?export=view&id=0BwGsdDsj8yYcTXZFc2hHZUx5VW8">Listen</div>`
 
 
-### [CTATButton](https://github.com/CMUCTAT/CTAT/wiki/CTATButton)
+### [[CTATButton]]
 
 ![Image of CTAT Button](http://ctat.pact.cs.cmu.edu/images/commbutton-html.png)
 
@@ -28,7 +28,7 @@ Quick Example:
 
 ### [CTATCheckBox](https://github.com/CMUCTAT/CTAT/wiki/CTATCheckBox)
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commcheckbox-as3.png)
+![Image of CTATCheckBox](http://ctat.pact.cs.cmu.edu/images/commcheckbox-as3.png)
 
 Quick Example:
 ```
@@ -38,9 +38,9 @@ Quick Example:
 </div>
 ```
 
-### [CTATComboBox](https://github.com/CMUCTAT/CTAT/wiki/CTATComboBox)
+### [[CTATComboBox]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commcombobox-as3.png)
+![Image of CTATComboBox](http://ctat.pact.cs.cmu.edu/images/commcombobox-as3.png)
 
 Use the `data-ctat-labels` attribute to list options. 
 
@@ -50,7 +50,7 @@ Quick Example:
      data-ctat-labels="----,yes,no,maybe">
 </div>
 ```
-### [CTATDoneButton](https://github.com/CMUCTAT/CTAT/wiki/CTATDoneButton)
+### [[CTATDoneButton]]
 
 ![Image of CTAT Done Button](http://ctat.pact.cs.cmu.edu/images/commdonebutton-as3.png)
 
@@ -58,7 +58,7 @@ Quick Example:
 
 `<div id="done" class="CTATDoneButton"></div>`
 
-### [CTATDragNDrop](https://github.com/CMUCTAT/CTAT/wiki/CTATDragNDrop)
+### [[CTATDragNDrop]]
 
 ![Image of Drag n Drop](http://ctat.pact.cs.cmu.edu/images/wiki/dnd.gif)
 
@@ -71,9 +71,9 @@ Quick Example
 </div>
 ```
 
-### [CTATFractionBar](https://github.com/CMUCTAT/CTAT/wiki/CTATFractionBar)
+### [[CTATFractionBar]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commfractionbar-as3.png)
+![Image of CTATFractionBar](http://ctat.pact.cs.cmu.edu/images/commfractionbar-as3.png)
 
 Quick Example:
 
@@ -83,7 +83,7 @@ Quick Example:
 </div>
 ```
 
-### [CTATGroupingComponent](https://github.com/CMUCTAT/CTAT/wiki/CTATGroupingComponent)
+### [[CTATGroupingComponent]]
 
 Quick Example:
 
@@ -97,17 +97,17 @@ Quick Example:
 </div>
 ```
 
-### [CTATHintButton](https://github.com/CMUCTAT/CTAT/wiki/CTATHintButton)
+### [[CTATHintButton]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commhintbutton-as3.png)
+![Image of CTATHintButton](http://ctat.pact.cs.cmu.edu/images/commhintbutton-as3.png)
 
 Quick Example:
 
 `<div id="hint" class="CTATHintButton"></div>`
 
-### [CTATHintWindow](https://github.com/CMUCTAT/CTAT/wiki/CTATHintWindow)
+### [[CTATHintWindow]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commhintwindow-as3.png)
+![Image of CTATHintWindow](http://ctat.pact.cs.cmu.edu/images/commhintwindow-as3.png)
 
 Quick Example:
 
@@ -116,9 +116,9 @@ Quick Example:
 </div>
 ```
 
-### [CTATJumble](https://github.com/CMUCTAT/CTAT/wiki/CTATJumble)
+### [[CTATJumble]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commjumble-as3.png)
+![Image of CTATJumble](http://ctat.pact.cs.cmu.edu/images/commjumble-as3.png)
 
 > **Note**
 >
@@ -134,9 +134,9 @@ Quick Example:
 </div>
 ```
 
-### [CTATNumberLine](https://github.com/CMUCTAT/CTAT/wiki/CTATNumberLine)
+### [[CTATNumberLine]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commnumberline-as3.png)
+![Image of CTATNumberLine](http://ctat.pact.cs.cmu.edu/images/commnumberline-as3.png)
 
 Quick Example:
 
@@ -145,7 +145,7 @@ Quick Example:
 </div>
 ```
 
-### [CTATNumericStepper](https://github.com/CMUCTAT/CTAT/wiki/CTATNumericStepper)
+### [[CTATNumericStepper]]
 
 Quick Example:
 
@@ -154,9 +154,9 @@ Quick Example:
 </div>
 ```
 
-### [CTATPieChart](https://github.com/CMUCTAT/CTAT/wiki/CTATPieChart)
+### [[CTATPieChart]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commpiechart-as3.png)
+![Image of CTATPieChart](http://ctat.pact.cs.cmu.edu/images/commpiechart-as3.png)
 
 Quick Example:
 
@@ -166,9 +166,9 @@ Quick Example:
 </div>
 ```
 
-### [CTATRadioButton](https://github.com/CMUCTAT/CTAT/wiki/CTATRadioButton)
+### [[CTATRadioButton]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commradiobutton-as3.png)
+![Image of CTATRadioButton](http://ctat.pact.cs.cmu.edu/images/commradiobutton-as3.png)
 
 Quick Example:
 
@@ -180,9 +180,9 @@ Quick Example:
 </div>
 ```
 
-### [CTATSkillWindow](https://github.com/CMUCTAT/CTAT/wiki/CTATSkillWindow)
+### [[CTATSkillWindow]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commskillwindow-as3.png)
+![Image of CTATSkillWindow](http://ctat.pact.cs.cmu.edu/images/commskillwindow-as3.png)
 
 Quick Example:
 
@@ -191,9 +191,9 @@ Quick Example:
 </div>
 ```
 
-### [CTATSubmitButton](https://github.com/CMUCTAT/CTAT/wiki/CTATSubmitButton)
+### [[CTATSubmitButton]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commsubmitimagebutton-as3.png)
+![Image of CTATSubmitButton](http://ctat.pact.cs.cmu.edu/images/commsubmitimagebutton-as3.png)
 
 Quick Example:
 
@@ -202,9 +202,9 @@ Quick Example:
      style="display:inline-block;">Submit Fraction Bar</div>
 ```
 
-### [CTATTable](https://github.com/CMUCTAT/CTAT/wiki/CTATTable)
+### [[CTATTable]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commtable-as3.png)
+![Image of CTATTable](http://ctat.pact.cs.cmu.edu/images/commtable-as3.png)
 
 Quick Example:
 
@@ -214,9 +214,9 @@ Quick Example:
 </div>
 ```
 
-### [CTATTextArea](https://github.com/CMUCTAT/CTAT/wiki/CTATTextArea)
+### [[CTATTextArea]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commtextarea-as3.png)
+![Image of CTATTextArea](http://ctat.pact.cs.cmu.edu/images/commtextarea-as3.png)
 
 Quick Example:
 
@@ -225,9 +225,9 @@ Quick Example:
 </div>
 ```
 
-### [CTATTextInput](https://github.com/CMUCTAT/CTAT/wiki/CTATTextInput)
+### [[CTATTextInput]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commtextinput-as3.png)
+![Image of CTATTextInput](http://ctat.pact.cs.cmu.edu/images/commtextinput-as3.png)
 
 Quick Example:
 
@@ -236,22 +236,19 @@ Quick Example:
 </div>
 ```
 
-### [CTATTextField](https://github.com/CMUCTAT/CTAT/wiki/CTATTextField)
+### [[CTATTextField]]
 
 > **Note**
 >
-> This is the component to use for Tutor controlled text that should be static for a student. It is also the text 
-> component that can display HTML. Yes, it does understand all of the various tutoring options, but they are unlikely 
-> to be used as the text itself is not modifiable by students by default, but there is a way to make it editable via 
-> css.
+> Use this component for text that should be static for a student. It is the text component that can display HTML. By design, the text is not modifiable by students, but it can be controlled by the tutor.
 
 Quick Example
 
 `<div id="textfield" class="CTATTextField">Some text</div>`
 
-### [CTATVideo](https://github.com/CMUCTAT/CTAT/wiki/CTATVideo)
+### [[CTATVideo]]
 
-![Image of Yaktocat](http://ctat.pact.cs.cmu.edu/images/commvideo-as3.png)
+![Image of CTATVideo](http://ctat.pact.cs.cmu.edu/images/commvideo-as3.png)
 
 Quick Example:
 
@@ -259,6 +256,7 @@ Quick Example:
 `</div>`
 
 ## Parameters of all tutorable components
+All of the components that can be tutored support these parameters.
 
 - `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 
@@ -269,6 +267,3 @@ Quick Example:
 - `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 
 - `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
-
-
-<a href="https://github.com/CMUCTAT/CTAT/wiki/Examples">Next Topic \>\> </a>
