@@ -4,7 +4,7 @@ The Cognitive Tutor Authoring Tools, or CTAT, is a tool suite that enables you t
 
 CTAT tutors can be delivered via a Learning Management System (LMS), such as [TutorShop](https://tutorshop.web.cmu.edu/) and OLI ([Open Learning Initiative](http://www.cmu.edu/oli/)) courses, but a number of other delivery options are available, including standard web delivery.
 
-CTAT tutors are seamlessly integrated with PSLC Data Shop. Tutors developed with CTAT write detailed logs of the student-tutor interactions, suited for teachers or researchers. This logging capability does not require any extra effort by tutor authors. The Data Shop provides support for detailed analysis of students' learning trajectories, based on the log data. For those who prefer to do logging only, CTAT provides a JavaScript library with logging functions.
+CTAT tutors are seamlessly integrated with PSLC [DataShop](https://pslcdatashop.web.cmu.edu/). Tutors developed with CTAT write detailed logs of the student-tutor interactions, suited for teachers or researchers. This logging capability does not require any extra effort by tutor authors. The DataShop provides support for detailed analysis of students' learning trajectories, based on the log data. For those who prefer to do logging only, CTAT provides a JavaScript library with logging functions.
 
 ## CTAT Tutor Interfaces
 CTAT tutor interfaces can be created in HTML, using CTAT-enabled components. HTML interfaces can be created with our CTAT HTML Editor. The editor allows you to quickly build an interface by dragging and dropping CTAT components. Alternatively, you can create interfaces by hand by editing an HTML file to include CTAT-enabled components. (_**Note**: Java and Flash tutor interfaces are still supported but no are longer under active development._) 
@@ -26,4 +26,4 @@ If, in the future, you decide to construct a full cognitive tutor, your example-
 ### Cognitive Tutors
 Cognitive tutors are based on cognitive psychology theory, particularly the ACT-R theory. Developing a cognitive tutor involves creating a cognitive model of student problem solving by writing production rules that characterize the variety of strategies and misconceptions students may acquire. Cognitive Tutors are sometimes are also called "Production Rule Tutors", a reference to the production rules you will create. Cognitive tutors are more flexible but they are also more difficult to build and debug, and require the author to learn the [Jess](http://www.jessrules.com/) rule language for specifying the logic of the model. 
 
-<a href="https://github.com/CMUCTAT/CTAT/wiki/Building-A-Tutor">Next Topic \>\> </a>
+<a href="https://github.com/CMUCTAT/CTAT/wiki/Quick-Start">Next Topic \>\> </a>
