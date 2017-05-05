@@ -1,4 +1,9 @@
 # Using the CTAT HTML Editor
+
+> **Note**
+>
+> This page is out of date! It has been replaced with [[Quick Start]].
+
 This page provides instructions for setting up and using the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly) and the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors. CTAT  is an installed application and the CTAT HTML Editor is a web application. 
 
 ## Requirements
