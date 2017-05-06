@@ -1,6 +1,6 @@
 # CTAT Tutorials
 
-All you need to build HTML5 tutors with CTAT are the installed authoring tools, the CTAT HTML editor, and access to cloud storage on either Google Drive or Dropbox. See [[Using the CTAT HTML Editor|CTAT-HTML-Editor]] for important information on setting up and a quick tutorial.
+All you need to build HTML5 tutors with CTAT are the installed authoring tools, the CTAT HTML editor, and access to cloud storage on either Google Drive or Dropbox. See the [[Quick Start]] page for important information on setting up and a quick tutorial.
 
 Once you are set up to use the editor, you can work through the following tutorials:
 
