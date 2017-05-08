@@ -51,7 +51,7 @@ Once you have an account on TutorShop and a package .zip file, you can deploy in
 1. Log in to TutorShop, click on **Packages** in the menu, then click the **Import Packages** button at the lower right; wait a bit for TutorShop to revise its package list.
 2. After a pause, you'll see a split screen. Depending on the access you have been given, you will see either
    * A tree of folders (with root **AllTutors**) above and a list of packages below (if you have access to SVN), or 
-   * A tree with one folder above for the project you have access to a list of packages below for that project.
+   * A tree with one folder above for the project you have access to and a list of packages below for that project, or
    * No folder above and no packages below. 
 2. Scroll to the bottom of the page, click the **Load Zip** button near the bottom center, and browse to find your package's .zip file. TutorShop will create a package named for the folder inside your .zip file (e.g., "MyTutor"). If you're revising an existing package, TutorShop will just replace its files.
 3. Find and click on your package in the list; note the search box at the upper right.
@@ -67,6 +67,10 @@ Test your problem set by clicking on the green "play" button (triangular icon) u
 Tutors can be deployed to any LMS that supports the SCORM 1.2 or Learning Tools Interoperability (LTI) standards. They can also be deployed to Open Learning Initiative (OLI) courses or OpenEdX. We encourage you to use the Export feature available in CTAT for these LMSs. Selecting **File > Export...** from the CTAT menu will start the LMS Package Wizard, which will guide you through the process of packaging your tutor for a specific LMS. 
 
 ![Image](http://ctat.pact.cs.cmu.edu/images/wiki/lms-package-wizard.png)
+
+> **Note**
+>
+> A package created with the LMS wizard contains **one** student interface and **one** BRD file. If you have more than one BRD file for your student interface, you will need to create a separate package for each one.
 
 Please consult the platform specific notes below for any information that will help you once you've produced an LMS package with the wizard.
 
@@ -88,13 +92,33 @@ Import the .ZIP file into your LMS. For example, if you are deploying to Moodle,
 
 
 ### LTI
-CTAT supports the Learning Tools Interoperability (LTI) standard, allowing tutors hosted on TutorShop to be used in an LMS that also supports LTI. TutorShop is an _LTI Tool Provider_ and OpenEdX (for example) is an _LTI Consumer_. See [Learning Tools Interoperability](https://en.wikipedia.org/wiki/Learning_Tools_Interoperability) for more information on the LTI standard.
+CTAT supports the Learning Tools Interoperability (LTI) standard, allowing tutors hosted on TutorShop to be used in an LMS that also supports LTI. TutorShop is an _LTI Tool Provider_ and OpenEdX (for example) is an _LTI Consumer_. See [Learning Tools Interoperability](https://en.wikipedia.org/wiki/Learning_Tools_Interoperability) for more information on the LTI standard. See section [TutorShop, a Custom LMS for CTAT tutors](#tutorshop-a-custom-lms-for-ctat-tutors) for instructions on how to deploy CTAT tutors to TutorShop.
 
--   In Open edX (the LTI Consumer LMS), go to advanced options, then LTI Passports. Enter the Consumer Key and Secret in the following format: CTAT:client\_key:client\_secret.
--   In the LTI Unit being added to the course, enter "CTAT" as the LTI ID and add the Provider URL in the following format:
-    `<https://tutorshop.web.cmu.edu/run_lti_problem_set/Package-Name/Problem-Set>`
+1. In TutorShop, add or generate a consumer key/consumer secret pair on a TutorShop school's **Settings** page. You will need this pair of values when you set up your course in Open edX. If you don't have access to the Schools page in TutorShop, you will need to ask an administrator to do this for you.
+2. In the Open edX studio site
+   1. Click on a course, then go to the **Settings** menu to see the **Advanced Options**.
+   2. In **Advanced Options** first you need to add "lti" to the Advanced Module List. (In newer versions "lti" has been replaced with "lti_consumer".)
+   3. The LTI passport needs to be added as a string to the **LTI Passports** list. Enter the Consumer Key and Consumer Secret values (from the TutorShop school's **Settings** page) in the following format: 
+      `"{lti_id}:{client_key}:{client_secret}"`
+      > **Tip**
+      >
+      > A good value for _lti\_id_ is "CTAT", so an example passport string might look like 
+      "CTAT:Test_LTI-k9PelM05g91:Syqms3Xc-uy7HpK41Gb2-9uWmQJ9O05Gka7bn". Note that the string must be surrounded by quotation marks.
+   3. Select **Advanced** from the **Add New Component** section, select "LTI" (or "LTI Consumer") from the list, and then click **Edit** to get to the options dialog.
+   4. In the LTI unit being added to the course, enter the _lti\_id_ and add the **LTI URL** in the following format:
+      `https://tutorshop.web.cmu.edu/run_lti_problem_set/package_name/problem_set_name`
+      > **Tip**
+      >
+      > The **LTI URL** can be copied from the **LTI Launch URL** field in your problem set's **Settings** page in TutorShop. For example, given _package\_name_ "MyTutor" and _problem\_set\_name_ "Two Problems", the URL would be 
+    "https://tutorshop.web.cmu.edu/run_lti_problem_set/MyTutor/Two%20Problems"
 
-Note that you don't have to put "CTAT" as the first item in the passport. The idea is you have to choose an LTI ID, "CTAT" is a good default to make the passport unique and tracable to a tutor, it can be anything, you just need to make sure you use the same one in the LTI units afterwards. So an LTI passport is just a way edX created so you don't have to put the consumer key and secret on each LTI unit, you store them in the course settings associated with an ID and then just use the ID.  
+Note that the LTI passport is stored in the course settings. The LTI ID acts as an identifier for the passport, allowing you to just use the ID on each LTI Unit so that you don't have to put the consumer key and secret on every unit in the course.
+
+Open edX has several useful settings for the LTI unit that might be of interest for running CTAT tutors. For example:
+- The **LTI Launch Target** option can be set to open the tutor in a new page.
+- The **Scored** option determines if the LTI tool sends scores back to the LMS.
+
+The available options might depend on the version of edX you are using. 
 
 ### OLI
 
