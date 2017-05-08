@@ -11,7 +11,7 @@
   + [[Building an HTML student interface|Building-an-html-student-interface]]
   + [[Creating an Example-Tracing tutor|Creating-an-example-tracing-tutor]] 
   + [[Creating a Quiz]]
-+ CTAT Users Guide
++ [[CTAT Users Guide]]
   + [[CTAT Basics]]
   + [[CTAT Behavior Graphs]]
   + [[Example-tracing Tutors]]
