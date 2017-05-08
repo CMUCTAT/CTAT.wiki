@@ -25,7 +25,7 @@ The Cognitive Tutor Authoring Tools is an application you install on your comput
 - The CTAT installer and Authoring Tools require the J2SE Java Runtime Environment (JRE) version 1.7 or greater. Not sure if you have Java? Click [here](http://java.com/java/download/index.jsp?cid=jdp83805) to check.
 
 #### Software Requirements:
-- CTAT 4.2.0 or later. Get the installation package [here](http://ctat.pact.cs.cmu.edu/index.php?id=downloadRequest).
+- CTAT 4.2.0 or later.
 - CTAT cognitive tutors require a program for editing Jess production rules. CTAT provides a Jess editor plug-in for the Eclipse IDE. Eclipse is recommended, though not required. If you do not already have Eclipse installed, we recommend using the Kepler (4.3) release of the [Eclipse IDE](https://eclipse.org/downloads/packages/release/Kepler/SR2) (select "Eclipse IDE for Java Developers").
 
 ## Installation and Start up
@@ -39,11 +39,12 @@ These are steps you only need to do once.
 1. Tell the app to sync the **CTAT** folder to the **CTAT** folder on your local drive. Note: It is possible to sync only certain cloud folders to your local machine. See [Change your sync settings](https://support.google.com/drive/answer/2375083?hl=en&ref_topic=6069785) for Google Drive or [Use Selective Sync](https://www.dropbox.com/en/help/4456) for Dropbox.
 
 ### Install and set up the Authoring Tools
-1. Install CTAT by downloading and running the installer appropriate for your machine. 
+
+1. Get the CTAT installation package [here](http://ctat.pact.cs.cmu.edu/index.php?id=downloadRequest).
+2. Install CTAT by running the installer appropriate for your machine. 
    * **Macintosh OSX**: To run the installer, locate it in the Finder, press the Control key and click the app icon, then choose Open from the popup menu. (Note: If you try to run the installer by double-clicking the app icon, a message is displayed saying that it is from an "unidentified developer" because the installer is signed with a certificate not provided by Apple.)
    * **Windows**: To run the installer, locate it in Windows Explorer, and double-click the executable. If you are using Windows 10, when you double-click the installer, a warning message appears. To install, click More info and chose Run anyway.
-
-2. Launch **CTAT for HTML and Flash**. When prompted to select a _CTAT Workspace_, choose the synced **CTAT** folder you created for your cloud app. Or, if you've already installed CTAT, you can change the CTAT Workspace by selecting **Tools** > **CTAT Preferences** from the Authoring Tools menu. (Note that it is not _required_ that you set your workspace to the synced **CTAT** folder, but most users find it helpful.)
+3. Launch **CTAT for HTML and Flash**. When prompted to select a _CTAT Workspace_, choose the synced **CTAT** folder you created for your cloud app. Or, if you've already installed CTAT, you can change the CTAT Workspace by selecting **Tools** > **CTAT Preferences** from the Authoring Tools menu. (Note that it is not _required_ that you set your workspace to the synced **CTAT** folder, but most users find it helpful.)
 
 ### Set up the CTAT HTML editor
 1. In your browser, open the [CTAT HTML editor](http://cdn.ctat.cs.cmu.edu/html-editor/editor.html) in a new browser tab or window. 
