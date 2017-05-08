@@ -3,6 +3,16 @@
 This page provides instructions for setting up and using the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly) and the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors. CTAT is an installed application and the CTAT HTML Editor is a web application. 
 
 ## Requirements
+### CTAT Requirements
+The Cognitive Tutor Authoring Tools is an application you install on your computer.
+#### System Requirements:
+- Windows 7 and above or Mac OS X 10.7.3 (Lion) and above.
+- The CTAT installer and Authoring Tools require the J2SE Java Runtime Environment (JRE) version 1.7 or greater. Not sure if you have Java? Click [here](http://java.com/java/download/index.jsp?cid=jdp83805) to check.
+
+#### Software Requirements:
+- CTAT 4.2.0 or later.
+- CTAT cognitive tutors require a program for editing Jess production rules. CTAT provides a Jess editor plug-in for the Eclipse IDE. Eclipse is recommended, though not required. If you do not already have Eclipse installed, we recommend using the Kepler (4.3) release of the [Eclipse IDE](https://eclipse.org/downloads/packages/release/Kepler/SR2) (select "Eclipse IDE for Java Developers").
+
 ### HTML Editor Requirements
 The HTML editor, which runs in a browser, requires cloud storage for saving the tutor interfaces you build. The editor currently supports Google Drive and Dropbox. 
 
@@ -17,16 +27,6 @@ A cloud folder is needed because the CTAT HTML Editor cannot read or write to th
 > **Note:** 
 >
 > You can continue working on your tutor interface while offline, but you will not be able to save changes until you are back online. The CTAT HTML Editor requires an internet connection to cloud storage and other files hosted on the web site. 
-
-### CTAT Requirements
-The Cognitive Tutor Authoring Tools is an application you install on your computer.
-#### System Requirements:
-- Windows 7 and above or Mac OS X 10.7.3 (Lion) and above.
-- The CTAT installer and Authoring Tools require the J2SE Java Runtime Environment (JRE) version 1.7 or greater. Not sure if you have Java? Click [here](http://java.com/java/download/index.jsp?cid=jdp83805) to check.
-
-#### Software Requirements:
-- CTAT 4.2.0 or later.
-- CTAT cognitive tutors require a program for editing Jess production rules. CTAT provides a Jess editor plug-in for the Eclipse IDE. Eclipse is recommended, though not required. If you do not already have Eclipse installed, we recommend using the Kepler (4.3) release of the [Eclipse IDE](https://eclipse.org/downloads/packages/release/Kepler/SR2) (select "Eclipse IDE for Java Developers").
 
 ## Installation and Start up
 These are steps you only need to do once.
