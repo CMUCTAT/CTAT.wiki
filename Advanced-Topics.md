@@ -6,7 +6,6 @@
 * [Embedding a BRD File](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#embedding-a-brd-file)
 * [Dynamically Creating CTAT Components](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#dynamically-generating-ctat-components)
 * [CORS Headers](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#cors-headers)
-* [Tool Tutor Interaction Details](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#Tool-Tutor-Interaction-Details)
 
 ## Adding Internationalization Support
 
@@ -296,10 +295,6 @@ A web page may freely embed images, stylesheets, scripts, iframes, videos and so
 
 CORS defines a way in which a browser and server can interact to safely determine whether or not to allow the cross-origin request. It allows for more freedom and functionality than purely same-origin requests, but is more secure than  simply allowing all cross-origin requests. It is a recommended standard of the W3C.
 
-## Tool Tutor Interaction Details
 
-
-
-<a href="https://github.com/CMUCTAT/CTAT/wiki/Examples">Next Topic \>\> </a>
 
 
