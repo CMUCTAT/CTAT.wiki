@@ -94,6 +94,10 @@ Import the .ZIP file into your LMS. For example, if you are deploying to Moodle,
 ### LTI
 CTAT supports the Learning Tools Interoperability (LTI) standard, allowing tutors hosted on TutorShop to be used in an LMS that also supports LTI. TutorShop is an _LTI Tool Provider_ and OpenEdX (for example) is an _LTI Consumer_. See [Learning Tools Interoperability](https://en.wikipedia.org/wiki/Learning_Tools_Interoperability) for more information on the LTI standard. See section [TutorShop, a Custom LMS for CTAT tutors](#tutorshop-a-custom-lms-for-ctat-tutors) for instructions on how to deploy CTAT tutors to TutorShop.
 
+> **Note**
+>
+> The names of the available options might vary slightly depending on the version of edX you are using. 
+
 1. In TutorShop, add or generate a consumer key/consumer secret pair on a TutorShop school's **Settings** page. You will need this pair of values when you set up your course in Open edX. If you don't have access to the Schools page in TutorShop, you will need to ask an administrator to do this for you.
 2. In the Open edX studio site
    1. Click on a course, then go to the **Settings** menu to see the **Advanced Options**.
@@ -103,10 +107,10 @@ CTAT supports the Learning Tools Interoperability (LTI) standard, allowing tutor
       > **Tip**
       >
       > A good value for _lti\_id_ is "CTAT", so an example passport string might look like 
-      "CTAT:Test_LTI-k9PelM05g91:Syqms3Xc-uy7HpK41Gb2-9uWmQJ9O05Gka7bn". Note that the string must be surrounded by quotation marks.
+      "CTAT:Test_LTI_k9PelM05g91:Syqms3XcPuy7HpK41Gb279uWmQJ9O05Gka7bn". _Note that the string must be surrounded by quotation marks_.
    3. Select **Advanced** from the **Add New Component** section, select "LTI" (or "LTI Consumer") from the list, and then click **Edit** to get to the options dialog.
    4. In the LTI unit being added to the course, enter the _lti\_id_ and add the **LTI URL** in the following format:
-      `https://tutorshop.web.cmu.edu/run_lti_problem_set/package_name/problem_set_name`
+      `https://tutorshop.web.cmu.edu/run_lti_problem_set/{package_name}/{problem_set_name}`
       > **Tip**
       >
       > The **LTI URL** can be copied from the **LTI Launch URL** field in your problem set's **Settings** page in TutorShop. For example, given _package\_name_ "MyTutor" and _problem\_set\_name_ "Two Problems", the URL would be 
@@ -115,10 +119,8 @@ CTAT supports the Learning Tools Interoperability (LTI) standard, allowing tutor
 Note that the LTI passport is stored in the course settings. The LTI ID acts as an identifier for the passport, allowing you to just use the ID on each LTI Unit so that you don't have to put the consumer key and secret on every unit in the course.
 
 Open edX has several useful settings for the LTI unit that might be of interest for running CTAT tutors. For example:
-- The **LTI Launch Target** option can be set to open the tutor in a new page.
-- The **Scored** option determines if the LTI tool sends scores back to the LMS.
-
-The available options might depend on the version of edX you are using. 
+- The **Open in New Page** option determines if the tutor opens in a new page.
+- The **Scored** option determines if the LTI tool (e.g., TutorShop) sends scores back to the LMS.
 
 ### OLI
 
