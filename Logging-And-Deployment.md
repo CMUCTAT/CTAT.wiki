@@ -1,4 +1,16 @@
-# Working With Logging
+# Table of Contents
+1. [Logging](#logging)
+1. [Deploying your Tutor](#deploying-your-tutor)
+   1. [TutorShop, a Custom LMS for CTAT tutors](#tutorshop-a-custom-lms-for-ctat-tutors)
+      1. [Create a package .zip file](#create-a-package-zip-file)
+      1. [Deploy to TutorShop](#deploy-to-tutorshop)
+   1. [Deploying to other Learner Management Systems](#deploying-to-other-learner-management-systems)
+      1. [SCORM (Moodle, Blackboard)](#scorm-moodle-blackboard))
+      1. [LTI](#lti)
+      1. [OLI](#oli)
+   1. [Web Server Deployment (Apache or other web server)](#web-server-deployment-apache-or-other-web-server)
+
+# Logging 
 
 If you are building tutors, you will most likely want to know how well your students are doing. CTAT tutors are capable of logging all user interaction to a service such as [DataShop](https://pslcdatashop.web.cmu.edu/). There are various ways this can be accomplished depending on how you deploy your tutors. 
 
