@@ -303,4 +303,6 @@ To reset the problem, click on the start state of the behavior graph (the first 
 
 Changing the tutor's feedback and hint messages can be done while in Test Tutor mode. To demonstrate new behavior for the problem, you will need to switch to Demonstrate mode.
 
-**[[Back to top|Example-tracing Tutors]]**
+[[Back to top|Example-tracing Tutors]]
+
+**[[Next >> Cognitive Tutors (Jess)|Cognitive Tutors (Jess)]]**
