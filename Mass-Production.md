@@ -98,3 +98,7 @@ To merge the problems table and BRD template:
 ### 5. Test and Revise
 
 With the student interface and behavior recorder in Test Tutor mode, test the mass-produced BRDs by opening them and attempting to solve the particular problem. Revise the problems table if necessary. If you need to change the variables or structure of the behavior graph, edit the BRD template in the behavior recorder as described in "Create a BRD Template". If you make changes to the graph, both steps two and three above will need to be repeated. Remember to add any new variables to the problems table--do not overwrite this file from the behavior recorder--and fill out the blank cells in the table accordingly. For unnecessary cells, use the text NA.
+
+[[Back to top|Mass Production]]
+
+**[[Next >> Using Formulas|Using Formulas]]**
