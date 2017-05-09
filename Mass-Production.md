@@ -3,7 +3,7 @@
 ## Table of Contents
 
 1. [Mass production workflow](#mass-production-workflow)
-1. [Enter variables to create a behavior graph (BRD) template](#enter-variables-to-create-a-behavior-graph-brd-template)
+1. [Enter variables to create a BRD (behavior graph) template in CTAT](#enter-variables-to-create-a-brd-behavior-graph-template-in-ctat)
    1. [Define variables in the HTML student interface file](#define-variables-in-the-html-student-interface-file)
    1. [Demonstrate variables in the completed student interface](#demonstrate-variables-in-the-completed-student-interface)
 1. [Create a problems table in CTAT](#create-a-problems-table-in-ctat)
