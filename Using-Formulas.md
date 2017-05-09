@@ -5,9 +5,9 @@
 2. [Writing a formula](#writing-a-formula)
    1. [Setting the matcher type for a link](#setting-the-matcher-type-for-a-link)
    1. [Referring to other links and components](#referring-to-other-links-and-components)
-   2. [Operators](#Operators)
-   2. [Return types](#Return-types)
-   2. [Syntax-checking](#Syntax-checking)
+   2. [Operators](#operators)
+   2. [Return types](#return-types)
+   2. [Syntax-checking](#syntax-checking)
 3. [Testing a formula](#testing-a-formula)
 4. [Formulas in hints and error feedback messages](#formulas-in-hints-and-error-feedback-messages)
 5. [Writing your own function](#writing-your-own-function)
@@ -239,3 +239,5 @@ You can use this same syntax to insert the result of a formula in a hint or feed
 ## Writing your own function
 
 _TBD_
+
+[[Back to top|Using Formulas]]
