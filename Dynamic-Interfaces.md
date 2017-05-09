@@ -1,4 +1,9 @@
 # Dynamic Interfaces
+## Table of Contents
+
+1. [Tutor-performed Actions](#tutor-performed-actions)
+1. [Often used TPAs](#often-used-tpas)
+1. [Defining your own TPAs](#defining-your-own-tpas)
 
 ## Tutor-performed Actions
 
@@ -54,41 +59,19 @@ Make sure that you set the **Actor** to **Tutor (unevaluated)** at the bottom of
 ```html
 <html>
 <head>
-<link rel="stylesheet" href="https://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css"/>
-
-<style>
-html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
-</style>
-
-<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
-<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
-<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
-
+  ...
 <script>
- var myVars = 
- {
-    question_file: "ctat-manual-tutor-creation-example-01.brd",
-    tutoring_service_communication: "javascript"
- };	
-
- function ctatOnload ()
- {
-   initTutor(myVars);
- }
-
+ 
  function myFunction(anInput)
  {
    // call this function from the graph with S ("root"), A ("myFunction"), I ("Some Value")
    alert(anInput);
  }
+
 </script>
 </head>
 <body>
-
-<div id="container" style="margin: 0px; padding: 0px; text-align:center; border: 1px solid black;">
-	<div id="done-button" class="CTATDoneButton" style="position: absolute; top:0; left: 0; right: 0; bottom: 0; margin: auto;"></div>
-</div>
-
+  ...
 </body>
 </html>
 ```
