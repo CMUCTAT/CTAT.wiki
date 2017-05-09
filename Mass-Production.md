@@ -147,7 +147,7 @@ To merge the problems table and BRD template:
 
 ## Test and Revise
 
-With the student interface and behavior recorder in Test Tutor mode, test the mass-produced BRDs by opening them and attempting to solve the particular problem. Revise the problems table if necessary. If you need to change the variables or structure of the behavior graph, edit the BRD template in the behavior recorder as described in [Enter variables to create a behavior graph (BRD) template](#enter-variables-to-create-a-behavior-graph-brd-template). If you make changes to the graph, both steps two and three above will need to be repeated. Remember to add any new variables to the problems table—do not overwrite this file from the behavior recorder—and fill out the blank cells in the table accordingly. For unnecessary cells, use the text NA.
+With the student interface and behavior recorder in Test Tutor mode, test the mass-produced BRDs by opening them and attempting to solve the particular problem. Revise the problems table if necessary. If you need to change the variables or structure of the behavior graph, edit the BRD template in the behavior recorder as described in [Enter variables to create a BRD (behavior graph) template in CTAT](#enter-variables-to-create-a-brd-behavior-graph-template-in-ctat). If you make changes to the graph, both steps two and three above will need to be repeated. Remember to add any new variables to the problems table—do not overwrite this file from the behavior recorder—and fill out the blank cells in the table accordingly. For unnecessary cells, use the text NA.
 
 > ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Caution**
 >
