@@ -1,22 +1,24 @@
-Generalizing an example-tracing tutor with formulas
-===================================================
+# Generalizing an example-tracing tutor with formulas
+## Table of contents
+
+1. [What are formulas and when are they useful?](#what-are-formulas-and-when-are-they-useful)
+2. [Writing a formula](#writing-a-formula)
+   1. [Setting the matcher type for a link](#setting-the-matcher-type-for-a-link)
+   1. [Referring to other links and components](#referring-to-other-links-and-components)
+   2. [Operators](#Operators)
+   2. [Return types](#Return-types)
+   2. [Syntax-checking](#Syntax-checking)
+3. [Testing a formula](#testing-a-formula)
+4. [Formulas in hints and error feedback messages](#formulas-in-hints-and-error-feedback-messages)
+5. [Writing your own function](#writing-your-own-function)
 
 In this section, we introduce the concept and use of "formulas", powerful expressions that define the way CTAT example-tracing tutors match student input.
 
-* [What are formulas and when are they useful?](#what-are-formulas-and-when-are-they-useful)
-* [Writing a formula](#writing-a-formula)
-* [Testing a formula](#testing-a-formula)
-* [Formulas in hints and error feedback messages](#formulas-in-hints-and-error-feedback-messages)
-* [Writing your own function](#writing-your-own-function)
-
-For documentation on the functions supported by CTAT, see [[Formula Functions|formula-functions]].
-
-What are formulas and when are they useful?
--------------------------------------------
+## What are formulas and when are they useful?
 
 A formula is an expression you write for a step in an example-tracing tutor that enables the tutor to calculate a value (or set of values) it should use to test against the student's input.
 
-Formula matching is an extension to existing matching methods. An example-tracing tutor works by comparing student-entered input to the input recorded in the steps of a behavior graph, which you create by demonstration. With the Edit Student Input Matching window, you can change this "exact" match to be more flexible: you can specify a range match (e.g., "1-10", which matches "6"), an "any" match (i.e., any input value will match), a wildcard match (e.g., "car\*", which matches "cars" and "car"), or a regular expression match (e.g., "\[THK\]im", which matches "Tim", "Him", and "Kim"). With a formula match, the comparison is between the student-entered input and the evaluation of a formula, such as "link1.authorInput+5" (this equates to the value the author entered on Link 1 of the graph, plus 5).
+Formula matching is an extension to existing matching methods. An example-tracing tutor works by comparing student-entered input to the input recorded in the steps of a behavior graph, which you create by demonstration. With the **Edit Student Input Matching** window, you can change this "exact" match to be more flexible: you can specify a range match (e.g., "1-10", which matches "6"), an "any" match (i.e., any input value will match), a wildcard match (e.g., "car\*", which matches "cars" and "car"), or a regular expression match (e.g., "\[THK\]im", which matches "Tim", "Him", and "Kim"). With a formula match, the comparison is between the student-entered input and the evaluation of a formula, such as "link1.authorInput+5" (this equates to the value the author entered on Link 1 of the graph, plus 5).
 
 A formula matcher is the most powerful type of matcher in CTAT because it can combine the values of inputs on other links, student-entered input, and the contents of interface components (such as text fields). Whenever you would like to evaluate correctness based on these characteristics, consider writing a formula.
 
@@ -24,13 +26,15 @@ Formulas are particularly useful in a few cases. When you need to specify a test
 
 Another benefit of formulas is that the tutor can be more general, with logic that works across similar problems (much like a cognitive tutor). Using the fraction addition example again, you might have a path in the behavior graph that represents finding and using a common denominator that is found by multiplying the two denominators of the given fractions. The formula for the links in that path of the graph would specify the product of multiplying the two denominators of the given fractions, which can be looked up by using variables that hold the value of components in the interface. Since the formula specifies a general logic, not hard-coded numbers, this graph is then on the way to becoming general enough to use with [[mass production|Mass-Production]].
 
-Writing a formula
------------------
+## Writing a formula
+You write a formula for a step in your behavior graph when you need to calculate a value to test against the student's input rather than just using a demonstrated value. Formulas can be simple expressions or more complex calculations that use functions provided by CTAT, as well as standard math and string functions. 
 
+For documentation on the functions supported by CTAT, see [[Formula Functions|formula-functions]].
+
+### Setting the matcher type for a link
 To get started writing a formula, view and edit the student input matching on a step (link) of your choice.
 
-**To display the Formula Matcher dialog for a link:**
-
+**To set the formula matcher type for a link:**
 1. Open the **Edit Student Input Matching** dialog by clicking the link for which you'd like to specify a formula, and selecting **Edit Student Input Matching...** from the pop up menu.
 2. Switch the matcher type from its current selection ("Exact Match" by default) to **Formula Match**.
 
@@ -38,12 +42,11 @@ To get started writing a formula, view and edit the student input matching on a 
 
    Figure: _Edit Student Input Matching dialog with Input matcher set to **Formula Match**._
 
-
-You can now enter a formula in the input text area.
+Notice that the text area for the input matcher setting changes to include a list of return types (e.g., "=", "<", and so on) when you set the matcher type to **Formula Match**. You can now enter a formula expression in the input text area. 
 
 Your formula will have access to variables, operators, and functions, which are described in the following sections.
 
-Next, test your formula to see if it matches (or doesn't match) some student input by switching CTAT's Author Mode to **Test Tutor** and interacting with the tutor. Find out if the step you performed matched the formula (and if didn't match, why not) by opening the Edit Student Input Matching dialog again, and clicking the **Last Evaluation** button.
+Next, test your formula to see if it matches (or doesn't match) some student input by switching CTAT's Author Mode to **Test Tutor** and interacting with the tutor. Find out if the step you performed matched the formula (and if didn't match, why not) by opening the **Edit Student Input Matching** dialog again, and clicking the **Last Evaluation** button.
 
 See section [Testing a Formula](#testing-a-formula) for more help testing and debugging your formula.
 
@@ -55,14 +58,26 @@ CTAT provides the following predefined variables for use in formulas.
 >
 > Link numbers are shown in link labels as the first number, followed by a period. You will need to reference link numbers if you intend to reference other steps in your formula.
 
-**Referring to author-specified values**
+**Referring to student interface components**
 
-These variables are given their values whenever a link is created or modified. You can see these values in the Edit Student Input Matching dialog of the various links in the graph.
+You can refer to the content of most CTAT user interface components by specifying the instance name of the component in a formula.
 
--   `linkN.authorSelection`: the selection specified for link N.
--   `linkN.authorAction`: the action specified for link N.
--   `linkN.authorInput`: the input specified for link N.
--   `linkN.authorActor`: the actor who should perform the step (either Student, Tutor, or Any), specified for link N.
+For example, to refer to the content of two CTATTextAreas, one called "givenDenom1" and the other called "givenDenom2", refer to their instance names in the formula:
+
+    givenDenom1*givenDenom2
+
+These component variables are updated under a few conditions. If the component is configured in "Set Start State" mode, then its variable value is updated whenever the start state is loaded; otherwise, the component's variable value is updated when the content of the component is changed or the component is used (by either the student or the tutor).
+
+For some components, it may not be obvious what value they will return when they are referenced. For example:
+
+-   CTATTextArea: returns the text
+-   CTATButton: returns the constant "-1"
+
+**To determine the format of a particular component's values:**
+
+1. Demonstrate a step with the component. A new link should appear in the behavior graph.
+2. Open the **Edit Student Input Matching** dialog for the new link by double-clicking the link.
+3. Examine the value in the "Input" field. The format of the value is the same as if you referenced it in a formula.
 
 **Referring to student-entered values**
 
@@ -76,26 +91,14 @@ These variables are given their values whenever a student performs a step which 
 -   `linkN.input`: the input the student entered that was matched by link N.
 -   `linkN.actor`: the actor who performed the action (either student or tutor) that was matched by link N.
 
-**Referring to student interface widgets**
+**Referring to author-specified values**
 
-You can refer to the content of most CTAT user interface components by specifying the instance name of the component in a formula.
+These variables are given their values whenever a link is created or modified. You can see these values in the Edit Student Input Matching dialog of the various links in the graph.
 
-For example, to refer to the content of two CTATTextAreas, one called givenDenom1 and the other called givenDenom2, refer to their instance names in the formula:
-
-    givenDenom1*givenDenom2
-
-These component variables are updated under a few conditions. If the component is configured in "Set Start State" mode, then its variable value is updated whenever the start state is loaded; otherwise, the component's variable value is updated when the content of the component is changed or the component is used (by either the student or the tutor).
-
-For some components, it may not be obvious what value they will return when they are referenced. For example:
-
--   CTATTextArea: returns the text
--   CTATButton: returns the constant "-1"
-
-**To determine the format of a particular widget's values:**
-
-1. Demonstrate a step with the component. A new link should appear in the behavior graph.
-2. Open the **Edit Student Input Matching** dialog for the new link by double-clicking the link.
-3. Examine the value in the "Input" field. The format of the value is the same as if you referenced it in a formula.
+-   `linkN.authorSelection`: the selection specified for link N.
+-   `linkN.authorAction`: the action specified for link N.
+-   `linkN.authorInput`: the input specified for link N.
+-   `linkN.authorActor`: the actor who should perform the step (either Student, Tutor, or Any), specified for link N.
 
    See also [Testing a Formula](#testing-a-formula), which explains how to compare expected and observed values.
 
@@ -122,7 +125,7 @@ A simple example using numbers and operators:
 
 A more complex example: the quadratic formula could be expressed in a formula as follows:
 
-`sqrt(link1.input * link1.input - 4 * link3.input)) / -2`
+`Math.sqrt(link1.input * link1.input - 4 * link3.input) / -2`
 
 ### Return types
 
@@ -142,8 +145,7 @@ When you've written a formula that you want to try, first check that it's well-f
 >
 > If you see an error message, look for the `^` character, which should point to the first piece of the formula that is invalid.
 
-Testing a formula
------------------
+## Testing a formula
 
 To determine if a formula matches a student's input on a step, you can do a few things from the Edit Student Input Matching dialog:
 
@@ -220,8 +222,7 @@ During an attempt at evaluating a formula, Java errors can occur. Some possible 
 
 Try testing your formula with varied input. Before testing the formula again, remember to click on the start state or the state preceding the step you're testing,
 
-Formulas in hints and error feedback messages
----------------------------------------------
+## Formulas in hints and error feedback messages
 
 To use the value of a variable in a hint or feedback message, use the following syntax in the hint message:
 
@@ -235,66 +236,6 @@ You can use this same syntax to insert the result of a formula in a hint or feed
 
 `The sum of the two numbers is <%=sum(givenDenom1,givenDenom2)%>.`
 
-Writing your own function
--------------------------
+## Writing your own function
 
-If you have some experience with Java and you have an idea for a matching function, you can implement it and access it from CTAT. To do so, create a new Java class that is a member of the CTAT Functions package:
-
-`package edu.cmu.pact.BehaviorRecorder.ProblemModel.Matcher.Functions;`
-
-Your new class should have a constructor that returns the result of the function.
-
-Below is the content of the sum class:
-
-```
-    package edu.cmu.pact.BehaviorRecorder.ProblemModel.Matcher.Functions;
-
-    public class sum {
-        /**
-         *  Add all values and return the result.
-         */
-        public Double sum(double... values) {
-            double total = 0;
-
-            for (double value : values)
-                total += value;
-
-            return new Double(total);
-        }
-    }
-```
-
-**Return type and arguments**
-
-The constructor of your function class must return one of the following Object types:
-
-- String
-- Boolean
-- Double
-
-The arguments to the constructor must be of the following primitive types:
-
-- string
-- double
-- int
-
-**Packaging the function class**
-
-To make your function accessible to CTAT, add the compiled class to the archive `ctat.jar` (located in {CTAT}/lib) in the path specified in the package statement.
-
-In the example below, the jar command is used to add a new function class, located in the directory structure matching the package, to ctat.jar:
-
-```
- /cygdrive/d/apps/CTAT
- $ jar uf  \
-      lib/ctat.jar  \
-      edu/cmu/pact/BehaviorRecorder/ProblemModel/Matcher/Functions/function.class
-```
-
-We can then access this function from the Edit Student Input Matching dialog by specifying the function name:
-
-`function(argument1, argument2)`
-
-> **Note**
->
-> Functions written in Java will only be available in the authoring tools or a Java tutoring service that uses your version of ctat.jar.
+_TBD_
