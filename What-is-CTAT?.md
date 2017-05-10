@@ -1,20 +1,24 @@
-# Getting Started with CTAT
+# What is CTAT?
 
-The Cognitive Tutor Authoring Tools, or CTAT, is a tool suite that enables you to add learning by doing (i.e., active learning) to online courses. CTAT supports the creation of flexible tutors for both simple and complex problem solving, capable of supporting multiple strategies that students may draw on when solving tutor problems. CTAT tutors track students as they work through problems and provide context-sensitive, just-in-time help.
+The **Cognitive Tutor Authoring Tools** (CTAT), is a tool suite that enables you to add learning by doing (i.e., active learning) to online courses. CTAT supports the creation of flexible tutors for both simple and complex problem solving, capable of supporting multiple strategies that students may draw on when solving tutor problems. CTAT tutors track students as they work through problems and provide context-sensitive, just-in-time help.
 
 CTAT tutors can be delivered via a Learning Management System (LMS), such as [TutorShop](https://tutorshop.web.cmu.edu/) and OLI ([Open Learning Initiative](http://www.cmu.edu/oli/)) courses, but a number of other delivery options are available, including standard web delivery.
 
 CTAT tutors are seamlessly integrated with PSLC [DataShop](https://pslcdatashop.web.cmu.edu/). Tutors developed with CTAT write detailed logs of the student-tutor interactions, suited for teachers or researchers. This logging capability does not require any extra effort by tutor authors. The DataShop provides support for detailed analysis of students' learning trajectories, based on the log data. For those who prefer to do logging only, CTAT provides a JavaScript library with logging functions.
 
 ## CTAT Tutor Interfaces
-CTAT tutor interfaces can be created in HTML, using CTAT-enabled components. HTML interfaces can be created with our CTAT HTML Editor. The editor allows you to quickly build an interface by dragging and dropping CTAT components. Alternatively, you can create interfaces by hand by editing an HTML file to include CTAT-enabled components. (_**Note**: Java and Flash tutor interfaces are still supported but no are longer under active development._) 
+CTAT tutor interfaces can be created in HTML, using CTAT-enabled components. HTML interfaces can be created with our CTAT HTML Editor. The editor allows you to quickly build an interface by dragging and dropping CTAT components. Alternatively, you can create interfaces by hand by editing an HTML file to include CTAT-enabled components. 
+
+> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important** 
+>
+> Java and Flash tutor interfaces are still supported but may not be in the future. We highly recommend building tutor interfaces in HTML. 
 
 It is also possible to use CTAT to add tutoring to an existing simulator or problem-solving environment. See [CycleTalk](http://ctat.pact.cs.cmu.edu/index.php?id=cycletalk) (on the CTAT web site) for an example of this approach.
 
 ## Tutor Types
 CTAT supports the creation of two types of tutors: _example-tracing tutors_, which can be created quickly without programming but require problem-specific authoring, and _cognitive tutors_, which require AI programming to build a cognitive model of student problem solving that can be more flexible in recognizing students' solution variations. The two types of tutors are roughly behaviorally equivalent.
 
-> **Note:**
+> **Note**
 >
 > If you are new to the process of creating a tutor, we recommend that you start with an example-tracing tutor.
 
