@@ -1,7 +1,7 @@
 # CTAT Documentation
 ### Getting Started
 + [[Home|Home]]
-+ [[Introduction]]
++ [[What is CTAT?]]
 + [[Quick Start]]
 + [[HTML Component Overview|Component Overview]]
 + [[FAQ]]
