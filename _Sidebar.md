@@ -19,11 +19,12 @@
   + [[Dynamic Interfaces]]
   + [[Mass Production]]
   + [[Using Formulas]]
-+ [[Configuring Eclipse for production rule editing]]
+  + [[Glossary]]
 + [[Formula Functions]]
 + [[Logging And Deployment]]
 + [[Advanced Topics]]
-+ [[Glossary]]
++ [[Configuring Eclipse for production rule editing]]
++ [[Uninstalling CTAT]]
 
 ### HTML Components
 + [[CTATAudioButton]]
