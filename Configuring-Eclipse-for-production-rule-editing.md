@@ -16,7 +16,10 @@ If you do not already have Eclipse installed, we recommend using the **Kepler (4
 The Jess Editor plugin is not recognized in newer versions of the Eclipse IDE. To enable the plugin, you need to install an extra module that provides support for older plugins.
 
 1. In Eclipse, select "Install New Software..." from the **Help** menu.
-2. In the **Work with** field of the Install dialog, select "The Eclipse Project Updates - http://download.eclipse.org/eclipse/updates/4.4" for Luna "The Eclipse Project Updates - http://download.eclipse.org/eclipse/updates/4.5" for Mars "The Eclipse Project Updates - http://download.eclipse.org/eclipse/updates/4.6" for Neon
+2. In the **Work with** field of the Install dialog, select 
+   - "The Eclipse Project Updates - http://download.eclipse.org/eclipse/updates/4.4" for Luna
+   - "The Eclipse Project Updates - http://download.eclipse.org/eclipse/updates/4.5" for Mars
+   - "The Eclipse Project Updates - http://download.eclipse.org/eclipse/updates/4.6" for Neon
 3. Expand the **Eclipse Tests, Examples, and Extras** category, select **Eclipse 2.0 Style Plugin Support** and install it.
 
 ## Install the Eclipse Jess editor plugin
@@ -38,13 +41,14 @@ The Jess Editor plugin is not recognized in newer versions of the Eclipse IDE. T
 7. Uncheck "Use default location", and browse for your CTAT workspace directory.
 8. Click **Finish**. If asked if you want to switch to the Java perspective, click No.
 
-   ![](http://ctat.pact.cs.cmu.edu/images/eclipse-new-project.png)
+![](http://ctat.pact.cs.cmu.edu/images/eclipse-new-project.png)
 
 ## Verify that the Eclipse Jess editor plugin is working
 
 1. In Eclipse's **Package Explorer** or **Navigator** view, expand a cognitive tutor package such as **FractionAddition**. A Jess icon should appear next to the Jess files productionRules.pr, wmeTypes.clp, and each .wme file, as shown below.
 2. Open a Jess file such as **productionRules.pr**. The syntax of the Jess file should be highlighted appropriately, and an outline of the file should appear in the Outline view (Window &gt; Show view &gt; Outline).
-    If these features are not present, verify that the **Jess Editor** was used to open the file: in Eclipse, right-click (Windows) or CTRL+click (Mac) on **productionRules.pr** and examine the items in the **Open With** menu. **Jess Editor** should appear at the top of the list. If it's not, quit Eclipse and try running the plugin installer again. Note that Eclipse needs to be restarted for plugin changes to take effect.
+    
+   If these features are not present, verify that the **Jess Editor** was used to open the file: in Eclipse, right-click (Windows) or CTRL+click (Mac) on **productionRules.pr** and examine the items in the **Open With** menu. **Jess Editor** should appear at the top of the list. If it's not, quit Eclipse and try running the plugin installer again. Note that Eclipse needs to be restarted for plugin changes to take effect.
 
-   ![](http://ctat.pact.cs.cmu.edu/images/eclipse-project-expanded.png)
+![](http://ctat.pact.cs.cmu.edu/images/eclipse-project-expanded.png)
 
