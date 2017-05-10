@@ -1,10 +1,10 @@
 # Quick Start
 
-This page provides instructions for setting up and using the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly) and the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors. CTAT is an installed application and the CTAT HTML Editor is a web application. 
+This page provides instructions for setting up and using the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly) and the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors. CTAT is an installed application and the CTAT HTML Editor is a web site hosted at Carnegie Mellon University. 
 
 ## Requirements
 ### CTAT Requirements
-The Cognitive Tutor Authoring Tools is an application you install on your computer.
+The Cognitive Tutor Authoring Tools is an application you download and install on your computer.
 #### System Requirements:
 - Windows 7 and above or Mac OS X 10.7.3 (Lion) and above.
 - The CTAT installer and Authoring Tools require the J2SE Java Runtime Environment (JRE) version 1.7 or greater. Not sure if you have Java? Click [here](http://java.com/java/download/index.jsp?cid=jdp83805) to check.
@@ -88,3 +88,5 @@ If your tutors need other files, such as images, CSS stylesheets, or other JavaS
 ## Exporting and Deploying your Package
 
 Export your package to a .zip file by choosing **Download Package** from the **File** menu. You can then deploy the package to a Learner Management System (LMS), such as TutorShop.
+
+[[Next Topic >> |Component Overview]]
