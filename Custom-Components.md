@@ -1,10 +1,10 @@
 # How to build a custom CTAT component
 
-This is a guide for creating a new CTAT component based on the architecture of CTAT 4.0.0.  This guide is meant for authors who are familiar with creating CTAT tutors as outlined elsewhere in this wiki and are comfortable writing JavaScript, CSS, and HTML5.
+This is a guide for creating a new CTAT component based on the architecture of CTAT 4.0.0 or later.  This guide is meant for authors who are familiar with creating CTAT tutors as outlined elsewhere in this wiki and are comfortable writing JavaScript, CSS, and HTML5.
 
 ## Preliminaries
 
-It will probably be best to start with a basic CTAT html tutor as outlined in [[Building-A-Tutor]]. Using one of our templates or examples as a base will provide a nice starting point. 
+It will probably be best to start with a basic CTAT html tutor as outlined in the [[Quick Start]] guide. Alternatively, using one of our templates or examples as a base will provide a nice starting point. 
 
 Here is a minimal template with some comments about where to hook in your code:
 ```HTML
@@ -16,8 +16,6 @@ Here is a minimal template with some comments about where to hook in your code:
 <link rel="stylesheet" href="https://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.min.css"/>
 <link rel="stylesheet" href="css/ctat_example.css"/>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
-<!-- Note: CTAT 4.0.0 has some issues with jquery-3.0.0 that prevent
-     the interface from connecting to the Behavior Recorder -->
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 <!-- Add script tag pointing to your custom component code here! -->
 <!-- For example: <script src="js/MyComponent.js"></script> -->
@@ -59,7 +57,7 @@ var CustomComponent = function() {
 	// construct your component here
 	// For example, this is where we add the textarea to the div
 	// for CTATTextArea.
-	this.setComponent(div); // the should be the div used to define the
+	this.setComponent(div); // this should be the div used to define the
 	// component in the interface or the entity added to make the
 	// component. This decision often depends on if only a single entity
 	// is added and it is a form like entity that responds to the
@@ -133,7 +131,7 @@ var CustomComponent = function() {
 CustomComponent.prototype = Object.create(CTAT.Component.Base.Tutorable.prototype);
 CustomComponent.prototype.constructor = CustomComponent;
 
-// Register the component, the first argument is the string used in the
+// Register the component: the first argument is the string used in the
 // class attribute of the div to indicate the type of component, the
 // second argument is the function defined above.
 CTAT.ComponentRegistry.addComponentType('CustomComponent', CustomComponent);
