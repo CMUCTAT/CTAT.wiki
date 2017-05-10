@@ -19,6 +19,7 @@
   + [[Dynamic Interfaces]]
   + [[Mass Production]]
   + [[Using Formulas]]
++ [[Configuring Eclipse for production rule editing]]
 + [[Formula Functions]]
 + [[Logging And Deployment]]
 + [[Advanced Topics]]
