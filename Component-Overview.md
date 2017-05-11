@@ -238,13 +238,18 @@ Quick Example:
 
 ### [[CTATTextField]]
 
+![Image of CTATTextField](http://ctat.pact.cs.cmu.edu/images/wiki/ctat-text-field.png)
+
 > **Note**
 >
 > Use this component for text that should be static for a student. It is the text component that can display HTML. By design, the text is not modifiable by students, but it can be controlled by the tutor.
 
 Quick Example
 
-`<div id="textfield" class="CTATTextField">Some text</div>`
+```html
+<div id="textfield" class="CTATTextField">Add the fractions <b>1/3</b> and <b>2/5</b>. Be sure to <i>simplify</i> the answer.
+</div>
+```
 
 ### [[CTATVideo]]
 
