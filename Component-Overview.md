@@ -147,10 +147,12 @@ Quick Example:
 
 ### [[CTATNumericStepper]]
 
+![Image of CTATNumericStepper](http://ctat.pact.cs.cmu.edu/images/wiki/ctat-numeric-stepper.png)
+
 Quick Example:
 
 ```
-<div id="stepper" class="CTATNumericStepper" value="1" min="0" max="10" step="0.5">
+<div id="minStepper" class="CTATNumericStepper" value="0" min="0" max="10" step="0.5">
 </div>
 ```
 
