@@ -4,26 +4,36 @@
 
 To build HTML tutors manually, you need the installed authoring tools and a good text editor. We recommend a text editor that supports HTML, such as:
 
--   [Notepad++](https://notepad-plus-plus.org/)
 -   [Sublime](https://www.sublimetext.com/)
+-   [Notepad++](https://notepad-plus-plus.org/)
 -   [Emacs](https://www.gnu.org/software/emacs/)
 -   [Eclipse](http://eclipse.org) has a good HTML editor
 
-> **Note:** Be sure to use a text editor that does not add any hidden characters. For example, do _not_ use WordPad on Windows or the TextEdit app on Mac OS.
+> **Important!** Be sure to use a text editor that does not add any hidden characters. For example, do _not_ use WordPad on Windows or the TextEdit app on Mac OS.
 
-Throughout our set of examples we provide links to our JavaScript
-libraries and CSS file. However, if you like you can download the latest
-version here and include them manually:
+In many of our example tutors we provide links to our JavaScript
+libraries and Cascading Style Sheet (CSS) file. Alternatively, you can download the latest
+files from http://cdn.ctat.cs.cmu.edu/releases/latest/ and include them manually in your tutor's package folder. These files **must** be listed on your .html page in the following order:
 
--   [CTAT.css](http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css) (or its minimized equivalent [CTAT.min.css](http://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.min.css))
--   [jquery.min.js](http://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js)
--   [ctat.min.js](http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js)
--   [ctatloader.js](http://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js)
+-   **CTAT.css** (or its minimized equivalent **CTAT.min.css**): The CSS that defines the styles for the CTAT HTML components.
+-   **jquery.min.js**: JavaScript library required by CTAT.
+-   **ctat.min.js**: CTAT's main JavaScript library.
+-   **ctatloader.js**: CTAT JavaScript library that initializes the tutor. 
+
+## Overview
+This page assumes you would like to create an intelligent tutor using only HTML, meaning an HTML page with some associated CSS styles and some JavaScript. This page will help you create such a tutor and show you how you can deploy the tutor on a variety of Learner Management Systems (LMSs). Before we begin, let's take a look at the two main ways you might want to think about your tutor in HTML.
+
+![Full Page vs. Fixed-Size Tutors](http://ctat.pact.cs.cmu.edu/images/wiki/full-fixed-page.png)
+
+You might want to consider which tutor you would like to create beforehand. One is not better than the other but we've noticed that certain layouts are better for certain designs. For example, if you intend to deploy on mobile platforms then we would suggestion you use a tutor that scales with the page. These tend to be more basic tutors where it is quite obvious how the content will be scaled and positioned by something like Bootstrap. For more complicated tutors where you want more control over the visual layout and navigation flow we would suggest you use a fixed layout tutor as seen in option 2.
+
+It is our experience from running many studies in classrooms that a good rule of thumb is to make a fixed tutor no bigger than 920 pixels wide by 720 pixels high.
 
 ## Manual Tutor Building Workflow
 
-* After installing CTAT, start **CTAT for HTML and Flash**. 
-* Create a new HTML package in your CTAT workspace. You can create your package folders manually or use the [HTML5 Package Wizard](https://github.com/CMUCTAT/CTAT/wiki/HTML5-Package-Wizard) in **CTAT for HTML and Flash**. The wizard produces a new folder containing a sample HTML interface and behavior graph. These generated folders and files provide a starting point that you can build on. For example, given a package name "MyTutor", this is the package folder structure created:
+After installing CTAT, 
+- Start **CTAT for HTML and Flash**. 
+- Create a new HTML _package_ in your CTAT workspace. You can create your package folders by selecting **File > New > New Package** in **CTAT for HTML and Flash**. For example, given a package name "MyTutor", this is the package folder structure created:
 ```
 <CTAT workspace>\
    MyTutor\
@@ -32,22 +42,16 @@ version here and include them manually:
          Assets\
 ```
     
-* Modify the interface by opening the HTML file directly in a text editor, adding the CTAT HTML5 components needed for your tutor. You can edit the HTML file while it is connected to the authoring tools, and reload the page in the browser to quickly see your changes.
-* After your interface is complete, you can modify tutor behavior with the Demonstrate function of the Behavior Recorder in the authoring tools.
+- Create your .html file and save it in the HTML folder of your new package.
+- Modify the interface by opening the HTML file directly in a text editor, adding the CTAT HTML5 components needed for your tutor. You can edit the HTML file while it is connected to the authoring tools, and reload the page in the browser to quickly see your changes.
+- After your interface is complete, you can modify tutor behavior with the Demonstrate function of the Behavior Recorder in the authoring tools.
 
-This document assumes you would like to create an intelligent tutor using only HTML, meaning an HTML page with some associated CSS styles and some JavaScript. The documentation in this page will help you create such a tutor and show you how you can deploy the tutor on a variety of Learner Management Systems (LMSs). Before we begin let's take a look at the two main ways you might want to think about your tutor in HTML.
 
-![Full Page vs. Fixed-Size Tutors](http://ctat.pact.cs.cmu.edu/images/wiki/full-fixed-page.png)
-
-You might want to consider which tutor you would like to create beforehand. One is not better than the other but we've noticed that certain layouts are better for certain designs. For example, if you intend to deploy on mobile platforms then we would suggestion you use a tutor that scales with the page. These tend to be more basic tutors where it is quite obvious how the content will be scaled and positioned by something like Bootstrap. For more complicated tutors where you want more control over the visual layout and navigation flow we would suggest you use a fixed layout tutor as seen in option 2.
-
-It is our experience from running many studies in classrooms that a good rule of thumb is to make a fixed tutor no bigger than 920 pixels wide by 720 pixels high.
-
-In general a tutor is a div with id "container" with any number of child divs configured as CTAT components by our Javascript library. To tell the library that a div is really a tutorable component you would do something like this:
+In general, a tutor is a `<div>` element with any number of child divs configured as CTAT components by our JavaScript library. To tell the library that a div is really a tutorable component you would do something like this:
 
 `<div id="done" class="CTATDoneButton"></div>`
 
-The id gives the component a unique name, which you will be using in the behavior recorder and which forms what we call the selection part of the SAI (Selection-Action-Input). All you need besides a unique id is a class, which does two things. It assigns appropriate CSS styles to the div and it identifies the div as a CTAT component. At startup our library will traverse the document and customize any div that has one of our reserved CTAT class names assigned to it.
+The 'id' gives the component a unique name, which you will be using in the behavior recorder and which forms what we call the selection part of the SAI (Selection-Action-Input). All you need besides a unique id is a class, which does two things. It assigns appropriate CSS styles to the div and it identifies the div as a CTAT component. At startup our library will scan the document and customize any div that has one of our reserved CTAT class names assigned to it.
 
 Let's look at a very basic fixed size tutor and see what is involved in writing such a tutor. Here is the most basic tutor you could build: 
 
@@ -201,11 +205,11 @@ As you can see from the screenshot below you end up with an optimal layout givin
 
 ![Image of an interface with a Hint Window and Done Button](http://ctat.pact.cs.cmu.edu/images/wiki/interface-with-hint-and-done2.png)
 
-# Manually Creating a Tutor Step by Step
+## Manually Creating a Tutor Interface Step by Step
 
-This is how to create a basic CTAT Tutor using HTML. 
+This is how to create a basic CTAT tutor interface using HTML: 
 
-1. Start a .html document. If you are not sure how to do this, check out [this tutorial](http://www.w3schools.com/html/html_basic.asp).
+1. Start a new .html document in your package's HTML folder. If you are not sure how to create a new HTML file, check out [this tutorial](http://www.w3schools.com/html/html_basic.asp).
 2. Include the following:
     * A link to our CSS file: 
 
@@ -289,3 +293,5 @@ This is how to create a basic CTAT Tutor using HTML.
    ```
 7. A Done button should also be included in most tutors: 
 `<div id="done" class="CTATDoneButton"></div>`
+
+**Note:** You can also create your package folders with the [HTML5 Package Wizard](https://github.com/CMUCTAT/CTAT/wiki/HTML5-Package-Wizard) in **CTAT for HTML and Flash**. The wizard produces the package folders and a sample HTML interface and behavior graph. These generated folders and files provide a starting point that you can build on. 
