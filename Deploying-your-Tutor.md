@@ -1,5 +1,4 @@
 # Table of Contents
-1. [Logging](#logging)
 1. [Deploying your Tutor](#deploying-your-tutor)
    1. [TutorShop, a Custom LMS for CTAT tutors](#tutorshop-a-custom-lms-for-ctat-tutors)
       1. [Create a package .zip file](#create-a-package-zip-file)
@@ -9,16 +8,6 @@
       1. [LTI](#lti)
       1. [OLI](#oli)
    1. [Web Server Deployment (Apache or other web server)](#web-server-deployment-apache-or-other-web-server)
-
-# Logging 
-
-If you are building tutors, you will most likely want to know how well your students are doing. CTAT tutors are capable of logging all user interaction to a service such as [DataShop](https://pslcdatashop.web.cmu.edu/). There are various ways this can be accomplished depending on how you deploy your tutors. 
-
-By default, HTML tutors transmit data to a logging service if logging is enabled and a valid URL for the service is provided. Most (if not all) user interaction can be logged automatically using this mechanism; the author only needs to  configure the tutor (or the LMS) with basic logging parameters. See those parameters marked **Required for logging** in [[Tutor Configuration|Advanced-Topics#tutor-configuration]]. Other parameters can be set to configure the context of a specific problem, class, school, etc. 
-
-> **Note**
->
-> Authors can use the logging library API embedded in the tutor and add custom events to be logged or add logging for non-CTAT components. For more information on how to use the logging library, please consult the [[Logging Documentation|Logging-Documentation]] page.
 
 # Deploying your Tutor
 CTAT tutors can be deployed in a variety of environments, ranging from our TutorShop site to common Learning Management Systems (LMSs) to your own simple web server. Our goal has been to make deployment as easy and as flexible as possible. Your tutors are not very useful if you can't get them in front of your students! 
