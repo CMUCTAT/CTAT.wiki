@@ -1,4 +1,6 @@
-Currently, the best way to create a new HTML5 tutor is to use the [CTAT HTML Editor](https://github.com/CMUCTAT/CTAT/wiki/CTAT-HTML-Editor). If you prefer not to use the editor, CTAT includes a wizard that creates a folder structure (a package) and a simple template HTML file and graph to help you get started. The wizard is useful if you plan to develop your HTML interface by writing HTML code. Note that in CTAT version 4.2.0 and later, the wizard can be accessed from the Tools menu.
+Currently, the best way to create a new HTML5 tutor is to use the CTAT HTML Editor. See the instructions [here](https://github.com/CMUCTAT/CTAT/wiki/Quick-Start). 
+
+If you prefer not to use the editor, CTAT includes a wizard that creates a folder structure (a package) and a simple template HTML file and graph to help you get started. The wizard is useful if you plan to develop your HTML interface by writing HTML code. Note that in CTAT version 4.2.0 and later, the wizard can be accessed from the Tools menu.
 
 Watch a video demonstration of using the wizard:
 
