@@ -89,6 +89,6 @@ If your tutors need other files, such as images, CSS stylesheets, or other JavaS
 
 ## Exporting and Deploying your Package
 
-Export your package to a .zip file by choosing **Download Package** from the **File** menu. You can then deploy the package to a Learner Management System (LMS), such as TutorShop.
+Export your package to a .zip file by choosing **Download Package** from the **File** menu. You can then deploy the package to a Learner Management System (LMS), such as TutorShop. See [[Deploying your Tutor]] for more information.
 
 [[Next Topic >> |Component Overview]]
