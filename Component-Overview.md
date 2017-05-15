@@ -244,7 +244,7 @@ Quick Example:
 
 > **Note**
 >
-> Use this component for text that should be static for a student. It is the text component that can display HTML. By design, the text is not modifiable by students, but it can be controlled by the tutor.
+> Use this component for text that should be static for a student. It is the text component that can display HTML. By design, the text is not modifiable by students (**not tutorable**), but it can be controlled by the tutor.
 
 Quick Example
 
