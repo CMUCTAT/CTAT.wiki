@@ -1,6 +1,16 @@
+## Table of Contents
+1. [Overview](#overview)
+1. [Using the built-in logging library](#using-the-built-in-logging-library)
+   1. [Basic Usage Example: Initializing the library](#basic-usage-example)
+   1. [Logging a Student's Attempt](#logging-a-students-attempt)
+   1. [Logging a Tutor's Evaluation](#logging-a-tutors-evaluation)
+   1. [Anatomy of a logging message](#anatomy-of-a-logging-message)
+1. [API](#api)
+1. [References](#references)
+
 # Overview
 
-We get a lot of requests for our ActionScript logging library from developers of educational materials who want to log to DataShop or some other system that accepts student activity data. To this end we're providing documentation here on how our JavaScript logging library can be included in any HTML-based tutoring system and how it can be configured to log to a variety of log services.
+In the past, we received a lot of requests for our ActionScript logging library from developers of Flash-based educational materials who wanted to log to DataShop or some other system that accepts student activity data. To this end we're providing documentation here on how our JavaScript logging library can be included in any HTML-based tutoring system and how it can be configured to log to a variety of log services.
 
 **Purpose**: the logging library allows you to inform a log server of the activities and tutor evaluations of a student interacting with an intelligent tutor.
 
@@ -44,9 +54,9 @@ function ctatOnload ()
 ```
 All that happens is that the normal tutor startup sequence is augmented with an extra call to obtain a reference to the logging library, after which a listener function is assigned. When you add this to your tutor you will receive a copy of every log XML message that gets sent out.
 
-For those who want to have full control over logging or who want to modify how logging works a more detailed mechanism is available. Most of the time the approach described below is used for html pages that do not have a CTAT tutor but want to use the CTAT logging capabilities. In every other case it is recommended to use the built-in logging capabilities.
+For those who want to have full control over logging or who want to modify how logging works, a more detailed mechanism is available. Most of the time the approach described below is used for html pages that do not have a CTAT tutor but want to use the CTAT logging capabilities. In every other case it is recommended to use the built-in logging capabilities.
 
-# Basic Usage Example: Initializing the library
+## Basic Usage Example: Initializing the library
 
 Initialization (Default CTAT Version):
 
@@ -120,7 +130,7 @@ When this JavaScript code completes 1 or 2 XML messages will have been sent to t
 </log_action>
 ```
 
-# Logging a Student's Attempt
+## Logging a Student's Attempt
 
 ```
 var transactionID=loggingLibrary.logInterfaceAttempt ("textinput1","UpdateTextField","Hello World");
@@ -152,7 +162,7 @@ var transactionID=loggingLibrary.logInterfaceAttemptSAI (new CTATSAI ("textinput
 </log_action>
 ```
 
-# Logging a Tutor's Evaluation
+## Logging a Tutor's Evaluation
 
 The value for the logResponse function's transactionID argument is the that returned by the logInterfaceSAI() call for the student action above.
 
@@ -188,7 +198,7 @@ loggingLibrary.logResponseSAI (transactionID,new CTATSAI ("textinput1","UpdateTe
 </log_action>
 ```
 
-# Notes
+## Anatomy of a logging message
 
 Every logging message consists of two parts, the envelope and the payload. Both
 parts are XML messages with the payload URL-encoded within the envelope XML, as per the DataShop's [Guide to the Tutor Message Format]([https://pslcdatashop.web.cmu.edu/dtd/guide/):
