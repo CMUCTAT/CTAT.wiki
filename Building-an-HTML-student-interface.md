@@ -154,7 +154,11 @@ _The interface after adding a Hint Widget._
 
 A tab order is the order in which "focus" is given to each component in the tutor when the user presses tab or enter. You set a tab order by specifying a numerical index for each component. Focus occurs in numerical order, starting with the lowest index number. After focus reaches the highest tab index, it returns to the lowest index number.
 
-Set the tab order for each component that the student will interact with in order to complete the problem. For the fraction addition tutor, that includes all of the Text Input components and the Done button; do not set a tab order for Text Field components, as they are only used to display text.
+> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important:** 
+>    
+> The tab order for components in your tutor interface not only guides the student through the problem―it is critical to ensuring that their input is submitted when they enter input and press the Tab key.
+
+Set the tab order for each component that the student will interact with in order to complete the problem. For the fraction addition tutor, that includes all of the Text Input components and the Done button; you do not need to set a tab order for Text Field components, as they are only used to display text.
 
 ![](http://ctat.pact.cs.cmu.edu/images/wiki/tab-order-property.png)
 
