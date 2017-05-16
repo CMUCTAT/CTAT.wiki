@@ -1,7 +1,13 @@
 Formula Functions
 =================
 
-Functions can be used in formulas to match student input (see the Edit Student Input Matching dialog), and customize hint and error messages. For more information on how to use functions, see [[Generalizing an example-tracing tutor with formulas|using-formulas]]. Below are the functions provided by CTAT:
+CTAT defines functions can be used in formulas to match student input and customize hint and error messages in example-tracing tutors. These formulas can be used in the **Edit Student Input Matching** dialog as shown in the example below:
+
+![](http://ctat.pact.cs.cmu.edu/images/wiki/edit_sai-formula-last-eval.png)
+
+For more information on how to use functions, see [[Generalizing an example-tracing tutor with formulas|using-formulas]]. Below are the functions provided by CTAT:
+
+_Jump to_ **[A](#algequiv), [C](#chooserandomly), [D](#deliverdelayedfeedback), [E](#equals), [F](#firstnonnull), [G](#gcf), [H](#hasvalue), [I](#ifthen), [L](#last), [M](#matchwithoutprecision), [N](#not), [O](#or), [P](#plural), [Q](#quote), [R](#regexmatch), [S](#sum), [Math and String functions](#math-and-string-functions)**
 
 -   [algEquiv](#algequiv)
 -   [algEquivTerms](#algequivterms)
@@ -935,3 +941,5 @@ String.toLowerCase(input)
 ```
 
 returns "e" if the student input is "E".
+
+**[[Back to top|Formula Functions]]**
