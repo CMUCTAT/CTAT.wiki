@@ -241,3 +241,5 @@ You can use this same syntax to insert the result of a formula in a hint or feed
 _TBD_
 
 [[Back to top|Using Formulas]]
+
+**[[Next >> Formula Functions|Formula Functions]]**
