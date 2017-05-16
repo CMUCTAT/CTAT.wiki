@@ -147,7 +147,7 @@ If you cut and paste the above tutor HTML into an .html file and open that file 
 
 You can also mix and match fixed sized tutors with dynamic tutors, documented further down in a separate section. All of our components honor any CSS width and height parameters set in HTML. For example you can create a fixed sized tutor, but within the tutor area you can keep things scalable to fit the tutor size. Take a look at the code below, which demonstrates how you can setup a control panel in the bottom of your tutor using a table:
 
-```
+```html
 <html>
 <head>
 
@@ -212,11 +212,12 @@ This is how to create a basic CTAT tutor interface using HTML:
 1. Start a new .html document in your package's HTML folder. If you are not sure how to create a new HTML file, check out [this tutorial](http://www.w3schools.com/html/html_basic.asp).
 2. Include the following:
     * A link to our CSS file: 
-
-        `<link rel="stylesheet" href="https://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css"/>`   
+        ```html
+        <link rel="stylesheet" href="https://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.css"/>
+        ```   
 
     * A link to our JS libraries:  
-        ```
+        ```html
         <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
         <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
         <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
@@ -241,14 +242,14 @@ This is how to create a basic CTAT tutor interface using HTML:
       
     * Somewhere in the `<body>`, there will need to be a container `<div>` like this:
 
-        ```
+        ```html
         <div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 400;">
         </div>
         ```
 
         The CTAT code will automatically add a canvas inside the container div for drawing purposes. If the author so desires this canvas can be specified manually and will be used by the tutor as long as the id is set to "main-canvas"
 
-        ```
+        ```html
         <div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 400;">
           <canvas id="main-canvas" width="800" height="700">Your browser does not support CTAT. Please update or use another browser.</canvas>
         </div>
@@ -256,42 +257,53 @@ This is how to create a basic CTAT tutor interface using HTML:
 
 3. Adding CTAT components:
 
-    * Add a `<div>` component with a unique id and one CTAT component name in the class list. The value of the id attribute **must** be unique within the tutor interface; we recommend using a meaningful name, as it will identify the component to CTAT. For example: ```<div id="start_button" class="CTATButton">Start</div>```
+    * Add a `<div>` component with a unique id and one CTAT component name in the class list. The value of the id attribute **must** be unique within the tutor interface; we recommend using a meaningful name, as it will identify the component to CTAT. For example: 
+    ```html
+    <div id="start_button" class="CTATButton">Start</div>
+    ```
 
     * Component parameters can be changed with additional attributes on the div with a data-ctat- prefix.  For example, to make start_button untutored: 
-    ```<div id="start_button" class="CTATButton" data-ctat-tutor="false">Start</div>```
-
-        * Supported parameters:
-            * data-ctat-tutor="true|false"
-            * data-ctat-show-feedback="true|false"
-            * data-ctat-disable-on-correct="true|false"
-            * data-ctat-show-hint-highlight="true|false"
+    ```html
+    <div id="start_button" class="CTATButton" data-ctat-tutor="false">Start</div>
+    ```
+    Supported parameters:
+     * data-ctat-tutor="true|false"
+     * data-ctat-show-feedback="true|false"
+     * data-ctat-disable-on-correct="true|false"
+     * data-ctat-show-hint-highlight="true|false"
 
 4. Changing look:
     * Positioning can be handled in the style parameter of the defining `<div>` :
-    ```<div id="my_button" class="CTATButton" style="margin:5px; display: inline-block;">My Button</div>```
+      ```html
+      <div id="my_button" class="CTATButton" style="margin:5px; display: inline-block;">My Button</div>
+      ```
 
-    * Look and feel parameters should be set using css.  For example: 
-    `<style type="text/css">` 
-    `.CTATRadioButton { width: auto; }` 
-    `#my_button { background-color: pink; }` 
-    `</style>`
+    * Look and feel parameters should be set using CSS.  For example: 
+      ```css
+      <style type="text/css">
+        .CTATRadioButton { width: auto; }
+        #my_button { background-color: pink; } 
+      </style>
+      ```
 
 5. Setting a tab-order
     * The order in which focus moves to the next component when the student presses the Tab key is controlled by the `tabindex` attribute:
-       ```
+       ```html
        <div id="text_input1" class="CTATTextInput" style="width: 77px; height: 28px" tabindex="1"></div>
        <div id="text_input2" class="CTATTextInput" style="width: 77px; height: 28px" tabindex="2"></div>
        ```
 
-6. Do not forget to add a hint button and a hint window, for example something like the following:  
-   ```
+6. Do not forget to add a hint button and a hint window. For example something like the following:  
+   ```html
    <div id="hint-box" style="height: 157px; padding: 5px;">
        <div id="hint-button" class="CTATHintButton" style="margin: 0 5px 5px 5px; display: inline-block"></div>
        <div id="HintWindow" class="CTATHintWindow" style="display: inline-block; width: 400px;"></div>
    </div>
    ```
-7. A Done button should also be included in most tutors: 
-`<div id="done" class="CTATDoneButton"></div>`
+7. A Done button should also be included in most tutors. It should have the highest tab index as it is always the final
+step of the problem.
+   ```html
+   <div id="done" class="CTATDoneButton" tabindex="15"></div>
+   ```
 
 **Note:** You can also create your package folders with the [HTML5 Package Wizard](https://github.com/CMUCTAT/CTAT/wiki/HTML5-Package-Wizard) in **CTAT for HTML and Flash**. The wizard produces the package folders and a sample HTML interface and behavior graph. These generated folders and files provide a starting point that you can build on. 
