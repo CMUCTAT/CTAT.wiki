@@ -1,12 +1,12 @@
 # HTML Component Overview
 ## Table of Contents
-1. [Standard HTML Components](#standard-html-components)
+1. [CTAT HTML Components](#ctat-html-components)
 1. [Parameters of all tutorable components](#parameters-of-all-tutorable-components)
 
 Below are the HTML components provided by CTAT. Each shows a small snippet of HTML code to give you an idea of how to define the components in an .html file if you are creating an interface manually rather than using the CTAT HTML Editor.
 The parameters section shows the attributes you can set in HTML on a CTAT component that are common to all components.
 
-## Standard HTML Components
+## CTAT HTML Components
 For detailed usage information on these components, click the component name. 
 
 ### [[CTATAudioButton]]
