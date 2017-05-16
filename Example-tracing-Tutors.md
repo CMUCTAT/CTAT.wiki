@@ -53,7 +53,7 @@ After creating a start state for the problem, you can demonstrate problem-solvin
 
 > **Tip**
 >
-> Setting a state other than the first state in the graph to be the "start state" can be used to provide partially worked problems or to execute untutored steps that modify the student interface. (See [Dynamic Interfaces] for more on defining untutored steps.)
+> Setting a state other than the first state in the graph to be the "start state" can be used to provide partially worked problems or to execute untutored steps that modify the student interface. (See [[Dynamic Interfaces]] for more on defining untutored steps.)
 
 Generally, you will demonstrate a preferred, correct solution path, and revisit states in the graph to add common student misconceptions in the form of both incorrect and suboptimal actions, as well as alternative correct paths. To jump to a state in the graph, click the state node.
 
