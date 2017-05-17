@@ -1,6 +1,6 @@
 # Quick Start
 
-This page provides instructions for setting up and using the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly) and the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors. CTAT is an installed application and the CTAT HTML Editor is a web site hosted at Carnegie Mellon University. 
+This page provides instructions for setting up and using the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly) and the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors. CTAT is an installed application and the CTAT HTML Editor is a web site hosted by Carnegie Mellon University. 
 
 ## Requirements
 ### CTAT Requirements
@@ -42,7 +42,10 @@ These are steps you only need to do once.
 
 ### Install and set up the Authoring Tools
 
-1. Get the CTAT installation package [here](http://ctat.pact.cs.cmu.edu/index.php?id=downloadRequest).
+1. Download the CTAT 4.2.0 installation package:
+   * [Windows 7 and above](http://ctat.pact.cs.cmu.edu/downloads/release42/CTAT_windows_4_2_0.exe)
+   * [Mac OS X](http://ctat.pact.cs.cmu.edu/downloads/release42/CTAT_macos_4_2_0.dmg)
+   * [Linux](http://ctat.pact.cs.cmu.edu/downloads/release42/CTAT_unix_4_2_0.sh.gz)
 2. Install CTAT by running the installer appropriate for your machine. 
    * **Macintosh OSX**: To run the installer, locate it in the Finder, press the Control key and click the app icon, then choose Open from the popup menu. (Note: If you try to run the installer by double-clicking the app icon, a message is displayed saying that it is from an "unidentified developer" because the installer is signed with a certificate not provided by Apple.)
    * **Windows**: To run the installer, locate it in Windows Explorer, and double-click the executable. If you are using Windows 10, when you double-click the installer, a warning message appears. To install, click More info and chose Run anyway.
