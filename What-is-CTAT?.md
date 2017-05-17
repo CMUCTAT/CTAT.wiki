@@ -13,7 +13,7 @@ CTAT tutor interfaces can be created in HTML, using CTAT-enabled components. HTM
 >
 > Java and Flash tutor interfaces are still supported but may not be in the future. We highly recommend building tutor interfaces in HTML. 
 
-It is also possible to use CTAT to add tutoring to an existing simulator or problem-solving environment. See [CycleTalk](http://ctat.pact.cs.cmu.edu/index.php?id=cycletalk) (on the CTAT web site) for an example of this approach.
+It is also possible to use CTAT to add tutoring to an existing simulator or problem-solving environment. Contact us for more information.
 
 ## Tutor Types
 CTAT supports the creation of two types of tutors: _example-tracing tutors_, which can be created quickly without programming but require problem-specific authoring, and _cognitive tutors_, which require AI programming to build a cognitive model of student problem solving that can be more flexible in recognizing students' solution variations. The two types of tutors are roughly behaviorally equivalent.
