@@ -1,4 +1,4 @@
-## Archived Project News
+## Archived News
 _See the [[release notes|Release Notes]] for more details._
 
 ### CTAT 4.1.0 Released
