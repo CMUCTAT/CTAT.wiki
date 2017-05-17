@@ -1,4 +1,5 @@
-## Project News
+## Archived Project News
+_See the [[release notes|Release Notes]] for more details._
 
 ### CTAT 4.1.0 Released
 _October 28, 2016_ - CTAT 4.1.0 is primarily a bug-fix release to address issues found in CTAT 4.0.0. Changes include:
@@ -17,5 +18,4 @@ _July 7, 2016_ - CTAT 4.0.0 introduces support for HTML. Changes include:
 - Problem Restore.
 - Log Replay.
 
-Read more in the [[release notes|Release Notes]].
-
+**[[<< Back|Home]]**
