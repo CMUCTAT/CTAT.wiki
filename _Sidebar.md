@@ -8,7 +8,7 @@
 + [[HTML Component Overview|Component Overview]]
 + [[FAQ]]
 + [[About CTAT]]
-<br></details>
+</details>
 
 <details open>
   <summary><b>Using CTAT</b></summary>
@@ -32,7 +32,7 @@
 + [[Advanced Topics]]
 + [[Configuring Eclipse for production rule editing]]
 + [[Install and uninstall CTAT]]
-<br></details>
+</details>
 
 <details>
   <summary><b>HTML Components</b></summary>
@@ -60,7 +60,7 @@
 + [[CTATTextField]]
 + [[CTATTextInput]]
 + [[CTATVideo]]
-<br></details>
+</details>
 
 <details>
   <summary><b>Additional Documentation</b></summary>
@@ -68,4 +68,4 @@
 + [[HTML Examples|Examples]]
 + [[API]]
 + [[Logging Documentation]]
-<br></details>
+</details>
