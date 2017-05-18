@@ -26,7 +26,7 @@
 + [[Logging]]
 + [[Advanced Topics]]
 + [[Configuring Eclipse for production rule editing]]
-+ [[Uninstalling CTAT]]
++ [[Install and uninstall CTAT]]
 
 ### HTML Components
 + [[CTATAudioButton]]
