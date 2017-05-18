@@ -1,1 +1,1 @@
-[![CTAT: Cognitive Tutor Authoring Tools, Software for authoring intelligent tutor behavior](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/skindata/CTAT_Banner.svg)](http://ctat.pact.cs.cmu.edu/)
+[![CTAT: Cognitive Tutor Authoring Tools, Software for authoring intelligent tutor behavior](https://cdn.rawgit.com/CMUCTAT/CTAT/v4.0.0/Examples/skindata/CTAT_Banner.svg)](https://github.com/CMUCTAT/CTAT/wiki)
