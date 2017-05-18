@@ -28,7 +28,9 @@
 + [[Configuring Eclipse for production rule editing]]
 + [[Install and uninstall CTAT]]
 
-### HTML Components
+<details>
+  <summary>HTML Components</summary>
+
 + [[CTATAudioButton]]
 + [[CTATButton]]
 + [[CTATCheckBox]]
@@ -52,6 +54,7 @@
 + [[CTATTextField]]
 + [[CTATTextInput]]
 + [[CTATVideo]]
+</details>
 
 ### Additional Documentation
 + [[HTML Examples|Examples]]
