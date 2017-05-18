@@ -5,6 +5,7 @@
 + [[Quick Start]]
 + [[HTML Component Overview|Component Overview]]
 + [[FAQ]]
++ [[About CTAT]]
 
 ### Using CTAT
 + [[CTAT Tutorials]]
