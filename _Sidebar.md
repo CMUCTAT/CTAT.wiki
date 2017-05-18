@@ -1,13 +1,18 @@
-# CTAT Documentation
-### Getting Started
+## CTAT Documentation
+<details open>
+  <summary><b>Getting Started</b></summary>
+
 + [[Home|Home]]
 + [[What is CTAT?]]
 + [[Quick Start]]
 + [[HTML Component Overview|Component Overview]]
 + [[FAQ]]
 + [[About CTAT]]
+</details>
 
-### Using CTAT
+<details open>
+  <summary><b>Using CTAT</b></summary>
+
 + [[CTAT Tutorials]]
   + [[Building an HTML student interface|Building-an-html-student-interface]]
   + [[Creating an Example-Tracing tutor|Creating-an-example-tracing-tutor]] 
@@ -27,6 +32,7 @@
 + [[Advanced Topics]]
 + [[Configuring Eclipse for production rule editing]]
 + [[Install and uninstall CTAT]]
+</details>
 
 <details>
   <summary><b>HTML Components</b></summary>
