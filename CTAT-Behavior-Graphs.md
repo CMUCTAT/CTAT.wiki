@@ -36,7 +36,7 @@ A problem for a student to solve is described in a behavior recorder data file, 
 
 _Figure: Behavior graph start state for fraction addition problem 1/4 + 1/6_
 
-The BRD file also describes the steps students should take (or shouldn't take) as links in a node-link graph. Links in the graph represent actions that can be taken by the student or the tutor (in the case of a tutor-performed action). Nodes (or "states") in the graph represent stopping points between actions; they store no information about problem-solving. In addition, the BRD file describes the graph properties that control behavior such as whether or not to show hints and other feedback to the student.
+The BRD file also describes the steps students should take (or shouldn't take) as links in a node-link graph. Links in the graph represent actions that can be taken by the student or the tutor (in the case of a tutor-performed action). Nodes (or "states") in the graph represent stopping points between actions; except for the "start state" they store no information about problem-solving. In addition, the BRD file describes the graph properties that control behavior such as whether or not to show hints and other feedback to the student.
 
 ### Behavior Graph Properties
 
