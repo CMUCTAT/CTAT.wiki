@@ -29,7 +29,7 @@
 + [[Install and uninstall CTAT]]
 
 <details>
-  <summary>HTML Components</summary>
+  <summary><b>HTML Components</b></summary>
 
 + [[CTATAudioButton]]
 + [[CTATButton]]
@@ -56,7 +56,10 @@
 + [[CTATVideo]]
 </details>
 
-### Additional Documentation
+<details>
+  <summary><b>Additional Documentation</b></summary>
+
 + [[HTML Examples|Examples]]
 + [[API]]
 + [[Logging Documentation]]
+</details>
