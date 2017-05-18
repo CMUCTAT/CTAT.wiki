@@ -10,7 +10,7 @@ Read [[publications]] about CTAT and related technologies.
 ### Current
 
 |![](http://ctat.pact.cs.cmu.edu/images/aleven.jpeg)|![](http://ctat.pact.cs.cmu.edu/images/Sewall_small.jpg)|![](http://ctat.pact.cs.cmu.edu/images/SandyDemi.jpg)| |
-|---|---|---|---|
+|:---:|:---:|:---:|:---:|
 |**[Vincent Aleven, Ph.D.](http://www.cs.cmu.edu/~aleven/)**|**[Jonathan Sewall](https://www.hcii.cmu.edu/people/jonathan-sewall)**|**Sandy Demi**|**Octav Popescu**|
 |Principal Investigator|Project Director|Senior Research Programmer|Senior Research Programmer|
   
