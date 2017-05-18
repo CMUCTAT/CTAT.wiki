@@ -10,8 +10,6 @@
 + [[About CTAT]]
 </details>
 
-<p/>
-
 <details open>
   <summary><b>Using CTAT</b></summary>
 
