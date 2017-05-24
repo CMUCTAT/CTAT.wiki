@@ -1,10 +1,11 @@
-- [CTAT](#ctat)
-- [HTML](#html)
-- [Flash](#flash)
-- [Java](#java)
+[CTAT](#ctat)<br>
+[HTML](#html)<br>
+[Flash](#flash)<br>
+[Java](#java)
 ***
 
 ### CTAT
+
 * **Q**: Is the CTAT software free?
 * **A**: Yes, CTAT is free for research purposes.
 ***
