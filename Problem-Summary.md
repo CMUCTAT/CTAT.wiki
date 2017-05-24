@@ -1,7 +1,7 @@
 ## Table of contents
 1. [CTAT Problem Summary](#ctat-problem-summary)
 2. [Skills](#skills)
-3. [CTAT and SCORM](#CTAT-and-SCORM)
+3. [CTAT and SCORM](#ctat-and-scrom)
 
 ## CTAT Problem Summary
 
