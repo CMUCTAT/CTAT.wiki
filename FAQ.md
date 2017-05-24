@@ -26,7 +26,7 @@
 ### HTML
 
 * **Q**: I've modified my HTML interface after creating a behavior graph, but when I open the interface, the changes I've made to the HTML interface are not displayed.
-* **A**: When you create the start state for a behavior graph, values from the interface are stored in the graph. If you change the HTML interface, you need to update these values in the graph. To update the graph:
+* **A**: When you create the start state for a behavior graph, values from the interface are stored in the graph (prior to CTAT 4.2). If you change the HTML interface, you need to update these values in the graph. To update the graph:
      1. Open the graph.
      1. Open the modified HTML interface.
      1. Select **Graph > Revise Start State with UI** from the menu.
