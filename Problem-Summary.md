@@ -135,3 +135,4 @@ How some CTAT data elements could be used in SCORM:
 | cmi.interactions       | steps                         | Each interaction could be a step attempt (a single {selection,action,input}) or a step (identified by {selection,action}).                                                                                                                                          |
 | cmi.objectives         | knowledge components (skills) | Both SCORM objectives and CTAT knowledge components refer to the acquisition of competence in some domain-specific subfield. Both use a numeric metric between 0.0 and 1.0, both have a concept of mastery, both can be used for problem sequencing.                |
 
+[[Back to top|Problem Summary]]
