@@ -1,3 +1,4 @@
+The Cognitive Tutor Authoring Tools are free to use for research and academic purposes. Read the [license](https://github.com/CMUCTAT/CTAT/blob/master/LICENSE.md).
 
 ## Contact Us
 Discuss CTAT with other users and CTAT developers by joining our [Google Users Group](https://groups.google.com/forum/#!forum/ctat-users). You can also browse the group's archives without joining.
