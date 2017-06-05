@@ -8,6 +8,7 @@ CTAT 4.3 is primarily a bug-fix release.
   - Pressing Ctrl-P (Windows) or Cmd-P (Mac) in the Jess Working Memory Editor now works as a keyboard shortcut for 'Go to Problem Fact'.
   - When clicking on a state near the bottom of the graph, the Graph window scrolls to the top instead of staying where you were working, so you have to repeatedly scroll down. This has been fixed.
   - The **isNumber()** formula function now works the same in the Authoring Tools and in deployed HTML tutors. If the value is a string, such as `isNumber("12.27")`, the function will return true by default.
+  - Users can now use the CTATCommShell API **showFeedback()** function in tutor-performed steps. 
 - **JavaScript Example Tracer**
   - The **assignDoneProcessor()** API function now works.
   - Fix a bug in CTATLanguagePack; new values added to default language pack.
