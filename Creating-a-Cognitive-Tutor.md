@@ -2,7 +2,7 @@ Creating a Cognitive Tutor for fraction addition
 ================================================
 > ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Note** 
 >    
-> Files for the fraction addition tutor example are not yet available for download.
+> Jess files for the fraction addition tutor example are not yet available for download.
  
 ## Table of Contents
 
