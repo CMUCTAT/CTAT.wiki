@@ -302,8 +302,6 @@ Through our event mechanism developers can augment their tutor by listening for 
 
 Example using a listener for message traffic:
 ```javascript
-CTATCommShell.commShell.addGlobalEventListener(startStateEndListener);
-
 startStateEndListener =
 {
   processCommShellEvent: function (anEvent, aMessage)
@@ -314,11 +312,11 @@ startStateEndListener =
     }
   }
 };
+
+CTATCommShell.commShell.addGlobalEventListener(startStateEndListener);
 ```
 Here is a more elaborate example showing one use of the AssociatedRules message. This message provides the selection-action-input of the tutor engine's answer to the last step attempted by the student. The code below will show this answer in a call to alert() when the tutor evaluates the student's entry as incorrect.
 ```javascript
-CTATCommShell.commShell.addGlobalEventListener(assocRulesListener);
-
 assocRulesListener =
 {
     processCommShellEvent: function(evt, msg)
@@ -338,6 +336,8 @@ assocRulesListener =
         }
     }
 };
+
+CTATCommShell.commShell.addGlobalEventListener(assocRulesListener);
 ```
 Events as the result of an incoming tutoring message:
 
