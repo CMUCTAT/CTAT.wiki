@@ -207,24 +207,42 @@ There are two ways you can set configuration parameters for your tutors.
    </body>
    </html>
    ```
-2. Specify configuration parameters in the HTML interface file. However, if you use this method and have multiple BRD files for the same tutor interface, you would need a separate .html file for each problem. 
+2. Specify configuration parameters in the HTML file. However, if you use this method and have multiple BRD files for the same tutor interface, you would need a separate .html file for each problem. 
 
+   If your tutor interface is embedded in another HTML page, you can use an `<iframe>` and set configuration parameters in the `data-params` attribute:
+   ```html
+   <html>
+   <head>
+     <title>Cookie Tutor</title>
+   </head>
+   <body>
+     <h3>Cookie Tutor</h3>
+     <iframe id="tutor_iframe" src="HTML/factors.html" 
+             data-params='{"question_file":"../FinalBRDs/cookies.brd","problem_name":"cookies"}'
+             height="650px" width="100%" scrolling="yes" frameborder="1">
+     </iframe>
+   </body>
+   </html>
+   ```
+
+   If your tutor interface is _not_ embedded in another HTML file, you can set the parameters in the interface directly with a JavaScript variable and use that variable to initialize the tutor with a `ctatOnload()` function:
    ```html
    <script>
-	var myVars =
-	{
-		question_file: "../FinalBRDs/balloons.brd",
-		tutoring_service_communication: "javascript"
-	};
+      var myVars =
+      {
+         question_file: "../FinalBRDs/balloons.brd",
+         tutoring_service_communication: "javascript"
+      };
 
-	function ctatOnload() {
-		initTutor(myVars);
-	}
+      // The CTAT JavaScript code looks for a ctatOnload() function and
+      // executes it automatically if it is defined in your tutor.
+      function ctatOnload() {
+        initTutor(myVars);
+      }
    </script>
    ```
-   > **Note**: The CTAT JavaScript code looks for a `ctatOnload()` function and executes it automatically if it is defined in your tutor.
 
-In general, the 'query string' method of setting parameters is preferred because it is more flexible. And, if you plan to deploy your tutor to an LMS later, you don't need to be concerned about whether parameters set in the interface or parameters set in the LMS take precedence. 
+In general, hard-coding configuration parameters directly in the HTML tutor interface is the least flexible method. If you plan to deploy your tutor to an LMS later, you need to be aware of which parameters set from the LMS override parameters set in the interface. 
 
 If you plan to host your tutors on your own web server (rather than deploying them to an LMS) and want your tutors to log to DataShop, you will need to set configuration parameters for logging and provide a unique value for the  **user_guid** parameter so you can distinguish one student from another. Depending on your needs, you can use a single method of setting parameters or a combination of both methods. For example, you might set parameters that are always the same for every student in the .html file but set parameters specific to each student in the query string. 
 
