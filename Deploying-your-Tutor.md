@@ -174,14 +174,65 @@ _TBD_
 
 ## Web Server Deployment (Apache or other web server)
 
-Most of the time you will want to use an LMS to run your tutor because an LMS provides grading and better student tracking. For those who want to run tutors on their own web site, you will need to install a web server such as the [Apache HTTP server](https://httpd.apache.org/). 
+Most of the time you will want to use an LMS to run your tutor because an LMS provides grading and better student tracking. For those who want to run tutors on their own web site (or just test tutors before deploying to an LMS), you will need to install a web server such as the [Apache HTTP server](https://httpd.apache.org/). 
 
-For tutors deployed on a web server, the .html files for your tutors must include settings for configuration parameters. At a minimum, you must set the **question\_file** parameter to specify the BRD file. This means that, if you have multiple BRD files for the same tutor interface, you would need a separate .html file for each problem (or a way to set the BRD file dynamically). If you want your tutors to log to DataShop, you need to set configuration parameters for logging in the .html file and **user\_guid** parameter so you can distinguish one student from another. See the documentation for configuration parameters in [[Tutor Configuration|Advanced-Topics#tutor-configuration]]. 
+For tutors deployed on a web server, you need a way to set configuration parameters that control the tutor's behavior. _**At a minimum**_, you must set the **question_file** parameter, which specifies the BRD file to use for the current problem. Note that the path to the .brd file is _relative_ to the directory containing the .html file for you tutor interface. See the documentation for the available configuration parameters in [[Tutor Configuration|Advanced-Topics#tutor-configuration]]. 
 
-> **Note:** You must run your tutor from an address in your browser that starts with **http://** or **https://**. You can not run a tutor by double-clicking on the .html file, which will open the file in a browser with a URL like **file://tutor.html**. This will cause an error when the tutor tries to load a BRD file.
+> **Tip**
+>
+> Many of the configuration parameters have default values defined; if the default value is what you want, you do not need to set the parameter explicitly.
+
+There are two ways you can set configuration parameters for your tutors.
+
+1. Specify configuration parameters in the HTML interface's URL as a query string. For example, if you simply want to test a particular problem for your tutor, you could type a URL like the following in your browser: 
+
+   `http:\\localhost\MyTutors\studentInterface.html?question_file=../FinalBRDs/problem1.brd`
+
+   Alternatively, you could create a simple web page with links that include a different query string for each problem:
+
+   ```html
+   <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+   <head>
+     <title>Factors Problems</title>
+     <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+   </head>
+   <body><h1>Factors Problems</h1>
+      <hr>
+      <p>Complete each of the problems below:
+         <ol>
+            <li><a target="blank" href="HTML/factors.html?question_file=../FinalBRDs/balloons.brd">Balloons</a></li>
+            <li><a target="blank" href="HTML/factors.html?question_file=../FinalBRDs/cookies.brd">Cookies</a></li>
+         </ol>
+      </p>
+   </body>
+   </html>
+   ```
+2. Specify configuration parameters in the HTML interface file. However, if you use this method and have multiple BRD files for the same tutor interface, you would need a separate .html file for each problem. 
+
+   ```html
+   <script>
+	var myVars =
+	{
+		question_file: "../FinalBRDs/balloons.brd",
+		tutoring_service_communication: "javascript"
+	};
+
+	function ctatOnload() {
+		initTutor(myVars);
+	}
+   </script>
+   ```
+   > **Note**: The CTAT JavaScript code looks for a `ctatOnload()` function and executes it automatically if it is defined in your tutor.
+
+In general, the 'query string' method of setting parameters is preferred because it is more flexible. And, if you plan to deploy your tutor to an LMS later, you don't need to be concerned about whether parameters set in the interface or parameters set in the LMS take precedence. 
+
+If you plan to host your tutors on your own web server (rather than deploying them to an LMS) and want your tutors to log to DataShop, you will need to set configuration parameters for logging and provide a unique value for the  **user_guid** parameter so you can distinguish one student from another. Depending on your needs, you can use a single method of setting parameters or a combination of both methods. For example, you might set parameters that are always the same for every student in the .html file but set parameters specific to each student in the query string. 
+
+> **Important** 
+>
+> You must run your tutor from an address in your browser that starts with **http://** or **https://**. You can not run a tutor by double-clicking on the .html file, which will open the file in a browser with a URL like **file://tutor.html**. This will cause an error when the tutor tries to load a BRD file.
 
 ![Image](http://ctat.pact.cs.cmu.edu/images/wiki/select-html-file.png)
-
 
 
 <a href="https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics">Next Topic \>\> </a>
