@@ -33,6 +33,7 @@ In this tutorial you will learn to create and modify production rules for a frac
 -  CTAT 4.2+
 -  A completed HTML interface for fraction addition:
     -  If you have built your own Fraction Addition interface by following the steps in [[Building an HTML student interface for fraction addition|Building-an-HTML-student-interface]], you can use your own interface; or
+    -  An example version of a Fraction Addition interface is available for download [here](http://ctat.pact.cs.cmu.edu/downloads/examples/FractionAddition.zip).
     -  An example version of a Fraction Addition interface is available for download [here](https://github.com/CMUCTAT/CTAT/blob/master/Examples/FractionAddition.html). Click on the **Raw** button, then save the browser page to a package folder in your CTAT Workspace (e.g., `<ctatworkspace>\FractionAddition\HTML\FractionAddition.html`).
 -  (Optional) Eclipse with Jess plugin for editing production rules. Eclipse should be configured according to the [[configuration instructions|Configuring Eclipse for production rule editing]].
 
