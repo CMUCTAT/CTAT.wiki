@@ -15,6 +15,9 @@ An interactive component of the student interface of a tutor. A student commonly
 **Example-tracing Tutor**  
 A computer tutor that works by comparing student actions with the steps encoded in a behavior graph (BRD file). The author creates this graph by demonstrating problem-solving steps with the student interface. Each problem requires a separate behavior graph; however, you can generate multiple isomorphic (or similar) problems more easily using CTAT's mass production feature. Feedback during problem solving is given based on the student's current state in the graph and the possible next actions (or links) represented in the graph.
 
+**SAI**  
+Shorthand for _Selection-Action-Input_, an SAI encapsulates a problem-solving step in a CTAT tutor. The Selection-Action-Input triple is a way of representing a student action in three dimensions: _Selection_ refers to the instance name of an interactive component in the interface; _Action_ refers to the action that the student took upon the component; and _Input_ is the value that the student entered.  
+
 **Start State**  
 The initial state of a problem, entered into the behavior graph before any problem-solving behavior has been demonstrated. Generally, you should enter into the student interface information required for the student to solve the problem before creating (storing) the start state.
 
