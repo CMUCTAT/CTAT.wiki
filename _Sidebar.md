@@ -14,8 +14,8 @@
   <summary><b>Using CTAT</b></summary>
 
 + [[CTAT Tutorials]]
-  + [[Building an HTML student interface|Building-an-html-student-interface]]
-  + [[Creating an Example-Tracing tutor|Creating-an-example-tracing-tutor]] 
+  + [[Building an HTML student interface]]
+  + [[Creating an Example-Tracing tutor]] 
   + [[Creating a Cognitive Tutor]]
   + [[Creating a Quiz]]
 + [[CTAT Users Guide]]
@@ -25,7 +25,7 @@
   + [[Cognitive Tutors (Jess)]]
   + [[Dynamic Interfaces]]
   + [[Mass Production]]
-  + [[Using Formulas]]
+  + [[Generalizing an example-tracing tutor with formulas|Using Formulas]]
   + [[Formula Functions]]
   + [[Glossary]]
 + [[Deploying your Tutor]]
