@@ -9,7 +9,9 @@ To build HTML tutors manually, you need the installed authoring tools and a good
 -   [Emacs](https://www.gnu.org/software/emacs/)
 -   [Eclipse](http://eclipse.org) has a good HTML editor
 
-> **Important!** Be sure to use a text editor that does not add any hidden characters. For example, do _not_ use WordPad on Windows or the TextEdit app on Mac OS.
+> ![Alert](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important!** 
+>
+> Be sure to use a text editor that does not add any hidden characters. For example, do _not_ use WordPad on Windows or the TextEdit app on Mac OS.
 
 In many of our example tutors we provide links to our JavaScript
 libraries and Cascading Style Sheet (CSS) file. Alternatively, you can download the latest
@@ -34,24 +36,28 @@ It is our experience from running many studies in classrooms that a good rule of
 After installing CTAT, 
 - Start **CTAT for HTML and Flash**. 
 - Create a new HTML _package_ in your CTAT workspace. You can create your package folders by selecting **File > New > New Package** in **CTAT for HTML and Flash**. For example, given a package name "MyTutor", this is the package folder structure created:
-```
-<CTAT workspace>\
-   MyTutor\
-      FinalBRDs\
-      HTML\
-         Assets\
-```
+   ```
+   <CTAT workspace>\
+      MyTutor\
+         FinalBRDs\
+         HTML\
+            Assets\
+   ```
     
 - Create your .html file and save it in the HTML folder of your new package.
-- Modify the interface by opening the HTML file directly in a text editor, adding the CTAT HTML5 components needed for your tutor. You can edit the HTML file while it is connected to the authoring tools, and reload the page in the browser to quickly see your changes.
+- Modify the interface by opening the HTML file directly in a text editor, adding the CTAT HTML5 components needed for your tutor. 
+- Connect the .html interface to CTAT by choosing **File > Launch HTML Interface** from the menu in the authoring tools. You can edit the HTML file while it is connected to the authoring tools, and reload the page in the browser to quickly see your changes.
 - After your interface is complete, you can modify tutor behavior with the Demonstrate function of the Behavior Recorder in the authoring tools.
 
+In general, a CTAT tutor is a `<div>` element with any number of child divs that you configure as CTAT components using our JavaScript library. To tell the CTAT library that a div is really a tutorable component, you would do something like this:
 
-In general, a tutor is a `<div>` element with any number of child divs configured as CTAT components by our JavaScript library. To tell the library that a div is really a tutorable component you would do something like this:
-
-`<div id="done" class="CTATDoneButton"></div>`
-
-The 'id' gives the component a unique name, which you will be using in the behavior recorder and which forms what we call the selection part of the SAI (Selection-Action-Input). All you need besides a unique id is a class, which does two things. It assigns appropriate CSS styles to the div and it identifies the div as a CTAT component. At startup our library will scan the document and customize any div that has one of our reserved CTAT class names assigned to it.
+```html
+<div id="done" class="CTATDoneButton"></div>
+```
+The `<div>` element for any CTAT component must always have (at least) these two attributes:
+1. The `id` attribute gives the component a unique name, which you will be using in the behavior recorder and which forms the _selection_ part of the SAI (Selection-Action-Input). 
+   > **Note**: It is important that you name your components with meaningful names before you create a behavior graph, as those names will be used in the graph. If you change the names later in the interface, you will have to change them in your behavior graphs, too.
+2. The `class` attribute identifies the div as a CTAT component and assigns default CSS styles to the div. At startup, our library scans the document and customizes any div that has one of our reserved CTAT class names assigned to it.
 
 Let's look at a very basic fixed size tutor and see what is involved in writing such a tutor. Here is the most basic tutor you could build: 
 
@@ -68,37 +74,26 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
-
-<script>
- var myVars = 
- {
-    question_file: "ctat-manual-tutor-creation-example-01.brd",
-    tutoring_service_communication: "javascript"
- };	
-
- function ctatOnload ()
- {
-   initTutor(myVars);
- }
-</script>
 </head>
-<body>
 
-<div id="container" style="margin: 0px; padding: 0px; text-align:center; border: 1px solid black;">
-	<div id="done" class="CTATDoneButton" style="position: absolute; top:0; left: 0; right: 0; bottom: 0; margin: auto;"></div>
-</div>
+<body>
+    <div id="container" style="margin: 0px; padding: 0px; text-align:center; border: 1px solid black;">
+	<div id="done" class="CTATDoneButton" 
+             style="position: absolute; top:0; left: 0; right: 0; bottom: 0; margin: auto;">
+        </div>
+    </div>
 
 </body>
 </html>
 ```
 
-(You can get the BRD file used in this example here: [ctat-manual-tutor-creation-example-01.brd](https://github.com/CMUCTAT/CTAT/blob/master/BRDs/ctat-manual-tutor-creation-example-01.brd). Simply place it in the same directory as the html file you've created.)
+(Note: You can get the BRD file used for this example here: [ctat-manual-tutor-creation-example-01.brd](https://github.com/CMUCTAT/CTAT/blob/master/BRDs/ctat-manual-tutor-creation-example-01.brd). Simply place it in the FinalBRDs directory of the package you created in your CTAT workspace.)
 
-If you save the above HTML in a file and open that file in a browser, you should see the following page with a single centered Done button. This is what could be thought of as the most minimal tutor that could be built. Please note that we use some CSS to have the Done button centered in the interface. You might want to use a different way of laying out your components.
+If you save the above HTML in a file and open that file in a browser using the CTAT Authoring Tools, you should see the following page with a single centered Done button. This is what could be thought of as the most minimal tutor that could be built. Please note that we use some CSS to have the Done button centered in the interface. You might want to use a different way of laying out your components.
 
 ![Image of Interface with Done Button](http://ctat.pact.cs.cmu.edu/images/wiki/interface-with-CTATDoneButton.png)
 
-Remember that so far we have been building a tutor using a fixed absolute layout. This might not be the best way to design your tutor but it works well for tutors that were designed from a rigid layout as provided by paper and pencil test results. Below is a more complete example of a fixed position tutor with a Done button, Hint button and Hint window:
+Remember that so far we have been building a tutor using a fixed absolute layout. This might not be the best way to design your tutor, but it works well for tutors that were designed from a rigid layout as provided by paper and pencil test results. Below is a more complete example of a fixed position tutor with a Done button, Hint button and Hint window:
 
 ```html
 <html>
@@ -113,35 +108,22 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
-
-<script>
- var myVars = 
- {
-    question_file: "ctat-manual-tutor-creation-example-01.brd",
-    tutoring_service_communication: "javascript"
- };	
-
- function ctatOnload ()
- {
-   initTutor(myVars);
- }
-</script>
 </head>
-<body>
 
-<div id="container" style="margin: 0px; padding: 0px; text-align:center; border: 1px solid black;">
+<body>
+    <div id="container" style="margin: 0px; padding: 0px; text-align:center; border: 1px solid black;">
 	<div id="done" class="CTATDoneButton" style="position: absolute; top:300; left: 425;"></div>
 	<div id="hint" class="CTATHintButton" style="position: absolute; top:380; left: 425;"></div>
-	<div id="HintWindow" class="CTATHintWindow" style="position: absolute; top:300; left: 5; width: 400px; height: 145px;"></div>	
-</div>
+	<div id="HintWindow" class="CTATHintWindow" 
+             style="position: absolute; top:300; left: 5; width: 400px; height: 145px;">
+        </div>	
+    </div>
 
 </body>
 </html>
 ```
 
-(You can get the BRD file used in this example here: [ctat-manual-tutor-creation-example-01.brd](https://github.com/CMUCTAT/CTAT/blob/master/BRDs/ctat-manual-tutor-creation-example-01.brd). Simply place it in the same directory as the html file you've created.)
-
-If you cut and paste the above tutor HTML into an .html file and open that file with your favorite browser you should see the tutor shown below:
+If you cut and paste the above tutor HTML into an .html file and open that file with the CTAT Authoring Tools, you should see the tutor shown below:
 
 ![Image of an interface with a Hint Window and Done Button](http://ctat.pact.cs.cmu.edu/images/wiki/interface-with-hint-and-done.png)
 
@@ -160,23 +142,11 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
-
-<script>
- var myVars = 
- {
-    question_file: "ctat-manual-tutor-creation-example-01.brd",
-    tutoring_service_communication: "javascript"
- };	
-
- function ctatOnload ()
- {
-   initTutor(myVars);
- }
-</script>
 </head>
+
 <body>
 
-<div id="container" style="display: table; width:550; height:450px; border: 1px solid black; border-spacing: 2px;">
+    <div id="container" style="display: table; width:550; height:450px; border: 1px solid black; border-spacing: 2px;">
 	<div style="display: table-row; height:100%;">
 	Main Component Area
 	</div>
@@ -193,13 +163,11 @@ html,body { width: 100%; height: 100%; margin: 0px; padding: 0px; }
 		</div>
 	  </div>
 	</div> 
-</div>
+    </div>
 
 </body>
 </html>
 ```
-
-(You can get the BRD file used in this example here: [ctat-manual-tutor-creation-example-01.brd](https://github.com/CMUCTAT/CTAT/blob/master/BRDs/ctat-manual-tutor-creation-example-01.brd). Simply place it in the same directory as the html file you've created.)
 
 As you can see from the screenshot below you end up with an optimal layout giving you the maximum area in the top center to place any problem specific components.
 
@@ -223,62 +191,47 @@ This is how to create a basic CTAT tutor interface using HTML:
         <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
         ```
   
-    * For a stand-alone html tutor, follow the JavaScript example below. This is the minimum you need to get a tutor started. You can either use the JQuery usage shown here or place the initTutor call in an onLoad.     
-
-        ```javascript
-        <script>
-         var myVars = 
-         {
-            question_file: "ctat-manual-tutor-creation-example-01.brd",
-            tutoring_service_communication: "javascript"
-         };	
-
-         function ctatOnload ()
-         {
-           initTutor(myVars);
-         }
-        </script>
-        ```
-      
     * Somewhere in the `<body>`, there will need to be a container `<div>` like this:
 
         ```html
-        <div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 400;">
+        <div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
         </div>
         ```
 
         The CTAT code will automatically add a canvas inside the container div for drawing purposes. If the author so desires this canvas can be specified manually and will be used by the tutor as long as the id is set to "main-canvas"
 
         ```html
-        <div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 400;">
-          <canvas id="main-canvas" width="800" height="700">Your browser does not support CTAT. Please update or use another browser.</canvas>
+        <div id="container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+          <canvas id="main-canvas" width="800" height="700">Your browser does not support CTAT. Please
+           update or use another browser.</canvas>
         </div>
         ```
 
 3. Adding CTAT components:
 
     * Add a `<div>` component with a unique id and one CTAT component name in the class list. The value of the id attribute **must** be unique within the tutor interface; we recommend using a meaningful name, as it will identify the component to CTAT. For example: 
-    ```html
-    <div id="start_button" class="CTATButton">Start</div>
-    ```
+      ```html
+      <div id="start_button" class="CTATButton">Start</div>
+      ```
 
     * Component parameters can be changed with additional attributes on the div with a data-ctat- prefix.  For example, to make start_button untutored: 
-    ```html
-    <div id="start_button" class="CTATButton" data-ctat-tutor="false">Start</div>
-    ```
-    Supported parameters:
-     * data-ctat-tutor="true|false"
-     * data-ctat-show-feedback="true|false"
-     * data-ctat-disable-on-correct="true|false"
-     * data-ctat-show-hint-highlight="true|false"
+      ```html
+      <div id="start_button" class="CTATButton" data-ctat-tutor="false">Start</div>
+      ```
+      Most CTAT components have parameters that are specific to that component, but all CTAT components support the following parameters:
+      * data-ctat-tutor="true|false"
+      * data-ctat-show-feedback="true|false"
+      * data-ctat-disable-on-correct="true|false"
+      * data-ctat-show-hint-highlight="true|false"
 
 4. Changing look:
     * Positioning can be handled in the style parameter of the defining `<div>` :
       ```html
-      <div id="my_button" class="CTATButton" style="margin:5px; display: inline-block;">My Button</div>
+      <div id="my_button" class="CTATButton" 
+           style="margin:5px; display: inline-block;">My Button</div>
       ```
 
-    * Look and feel parameters should be set using CSS.  For example: 
+    * Look and feel parameters should be set using CSS. For example: 
       ```css
       <style type="text/css">
         .CTATRadioButton { width: auto; }
@@ -286,18 +239,28 @@ This is how to create a basic CTAT tutor interface using HTML:
       </style>
       ```
 
+    > **Tip**: Rather than defining styles for CTAT components directly in the tutor interface .html, they can be defined in a .css file (typically saved in the HTML/Assets/ folder of your package), and included in your tutor using a relative path. This is especially useful if you have more than one tutor interface that should have a similar look.
+     ```html
+     <link rel="stylesheet" href="Assets/myTutor.css"/>
+     ```
+
 5. Setting a tab-order
     * The order in which focus moves to the next component when the student presses the Tab key is controlled by the `tabindex` attribute:
-       ```html
-       <div id="text_input1" class="CTATTextInput" style="width: 77px; height: 28px" tabindex="1"></div>
-       <div id="text_input2" class="CTATTextInput" style="width: 77px; height: 28px" tabindex="2"></div>
-       ```
+      ```html
+      <div id="text_input1" class="CTATTextInput" style="width: 77px; height: 28px"
+           tabindex="1"></div>
+      <div id="text_input2" class="CTATTextInput" style="width: 77px; height: 28px"
+           tabindex="2"></div>
+      ```
+      > ![Alert](http://ctat.pact.cs.cmu.edu/images/alert.gif) **Important**: You should always specify a `tabindex` for each of the CTAT components that have tutoring enabled. Doing so helps to ensure that student input is evaluated properly when a student pressed the Tab key.  
 
 6. Do not forget to add a hint button and a hint window. For example something like the following:  
    ```html
    <div id="hint-box" style="height: 157px; padding: 5px;">
-       <div id="hint-button" class="CTATHintButton" style="margin: 0 5px 5px 5px; display: inline-block"></div>
-       <div id="HintWindow" class="CTATHintWindow" style="display: inline-block; width: 400px;"></div>
+       <div id="hint-button" class="CTATHintButton" 
+            style="margin: 0 5px 5px 5px; display: inline-block"></div>
+       <div id="HintWindow" class="CTATHintWindow"
+            style="display: inline-block; width: 400px;"></div>
    </div>
    ```
 7. A Done button should also be included in most tutors. It should have the highest tab index as it is always the final
