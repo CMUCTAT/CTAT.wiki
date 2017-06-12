@@ -246,11 +246,8 @@ In general, hard-coding configuration parameters directly in the HTML tutor inte
 
 If you plan to host your tutors on your own web server (rather than deploying them to an LMS) and want your tutors to log to DataShop, you will need to set configuration parameters for logging and provide a unique value for the  **user_guid** parameter so you can distinguish one student from another. Depending on your needs, you can use a single method of setting parameters or a combination of both methods. For example, you might set parameters that are always the same for every student in the .html file but set parameters specific to each student in the query string. 
 
-> **Important** 
+> ![Image](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important** 
 >
 > You must run your tutor from an address in your browser that starts with **http://** or **https://**. You can not run a tutor by double-clicking on the .html file, which will open the file in a browser with a URL like **file://tutor.html**. This will cause an error when the tutor tries to load a BRD file.
-
-![Image](http://ctat.pact.cs.cmu.edu/images/wiki/select-html-file.png)
-
 
 <a href="https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics">Next Topic \>\> </a>
