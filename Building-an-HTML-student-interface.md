@@ -17,7 +17,7 @@ CTAT HTML Editor to construct your interface.
 
 > ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important:** 
 >    
-> If you have never used the CTAT HTML Editor, please see the requirements and instructions in [[Using the HTML editor|ctat-html-editor]]. A Google Drive or Dropbox account is required to use the editor.
+> If you have never used the CTAT HTML Editor, please see the requirements and instructions in [[Quick Start]]. A Google Drive or Dropbox account is required to use the editor.
 
 The finished interface is shown below. This is one interface design (of many possible designs) for solving fraction 
 addition problems. Feel free to follow this one as a template, expand it, or create something completely different.
