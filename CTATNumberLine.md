@@ -55,50 +55,50 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 Here is a list of the default styles included in CTAT.css that govern various aspects of the look of the number line. 
 
 ````css
-.CTAT-number-line {
+.CTATNumberLine {
 	padding: 10px;
 	border: 1px solid #CCCCCC;
 }
-.CTAT-number-line--cursor {
+.CTATNumberLine--cursor {
 	fill: black;
 	fill-opacity: 0.5;
 	stroke-width: 0px;
 	stroke: black;
 	stroke-opacity: 0.5;
 }
-.CTAT-number-line--point {
+.CTATNumberLine--point {
 	fill: black;
 	stroke-width: 0px;
 }
-.CTAT-number-line--axis {
+.CTATNumberLine--axis {
 	stroke: black;
 	stroke-linecap: round;
 	stroke-width: 2px;
 	fill-opacity: 0;
 }
-.CTAT-number-line--tickmark {
+.CTATNumberLine--tickmark {
 	stroke: black;
 	stroke-width: 2px;
 }
-.CTAT-number-line--tickmark-label {
+.CTATNumberLine--tickmark-label {
 	stroke: none;
 	fill: black;
 }
-.CTAT-number-line--large-tickmark {
+.CTATNumberLine--large-tickmark {
 	stroke-width: 4px;
 }
-.CTAT-number-line--large-tickmark-label {
+.CTATNumberLine--large-tickmark-label {
 }
-.CTAT-number-line--small-tickmark {
+.CTATNumberLine--small-tickmark {
 }
-.CTAT-number-line--small-tickmark-label {
+.CTATNumberLine--small-tickmark-label {
 	stroke: none;
 	fill: black;
 }
-.CTAT-number-line--denominator-tickmark {
+.CTATNumberLine--denominator-tickmark {
 	stroke: purple;
 }
-.CTAT-number-line--denominator-tickmark-label {
+.CTATNumberLine--denominator-tickmark-label {
 	display: none;
 }
 ````
