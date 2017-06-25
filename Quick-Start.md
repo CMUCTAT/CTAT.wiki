@@ -1,6 +1,6 @@
 # Quick Start
 
-This page provides instructions for setting up and using the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly) and the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors. CTAT is an installed application and the CTAT HTML Editor is a web site hosted by Carnegie Mellon University. 
+This page provides instructions for setting up and using the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors and the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly). CTAT is an installed application and the CTAT HTML Editor is a web site hosted by the CTAT team at Carnegie Mellon University. 
 
 ## Requirements
 ### CTAT Requirements
@@ -26,9 +26,16 @@ A cloud folder is needed because the CTAT HTML Editor cannot read or write to th
 *  It helps to keep all of the files for given tutor together in a single place. This simplifies later deployment of the tutor.
 *  You might like having your files locally, not just in the cloud. After you have completed editing your interface, you can open it from CTAT to work on graphs for your tutor.
 
-> **Note:** 
+> **Note** 
 >
-> You can continue working on your tutor interface while offline, but you will not be able to save changes until you are back online. The CTAT HTML Editor requires an internet connection to cloud storage and other files hosted on the web site. 
+> You can continue working on your tutor interface while offline, but you will not be able to save changes until you are back online. The CTAT HTML Editor requires an internet connection to access cloud storage and other files hosted on the web site. 
+
+## Download CTAT
+
+Download the CTAT 4.2.0 installation package appropriate for your machine:
+   * **Windows 7 and above**: [CTAT_windows_4_2_0.exe](http://ctat.pact.cs.cmu.edu/downloads/release42/CTAT_windows_4_2_0.exe)
+   * **Mac OS X**: [CTAT_macos_4_2_0.dmg](http://ctat.pact.cs.cmu.edu/downloads/release42/CTAT_macos_4_2_0.dmg)
+   * **Linux**: [CTAT_unix_4_2_0.sh.gz](http://ctat.pact.cs.cmu.edu/downloads/release42/CTAT_unix_4_2_0.sh.gz)
 
 ## Installation and Start up
 These are steps you only need to do once.
@@ -42,14 +49,10 @@ These are steps you only need to do once.
 
 ### Install and set up the Authoring Tools
 
-1. Download the CTAT 4.2.0 installation package:
-   * [Windows 7 and above](http://ctat.pact.cs.cmu.edu/downloads/release42/CTAT_windows_4_2_0.exe)
-   * [Mac OS X](http://ctat.pact.cs.cmu.edu/downloads/release42/CTAT_macos_4_2_0.dmg)
-   * [Linux](http://ctat.pact.cs.cmu.edu/downloads/release42/CTAT_unix_4_2_0.sh.gz)
-2. Install CTAT by running the installer appropriate for your machine. 
+1. Install CTAT by running the installer appropriate for your machine. 
    * **Macintosh OSX**: To run the installer, locate it in the Finder, press the Control key and click the app icon, then choose Open from the popup menu. (Note: If you try to run the installer by double-clicking the app icon, a message is displayed saying that it is from an "unidentified developer" because the installer is signed with a certificate not provided by Apple.)
    * **Windows**: To run the installer, locate it in Windows Explorer, and double-click the executable. If you are using Windows 10, when you double-click the installer, a warning message appears. To install, click More info and chose Run anyway.
-3. Launch **CTAT for HTML and Flash**. When prompted to select a _CTAT Workspace_, choose the synced **CTAT** folder you created for your cloud app. Or, if you've already installed CTAT, you can change the CTAT Workspace by selecting **Tools** > **CTAT Preferences** from the Authoring Tools menu. (Note that it is not _required_ that you set your workspace to the synced **CTAT** folder, but most users find it helpful.)
+1. Launch **CTAT for HTML and Flash**. When prompted to select a _CTAT Workspace_, choose the synced **CTAT** folder you created for your cloud app. Or, if you've already installed CTAT, you can change the CTAT Workspace by selecting **Tools** > **CTAT Preferences** from the Authoring Tools menu. (Note that it is not _required_ that you set your workspace to the synced **CTAT** folder, but most users find it helpful.)
 
 ### Set up the CTAT HTML editor
 1. In your browser, open the [CTAT HTML editor](http://cdn.ctat.cs.cmu.edu/html-editor/editor.html) in a new browser tab or window. 
@@ -88,7 +91,6 @@ If your tutors need other files, such as images, CSS stylesheets, or other JavaS
    * If you load files from another location in cloud storage, then they will be copied to the package's HTML/Assets subfolder. 
    * If you specify a URL, a reference (such as an `<img>` tag) will be added to your HTML file. The file referenced by the URL will _not_ be copied to the package's HTML/Assets subfolder.
    * If you modify a file (such as a CSS stylesheet), you will need to insert it again in the editor file in order to see the changes you've made in the editor.
-
 
 ## Exporting and Deploying your Package
 
