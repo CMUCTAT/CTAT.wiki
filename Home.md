@@ -15,7 +15,7 @@ _January 19, 2017_ - CTAT 4.2.0 supports our new CTAT HTML Editor, which allows 
 - Improved support for graph editing with HTML tutor interfaces.
 - Fixes in HTML components.
 
-Read more in the [[release notes|Release Notes]].
+Read more in the [[release notes|Release Notes]]. Download the latest release of CTAT [[here|Quick-Start#download-ctat]].
 
 **[[Archived News|Archived News]]**
 
