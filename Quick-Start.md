@@ -1,5 +1,13 @@
 # Quick Start
 
+## Table of Contents
+1. [Requirements](#requirements)
+1. [Download CTAT](#download-ctat)
+1. [Installation and Start up](#installation-and-start-up)
+1. [Creating your First Tutor](#creating-your-first-tutor)
+1. [Adding Files, Features, and More Tutors to your Package](#adding-files-features-and-more-tutors-to-your-package)
+1. [Exporting your Package for Deployment](#exporting-your-package-for-deployment)
+
 This page provides instructions for setting up and using the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors and the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly). CTAT is an installed application and the CTAT HTML Editor is a web site hosted by the CTAT team at Carnegie Mellon University. 
 
 ## Requirements
@@ -92,7 +100,7 @@ If your tutors need other files, such as images, CSS stylesheets, or other JavaS
    * If you specify a URL, a reference (such as an `<img>` tag) will be added to your HTML file. The file referenced by the URL will _not_ be copied to the package's HTML/Assets subfolder.
    * If you modify a file (such as a CSS stylesheet), you will need to insert it again in the editor file in order to see the changes you've made in the editor.
 
-## Exporting and Deploying your Package
+## Exporting your Package for Deployment
 
 Export your package to a .zip file by choosing **Download Package** from the **File** menu. You can then deploy the package to a Learner Management System (LMS), such as TutorShop. See [[Deploying your Tutor]] for more information.
 
