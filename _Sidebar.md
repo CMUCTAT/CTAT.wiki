@@ -6,6 +6,7 @@
 + [[What is CTAT?]]
 + [[Quick Start]]
 + [[HTML Component Overview|Component Overview]]
++ [[Download CTAT|Quick-Start#download-ctat]]
 + [[FAQ]]
 + [[About CTAT]]
 </details>
