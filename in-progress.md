@@ -2,7 +2,7 @@
 CTAT 4.3 is primarily a bug-fix release.
 ### General Bug Fixes / Changes
 - **Collaborative Tutors**
-  - Two or more students can now work on the same HTML tutor simultaneously. Communication between the student's sessions requires a minimal version of the CTAT tutoring service to be running at a location accessible to all of the collaborators.
+  - Support for collaboration with HTML tutors. Two or more students can work on a tutor problem at the same time and see each other’s work in real time. Communication between the student's sessions requires a minimal version of the CTAT tutoring service to be running at a location accessible to all of the collaborators.
 - **Authoring Tools**
   - Fixed a bug in the Export wizard that caused packages to not work in Moodle.
   - Pressing Ctrl-P (Windows) or Cmd-P (Mac) in the Jess Working Memory Editor now works as a keyboard shortcut for 'Go to Problem Fact'.
