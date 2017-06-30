@@ -26,8 +26,9 @@ CTAT 4.3 is primarily a bug-fix release.
   - The **assignDoneProcessor()** API function now works.
   - Fix a bug in CTATLanguagePack; new values added to default language pack.
   - The JavaScript tracer now properly handles older graphs.
-- **JavaScript Logging Library**
-  - Fixed a bug that caused log messages to not be sent to DataShop. 
+- **JavaScript Logging**
+  - Fixed a bug that caused log messages to not be sent to DataShop in certain cases. 
+  - CTAT HTML tutors that use the Jess model tracer now log the rules that fired for each step in a custom field called "rule_names".
   - Fixed a bug where setting the URL for logging in configuration parameters (as shown below) did not work with a non-CTAT HTML tutor.
     ```javascript
     CTATConfiguration.set("log_service_url", "http://pslc-qa.andrew.cmu.edu/log/server");
