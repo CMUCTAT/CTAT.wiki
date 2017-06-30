@@ -3,6 +3,14 @@ The documentation on this site will help you understand what a tutor is, how tut
 
 ## Project News
 
+### CTAT 4.3.0 Released
+_June 30, 2017_ - This release includes a few new features in support of HTML tutor interfaces, as well as several fixes. Changes include:
+- Support for collaboration with HTML tutors.
+- New actions for HTML components that allow adding and removing CSS classes through tutor-performed steps.
+- Various fixes in the Authoring Tools, HTML components, and the JavaScript example tracer.
+
+Read more in the [[release notes|Release Notes]]. Download the latest release of CTAT [[here|Quick-Start#download-ctat]].
+
 ### CTAT documentation moved
 _May 10, 2017_ - All new documentation for the Cognitive Tutor Authoring Tools is now on this GitHub site. 
 > Note: Some older documentation for Java and Flash tutors is still available on the old [CTAT web site](http://ctat.pact.cs.cmu.edu/).
