@@ -40,10 +40,10 @@ A cloud folder is needed because the CTAT HTML Editor cannot read or write to th
 
 ## Download CTAT
 
-Download the CTAT 4.2.0 installation package appropriate for your machine:
-   * **Windows 7 and above**: [CTAT_windows_4_2_0.exe](http://ctat.pact.cs.cmu.edu/downloads/release42/CTAT_windows_4_2_0.exe)
-   * **Mac OS X**: [CTAT_macos_4_2_0.dmg](http://ctat.pact.cs.cmu.edu/downloads/release42/CTAT_macos_4_2_0.dmg)
-   * **Linux**: [CTAT_unix_4_2_0.sh.gz](http://ctat.pact.cs.cmu.edu/downloads/release42/CTAT_unix_4_2_0.sh.gz)
+Download the CTAT 4.3.0 installation package appropriate for your machine:
+   * **Windows 7 and above**: [CTAT_windows_4_3_0.exe](http://ctat.pact.cs.cmu.edu/downloads/release43/CTAT_windows_4_3_0.exe)
+   * **Mac OS X**: [CTAT_macos_4_3_0.dmg](http://ctat.pact.cs.cmu.edu/downloads/release43/CTAT_macos_4_3_0.dmg)
+   * **Linux**: [CTAT_unix_4_3_0.sh.gz](http://ctat.pact.cs.cmu.edu/downloads/release43/CTAT_unix_4_3_0.sh.gz)
 
 ## Installation and Start up
 These are steps you only need to do once.
