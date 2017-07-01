@@ -24,7 +24,7 @@ Read [[publications]] about CTAT and related technologies.
 - **[Noboru Matsuda](http://people.tamu.edu/~mazda/)**
   <br>Systems Scientist
 - **[Neil T. Heffernan, Ph.D.](https://sites.google.com/site/neilheffernanscv/)**
-- **Martin van Velsen**
+- **[Martin van Velsen](http://www.mindtoeye.com)**
 - **Mike Ringenberg**
 - **Brett Leber**
 - **John laPlante**
