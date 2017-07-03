@@ -33,7 +33,7 @@ The Jess Editor plugin is not recognized in newer versions of the Eclipse IDE. T
 ## Create an Eclipse project for use with CTAT
 
 1. Launch Eclipse.
-2. If asked to select a workspace, click **OK** to accept the default workspace.
+2. If asked to select a workspace, click **OK** to accept the default workspace for Eclipse. For example, ```C:\Users\sdemi\eclipse-workspace```. _Do not choose your CTAT workspace directory._
 3. Open the **Project** menu, and ensure that the **Build Automatically** option is unchecked (disabled).
 4. Select **File &gt; New &gt; Project** to open the Project Wizard.
 5. Select **Java Project** and click **Next**.
@@ -44,7 +44,7 @@ The Jess Editor plugin is not recognized in newer versions of the Eclipse IDE. T
 ![](http://ctat.pact.cs.cmu.edu/images/eclipse-new-project.png)
 
 ## Verify that the Eclipse Jess editor plugin is working
-
+1. Copy a Jess example tutor from your CTAT installation to your CTAT workspace folder. On Windows, for example, copy the **HTML FractionAddition** folder in ```C:\Program Files (x86)\Cognitive Tutor Authoring Tools\Projects\``` to CTAT\FractionAddition.
 1. In Eclipse's **Package Explorer** or **Navigator** view, expand a cognitive tutor package such as **FractionAddition**. A Jess icon should appear next to the Jess files productionRules.pr, wmeTypes.clp, and each .wme file, as shown below.
 2. Open a Jess file such as **productionRules.pr**. The syntax of the Jess file should be highlighted appropriately, and an outline of the file should appear in the Outline view (Window &gt; Show view &gt; Outline).
     
