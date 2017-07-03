@@ -23,7 +23,7 @@ The Cognitive Tutor Authoring Tools is an application you download and install o
 - CTAT 4.2.0 or later.
 - CTAT cognitive tutors require a program for editing Jess production rules. CTAT provides a Jess editor plug-in for the Eclipse IDE. Eclipse is recommended, though not required.
 
-  If you do not already have Eclipse installed, we recommend using the Kepler (4.3) release of the [Eclipse IDE](https://eclipse.org/downloads/packages/release/Kepler/SR2) (select "Eclipse IDE for Java Developers"). Eclipse should be configured according to the [[configuration instructions|Configuring Eclipse for production rule editing]].
+  If you do not already have Eclipse installed, we recommend using the Kepler (4.3) release of the [Eclipse IDE](https://eclipse.org/downloads/packages/release/Kepler/SR2) (select "Eclipse IDE for Java Developers"). Eclipse should be configured according to the [[configuration instructions|Configuring Eclipse for production rule editing]]. If you are unsure whether you need the 32-bit installer or the 64-bit installer for Eclipse, we suggest using the 32-bit version.
 
   > On Mac OS X, the Keplar release of the Eclipse IDE requires an older version of Java (Java 6). You can either install Java 6 and the Keplar release, or install a newer version of Eclipse and install the extra plugin as described in the  [[configuration instructions|Configuring Eclipse for production rule editing]]. Instructions for downloading and installing Java 6 are available [here](https://support.apple.com/kb/DL1572) on the Apple web site.
 
