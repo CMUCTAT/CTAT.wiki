@@ -25,20 +25,23 @@ The Cognitive Tutor Authoring Tools is an application you download and install o
 
   If you do not already have Eclipse installed, we recommend using the Kepler (4.3) release of the [Eclipse IDE](https://eclipse.org/downloads/packages/release/Kepler/SR2) (select "Eclipse IDE for Java Developers"). Eclipse should be configured according to the [[configuration instructions|Configuring Eclipse for production rule editing]].
 
+  > On Mac OS X, the Keplar release of the Eclipse IDE requires an older version of Java (Java 6). You can either install Java 6 and the Keplar release, or install a newer version of Eclipse and install the extra plugin as described in the  [[configuration instructions|Configuring Eclipse for production rule editing]]. Instructions for downloading and installing Java 6 are available [here](https://support.apple.com/kb/DL1572) on the Apple web site.
+
 ### HTML Editor Requirements
 The HTML editor, which runs in a browser, requires cloud storage for saving the tutor interfaces you build. The editor currently supports Google Drive and Dropbox. 
 
 - Either the [Chrome](https://www.google.com/chrome/) browser or [Firefox](https://www.mozilla.org/en-US/firefox/products/). The editor uses site cookies, so you need to allow them in your browser. For example, to allow cookies in Chrome, go to **Settings** > **Privacy** > **Content Settings...** and uncheck "Block third-party cookies and site data". (On Macs, the Settings are under **File** > **Preferences**; click on "Show advanced settings..." to see the Privacy settings.)  _**Note**: Internet Explorer is not supported._
 - An account for [Google Drive](https://drive.google.com) or [Dropbox](https://www.dropbox.com/) access.
-- The Google Drive or Dropbox app for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive) or [Dropbox Basic](https://www.dropbox.com/).
+- (Recommended, but not strictly required) the Google Drive or Dropbox app for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive) or [Dropbox Basic](https://www.dropbox.com/).
 
 A cloud folder is needed because the CTAT HTML Editor cannot read or write to the local disk, as is typically true of programs that run in a browser. The editor saves your interface files to the cloud, which you can then access locally after the app syncs your files. Reasons for syncing the cloud folder to a local one (instead of using a cloud folder without syncing) are:
 *  It helps to keep all of the files for given tutor together in a single place. This simplifies later deployment of the tutor.
 *  You might like having your files locally, not just in the cloud. After you have completed editing your interface, you can open it from CTAT to work on graphs for your tutor.
+*  You will be able to _run_ (though not edit and save) your local copy of the interface while offline. Within CTAT, use command **File > Launch HTML Interface**.
 
 > **Note** 
 >
-> You can continue working on your tutor interface while offline, but you will not be able to save changes until you are back online. The CTAT HTML Editor requires an internet connection to access cloud storage and other files hosted on the web site. 
+> Offline interface editing using the CTAT HTML Editor is not recommended. While offline, you will not be able to save changes to your tutor interface until you are back online. The CTAT HTML Editor requires an internet connection to access cloud storage and other files hosted on the web site. 
 
 ## Download CTAT
 
