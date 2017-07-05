@@ -29,8 +29,11 @@ In this tutorial you will learn to create and modify production rules for a frac
 
 -  CTAT 4.2+
 -  The Fraction Addition example containing interface, BRD, and Jess files.
-   - Download the example: [FractionAddition.zip](http://ctat.pact.cs.cmu.edu/downloads/examples/FractionAddition.zip)
-   - Unzip the downloaded file into your **CTAT** workspace.
+   - Copy the Jess example FractionAddition tutor to your **CTAT** workspace folder: 
+     - If you have CTAT 4.3 or later installed, copy the **HTML FractionAddition** folder in the ```Cognitive Tutor Authoring Tools\Projects\``` directory of your installation to **CTAT\FractionAddition**,
+
+       _-or-_
+     - Download the example: [FractionAddition.zip](http://ctat.pact.cs.cmu.edu/downloads/examples/FractionAddition.zip), and unzip the downloaded file into your **CTAT** workspace.
    > Note: If you have built your own Fraction Addition interface by following the steps in [[Building an HTML student interface for fraction addition|Building-an-HTML-student-interface]], you can use your own interface instead of the one included in the example.
 -  (Optional) Eclipse with Jess plugin for editing production rules. Eclipse should be configured according to the [[configuration instructions|Configuring Eclipse for production rule editing]].
 
