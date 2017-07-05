@@ -7,7 +7,8 @@ The configuration steps apply to Eclipse 4.0 and greater.
 3. [Create an Eclipse project for use with CTAT](#create-an-eclipse-project-for-use-with-ctat)
 4. [Verify that the Eclipse Jess editor plugin is working](#verify-that-the-eclipse-jess-editor-plugin-is-working)
 
-If you do not already have Eclipse installed, we recommend using the **Kepler (4.3)** release of the [Eclipse IDE](https://eclipse.org/downloads/packages/release/Kepler/SR2) (select "Eclipse IDE for Java Developers").
+If you do not already have Eclipse installed, we recommend using the **Kepler (4.3)** release of the Eclipse IDE.
+Refer to the Requirements section of the [[Quick Start]] guide for more infomation.
 
 ## Install the Eclipse module to support the plugin
 
@@ -20,6 +21,7 @@ The Jess Editor plugin is not recognized in newer versions of the Eclipse IDE. T
    - "The Eclipse Project Updates - http://download.eclipse.org/eclipse/updates/4.4" for Luna
    - "The Eclipse Project Updates - http://download.eclipse.org/eclipse/updates/4.5" for Mars
    - "The Eclipse Project Updates - http://download.eclipse.org/eclipse/updates/4.6" for Neon
+   - "The Eclipse Project Updates - http://download.eclipse.org/eclipse/updates/4.7" for Oxygen
 3. Expand the **Eclipse Tests, Examples, and Extras** category, select **Eclipse 2.0 Style Plugin Support** and install it.
 
 ## Install the Eclipse Jess editor plugin
