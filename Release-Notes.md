@@ -12,8 +12,8 @@ _Jump to_ [CTAT 4.3](#ctat-43), [CTAT 4.2](#ctat-42), [CTAT 4.1](#ctat-41), [CTA
   - When clicking on a state near the bottom of the graph, the Graph window scrolls to the top instead of staying where you were working, so you have to repeatedly scroll down. This has been fixed.
   - The **isNumber()** formula function now works the same in the Authoring Tools and in deployed HTML tutors. If the value is a string, such as `isNumber("12.27")`, the function will return true by default.
   - Users can now use the CTATCommShell API **showFeedback()** function in tutor-performed steps. 
-  - More HTML example tutors have been added. 
-  - The out-of-date Java Help has been removed from the Authoring Tools. Up-to-date documentation is available on this site.
+  - More HTML example tutors have been added to the installation folders. 
+  - The out-of-date Java Help has been removed from the Authoring Tools. Current documentation is available on this site.
 - **HTML Components**
   - [[CTATCheckBox]] now evaluates input correctly when there are ampersands ("&") in the label text.
   - Two new component actions have been added for use in tutor-performed steps. These are useful for changing the appearance of components dynamically via CSS, as well as showing and hiding components.
@@ -25,7 +25,7 @@ _Jump to_ [CTAT 4.3](#ctat-43), [CTAT 4.2](#ctat-42), [CTAT 4.1](#ctat-41), [CTA
   - [[CTATComboBox]] now allows the student to re-select the correct item if the correct item was already selected out of order in an ordered graph. Previously, the student would have to select an incorrect item, then re-select the correct item.
 - **JavaScript Example Tracer**
   - The **assignDoneProcessor()** API function now works.
-  - Fix a bug in CTATLanguagePack; new values added to default language pack.
+  - Fixed a bug in CTATLanguagePack; new values have been added to the default language pack to support internationalization of tutor interface.
   - The JavaScript tracer now properly handles older graphs.
 - **JavaScript Logging**
   - Fixed a bug that caused log messages to not be sent to DataShop in certain cases. 
