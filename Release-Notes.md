@@ -12,7 +12,7 @@ _Jump to_ [CTAT 4.3](#ctat-43), [CTAT 4.2](#ctat-42), [CTAT 4.1](#ctat-41), [CTA
   - When clicking on a state near the bottom of the graph, the Graph window scrolls to the top instead of staying where you were working, so you have to repeatedly scroll down. This has been fixed.
   - The **isNumber()** formula function now works the same in the Authoring Tools and in deployed HTML tutors. If the value is a string, such as `isNumber("12.27")`, the function will return true by default.
   - More HTML example tutors have been added to the installation folders. 
-  - The out-of-date Java Help has been removed from the Authoring Tools. Current documentation is available on this site.
+  - The built-in Java Help was obsolete and has been removed from the Authoring Tools. Up-to-date documentation is available in this wiki.
 - **HTML Components**
   - [[CTATCheckBox]] now evaluates input correctly when there are ampersands ("&") in the label text.
   - Two new component actions have been added for use in tutor-performed steps. These are useful for changing the appearance of components dynamically via CSS, as well as showing and hiding components.
