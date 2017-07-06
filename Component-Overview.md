@@ -4,7 +4,8 @@
 1. [Parameters of all tutorable components](#parameters-of-all-tutorable-components)
 
 Below are the HTML components provided by CTAT. Each shows a small snippet of HTML code to give you an idea of how to define the components in an .html file if you are creating an interface manually rather than using the CTAT HTML Editor.
-The parameters section shows the attributes you can set in HTML on a CTAT component that are common to all components.
+
+The parameters section lists and describes the attributes you can set in HTML on a CTAT component that are common to all components that can be tutored. These parameters correspond to the properties you can set on tutorable CTAT components in the CTAT HTML Editor.
 
 ## CTAT HTML Components
 For detailed usage information on these components, click the component name. 
