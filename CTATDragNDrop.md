@@ -1,10 +1,15 @@
 # CTATDragNDrop
 
-The basic CTATDragNDrop component is designed to support bucket sorting style tasks. Generally, you will use two or more CTATDragNDrop components to provide this basic interaction. For example, in the initial state a bunch of  objects will be in a source CTATDragNDrop and the user is asked to drag items into sink or destination buckets (more CTATDragNDrop components) based on some sort of criteria. In toy example below, the user is asked to put the blue circle into the sink bucket.
+The basic CTATDragNDrop component is designed to support bucket-sorting style tasks. Generally, you will use two or more CTATDragNDrop components to provide this basic interaction. For example, in the initial state a bunch of objects will be in a source CTATDragNDrop and the user is asked to drag items into destination buckets (more CTATDragNDrop components) based on some sort of criteria. CTATDragNDrop instances will only accept dropped items from other CTATDragNDrop instances if they share the same `name` attribute value. To make items draggable between two instances of CTATDragNDrop, give both instances the same group name.
+
+A CTATDragNDrop can contain CTAT components, non-CTAT components, or both; when CTAT components are used, they should be _untutored_ and configured so as to be non-interactive. Just about any non-interactive HTML entity can be used as a child of the CTATDragNDrop. In the first example below, `dndcircle`, `dndtext`, and `dndimg` are the children that users can drag to another CTATDragNDrop component with a `name="dndGroup1"` attribute. 
+
+To add children to a CTATDragNDrop, simply add them as child entities. All child entities of the CTATDragNDrop should have an `id` attribute, as the `id`s are used to indicate to the CTAT tracer which items were dropped into the destination CTATDragNDrop.
 
 ## Code
+Example using non-CTAT component items contained by a CTATDragNDrop:
 ```html
-<div id="source" class="CTATDragNDrop" name="DragNDropGroup">
+<div id="source" class="CTATDragNDrop" name="dndGroup1">
   <div id="dndcircle" style="width:48px;height:48px;">
     <svg width="48" height="48">
        <circle cx="24" cy="24" r="20" stroke="darkblue"
@@ -16,8 +21,21 @@ The basic CTATDragNDrop component is designed to support bucket sorting style ta
   <!-- Additional non-interactive items -->
 </div>
 ```
+Example using CTAT [[CTATTextField]] component items contained by a CTATDragNDrop with a destination CTATDragNDrop and [[CTATSubmitButton]]:
+````html
+<div id="dndSource" class="CTATDragNDrop" name="dndGroup2" data-ctat-tutor="false">
+ <div id="item1" class="CTATTextField" data-ctat-tutor="false">red</div>
+ <div id="item2" class="CTATTextField" data-ctat-tutor="false">yellow</div>
+ <div id="item3" class="CTATTextField" data-ctat-tutor="false">green</div>
+</div>
+<div id="dndTarget" class="CTATDragNDrop" name="dndGroup2" data-ctat-tutor="false">
+</div>
+<div id="dndSubmit" class="CTATSubmitButton" data-ctat-target="dndTarget">Submit</div>
+
+````
 
 ## Running Example
+ In this example, the user is asked to put the blue circle into the sink bucket.
 [CTATDragNDrop Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATDragNDrop.html)
 
 ## Attributes and Settings
@@ -30,8 +48,6 @@ The basic CTATDragNDrop component is designed to support bucket sorting style ta
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 + `data-ctat-max-cardinality`: An integer. Default is infinity. If this component contains this number or more children, then it will reject any attempts to drop more objects into it.
-
-To add children to a CTATDragNDrop, simply add them as child entities in the html code. You should put an `id` attribute on any of the children of the CTATDragNDrop as the `id`s are used to indicate to the tutoring service which items were dropped into the CTATDragNDrop. Just about any non-interactive html entity can be used as a child of the CTATDragNDrop. In the example above, `dndcircle`, `dndtext`, and `dndimg` are the children that users will be able to drag to another CTATDragNDrop component with a `name="DragNDropGroup"` attribute.
 
 ## Action-Input
 In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas) this component supports the following actions:
@@ -61,10 +77,14 @@ When a [[CTATSubmitButton]] is used with a CTATDragNDrop, it will emit a SAI whe
 Example for mass producing CTATTextField component items contained by a CTATDragNDrop:
 ````html
 <div id="dndSource" class="CTATDragNDrop" data-ctat-tutor="false" tabindex="4" style="width: 100px; height:150px;>
- <div id="item1" class="CTATTextField" style="background-color: lightblue; width:50px;">%(dnd-op1)%</div>
- <div id="item2" class="CTATTextField" style="background-color: yellow; width:50px;">%(dnd-op2)%</div>
- <div id="item3" class="CTATTextField" style="background-color: lightgreen; width:50px;">%(dnd-op3)%</div>
- <div id="item4" class="CTATTextField" style="background-color: pink; width:50px;">%(dnd-op4)%</div>
+ <div id="item1" class="CTATTextField" data-ctat-tutor="false"
+      style="background-color: lightblue; width:50px;">%(dnd-op1)%</div>
+ <div id="item2" class="CTATTextField" data-ctat-tutor="false"
+      style="background-color: yellow; width:50px;">%(dnd-op2)%</div>
+ <div id="item3" class="CTATTextField" data-ctat-tutor="false"
+      style="background-color: lightgreen; width:50px;">%(dnd-op3)%</div>
+ <div id="item4" class="CTATTextField" data-ctat-tutor="false"
+      style="background-color: pink; width:50px;">%(dnd-op4)%</div>
 </div>
 ````
 
