@@ -5,7 +5,7 @@
 
 Below are the HTML components provided by CTAT. Each shows a small snippet of HTML code to give you an idea of how to define the components in an .html file if you are creating an interface manually rather than using the CTAT HTML Editor.
 
-The parameters section lists and describes the attributes you can set in HTML on a CTAT component that are common to all components that can be tutored. These parameters correspond to the properties you can set on tutorable CTAT components in the CTAT HTML Editor.
+The parameters section describes the properties that are common to all CTAT components that can be tutored. You can set these in the Properties panel of the CTAT HTML Editor for any tutorable component. If you are not using the editor, you can set the corresponding attributes in HTML. 
 
 ## CTAT HTML Components
 For detailed usage information on these components, click the component name. 
@@ -264,14 +264,30 @@ Quick Example:
 `</div>`
 
 ## Parameters of all tutorable components
-All of the components that can be tutored support these parameters.
+All of the components that can be tutored support these properties.
 
-- `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
+### Enabled
+Controls if the component will accept student interaction, such as clicking or typing input.
+  - **HTML attribute**: `data-ctat-enabled`
+  - **Values**: `true` or `false`.  Default is `true`.
 
-- `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
+### Tutored
+Controls if direct actions on the component trigger evaluation. If enabled, example-tracing occurs within CTAT after the student interacts with it. If disabled, the component acts as if it were a standard HTML component: interacting with the component does not trigger example-tracing to occur within CTAT.
+  - **HTML attribute**: `data-ctat-tutor`
+  - **Values**: `true` or `false`.  Default is `true`.
 
-- `data-ctat-show-feedback`: `true` or `false`. Default is `true` unless `data-ctat-tutor="false"`. Determines if grading feedback is shown on the component. 
+### Show Feedback
+Controls if correct/incorrect feedback is shown on the component. If enabled, the component or its text turns red or green after the student interacts with it. If disabled, the component does not show visual feedback.
+  - **HTML attribute**: `data-ctat-show-feedback`
+  - **Values**: `true` or `false`.  Default is `true` unless `data-ctat-tutor="false"`. 
 
-- `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
+### Show Highlight
+Controls if hint highlighting is shown on the component. If enabled, the component becomes highlighted in yellow when a hint corresponding to the component is displayed.
+  - **HTML attribute**: `data-ctat-show-hint-highlight`
+  - **Values**: `true` or `false`.  Default is `true`. 
 
-- `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
+### Disable on Correct
+Controls whether or not the component will lock after a correct attempt. Note that this parameter will override the setting in the behavior graph **Lock Widgets on Correct Action**. Both default to true. If a behavior graph is set to hide feedback, the component will never lock regardless of this parameter's setting.
+  - **HTML attribute**: `data-ctat-disable-on-correct`
+  - **Values**: `true` or `false`.  Default is `true`. 
+
