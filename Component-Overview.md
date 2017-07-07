@@ -272,7 +272,7 @@ Controls if the component will accept student interaction, such as clicking or t
   - **Values**: `true` or `false`.  Default is `true`.
 
 ### Tutored
-Controls if direct actions on the component trigger evaluation. If enabled, example-tracing occurs within CTAT after the student interacts with it. If disabled, the component acts as if it were a standard HTML component: interacting with the component does not trigger example-tracing to occur within CTAT.
+Controls if direct actions on the component trigger evaluation. If enabled, example-tracing occurs within CTAT after the student interacts with it. If disabled, the component acts as if it were a standard HTML component: interacting with the component does not trigger tracing.
   - **HTML attribute**: `data-ctat-tutor`
   - **Values**: `true` or `false`.  Default is `true`.
 
