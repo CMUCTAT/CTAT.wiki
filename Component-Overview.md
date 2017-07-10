@@ -320,7 +320,7 @@ Controls if hint highlighting is shown on the component. If enabled, the compone
   - **Values**: `true` or `false`.  Default is `true`. 
 
 #### Disable on Correct
-Controls whether or not the component will lock after a correct attempt. Note that this parameter will override the setting in the behavior graph **Lock Widgets on Correct Action**. Both default to true. If a behavior graph is set to hide feedback, the component will never lock regardless of this parameter's setting.
+Controls whether or not the component will lock after a correct attempt. Note that this parameter will override the **Lock Widgets on Correct Action** setting in the behavior graph. Both default to true. If a behavior graph is set to hide feedback, the component will never lock regardless of this parameter's setting.
   - **HTML attribute**: `data-ctat-disable-on-correct`
   - **Values**: `true` or `false`.  Default is `true`. 
 
