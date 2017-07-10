@@ -68,7 +68,7 @@ then {
 ````
 
 ### Setting Tracing Flags
-As the rule engine executes student input against a model, it produces tracing information that can be useful for debugging the model or just following along with changes to the model's state.  Distinct types of tracing information are each associated with their own flag, and which flags are set determines what information is made visible at run-time.  Users can set flags using the function `setTracerLogFlags(<flag1>, [flag2], ... flagN);`  Information is printed to the browser console (f12 to open in Firefox and Chrome).
+As the rule engine executes student input against a model, it produces tracing information that can be useful for debugging the model or just following along with changes to the model's state.  Distinct types of tracing information are each associated with their own flag, and which flags are set determines what information is made visible at run-time.  Users can set flags using the function `setTracerLogFlags([flag1], [flag2], ... [flagN]);`  Information is printed to the browser console (f12 to open in Firefox and Chrome).
 Valid flags are listed in the table below:
 <table>
   <tr>
@@ -140,5 +140,48 @@ Valid flags are listed in the table below:
     <td>"tpa"</td>
     <td>The TPA fact asserted</td>
     <td>A TPA fact has been asserted</td>
+  </tr>
+</table>
+
+### Interacting With the Rule Engine at Run-time
+
+The following table lists a set of functions and their uses that are callable at run-time.  These functions are globally defined, so can be called through the browser console or by custom scripts.
+<table>
+  <tr>
+    <td><b>Function Call</b></td>
+    <td><b>Description</b></td>
+  </tr>
+  <tr>
+    <td>printAgenda()</td>
+    <td>Print the IDs of all activations on the agenda at the time the function is called</td>
+  </tr>
+  <tr>
+    <td>printConflictTree()</td>
+    <td>Print a formatted list of rule activations that have appeared on the agenda at any point up until the function is called.  Child activations appear beneath the activation that generated them (not necessarily beneath the last activation that fired before them).  Activations in the tree are preceded by one or two letters.  The first signifies the activation's status on the agenda:
+      <ul>
+        <li>"A"="activated", on the agenda, not yet fired</li>
+        <li>"D"="deleted", was on the agenda, now isn't; never fired</li>
+        <li>"C"="chain", has been fired, not undone</li>
+        <li>"B"="backtracked", has been fired, was undone by backtracking</li>
+      </ul>
+      The second letter, if any, signifies the activation's SAI match result:
+      <ul>
+        <li>"M"="match", the SAI predicted by the activation matched student input</li>
+        <li>"N"="no match", the predicted SAI did not match student input</li>
+        <li>"S"="step", the predicted SAI both matched student input and ended the search</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td>printFact([factID])</td>
+    <td>Print the type and property values (in JSON format) of the fact in working memory with ID <factID>, or "No Such Fact" if no fact with that ID exists.</td>
+  </tr>
+  <tr>
+    <td>printFacts([factType])</td>
+    <td>Print all facts of type [factType], or, if no type is provided, print all facts in working memory</td>
+  </tr>
+  <tr>
+    <td>printMatch([CTNodeID])</td>
+    <td>If an SAI match check was made as a result of firing the activation associated with [CTNodeID], prints the student/tutor SAIs and the result of the check</td>
   </tr>
 </table>
