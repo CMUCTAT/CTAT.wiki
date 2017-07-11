@@ -299,28 +299,14 @@ Quick Example:
 ## Parameters of all tutorable components
 Any CTAT component that can be tutored supports a common set of parameters. You can set these in the Properties panel of the CTAT HTML Editor for any tutorable component. If you are not using the editor, you can set the corresponding attributes in HTML.
 
-#### Enabled
-Controls if the component will accept student interaction, such as clicking or typing input.
-  - **HTML attribute**: `data-ctat-enabled`
-  - **Values**: `true` or `false`.  Default is `true`.
-
-#### Tutored
-Controls if direct actions on the component trigger evaluation. If enabled, example-tracing occurs within CTAT after the student interacts with it. If disabled, the component acts as if it were a standard HTML component: interacting with the component does not trigger tracing.
-  - **HTML attribute**: `data-ctat-tutor`
-  - **Values**: `true` or `false`.  Default is `true`.
-
-#### Show Feedback
-Controls if correct/incorrect feedback is shown on the component. If enabled, the component or its text turns red or green after the student interacts with it. If disabled, the component does not show visual feedback.
-  - **HTML attribute**: `data-ctat-show-feedback`
-  - **Values**: `true` or `false`.  Default is `true` unless `data-ctat-tutor="false"`. 
-
-#### Show Highlight
-Controls if hint highlighting is shown on the component. If enabled, the component becomes highlighted in yellow when a hint corresponding to the component is displayed.
-  - **HTML attribute**: `data-ctat-show-hint-highlight`
-  - **Values**: `true` or `false`.  Default is `true`. 
-
-#### Disable on Correct
-Controls whether or not the component will lock after a correct attempt. Note that this parameter will override the **Lock Widgets on Correct Action** setting in the behavior graph. Both default to true. If a behavior graph is set to hide feedback, the component will never lock regardless of this parameter's setting.
-  - **HTML attribute**: `data-ctat-disable-on-correct`
-  - **Values**: `true` or `false`.  Default is `true`. 
+- **Enabled**: Controls if the component will accept student interaction, such as clicking or typing input.
+  - HTML attribute: `data-ctat-enabled`. Value can be `true` or `false`; default is `true`.
+- **Tutored**: Controls if direct actions on the component trigger evaluation. If enabled, example-tracing occurs within CTAT after the student interacts with it. If disabled, the component acts as if it were a standard HTML component: interacting with the component does not trigger tracing.
+  - HTML attribute: `data-ctat-tutor`. Value can be `true` or `false`; default is `true`.
+- **Show Feedback**: Controls if correct/incorrect feedback is shown on the component. If enabled, the component or its text turns red or green after the student interacts with it. If disabled, the component does not show visual feedback.
+  - HTML attribute: `data-ctat-show-feedback`. Value can `true` or `false`; default is `true` unless `data-ctat-tutor="false"`. 
+- **Show Highlight**: Controls if hint highlighting is shown on the component. If enabled, the component becomes highlighted in yellow when a hint corresponding to the component is displayed.
+  - HTML attribute: `data-ctat-show-hint-highlight`. Value can be `true` or `false`, default is `true`. 
+- **Disable on Correct**: Controls whether or not the component will lock after a correct attempt. Note that this parameter will override the **Lock Widgets on Correct Action** setting in the behavior graph. Both default to true. If a behavior graph is set to hide feedback, the component will never lock regardless of this parameter's setting.
+  - HTML attribute: `data-ctat-disable-on-correct`. Value can be `true` or `false`; default is `true`. 
 
