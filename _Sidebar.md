@@ -39,6 +39,7 @@
 <details>
   <summary><b>HTML Components</b></summary>
 
++ [[HTML Examples|Examples]]
 + [[CTATAudioButton]]
 + [[CTATButton]]
 + [[CTATCheckBox]]
@@ -67,7 +68,6 @@
 <details>
   <summary><b>Additional Documentation</b></summary>
 
-+ [[HTML Examples|Examples]]
 + [[API]]
 + [[Logging Documentation]]
 + [[Problem Summary]]
