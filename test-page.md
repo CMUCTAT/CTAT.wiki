@@ -23,3 +23,4 @@ See [[parameters of all tutorable components|Component Overview#parameters-of-al
 | **Group Name** | `name` | *Optional, but recommended.* Default value in editor: "DragNDropGroup". Source and destination CTATDragNDrops must have the same group name. |
 | | | |
 | | | |
+
