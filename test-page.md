@@ -1,5 +1,7 @@
 ## Attributes and Settings
-- **ID**: (*Required*) The name of the component; must be a valid HTML id name. 
+See [[parameters of all tutorable components|Component Overview#parameters-of-all-tutorable-components]]
+
+- **ID**: (*Required*) The name of the component; must be a valid HTML id name. The HTML editor generates a unique default value, but users should change this to something meaningful.
   - HTML attribute: `id`.
 - **Tutored**: Enabled by default. Controls if direct actions on the component trigger grading.
   - HTML attribute: `data-ctat-tutor`. Can be `true` or `false`; default is `true`.
