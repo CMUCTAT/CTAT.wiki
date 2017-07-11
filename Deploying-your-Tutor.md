@@ -46,7 +46,7 @@ This is the same directory structure that the CTAT HTML Editor uses by default.
 2. Then, in the CTAT HTML Editor, choose **File** > **Download Package**. Click on the package folder you want to download and click OK. This will download a .zip file named for your package ("MyTutor.zip", e.g.) to your browser's default **Download** folder (or prompt you for a destination folder, depending on your browser settings).
 
 ### Deploy to TutorShop
-Once you have an account on TutorShop and a package .zip file, you can deploy in to TutorShop.
+Once you have an account on TutorShop and a package .zip file, you can deploy it to TutorShop.
 
 **To deploy the package on the TutorShop LMS:** 
 1. Log in to TutorShop, click on **Packages** in the menu, then click the **Import Packages** button at the lower right; wait a bit for TutorShop to revise its package list.
