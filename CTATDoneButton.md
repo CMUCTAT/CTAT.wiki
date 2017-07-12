@@ -1,30 +1,32 @@
 # CTATDoneButton
 
-This is a special component and should always be included in a CTAT tutor. It is used by a user to indicate that they believe they are done with the current tutor. The tutoring service will then check if the user has completed a sufficient number of steps and if they have, it perform end of problem steps which might include things like moving on to the next problem.
+This is a special component and should always be included in a CTAT tutor. It is used by a student to indicate that they believe they are done with the current problem. The tutoring service will then check if the student has completed the problem, and if they have, it will perform end-of-problem steps, which might include things like moving on to the next problem.
 
 ## Code
 ````html
 <div id="done" class="CTATDoneButton"></div>
 ````
 
+> **Note**
+>
+> Do not add anything to the content of the CTATDoneButton `<div>`. To change the label text used with this button, see [CTAT Advanced Topics - Internationalization Support](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#adding-internationalization-support); this component gets its text from the "DONE" entry. 
+
 ## Running Example
-All of the other examples include a CTATDoneButton and one should always be included!
-See [CTATRadioButton Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATRadioButton.html)
+All of the examples include a CTATDoneButton, and one should always be included!
+For example, try the [CTATRadioButton example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATRadioButton.html).
 
 ## Attributes and Settings
-+ `id`: *Required.* The name of the component, must be a valid html id name. The id `done` is recommended.
++ `id`: *Required.* The id `done` is required.
 + `class`: *Required.*  The class list, must include `CTATDoneButton` and no other CTAT\<component\> classes.
 + `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 
-The label text can be modified by changing the text in the Language Pack. Do not add anything to the content of the CTATDoneButton \<div\>.
-
 ## Action-Input
-In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas) this component supports the following actions:
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas), this component supports the following actions:
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
-| ButtonPressed | -1 | Selection will always be `done` |
+| ButtonPressed | -1 | The selection will always be "done" |
 
 ## Styling
 ````css
@@ -68,4 +70,3 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 	background-color: #85AD33;
 }
 ````
-To change the text used with this button, see [CTAT Advanced Topics - Internationalization Support](https://github.com/CMUCTAT/CTAT/wiki/Advanced-Topics#adding-internationalization-support). This Component uses the "DONE" entry.
