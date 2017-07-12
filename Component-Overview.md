@@ -299,6 +299,8 @@ Quick Example:
 ## Parameters of all tutorable components
 Any CTAT component that can be tutored supports a common set of parameters. You can set these in the Properties panel of the CTAT HTML Editor for any tutorable component. If you are not using the editor, you can set the corresponding attributes in HTML.
 
+- **ID**: (_Required_) The name of the component; must be a valid HTML id name. The HTML editor generates a unique default value, but you should change this to something meaningful for your tutor ("problemStatement", "givenAddend1", etc.).
+  - HTML attribute: `id`.
 - **Enabled**: Controls if the component will accept student interaction, such as clicking or typing input.
   - HTML attribute: `data-ctat-enabled`. Value can be `true` or `false`; default is `true`.
 - **Tutored**: Controls if direct actions on the component trigger evaluation. If enabled, example-tracing occurs within CTAT after the student interacts with it. If disabled, the component acts as if it were a standard HTML component: interacting with the component does not trigger tracing.
