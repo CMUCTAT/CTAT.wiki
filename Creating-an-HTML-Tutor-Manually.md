@@ -14,20 +14,23 @@ To build HTML tutors manually, you need the installed authoring tools and a good
 > Be sure to use a text editor that does not add any hidden characters. For example, do _not_ use WordPad on Windows or the TextEdit app on Mac OS.
 
 In many of our example tutors we provide links to our JavaScript
-libraries and Cascading Style Sheet (CSS) file. Alternatively, you can download the latest
-files from http://cdn.ctat.cs.cmu.edu/releases/latest/ and include them manually in your tutor's package folder. These files **must** be listed on your .html page in the following order:
+libraries and Cascading Style Sheet (CSS) file. These files **must** be listed on your .html page in the following order:
 
 -   **CTAT.css** (or its minimized equivalent **CTAT.min.css**): The CSS that defines the styles for the CTAT HTML components.
 -   **jquery.min.js**: JavaScript library required by CTAT.
 -   **ctat.min.js**: CTAT's main JavaScript library.
 -   **ctatloader.js**: CTAT JavaScript library that initializes the tutor. 
 
+> **Note**
+>
+> Alternatively, you can download the latest files from `http://cdn.ctat.cs.cmu.edu/releases/latest/`, add them to your tutor's package folder, and specify relative paths in your tutor's .html file. Be aware, though, that this will fix your tutor to the version of the files you downloaded; your tutors will not be able to take advantage of improvements and bug fixes available in more recent versions.
+
 ## Overview
-This page assumes you would like to create an intelligent tutor using only HTML, meaning an HTML page with some associated CSS styles and some JavaScript. This page will help you create such a tutor and show you how you can deploy the tutor on a variety of Learner Management Systems (LMSs). Before we begin, let's take a look at the two main ways you might want to think about your tutor in HTML.
+This page assumes you would like to create an intelligent tutor using only HTML, meaning an HTML page with some associated CSS styles and some JavaScript. Before we begin, let's take a look at the two main ways you might want to think about your tutor in HTML.
 
 ![Full Page vs. Fixed-Size Tutors](http://ctat.pact.cs.cmu.edu/images/wiki/full-fixed-page.png)
 
-You might want to consider which tutor you would like to create beforehand. One is not better than the other but we've noticed that certain layouts are better for certain designs. For example, if you intend to deploy on mobile platforms then we would suggestion you use a tutor that scales with the page. These tend to be more basic tutors where it is quite obvious how the content will be scaled and positioned by something like Bootstrap. For more complicated tutors where you want more control over the visual layout and navigation flow we would suggest you use a fixed layout tutor as seen in option 2.
+You might want to consider which tutor you would like to create beforehand. One is not better than the other but we've noticed that certain layouts are better for certain designs. For example, if you intend to deploy on mobile platforms then we would suggestion you use a tutor that scales with the page. These tend to be more basic tutors where it is quite obvious how the content will be scaled and positioned by something like Bootstrap (an HTML, CSS, and JS framework for web page layout). For more complicated tutors where you want more control over the visual layout and navigation flow we would suggest you use a fixed layout tutor as seen in option 2.
 
 It is our experience from running many studies in classrooms that a good rule of thumb is to make a fixed tutor no bigger than 920 pixels wide by 720 pixels high.
 
@@ -127,7 +130,7 @@ If you cut and paste the above tutor HTML into an .html file and open that file 
 
 ![Image of an interface with a Hint Window and Done Button](http://ctat.pact.cs.cmu.edu/images/wiki/interface-with-hint-and-done.png)
 
-You can also mix and match fixed sized tutors with dynamic tutors, documented further down in a separate section. All of our components honor any CSS width and height parameters set in HTML. For example you can create a fixed sized tutor, but within the tutor area you can keep things scalable to fit the tutor size. Take a look at the code below, which demonstrates how you can setup a control panel in the bottom of your tutor using a table:
+You can also mix and match fixed sized tutors with dynamic tutors, documented further down in a separate section. All of our components honor any CSS width and height parameters set in HTML. For example you can create a fixed sized tutor, but within the tutor area you can keep things scalable to fit the tutor size. Take a look at the code below, which demonstrates how you can define a control panel in the bottom of your tutor using am HTML table:
 
 ```html
 <html>
@@ -218,7 +221,7 @@ This is how to create a basic CTAT tutor interface using HTML:
       ```html
       <div id="start_button" class="CTATButton" data-ctat-tutor="false">Start</div>
       ```
-      Most CTAT components have parameters that are specific to that component, but all CTAT components support the following parameters:
+      Most CTAT components have parameters that are specific to that component, but all tutorable CTAT components support the following parameters:
       * data-ctat-tutor="true|false"
       * data-ctat-show-feedback="true|false"
       * data-ctat-disable-on-correct="true|false"
