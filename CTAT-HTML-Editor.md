@@ -10,7 +10,11 @@ The editor is hosted on the CTAT CDN web site: [http://cdn.ctat.cs.cmu.edu/html-
 > If you have never used the CTAT HTML Editor, please see the requirements and instructions in [[Quick Start]]. A Google Drive or Dropbox account is required to use the editor.
 
 # Using the editor tools
-The main window contains a blank page area in the center (sometimes called the _stage_), menu and tool bars, a status bar, properties panel, and component palette.
+The main window contains a blank page area in the center (sometimes called the _stage_), a menu bar (1), a tool bar (2), a  component palette (3), a properties panel (4), and a status bar (5).
+
+![](http://ctat.pact.cs.cmu.edu/images/wiki/html-editor-tools.png)
+
+_CTAT HTML Editor tools_
 
 ## Menus
 
@@ -20,7 +24,6 @@ The main window contains a blank page area in the center (sometimes called the _
 
 ## Components
 
-![](http://ctat.pact.cs.cmu.edu/images/wiki/html-component-panel.png)
 
-_Component palette_
+
 ## Properties
