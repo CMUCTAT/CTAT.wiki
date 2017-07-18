@@ -3,6 +3,8 @@ This page details the ways in which rule authors can organize production rule mo
 ## Contents  
 [Model Structure](#model-structure)  
 [Initializing Working Memory](#initializing-working-memory)  
+[Backtracking](#backtracking)  
+[Evaluating Student Input](#evaluating-student-input)  
 [Configuring Model Behavior](#configuring-model-behavior)  
 [Setting Tracing Flags](#setting-tracing-flags)  
 [Browser Console Interactivity](#interacting-with-the-rule-engine-at-run-time)  
@@ -45,6 +47,42 @@ when {
 *If these `when` blocks look strange, see [here](http://noolsjs.com/#from-constraint) for an explanation of the `from` keyword*  
   
 ***Important:*** *be sure to call* `halt()` *at the end of the* `then` *block in your bootstrap rule to prevent the rule engine from starting to execute immediately on load*
+
+### Backtracking
+
+Backtracking allows the model tracer to explore all possible solution paths independently of one another.  It accomplishes this by saving the state of the model any time it finds more than one new rule activation on the agenda.  If at a later point there are no more activations on the agenda and `halt()` has not been called, the tracer "backtracks" by restoring the model to the state that was most recently saved, then fires the activation subsequent to the one fired last time the model was at that point.  This will continue until the search is ended by a call to `halt()` or all possible activation chains have been fired.  
+
+Authors can force the tracer to backtrack by calling `backtrack()` from within a rule's `then` block.  The tracer will backtrack after executing the rest of the `then` block, even if there are still activations on the agenda.  
+
+Backtracking is disabled by default in the model tracer.  To enable it, add the following call to the `then` block of your model's bootstrap rule: `setProblemAttribute("use_backtracking", true)`.
+
+### Evaluating Student Input
+
+Any time a model predicts a potential student step, its prediction can be checked against the most recent student input by calling the function `checkSAI(predictedSAI, optionalComparator, isBuggyStep)`, where:
+* predictedSAI is the step predicted by the model, in the form of an object with the properties "selection", "action", and "input".  
+* optionalComparator is an optional comparison function, which should take as arguments two SAI objects and return `true` or `false`.  If this parameter is omitted the comparison will be based on equality of the two SAIs' selection, action, and input properties.  
+* isBuggyStep is a boolean representing whether the predicted step should be considered a correct action.  If this parameter is `false` or omitted, the step is considered correct.  
+
+Authors can have the `checkSAI` function ignore any of the selection, action, and input properties by setting those they want ignored to the string: `"not_specified"`.  
+
+Here's an example of how this function might be used in an addition model:
+````
+rule DetermineSum {
+  when {
+    a1: Addend a1.value !== null;
+    a2: Addend a2.value !== null && a2 !== a1;
+    sum: Sum sum.value === null;
+  }
+  then {
+    var ans = a1.value + a2.value;
+    var predictedSAI = {selection: sum.inputComponentName, action: "UpdateTextField", input: ans};
+    if (checkSAI(predictedSAI)) {
+      modify(sum, "value", ans);
+      halt();
+    }
+  }
+}
+````  
 
 ### Configuring Model Behavior
 
