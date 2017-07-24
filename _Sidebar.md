@@ -72,3 +72,9 @@
 + [[Logging Documentation]]
 + [[Problem Summary]]
 </details>
+
+<details>
+  <summary><b>In Development</b></summary>
+
++ [[JavaScript Model Tracer]]
+</details>
