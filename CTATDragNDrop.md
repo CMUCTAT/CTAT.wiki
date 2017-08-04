@@ -1,10 +1,10 @@
 # CTATDragNDrop
 
-The basic CTATDragNDrop component is designed to support bucket-sorting style tasks. Generally, you will use two or more CTATDragNDrop components to provide this basic interaction. For example, in the initial state a bunch of objects will be in a source CTATDragNDrop and the user is asked to drag items into destination buckets (more CTATDragNDrop components) based on some sort of criteria. CTATDragNDrop instances will only accept dropped items from other CTATDragNDrop instances if they share the same `name` attribute value. To make items draggable between two instances of CTATDragNDrop, give both instances the same group name.
+The basic CTATDragNDrop component is designed to support bucket-sorting style tasks. Generally, you will use two or more CTATDragNDrop components to provide this basic interaction. For example, in the initial state a bunch of objects will be in a source CTATDragNDrop and the user is asked to drag items into destination buckets (more CTATDragNDrop components) based on some criteria. CTATDragNDrop instances will only accept dropped items from other CTATDragNDrop instances if they share the same `name` attribute value (the **Group Name** property in the CTAT HTML Editor). To make items draggable between two instances of CTATDragNDrop, give both instances the same group name.
 
 A CTATDragNDrop can contain CTAT components, non-CTAT components, or both; when CTAT components are used, they should be _untutored_ and configured so as to be non-interactive. Just about any non-interactive HTML entity can be used as a child of the CTATDragNDrop. In the first example below, `dndcircle`, `dndtext`, and `dndimg` are the children that users can drag to another CTATDragNDrop component with a `name="dndGroup1"` attribute. 
 
-To add children to a CTATDragNDrop, simply add them as child entities. All child entities of the CTATDragNDrop should have an `id` attribute, as the `id`s are used to indicate to the CTAT tracer which items were dropped into the destination CTATDragNDrop.
+To add items to a CTATDragNDrop, simply add them as child entities; in the CTAT HTML editor, drag components into your source **Drag-N-Drop** to make them child entities. All child entities of the CTATDragNDrop should have an `id` attribute, as the `id`s are used to indicate to the CTAT tracer which items were dropped into the destination CTATDragNDrop.
 
 ## Code
 Example using non-CTAT component items contained by a CTATDragNDrop:
@@ -21,7 +21,7 @@ Example using non-CTAT component items contained by a CTATDragNDrop:
   <!-- Additional non-interactive items -->
 </div>
 ```
-Example using CTAT [[CTATTextField]] component items contained by a CTATDragNDrop with a destination CTATDragNDrop and [[CTATSubmitButton]]:
+Example using [[CTATTextField]] component items contained by a CTATDragNDrop with a destination CTATDragNDrop and [[CTATSubmitButton]]. Note that both drag-n-drops and the items contained by the first drag-n-drop are all set to be un-tutored. The Submit button is used to evaluate the items in the second drag-n-drop (`data-ctat-target="dndTarget"`):
 ````html
 <div id="dndSource" class="CTATDragNDrop" name="dndGroup2" data-ctat-tutor="false">
  <div id="item1" class="CTATTextField" data-ctat-tutor="false">red</div>
@@ -30,7 +30,7 @@ Example using CTAT [[CTATTextField]] component items contained by a CTATDragNDro
 </div>
 <div id="dndTarget" class="CTATDragNDrop" name="dndGroup2" data-ctat-tutor="false">
 </div>
-<div id="dndSubmit" class="CTATSubmitButton" data-ctat-target="dndTarget">Submit</div>
+<div id="dndSubmit" class="CTATSubmitButton" data-ctat-target="dndTarget" data-ctat-tutor="true">Submit</div>
 
 ````
 
