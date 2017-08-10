@@ -240,7 +240,7 @@ You can use this same syntax to insert the result of a formula in a hint or feed
 
 When the formula functions defined by CTAT don't provide the functionality that you need, you can write your own functions in JavaScript. With the JavaScript example tracer, any global functions (or methods of global objects) that authors define in their own scripts should be recognized in formulas.
 
-You can define your function in the .html file or in a separate .js file. For example, a very simple function that returns the value doubled could be defined as follows in the .html file:
+You can define your function in the .html file or in a separate .js file. For example, a very simple function that returns the student input value doubled could be defined as follows in the .html file:
 
 ```html
 <script>
@@ -250,10 +250,15 @@ function doubleMe(value) {
 }
 </script>
 ```
+Your function would be specified in the **Edit Student Input Matching** dialog as a Formula Match on the input:
+
+   ![](http://ctat.pact.cs.cmu.edu/images/wiki/edit_sai-custom-function.png)
+
+   Figure: _Edit Student Input Matching dialog with Input matcher set to **Formula Match**._
 
 > **Note** 
 >
-> For the current release of CTAT, custom functions defined in JavaScript are not recognized in the authoring tools. You can specify your function in a formula in the **Edit Student Input Matching** dialog, but you will not be able to test your function in the authoring tools; it can only be tested in a tutor that has been deployed. (Authors _can_ provide a Java version of the same function and add it to ctat.jar if they want it to work in the authoring tools as well as in deployed tutors.) 
+> For the current release of CTAT, custom functions defined in JavaScript are not recognized in the authoring tools. You can specify your function in a formula in the **Edit Student Input Matching** dialog, but you will not be able to test your function in the authoring tools; it can only be tested in a tutor that has been deployed. (Authors _can_ provide a Java version of the same function and add it to ctat.jar if they want it to work in the authoring tools as well as in deployed tutors.) See also: [[Dynamic Interfaces]].
 
 
 [[Back to top|Using Formulas]]
