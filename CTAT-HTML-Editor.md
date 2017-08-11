@@ -14,11 +14,20 @@ The editor is hosted on the CTAT CDN web site: [http://cdn.ctat.cs.cmu.edu/html-
 > If you have never used the CTAT HTML Editor, please see the requirements and instructions in [[Quick Start]]. A Google Drive or Dropbox account is required to use the editor.
 
 ## Overview of the editor tools
-The main window contains a blank background area in the center (1), a menu bar (2), a tool bar (3), a component palette (4), a properties panel (5), and a status bar (6). The background area (sometimes called the _stage_) is where CTAT components should be placed.
+The main window contains a blank background area in the center (1), a menu bar (2), a tool bar (3), a component palette (4), a properties panel (5), and a status bar (6). 
 
 ![HTML Editor](http://ctat.pact.cs.cmu.edu/images/wiki/html-editor-tools-overview.png)
 
 _CTAT HTML Editor tools_
+
+### Background
+The background area (sometimes called the _stage_) is a simple container that defines your tutor interface. This is where you should place all of the CTAT and non-CTAT components that make up your tutor. 
+
+You can change the width and height by dragging a side or corner of the background container, or you can set **Width** and **Height** values in the **Position / Size** section of the Properties panel. As with all components that you add to your interface in the editor, the tutor is always displayed using the width and height you specify. You should consider the size and orientation of the devices that you expect your tutor to be used on when setting the width and height.
+
+> ![](http://ctat.pact.cs.cmu.edu/images/tip.gif) **Tip** 
+>    
+> Some properties of a container are inherited by items in the container. For example, if you want all of the text displayed in you tutors' interface to be the same, you can set the font size, color, and so on, for the Background before adding other components. When you add other components, they will automatically inherit the same font size, color, etc., but you can override the inherited settings for any component as needed.
 
 ### Menus
 
