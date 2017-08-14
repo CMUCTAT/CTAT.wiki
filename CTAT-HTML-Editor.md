@@ -6,7 +6,7 @@
    1. [Tool bar](#tool-bar)
    1. [Component palette](#component-palette)
    1. [Properties panel](#properties-panel)
-   1. [Status](#status-bar)
+   1. [Status bar](#status-bar)
 
 ## Introduction
 The CTAT HTML Editor is a web-based tool that supports drag-and-drop interface building without coding HTML directly. The editor allows users to quickly build tutor interfaces using CTAT components. 
@@ -50,7 +50,7 @@ You can change the width and height by dragging a side or corner of the backgrou
   * Undo
   * Redo
   * Delete selection
-  * Disable Snap-to-grid
+  * Disable/Enable Snap-to-grid
   * Bring to front
   * Bring forward
   * Send backwards
