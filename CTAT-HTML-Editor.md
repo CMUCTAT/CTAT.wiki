@@ -80,6 +80,38 @@ You can change the width and height by dragging a side or corner of the backgrou
 ### Tool bar
 The tool bar contains icons that you can click as short-cuts for often used functionality.
 
+![Save icon](http://ctat.pact.cs.cmu.edu/images/wiki/save-icon.png) **Save**: Save the interface. Prompts for a package and file name if the interface is new.
+
+![Undo icon](http://ctat.pact.cs.cmu.edu/images/wiki/undo-icon.png) **Undo**: Undo the most recent change to the interface.
+
+![Redo icon](http://ctat.pact.cs.cmu.edu/images/wiki/redo-icon.png) **Redo**: Redo the last change that was undone with **Undo**.
+
+![Delete icon](http://ctat.pact.cs.cmu.edu/images/wiki/delete-icon.png) **Delete**: Delete the selected component(s) from the interface.
+
+![Copy icon](http://ctat.pact.cs.cmu.edu/images/wiki/copy-icon.png) **Copy**: Copy the selected component(s) to the clipboard.
+
+![Paste icon](http://ctat.pact.cs.cmu.edu/images/wiki/paste-icon.png) **Paste**: Paste the last copied component(s) from the clipboard to the interface.
+
+![Front icon](http://ctat.pact.cs.cmu.edu/images/wiki/front-icon.png) **Bring to front**: If one or more components are on top of the selected component, the selected component is moved on top of the other components.
+
+![Forward icon](http://ctat.pact.cs.cmu.edu/images/wiki/forward-icon.png) **Bring forward**: If one or more components are on top of the selected component, the selected component is moved on top of the component immediately above it.
+
+![Backward icon](http://ctat.pact.cs.cmu.edu/images/wiki/backward-icon.png) **Send backward**: If one or more components are below of the selected component, the selected component is moved beneath the component immediately below it.
+
+![Back icon](http://ctat.pact.cs.cmu.edu/images/wiki/back-icon.png) **Send to back**: If one or more components are below the selected component, the selected component is moved below the other components.
+
+![JS icon](http://ctat.pact.cs.cmu.edu/images/wiki/js-icon.png) **Import JavaScript file**: Import a JavaScript file in the interface.
+
+![CSS icon](http://ctat.pact.cs.cmu.edu/images/wiki/css-icon.png) **Import CSS file**: Import a CSS (Cascading Style Sheet) file in the interface.
+
+![Grid icon](http://ctat.pact.cs.cmu.edu/images/wiki/grid-icon.png) **Enable/Disable snap to grid**: If enabled, components will automatically move to the closest grid juncture when added to or moved in the interface. 
+
+![Lasso icon](http://ctat.pact.cs.cmu.edu/images/wiki/lasso-icon.png) **Enable lasso**: When enabled, the mouse pointer changes to hold down a mouse button and drag to select several components at once. When the mouse button is released, the items are selected; the lasso tool is disabled until the icon is selected again.
+
+![Launch icon](http://ctat.pact.cs.cmu.edu/images/wiki/launch-icon.png) **Launch interface**: Opens the interface and connects to the authoring tools. 
+
+![Help icon](http://ctat.pact.cs.cmu.edu/images/wiki/help-icon.png) **Help**: Opens the CTAT documentation in a new tab or browser window.
+
 ### Component palette
 The Components palette has three sections:
 1. **CTAT Composite**: These are components made up of more than one CTAT standard components. For example, the **Hint Widget** is a single component made up of a [[CTATHintWindow]], [[CTATHintButton]], and [[CTATDoneButton]] and is provided for convenience.
