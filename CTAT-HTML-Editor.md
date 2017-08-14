@@ -1,6 +1,12 @@
 ## Table of Contents
 1. [Introduction](#introduction)
 2. [Overview of the editor tools](#overview-of-the-editor-tools)
+   1. [Background](#background)
+   1. [Menus](#menus)
+   1. [Tool bar](#tool-bar)
+   1. [Component palette](#component-palette)
+   1. [Properties panel](#properties-panel)
+   1. [Status](#status-bar)
 
 ## Introduction
 The CTAT HTML Editor is a web-based tool that supports drag-and-drop interface building without coding HTML directly. The editor allows users to quickly build tutor interfaces using CTAT components. 
@@ -92,23 +98,23 @@ The tool bar contains icons that you can click as short-cuts for often used func
 
 ![Paste icon](http://ctat.pact.cs.cmu.edu/images/wiki/paste-icon.png) **Paste**: Paste the last copied component(s) from the clipboard to the interface.
 
-![Front icon](http://ctat.pact.cs.cmu.edu/images/wiki/front-icon.png) **Bring to front**: If one or more components are on top of the selected component, the selected component is moved on top of the other components.
+![Front icon](http://ctat.pact.cs.cmu.edu/images/wiki/front-icon.png) **Bring to front**: If one or more components are on top of the selected component, the selected component is moved above of the other components.
 
-![Forward icon](http://ctat.pact.cs.cmu.edu/images/wiki/forward-icon.png) **Bring forward**: If one or more components are on top of the selected component, the selected component is moved on top of the component immediately above it.
+![Forward icon](http://ctat.pact.cs.cmu.edu/images/wiki/forward-icon.png) **Bring forward**: If one or more components are on top of the selected component, the selected component is moved above the component immediately on top of it.
 
 ![Backward icon](http://ctat.pact.cs.cmu.edu/images/wiki/backward-icon.png) **Send backward**: If one or more components are below of the selected component, the selected component is moved beneath the component immediately below it.
 
-![Back icon](http://ctat.pact.cs.cmu.edu/images/wiki/back-icon.png) **Send to back**: If one or more components are below the selected component, the selected component is moved below the other components.
+![Back icon](http://ctat.pact.cs.cmu.edu/images/wiki/back-icon.png) **Send to back**: If one or more components are below the selected component, the selected component is moved beneath the other components.
 
 ![JS icon](http://ctat.pact.cs.cmu.edu/images/wiki/js-icon.png) **Import JavaScript file**: Import a JavaScript file in the interface.
 
 ![CSS icon](http://ctat.pact.cs.cmu.edu/images/wiki/css-icon.png) **Import CSS file**: Import a CSS (Cascading Style Sheet) file in the interface.
 
-![Grid icon](http://ctat.pact.cs.cmu.edu/images/wiki/grid-icon.png) **Enable/Disable snap to grid**: If enabled, components will automatically move to the closest grid juncture when added to or moved in the interface. 
+![Grid icon](http://ctat.pact.cs.cmu.edu/images/wiki/grid-icon.png) **Enable/Disable snap to grid**: If enabled, components will automatically be moved to the closest grid juncture when added to or moved in the interface. 
 
-![Lasso icon](http://ctat.pact.cs.cmu.edu/images/wiki/lasso-icon.png) **Enable lasso**: When enabled, the mouse pointer changes to hold down a mouse button and drag to select several components at once. When the mouse button is released, the items are selected; the lasso tool is disabled until the icon is selected again.
+![Lasso icon](http://ctat.pact.cs.cmu.edu/images/wiki/lasso-icon.png) **Enable lasso**: When enabled, the mouse pointer changes to allow you to hold down a mouse button and drag to select several components at once. When the mouse button is released, the items are selected and the lasso tool is disabled until the icon is selected again.
 
-![Launch icon](http://ctat.pact.cs.cmu.edu/images/wiki/launch-icon.png) **Launch interface**: Opens the interface and connects to the authoring tools. 
+![Launch icon](http://ctat.pact.cs.cmu.edu/images/wiki/launch-icon.png) **Launch interface**: Opens the interface for connecting to the authoring tools. 
 
 ![Help icon](http://ctat.pact.cs.cmu.edu/images/wiki/help-icon.png) **Help**: Opens the CTAT documentation in a new tab or browser window.
 
@@ -118,7 +124,7 @@ The Components palette has three sections:
 1. **CTAT Standard**: These are the standard CTAT components that support tutoring.
 1. **HTML**: These are generic HTML components that provide no support for tutoring. They can be useful for setting the layout or look of the interface. For example, you might use an HTML Image component to display a logo on your tutor interfaces. 
 
-### Properties Panel
+### Properties panel
 The Properties panel allows you to set various properties to style your components. The available settings depend on the component that is currently selected. The properties are grouped together in sections:
 * **Attributes**
 * **Colors / Background**
