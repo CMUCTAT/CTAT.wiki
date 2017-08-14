@@ -112,14 +112,14 @@ The tool bar contains icons that you can click as short-cuts for often used func
 
 ![Grid icon](http://ctat.pact.cs.cmu.edu/images/wiki/grid-icon.png) **Enable/Disable snap to grid**: If enabled, components will automatically be moved to the closest grid juncture when added to or moved in the interface. 
 
-![Lasso icon](http://ctat.pact.cs.cmu.edu/images/wiki/lasso-icon.png) **Enable lasso**: When enabled, the mouse pointer changes to allow you to hold down a mouse button and drag to select several components at once. When the mouse button is released, the items are selected and the lasso tool is disabled until the icon is selected again.
+![Lasso icon](http://ctat.pact.cs.cmu.edu/images/wiki/lasso-icon.png) **Lasso tool**: When enabled, the mouse pointer changes to allow you to hold down a mouse button and drag to select several components at once. When the mouse button is released, the items are selected, and the lasso tool is disabled until the icon is selected again.
 
-![Launch icon](http://ctat.pact.cs.cmu.edu/images/wiki/launch-icon.png) **Launch interface**: Opens the interface for connecting to the authoring tools. 
+![Launch icon](http://ctat.pact.cs.cmu.edu/images/wiki/launch-icon.png) **Launch interface**: Opens the interface in a new window for connecting to the authoring tools. 
 
 ![Help icon](http://ctat.pact.cs.cmu.edu/images/wiki/help-icon.png) **Help**: Opens the CTAT documentation in a new tab or browser window.
 
 ### Component palette
-The Components palette has three sections:
+The Component palette has three sections:
 1. **CTAT Composite**: These are components made up of more than one CTAT standard components. For example, the **Hint Widget** is a single component made up of a [[CTATHintWindow]], [[CTATHintButton]], and [[CTATDoneButton]] and is provided for convenience.
 1. **CTAT Standard**: These are the standard CTAT components that support tutoring.
 1. **HTML**: These are generic HTML components that provide no support for tutoring. They can be useful for setting the layout or look of the interface. For example, you might use an HTML Image component to display a logo on your tutor interfaces. 
@@ -141,3 +141,8 @@ The status bar has four sections:
 1. Package, folder, and file name of the current interface, e.g., "MyFractionAddition/HTML/fractionAddition".
 1. The type of the component currently under the mouse pointer, such as, "CTAT Text Input" or "Background".
 1. The x,y coordinates of the mouse pointer on the stage.
+
+## Using the tools
+_TBA_
+
+[[Back to top | CTAT HTML Editor]]
