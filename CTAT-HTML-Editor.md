@@ -36,14 +36,15 @@ You can change the width and height by dragging a side or corner of the backgrou
 > Some properties of a container are inherited by items in the container. For example, if you want all of the text displayed in you tutors' interface to be the same, you can set the font size, color, and so on, for the Background before adding other components. When you add other components, they will automatically inherit the same font size, color, etc., but you can override the inherited settings for any component as needed.
 
 ### Menus
+The menu bar includes the typical menu options you would expect to find on an editor.
 
 * File
-  * New Package 
-  * New File
-  * Open File
-  * Save
-  * Save As...
-  * Download Package
+  * **New Package**: Creates a new set of empty folders with the recommended structure for a new CTAT tutor. Prompts for a name to give to the new package folder. 
+  * **New File**: Opens a new blank interface file. If another file is already open and has unsaved changes, you are prompted to save or discard the changes.
+  * **Open File**: Opens an existing interface file. _Note: only files with the `.ed.html` extension can be opened in the editor._
+  * **Save**: Saves the current interface file, replacing the existing file (if previously saved). 
+  * **Save As...**: Saves the current interface file using a new file name.
+  * **Download Package**: Downloads an existing package folder and all of its contents as a .zip file.
 * Edit
   * Copy
   * Paste
