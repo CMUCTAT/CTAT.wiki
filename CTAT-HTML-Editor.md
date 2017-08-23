@@ -46,43 +46,35 @@ The menu bar includes the typical menu options you would expect to find on an ed
   * **Save As...**: Saves the current interface file using a new file name.
   * **Download Package**: Downloads an existing package folder and all of its contents as a .zip file.
 * Edit
-  * Copy
-  * Paste
-  * Undo
-  * Redo
-  * Delete selection
-  * Disable/Enable Snap-to-grid
-  * Bring to front
-  * Bring forward
-  * Send backwards
-  * Send to back
-  * Arrange
-    * Align left
-    * Align center (horizontal)
-    * Align right
-    * Align top
-    * Align center (vertical)
-    * Align bottom
-    * Distribute horizontal
-    * Distribute vertical
+  * For **Copy**, **Paste**, **Undo**, **Redo**, **Delete selection**, **Enable/Disable Snap to grid**, **Bring to front**, **Bring forward**, **Send backwards**, and **Send to back** menu items see [Tool bar](#tool-bar).
+  * Arrange: Align two or more selected components or distribute three or more selected components. 
+    * **Align left**
+    * **Align center (horizontal)**
+    * **Align right**
+    * **Align top**
+    * **Align center (vertical)**
+    * **Align bottom**
+    * **Distribute horizontal**
+    * **Distribute vertical**
 * View
-  * Launch Interface
-  * Show Tab Order
-  * Groups
-  * Stylesheets
-  * Scripts
-  * Custom CSS
+  * **Launch interface**: Opens the interface in a new window for connecting to the authoring tools.
+  * **Show/Hide Tab Order**: Temporarily show the tab-order number next to all components on the stage.
+  * **Groups**: Shows any component groups created with **Grouping List**. If any such group is defined in the interface, the group name is listed in a sub menu; mousing over the listed name highlights the components in that group, and clicking the listed name opens the group editor.
+  * **Stylesheets**: Shows any external CSS files that have been inserted (with the **Insert > Stylesheet** menu, for example). If any CSS files have been inserted, the file name is listed in a sub-menu, and clicking the file name removes the .css file from the interface.
+  * **Scripts**: Shows any external JavaScript files that have been inserted (with the **Insert > JS Script** menu, for example). If any JavaScript files have been inserted, the file name is listed in a sub-menu, and clicking the file name removes the .js file from the interface. 
+  * **Custom CSS**: Opens the **Edit CSS Rules** dialog. The dialog allows you to add or edit styles saved directly in the .html file.
 * Insert
-  * Image
-  * Container
-  * CTAT Component
-  * Grouping List
-  * Multiple Choice
-  * Stylesheet
-  * JS Script
+  * **Image**: Opens the **Choose Image** dialog, allowing you to insert an image in your interface. This is a generic HTML component that is not tutor-able. 
+  * **Container**: Inserts a container (that is, a <div> element) that can be useful for setting the layout or look of the interface. This is a generic HTML component that is not tutor-able.
+  * **CTAT Component**: Inserts a standard CTAT components in your interface when you click on one of the sub-menu items.
+  * **Grouping List**: Opens the **New Group** dialog, allowing you to specify a list of CTAT components for inclusion in a group. Any CTAT components that are selected before opening the **New Group** dialog are automatically add to the list. (See [[CTATGroupingComponent]] for more information.)
+  * **Multiple Choice**: Opens the **New Question** dialog, which allows to to create a group of CTAT radio buttons or a group of CTAT check boxes.
+  * **Stylesheet**: Inserts a reference to an external CSS stylesheet file.
+  * **JS Script**: Inserts a reference to an external JavaScript file. 
 * Help
-  * CTAT HTML Documentation
-  * Report a bug or ask a question
+  *  **CTAT HTML Documentation**: Opens the CTAT documentation in a separate browser tab.
+  *  **Report a bug or ask a question**: Opens the CTAT users' forum in Google Groups.
+
 
 ### Tool bar
 The tool bar contains icons that you can click as short-cuts for often used functionality.
