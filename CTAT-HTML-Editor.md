@@ -65,16 +65,15 @@ The menu bar includes the typical menu options you would expect to find on an ed
   * **Custom CSS**: Opens the **Edit CSS Rules** dialog. The dialog allows you to add or edit styles saved directly in the .html file.
 * Insert
   * **Image**: Opens the **Choose Image** dialog, allowing you to insert an image in your interface. This is a generic HTML component that is not tutor-able. 
-  * **Container**: Inserts a container (that is, a <div> element) that can be useful for setting the layout or look of the interface. This is a generic HTML component that is not tutor-able.
+  * **Container**: Inserts a container (that is, a `<div>` element) that can be useful for setting the layout or look of the interface. This is a generic HTML component that is not tutor-able.
   * **CTAT Component**: Inserts a standard CTAT components in your interface when you click on one of the sub-menu items.
   * **Grouping List**: Opens the **New Group** dialog, allowing you to specify a list of CTAT components for inclusion in a group. Any CTAT components that are selected before opening the **New Group** dialog are automatically add to the list. (See [[CTATGroupingComponent]] for more information.)
-  * **Multiple Choice**: Opens the **New Question** dialog, which allows to to create a group of CTAT radio buttons or a group of CTAT check boxes.
-  * **Stylesheet**: Inserts a reference to an external CSS stylesheet file.
-  * **JS Script**: Inserts a reference to an external JavaScript file. 
+  * **Multiple Choice**: Opens the **New Question** dialog, which allows you to create a group of CTAT radio buttons or a group of CTAT check boxes.
+  * **Stylesheet**: Inserts a reference to an external CSS stylesheet file. 
+  * **JS Script**: Inserts a reference to an external JavaScript file.
 * Help
   *  **CTAT HTML Documentation**: Opens the CTAT documentation in a separate browser tab.
   *  **Report a bug or ask a question**: Opens the CTAT users' forum in Google Groups.
-
 
 ### Tool bar
 The tool bar contains icons that you can click as short-cuts for often used functionality.
@@ -118,13 +117,13 @@ The Component palette has three sections:
 1. **HTML**: These are generic HTML components that provide no support for tutoring. They can be useful for setting the layout or look of the interface. For example, you might use an HTML Image component to display a logo on your tutor interfaces. 
 
 ### Properties panel
-The Properties panel allows you to set various properties to style your components. The available settings depend on the component that is currently selected. The properties are grouped together in sections:
-* **Attributes**
-* **Colors / Background**
-* **Border**
-* **Font**
-* **Margins / Padding**
-* **Position / Size**
+The Properties panel allows you to set various properties to define and style your components. The available settings depend on the component that is currently selected. The properties are grouped together in sections:
+* **Attributes**: This is where you specify the name (the `id` attribute) of the component and—for CTAT components—any settings that initialize the component and control tutoring.
+* **Colors / Background**: This is where you specify the foreground and background color (or image) of the component. For text-based components, the _foreground_ refers to the color of the text.
+* **Border**: This is where you specify the border of the component.
+* **Font**: This is where you specify the font of the component's text.
+* **Margins / Padding**: This is where you specify the margins and padding to control the space around the component.
+* **Position / Size**: This is where you specify the position and width and height of the component.
 
 Note the minus sign in the top-right corner of each section. Clicking the minus sign collapses that section. If a section is collapsed, a plus sign is shown instead. Clicking the plus sign expands the section.
 
