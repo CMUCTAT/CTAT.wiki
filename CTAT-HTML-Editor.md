@@ -118,21 +118,21 @@ The Component palette has three sections:
 
 ### Properties panel
 The Properties panel allows you to set various properties to define and style your components. The available settings depend on the component that is currently selected. The properties are grouped together in sections:
-* **Attributes**: This is where you specify the name (the `id` attribute) of the component and—for CTAT components—any settings that initialize the component and control tutoring.
-* **Colors / Background**: This is where you specify the foreground and background color (or image) of the component. For text-based components, the _foreground_ refers to the color of the text.
-* **Border**: This is where you specify the border of the component.
-* **Font**: This is where you specify the font of the component's text.
-* **Margins / Padding**: This is where you specify the margins and padding to control the space around the component.
-* **Position / Size**: This is where you specify the position and width and height of the component.
+* **Attributes**: This section is where you specify the name (the `id` attribute) of the component and—for CTAT components—any settings that initialize the component and control tutoring.
+* **Colors / Background**: This section is where you specify the foreground and background color (or image) of the component. For text-based components, the _foreground_ refers to the color of the text.
+* **Border**: This section is where you specify the border of the component.
+* **Font**: This section is where you specify the font of the component's text.
+* **Margins / Padding**: This section is where you specify the margins and padding to control the space around the component.
+* **Position / Size**: This section is where you specify the position and the width and height of the component.
 
 Note the minus sign in the top-right corner of each section. Clicking the minus sign collapses that section. If a section is collapsed, a plus sign is shown instead. Clicking the plus sign expands the section.
 
 ### Status bar
 The status bar has four sections:
-1. System messages
+1. System messages, such as notifications when a package is created or files are loaded.
 1. Package, folder, and file name of the current interface, e.g., "MyFractionAddition/HTML/fractionAddition".
 1. The type of the component currently under the mouse pointer, such as, "CTAT Text Input" or "Background".
-1. The x,y coordinates of the mouse pointer on the stage.
+1. The x,y coordinates of the mouse pointer on the stage, relative to the background.
 
 ## Using the tools
 _TBA_
