@@ -111,13 +111,21 @@ The tool bar contains icons that you can click as short-cuts for often used func
 ![Help icon](http://ctat.pact.cs.cmu.edu/images/wiki/help-icon.png) **Help**: Opens the CTAT documentation in a new tab or browser window.
 
 ### Component palette
-The Component palette has three sections:
+The Component palette contains a list of all of the components that can be added to your interface in the editor. The palette has three sections:
 1. **CTAT Composite**: These are components made up of more than one CTAT standard components. For example, the **Hint Widget** is a single component made up of a [[CTATHintWindow]], [[CTATHintButton]], and [[CTATDoneButton]] and is provided for convenience.
 1. **CTAT Standard**: These are the standard CTAT components that support tutoring.
 1. **HTML**: These are generic HTML components that provide no support for tutoring. They can be useful for setting the layout or look of the interface. For example, you might use an HTML Image component to display a logo on your tutor interfaces. 
 
+Clicking on most of the components in the palette causes a new component of the type you clicked on to be dragged to the stage. Click again to drop the component. For two of the composite components (**Grouping List** and **Multiple Choice**), clicking on the name in the palette opens a dialog window, allowing you to set initial parameters required for the component.
+
+> **Note**
+>
+> Other HTML components can be added to your interface _outside the editor_, for example, by editing the generated _interfaceName_.html file in a text editor. Keep in mind that, if you modify your HTML interface outside the editor, you will not be able to see those changes in the editor, and that changes to the interface made in the editor will overwrite any changes made outside the editor. 
+
 ### Properties panel
-The Properties panel allows you to set various properties to define and style your components. The available settings depend on the component that is currently selected. The properties are grouped together in sections:
+The Properties panel allows you to set various properties to define and style your components. The available settings depend on the component that is currently selected. Not all settings are appropriate for every component. 
+
+The properties are grouped together in sections:
 * **Attributes**: This section is where you specify the name (the `id` attribute) of the component and—for CTAT components—any settings that initialize the component and control tutoring.
 * **Colors / Background**: This section is where you specify the foreground and background color (or image) of the component. For text-based components, the _foreground_ refers to the color of the text.
 * **Border**: This section is where you specify the border of the component.
@@ -130,7 +138,7 @@ Note the minus sign in the top-right corner of each section. Clicking the minus 
 ### Status bar
 The status bar has four sections:
 1. System messages, such as notifications when a package is created or files are loaded.
-1. Package, folder, and file name of the current interface, e.g., "MyFractionAddition/HTML/fractionAddition".
+1. The package, folder, and file name of the current interface, e.g., "MyFractionAddition/HTML/fractionAddition".
 1. The type of the component currently under the mouse pointer, such as, "CTAT Text Input" or "Background".
 1. The x,y coordinates of the mouse pointer on the stage, relative to the background.
 
