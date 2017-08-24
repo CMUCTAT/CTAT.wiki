@@ -7,6 +7,7 @@
    1. [Component palette](#component-palette)
    1. [Properties panel](#properties-panel)
    1. [Status bar](#status-bar)
+3. [Using the tools](#using-the-tools)
 
 ## Introduction
 The CTAT HTML Editor is a web-based tool that supports drag-and-drop interface building without coding HTML directly. The editor allows users to quickly build tutor interfaces using CTAT components. 
@@ -116,7 +117,7 @@ The Component palette contains a list of all of the components that can be added
 1. **CTAT Standard**: These are the standard CTAT components that support tutoring.
 1. **HTML**: These are generic HTML components that provide no support for tutoring. They can be useful for setting the layout or look of the interface. For example, you might use an HTML Image component to display a logo on your tutor interfaces. 
 
-Clicking on most of the components in the palette causes a new component of the type you clicked on to be dragged to the stage. Click again to drop the component. For two of the composite components (**Grouping List** and **Multiple Choice**), clicking on the name in the palette opens a dialog window, allowing you to set initial parameters required for the component.
+Clicking on a component in the palette causes a new component to be dragged. Move the mouse pointer to the stage and click again to drop the component. For two of the composite components (**Grouping List** and **Multiple Choice**), clicking on the name in the palette opens a dialog window, allowing you to set initial parameters required for the component before it is added to the stage.
 
 > **Note**
 >
@@ -136,7 +137,7 @@ The properties are grouped together in sections:
 Note the minus sign in the top-right corner of each section. Clicking the minus sign collapses that section. If a section is collapsed, a plus sign is shown instead. Clicking the plus sign expands the section.
 
 ### Status bar
-The status bar has four sections:
+The status bar beneath the stage area provides useful information as you work on your interface. It is divided into the following four sections from left to right:
 1. System messages, such as notifications when a package is created or files are loaded.
 1. The package, folder, and file name of the current interface, e.g., "MyFractionAddition/HTML/fractionAddition".
 1. The type of the component currently under the mouse pointer, such as, "CTAT Text Input" or "Background".
