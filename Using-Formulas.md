@@ -54,7 +54,7 @@ See section [Testing a Formula](#testing-a-formula) for more help testing and de
 
 CTAT provides the following predefined variables for use in formulas.
 
-> **Tip**
+> ![](http://ctat.pact.cs.cmu.edu/images/tip.gif) **Tip**
 >
 > Link numbers are shown in link labels as the first number, followed by a period. You will need to reference link numbers if you intend to reference other steps in your formula.
 
@@ -141,7 +141,7 @@ Your formula's return type should match the type set in the formula matcher. For
 
 When you've written a formula that you want to try, first check that it's well-formed by clicking **Check** which will tell you 1) if the formula is valid, and 2) whether or not it can match the input that was demonstrated (shown to the left). If the formula is syntactically valid, you'll see a message like "OK". If the formula's syntax is invalid, you'll see a more specific error message.
 
-> **Tip**
+> ![](http://ctat.pact.cs.cmu.edu/images/tip.gif) **Tip**
 >
 > If you see an error message, look for the `^` character, which should point to the first piece of the formula that is invalid.
 
@@ -170,7 +170,7 @@ To determine if a formula matches a student's input on a step, you can do a few 
 1. Switch CTAT's Author Mode to **Test Tutor**.
 2. Perform a step in the student interface that you'd expect to be matched by your formula. As with other matchers, green outlining and text signifies a match on a correct action link, while red outlining and text signifies either a match on an incorrect action link, a suboptimal action link, or no match at all.
 
-   > **Tip**
+   > ![](http://ctat.pact.cs.cmu.edu/images/tip.gif) **Tip**
    >
    > You can see which link matched by looking for a bold link label, although this is difficult if not impossible on larger graphs or steps that occur late in a sequence.
 
