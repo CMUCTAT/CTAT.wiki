@@ -175,7 +175,7 @@ The working memory (WME) editor allows you to inspect and modify a cognitive mod
 
 _Figure: Working Memory (WME) Editor_
 
-> **Tip**
+> ![](http://ctat.pact.cs.cmu.edu/images/tip.gif) **Tip**
 >
 > Don't see the Working Memory (WME) Editor? Ensure that the **Tutor Type** is set to "Cognitive Tutor (Jess)". If you still do not see the WME Editor, show it by selecting **Windows > Show Window > WME Editor**.
 
@@ -224,11 +224,11 @@ The **problem** fact contains the following:
 The **hint** fact contains the following:
 -   `(slot now)`: can be used to determine if a hint has been requested. The default is `FALSE`.
 
-> **Tip**
+> ![](http://ctat.pact.cs.cmu.edu/images/tip.gif) **Tip**
 >
 > It's often useful to use the initial working memory representation created by CTAT as a starting point for your cognitive model. This initial structure is typically expanded to include interface components and to account for non-visual structures or more complex facts (e.g., facts composed of other facts). To do so, first [save the facts and templates](#saving-working-memory) to files for editing. (The initial working memory contents are not saved to file, but loaded into working memory.)
 
-> **Tip**
+> ![](http://ctat.pact.cs.cmu.edu/images/tip.gif) **Tip**
 >
 > In Jess, it is also possible to match interface and subgoal facts directly, without using the problem fact.
 
@@ -391,7 +391,7 @@ You can define breakpoints for debugging a cognitive model. A _breakpoint_ halts
 
 ![Defining Breakpoints](http://ctat.pact.cs.cmu.edu/images/wiki/jess-set-breakpoints.png)
 
-_Figure: _Defining Breakpoints_
+_Figure: Defining Breakpoints_
 
 When a breakpoint is encountered, a message will appear in the Jess console:
 
