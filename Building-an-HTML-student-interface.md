@@ -15,7 +15,7 @@ Building an HTML student interface for fraction addition
 In this tutorial, you will create a student interface for solving fraction addition problems. You will use the 
 CTAT HTML Editor to construct your interface. 
 
-> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important:** 
+> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important** 
 >    
 > If you have never used the CTAT HTML Editor, please see the requirements and instructions in [[Quick Start]]. A Google Drive or Dropbox account is required to use the editor.
 
@@ -140,7 +140,7 @@ Now that you've completed adding components that are specific to a fraction-addi
 1. Click the Hint Widget item in the Components panel (under the **CTAT Composite** category) and drop it on the background.
 2. Set component parameters such as borders, font size, and font face using the Properties panel as desired. (Note: the text in the hint window is always left-aligned.)
 
-> **Note:**
+> **Note**
 >
 > A tutor interface can have only one Hint Window, Hint button, and Done button. By default, the Hint button is assigned the ID "hint" and the Done button is assigned the ID "done". When you set an ID for the Hint Widget, the ID is assigned to the hint window.
 
@@ -152,11 +152,11 @@ _The interface after adding a Hint Widget._
 
 ### Set a tab order
 
-A tab order is the order in which "focus" is given to each component in the tutor when the user presses tab or enter. You set a tab order by specifying a numerical index for each component. Focus occurs in numerical order, starting with the lowest index number. After focus reaches the highest tab index, it returns to the lowest index number.
+A tab order is the order in which "focus" is given to each component in the tutor when the user presses tab or enter. You set a tab order by specifying a numerical index for each component. Focus occurs in numerical order, starting with the lowest index number. After focus reaches the highest tab index, it returns to the lowest index number. 
 
-> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important:** 
+> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important** 
 >    
-> The tab order for components in your tutor interface not only guides the student through the problem―it is critical to ensuring that their input is submitted when they enter input and press the Tab key.
+> The tab order for components in your tutor interface not only guides the student through the problem―it is critical to ensuring that their input is submitted when they enter input and press the Tab key. **CTAT components have a tab-order value of "1" by default when created in the editor.**
 
 Set the tab order for each component that the student will interact with in order to complete the problem. For the fraction addition tutor, that includes all of the Text Input components and the Done button; you do not need to set a tab order for Text Field components, as they are only used to display text.
 
@@ -166,7 +166,7 @@ _Setting a tab order._
 
 For example, you could set the tab index for the four Text Input components under "Given Fractions" to be "1" through "4". Then you might set the tab index for the two denominator Text Input components under "Converted Fractions" to be "5" and "6" if you want the student to enter the least common denominators first, and so on. 
 
-> **Note:**
+> **Note**
 >
 > Be sure to set the tab index number for the Done button. Clicking the Done button is the final step of any problem and, therefore, should have the highest index number. 
 
