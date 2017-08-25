@@ -64,7 +64,7 @@ These settings are stored as properties of the graph in the BRD file, and theref
 ### Behavior Graph Links
 The links between states in a graph encompass the behavior of a step in the tutor. Each link has a unique ID number, which is displayed in the link's "Action" label. The label also shows the name of the component and the expected input for that step. The color of the text on the label indicates the link type (e.g., correct steps have green text, while incorrect steps have red text). Hovering over an action label displays a tool tip showing details of the link.
 
-> **Tip**
+> ![](http://ctat.pact.cs.cmu.edu/images/tip.gif) **Tip**
 >
 > Action labels for links can be shown or hidden by toggling the **View > Show Action Labels** menu option in CTAT.
 
@@ -72,9 +72,9 @@ A link can represent one of four different action types: "correct", "incorrect",
 
 **Correct Action**: A preferred, correct action. This type of link is traversed when matched with a student's action. A correct action link can have feedback associated with it that is displayed to the student when the link is matched; it can also have a variable number of hints that are displayed sequentially when the student requests a hint. Visual feedback to the student is commonly a green outline or green text on the component specified as the selection of the correct action.
 
-**Incorrect Action (Bug)**:  An incorrect action. This type of link is not traversed when matched. As one cannot progress _through_ an incorrect action link, it is not possible to have links beyond an incorrect action link. This type of link can have a variable number of _bug_ messages that are displayed to the student when they perform the incorrect action specified on the link. Visual feedback to the student is commonly a red outline or red text on the component specified as the selection of the incorrect action.
+**Incorrect Action (Bug)**:  An incorrect action. This type of link is not traversed when matched. As one cannot progress _through_ an incorrect action link, it is not possible to have links beyond an incorrect action link. This type of link can have a single _bug_ message that is displayed to the student when they perform the incorrect action specified on the link. Visual feedback to the student is commonly a red outline or red text on the component specified as the selection of the incorrect action.
 
-**Suboptimal Action (Fireable Bug)**:  A correct action that is suboptimal. Unlike the incorrect action link, a suboptimal action link _is_ traversed when performed; a student can travel down a "suboptimal path". This type of link can have a variable number of "bug" messages that are displayed to the student when they perform the action specified on the link. Visual feedback to the student is commonly a red outline or red text on the component specified as the selection of the suboptimal action.
+**Suboptimal Action (Fireable Bug)**:  A correct action that is suboptimal. Unlike the incorrect action link, a suboptimal action link _is_ traversed when performed; a student can travel down a "suboptimal path". This type of link can have a single "bug" message that is displayed to the student when they perform the action specified on the link. Visual feedback to the student is commonly a red outline or red text on the component specified as the selection of the suboptimal action.
 
 **Incorrect Action not in Model (Untraceable Error)**:  An incorrect action that is not modeled by the cognitive model. This type of link is used to identify errors that should not be traced by Jess, the rule engine used in **Cognitive Tutor (Jess)** mode, when running an automated test with the graph (i.e., **Test Cognitive Model on All Steps**).
 
@@ -87,7 +87,7 @@ As you create links and nodes in the graph, you may want to jump to a particular
 **To jump to a state in the problem:**
 - Click the node in the graph corresponding to the desired state. If you're not sure which node corresponds to a state, click it and view the student interface. The student interface updates to reflect the current state.
 
-  > **Tip**
+  > ![](http://ctat.pact.cs.cmu.edu/images/tip.gif) **Tip**
   >
   > You can rename nodes in the graph with descriptive titles so that they better describe the problem's state. To rename a node, **Right-click** (Windows) or **Control+Click** (Mac) the node and select Rename. Then enter a new name for the node.
 
@@ -110,7 +110,7 @@ You can also manipulate the graph directly.
 - **Copying links**: Select several links to copy and paste. To select, hold down the **Control** key and click each of the links to select them, or click and hold the mouse on the background of the Graph window and drag to select the links. Then select **Edit > Copy Links** and **Edit > Paste Links**. Note that, when the links are pasted, they are _not_ connected to the existing graph. Merge the first node of the pasted links to another node to attach the links.
 - **Rewiring Links**: Drag and drop the end of a link (indicated in red) to point to another node. If rewiring leaves "orphaned" nodes, it's wise to delete them to prevent cluttering up your graph.
 
-> **Tip**
+> ![](http://ctat.pact.cs.cmu.edu/images/tip.gif) **Tip**
 >
 > As in most editors, CTAT supports the standard keyboard shortcuts for editing, such as copy, paste, undo, and redo.
 
