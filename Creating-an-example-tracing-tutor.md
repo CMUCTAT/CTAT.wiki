@@ -20,7 +20,8 @@ Table of Contents
 -  CTAT 4.2+
 -  A completed HTML interface for fraction addition:
     -  If you have built your own Fraction Addition interface by following the steps in [[Building an HTML student interface for fraction addition|Building-an-HTML-student-interface]], you can use your own interface; or
-    -  An example version of a Fraction Addition interface is available for download [here](https://github.com/CMUCTAT/CTAT/blob/master/Examples/FractionAddition.html). Click on the **Raw** button, then save the browser page to a package folder in your CTAT Workspace (e.g., `<ctatworkspace>\MyFractionAddition\HTML\FractionAddition.html`).
+    -  If you have installed CTAT 4.3 or later, an example version of a Fraction Addition interface is available in the CTAT installation in the Projects directory. Copy `<CTAT>\Projects\HTML FractionAddition\HTML\FractionAddition.html` to a package folder in your CTAT Workspace (e.g., `<ctatworkspace>\MyFractionAddition\HTML\FractionAddition.html`).
+    -  If you have installed CTAT 4.2.x, an example version of a Fraction Addition interface is available for download [here](https://github.com/CMUCTAT/CTAT/blob/master/Examples/FractionAddition.html). Click on the **Raw** button, then save the browser page to a package folder in your CTAT Workspace (e.g., `<ctatworkspace>\MyFractionAddition\HTML\FractionAddition.html`).
 
 
 Introduction
