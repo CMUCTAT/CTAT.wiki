@@ -13,6 +13,10 @@ In a new interface, add the first drag-and-drop component. This drag-and-drop wi
 1. Uncheck the **Tutored** check box, and
 1. Set the **Group Name** to "group1".
 
+![DragNDrop attributes](http://ctat.pact.cs.cmu.edu/images/wiki/dnd-attributes-tutorial.png)
+
+_Figure: DragNDrop attributes for source drag-and-drop_
+
 Add a second drag-and-drop component. This will be the destination container for items to be sorted. In the Properties panel:
 1. Set the **ID** attribute to "destination",
 1. Uncheck the **Tutored** check box, and
@@ -28,7 +32,7 @@ Add a Submit button to the interface next to the second drag-and-drop. This butt
 1. Set the **Label** to "Check".
 1. Set the **Target ID** to "destination".
 
-The **Target ID** must be set to the drag-and-drop component into which items will be dropped. There can be more than two components controlled by the same Submit button. For example, if you added a third drag-and-drop to be the destination for even numbers, you would set the **Target ID** to a comma-separated list of target, e.g., "destination,destination2".
+The **Target ID** must be set to the drag-and-drop component into which items will be dropped. There can be more than two components controlled by the same Submit button. For example, if you added a third drag-and-drop to be the destination for even numbers, you would set the **Target ID** to a comma-separated list of target IDs, e.g., "destEven,destOdd".
 
 ### Create items to be dragged
 Add three Text Field components to the interface. In the Properties panel for each Text Field: 
