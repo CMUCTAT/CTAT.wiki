@@ -144,6 +144,24 @@ The status bar beneath the stage area provides useful information as you work on
 1. The x,y coordinates of the mouse pointer on the stage, relative to the background.
 
 ## Using the tools
+
+### Grouping List
+Interface components can be grouped together so that they function as a unit. This is especially useful when you want to hide or show some interface components based on actions taken by students in your tutor. You can create a group of components in two ways: by putting components in a Grouping Container, or by creating a list of components to be grouped. Using a Grouping Container makes sense when the components are near each other. When they are not, you can use the Group List dialog to define a group.
+
+To define a Grouping List, 
+1. Click to select all of the components you want to add to the group. 
+1. Then click on **Grouping List** in the Component palette. This will open a dialog listing all of the components that were selected.
+1. Enter a name for the group, e.g., "group2" in the **Group ID** field.
+1. Click the **Save Group** button.
+
+![Group List dialog](http://ctat.pact.cs.cmu.edu/images/wiki/group-list-dialog.png)
+
+_Group List dialog_
+
+### Hint Widget
+
+### Multiple Choice
+
 _TBA_
 
 [[Back to top | CTAT HTML Editor]]
