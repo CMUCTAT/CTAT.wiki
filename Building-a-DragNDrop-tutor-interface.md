@@ -1,4 +1,4 @@
-## Creating a DragNDrop tutor in the CTAT HTML editor
+## Building a DragNDrop tutor interface in the CTAT HTML editor
 This section will walk you through the steps in the HTML editor to create an example interface using the [[CTATDragNDrop]] component. The drag-and-drop portion of the tutor will be made up of two drag-and-drop components, one submit button, and three text fields. The interface will also contain a hint widget for displaying feedback and a text field to define the task for the student.
 
 A drag-and-drop component can be either tutored or untutored. If the component is set to be tutored, items dropped into it are evaluated immediately. This might be desirable if the correct step requires that only one item be moved, but if the correct step requires more than one item to be moved, you should make the drag-and-drop untutored and use a Submit button to evaluate the items it contains all together. Following the steps below, you will create an interface that uses untutored drag-and-drop components with a Submit button similar to the one shown here:
