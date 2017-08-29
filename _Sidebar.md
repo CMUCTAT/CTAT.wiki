@@ -19,7 +19,7 @@
   + [[Creating an Example-Tracing tutor]] 
   + [[Creating a Cognitive Tutor]]
   + [[Creating a Quiz]]
-  + [[Creating a DragNDrop tutor interface|Creating a DragNDrop tutor]]
+  + [[Building a DragNDrop tutor interface]]
 + [[CTAT Users Guide]]
   + [[CTAT Basics]]
   + [[CTAT Behavior Graphs]]
