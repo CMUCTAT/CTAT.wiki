@@ -145,7 +145,7 @@ The status bar beneath the stage area provides useful information as you work on
 
 ## Using the tools
 
-### Grouping List
+### Create a Grouping List
 Interface components can be grouped together so that they function as a unit. This is especially useful when you want to hide or show some interface components based on actions taken by students in your tutor. You can create a group of components in two ways: by putting components in a Grouping Container, or by creating a list of components to be grouped. Using a Grouping Container makes sense when the components are near each other. When they are not, you can use the Group List dialog to define a group.
 
 To define a Grouping List, 
@@ -158,9 +158,20 @@ To define a Grouping List,
 
 _Group List dialog_
 
-### Hint Widget
+To view, edit, or delete a group:
+1. Click on **Groups** in the **View** menu. Names of defined groups are displayed in a submenu.
+2. Move the mouse over the group name ("group2") in the submenu that you want to view. The background of the interface components in the group turns green as shown below.
+3. Click the group name in the submenu. The **Edit Group** dialog opens.
 
-### Multiple Choice
+   ![Group List view](http://ctat.pact.cs.cmu.edu/images/wiki/group-list-view.png)
+
+   _View or edit a Group List_
+
+From the **Edit Group** dialog you can add or delete components or delete the entire group.
+
+### Create a Hint Widget
+
+### Create a Multiple Choice 
 
 _TBA_
 
