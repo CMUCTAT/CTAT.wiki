@@ -35,7 +35,7 @@ In this workflow, you will:
 > If you are using a prefabricated spreadsheet (problems table) for authoring, skip to [step 3 - Input problems into the problems table](#input-problems-into-the-problems-table).
 
 ## Enter variables to create a BRD (behavior graph) template in CTAT
-CTAT allows you to define variables for mass production in the behavior graph and the student interface. A mass-production variable in CTAT is defined as a string beginning with `%(` (percent sign, left parenthesis) and ending in `)%` (right parenthesis, percent sign), for example `%(given_denom1)%`. 
+CTAT allows you to define variables for mass production in the behavior graph and the student interface. A mass-production variable in CTAT is defined as a string beginning with `%(` (percent sign, left parenthesis) and ending in `)%` (right parenthesis, percent sign). For example, you might define `%(given_denom1)%` as a variable for fraction addition. 
 
 You can use variables to 
 * configure components to have problem-specific settings in the start state (before the start-state node is created in your graph), and 
@@ -61,16 +61,16 @@ Using a text editor:
 
 When you create a start state for your mass-production template graph with your interface connected to the authoring tools (in section [Demonstrate variables in the completed student interface](#demonstrate-variables-in-the-completed-student-interface)), the variables in the interface are stored in the graph. Merging your template graph and problems table to generate your final .brd files replaces the variables stored in the graph with values from the problems table. The variables in your interface are over-ridden by the values in the final .brd when you connect the interface and graph, so that the values in the graph display instead of the variables.
 
+Setting a mass production variable for the items in a combo box in a text editor.
+```html
+ <div id="myComboBox" class="CTATComboBox" data-ctat-labels="%(list-of-values)%"></div>
+```
+
 An alternative to entering variables directly in the student interface is to use tutor-performed steps to configure components with problem-specific settings. Tutor-performed steps that immediately follow the start-state node are executed when the interface is opened in a browser. For example, given a CTATComboBox with ID set to "myComboBox" you might need to set the items (and number of items) to vary based on the problem. To configure the items you could add a link after the start state with the Selection set to "myComboBox", the Action set to "setLabels", and the Input set to a variable such as `%(list-of-values)%`; during mass production, the variable can be replaced with a comma-separated string of values (e.g., `"-------,positive,negative"`), which generates a list of three values in the component. 
 
 ![](http://ctat.pact.cs.cmu.edu/images/wiki/combo-set-labels-tpa.png)
 
 _Figure: Setting the items in a combo box from a TPA_
-
-Setting a mass production variable for the items in a combo box in a text editor.
-```html
- <div id="myComboBox" class="CTATComboBox" data-ctat-labels="%(list-of-values)%"></div>
-```
 
 Refer to the documentation for individual HTML components for details on using mass-production variables and the interface actions that are supported for tutor-performed steps.
 
