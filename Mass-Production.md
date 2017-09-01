@@ -35,7 +35,7 @@ In this workflow, you will:
 > If you are using a prefabricated spreadsheet (problems table) for authoring, skip to [step 3 - Input problems into the problems table](#input-problems-into-the-problems-table).
 
 ## Enter variables to create a BRD (behavior graph) template in CTAT
-CTAT allows you to define variables for mass production in the behavior graph and the student interface. A mass-production variable in CTAT is defined as a string beginning with `%(` (percent sign, left parenthesis) and ending in `)%` (right parenthesis, percent sign), such as `%(given_denom1)%`. 
+CTAT allows you to define variables for mass production in the behavior graph and the student interface. A mass-production variable in CTAT is defined as a string beginning with `%(` (percent sign, left parenthesis) and ending in `)%` (right parenthesis, percent sign), for example `%(given_denom1)%`. 
 
 You can use variables to 
 * configure components to have problem-specific settings in the start state (before the start-state node is created in your graph), and 
@@ -65,8 +65,9 @@ An alternative to entering variables directly in the student interface is to use
 
 ![](http://ctat.pact.cs.cmu.edu/images/wiki/combo-set-labels-tpa.png)
 
-_Setting the items in a combo box from a TPA_
+_Figure: Setting the items in a combo box from a TPA_
 
+Setting a mass production variable for the items in a combo box in a text editor.
 ```html
  <div id="myComboBox" class="CTATComboBox" data-ctat-labels="%(list-of-values)%"></div>
 ```
