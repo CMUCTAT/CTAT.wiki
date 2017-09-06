@@ -1,5 +1,7 @@
 _Jump to_ [CTAT 4.3](#ctat-43), [CTAT 4.2](#ctat-42), [CTAT 4.1](#ctat-41), [CTAT 4.0](#ctat-40), [CTAT 3.4](#ctat-34)
 
+***
+
 ## CTAT 4.3
 ### General Bug Fixes / Changes
 - **Collaborative Tutors**
@@ -46,6 +48,8 @@ _Jump to_ [CTAT 4.3](#ctat-43), [CTAT 4.2](#ctat-42), [CTAT 4.1](#ctat-41), [CTA
 - If a CTATVideo HTML component has tutoring enabled, demonstrating a correct step in the graph records three selection values concatenated together: the component id, the url, and the length of the clip. For example, given id=video1, url=Assets\myVideo.mp4, and clip length=00:00:20.000, in the **Edit Student Input Matching** dialog, the selection in the "Demonstrated Value" column is video1, but the selection in the "Matcher Settings" column is video1http%3A%2F%2Flocalhost%3A11001%2FAssets%2FmyVideo.mp400:00:20.000. When testing the step in Test Tutor mode, the link does not match. The matcher's selection should be only the component id. A workaround for this issue is to change the matcher type on the Selection to an **Any Match**, though this will only work if there is no more that one tutored video in the interface.
 - The Jess Editor plugin is not recognized in newer versions of the Eclipse IDE (Luna or later). See [[Configuring Eclipse for production rule editing]] for instructions on configuring Eclipse.
 - Double-clicking a BRD file does not load the graph on Mac OS X.
+
+***
 
 ## CTAT 4.2
 ### General Bug Fixes / Changes
