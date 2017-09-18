@@ -1,6 +1,8 @@
 This page details the ways in which rule authors can organize production rule models for the JavaScript model tracer, as well as options for configuring the rule engine and interacting with it at run-time.  For information on writing rules see [this site](http://noolsjs.com/#defining-rule) (Note that only the nools DSL syntax is used for CTAT model tracer models).
 
 ## Contents  
+[Overview](#overview)
+[Required Types](#required-types)
 [Model Structure](#model-structure)  
 [Initializing Working Memory](#initializing-working-memory)  
 [Backtracking](#backtracking)  
@@ -10,6 +12,56 @@ This page details the ways in which rule authors can organize production rule mo
 [Browser Console Interactivity](#interacting-with-the-rule-engine-at-run-time)  
 [Logging Custom Fields](#logging-custom-fields)  
 [Defining Skills](#defining-skills)  
+
+### Overview
+The JavaScript Model Tracer uses the nools forward-chaining production rule engine to run tutor models. There are, however, differences between rule files written for use directly with nools and tutor models written for use with the model tracer.  One important difference is that the model tracer uses its own version of the `modify` function to alter facts in working memory.  To modify facts in tutor models, use the following function signature: `modify(<fact>, <property>, <value>)` rather than the signature described in the nools documentation.  
+
+### Required Types
+The following fact types must be defined by a given model in order for certain tracer functionality to work.  
+  * `StudentValues`: Required for all models.  This is the type of fact that represents student input in the tracer's working memory.
+  ````
+  define StudentValues {
+	selection: null,
+	action: null,
+	input: null,
+	constructor: function(s,a,i) {
+		this.selection = s;
+		this.action = a;
+		this.input = i;
+	}
+  }
+  ````
+  * `TPA`: Required for any model which generates TPAs.  TPAs are sent by asserting `TPA` facts from inside rules' `then` blocks.
+  ````
+  define TPA {
+	selection: null,
+	action: null,
+	input: null,
+	constructor: function(s, a, i) {
+		this.selection = s;
+		this.action = a;
+		this.input = i;
+	}
+  }
+  ````  
+  * `Hint`: Required for any model which generates hints.  Hints are sent by asserting `Hint` facts from inside rules' `then` blocks.  Hints will appear in order of precedence, from high to low.  Hints with equal precedence will appear in the order they were asserted.
+  ````
+  define Hint {
+	precedence: 0,
+	msg: "",
+	constructor: function(m, optPrecedence) {
+		this.msg = m;
+		this.precedence = optPrecedence || 0;
+	}
+  }
+  ````
+  * `IsHintMatch`: Required for any model which sets the "use_hint_fact" configuration parameter to `true`.  See [Configuring Model Behavior](#configuring-model-behavior) for more information.
+  ````
+  define IsHintMatch {
+	constructor: function() {
+	}
+  }
+  ````
 
 ### Model Structure
 For any non-trivial model, it's a good idea to break up the model definition into multiple different files.  This makes models easier to understand and maintain, and allows authors to re-use the same sets of rules and types with different initial problem states.  A given model can be broken up into any number of files, but there are four general kinds of file to consider when writing a model:  
@@ -214,15 +266,8 @@ The following table lists a set of functions and their uses that are callable at
     <td>Print the IDs of all activations on the agenda at the time the function is called</td>
   </tr>
   <tr>
-    <td>printConflictTree()</td>
-    <td>Print a formatted list of rule activations that have appeared on the agenda at any point up until the function is called.  Child activations appear beneath the activation that generated them (not necessarily beneath the last activation that fired before them).  Activations in the tree are preceded by one or two letters.  The first signifies the activation's status on the agenda:
-      <ul>
-        <li>"A"="activated", on the agenda, not yet fired</li>
-        <li>"D"="deleted", was on the agenda, now isn't; never fired</li>
-        <li>"C"="chain", has been fired, not undone</li>
-        <li>"B"="backtracked", has been fired, was undone by backtracking</li>
-      </ul>
-      The second letter, if any, signifies the activation's SAI match result:
+    <td>printConflictTree([firedOnly])</td>
+    <td>Print a formatted list of rule names that have appeared on the agenda during the last or current match cycle.  Each node's children are those activations that were on the agenda at the time that that node was fired.  If [firedOnly] is equal to true, only activations that were fired will be displayed (default value is false).  Activations which called checkSAI are preceded by a letter, which signifies the results of the match as follows:
       <ul>
         <li>"M"="match", the SAI predicted by the activation matched student input</li>
         <li>"N"="no match", the predicted SAI did not match student input</li>
