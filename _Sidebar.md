@@ -68,9 +68,15 @@
 </details>
 
 <details>
+  <summary><b>TutorShop</b></summary>
+
++ [[Custom Problem Selectors | TutorShop Interface to Custom Problem Selectors]]
+</details>
+
+<details>
   <summary><b>Additional Documentation</b></summary>
 
-+ [[API]]
++ [[CTAT API | API]]
 + [[Logging Documentation]]
 + [[Problem Summary]]
 </details>
