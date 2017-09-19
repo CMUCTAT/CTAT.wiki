@@ -95,11 +95,11 @@ For example, using the 2nd skill in the sample request above,
 ```JSON
 { "skill_id":412,"p_initial":0.93,"p_known":0.93,"initial_opportunity_count":1,"opportunity_count":1,"history":13, ...}
 ```
-the history value, decimal 13, is 1101 in binary, meaning that the student's last 4 first-attempts-at-a-step-with-skill-412 were scored as follows (right-to-left--that is, latest first):
+the history value, decimal 13, is 1101 in binary, meaning that among the student's last 4 opportunities at any step to learn or demonstrate skill 412, the first attempts at that step were scored as follows (right-to-left--that is, latest first):
 
-bit position|meaning|bit value |score
+bit position|opportunity at step using this skill|bit value|score
 ---|---|---|---
-LSB |most recent step|1 |correct on 1st attempt at step
-LSB << 1|next most recent|0 |incorrect or hint on 1st attempt
-LSB << 2|2 attempts ago|1 |correct on 1st attempt
-LSB << 3|3 attempts ago|1 |correct on 1st attempt
+LSB |most recent opportunity|1|correct on 1st attempt at step
+LSB << 1|next most recent opportunity|0|incorrect or hint on 1st attempt
+LSB << 2|2 opportunities ago|1|correct on 1st attempt
+LSB << 3|3 opportunities ago|1|correct on 1st attempt
