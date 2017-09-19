@@ -1,8 +1,8 @@
 This page details the ways in which rule authors can organize production rule models for the JavaScript model tracer, as well as options for configuring the rule engine and interacting with it at run-time.  For information on writing rules see [this site](http://noolsjs.com/#defining-rule) (Note that only the nools DSL syntax is used for CTAT model tracer models).
 
 ## Contents  
-[Overview](#overview)
-[Required Types](#required-types)
+[Overview](#overview)  
+[Required Types](#required-types)  
 [Model Structure](#model-structure)  
 [Initializing Working Memory](#initializing-working-memory)  
 [Backtracking](#backtracking)  
@@ -266,16 +266,6 @@ The following table lists a set of functions and their uses that are callable at
     <td>Print the IDs of all activations on the agenda at the time the function is called</td>
   </tr>
   <tr>
-    <td>printConflictTree([firedOnly])</td>
-    <td>Print a formatted list of rule names that have appeared on the agenda during the last or current match cycle.  Each node's children are those activations that were on the agenda at the time that that node was fired.  If [firedOnly] is equal to true, only activations that were fired will be displayed (default value is false).  Activations which called checkSAI are preceded by a letter, which signifies the results of the match as follows:
-      <ul>
-        <li>"M"="match", the SAI predicted by the activation matched student input</li>
-        <li>"N"="no match", the predicted SAI did not match student input</li>
-        <li>"S"="step", the predicted SAI both matched student input and ended the search</li>
-      </ul>
-    </td>
-  </tr>
-  <tr>
     <td>printFact([factID])</td>
     <td>Print the type and property values (in JSON format) of the fact in working memory with ID <factID>, or "No Such Fact" if no fact with that ID exists.</td>
   </tr>
@@ -287,7 +277,38 @@ The following table lists a set of functions and their uses that are callable at
     <td>printMatch([CTNodeID])</td>
     <td>If an SAI match check was made as a result of firing the activation associated with [CTNodeID], prints the student/tutor SAIs and the result of the check</td>
   </tr>
+  <tr>
+    <td>whyNot([ruleName])</td>
+    <td>For each constraint of the given rule, print whether it is currently matched by facts in working memory.  If it is matched, also print all possible fact bindings for that constraint's alias.</td>
+  </tr>
+  <tr>
+    <td>setStepperMode([true|false])</td>
+    <td>Enable or disable stepper mode, which allows you to fire an arbitrary number of activations at a time, rather than run a complete match cycle for every input.  Disabling stepper mode will cause normal execution to resume immediately</td>
+  </tr>
+  <tr>
+    <td>takeSteps([numSteps])</td>
+    <td>If in stepper mode, causes [numSteps] rule activations to fire.  [numSteps] defaults to 1.  Has no effect if stepper mode is not enabled.</td>
+  </tr>
+  <tr>
+    <td>setBreakpoint([ruleName],["first"|"every"|"none"])</td>
+    <td>Set or clear a break-point for a given rule.  Rule execution will halt immediately before a rule with a break-point set fires.  Passing "first" as the second argument sets a break-point only on the next activation for that rule; passing "every" will set a break-point for every activation of that rule.  "none" clears any existing break-point on that rule.</td>
+  </tr>
+  <tr>
+    <td>resume()</td>
+    <td>Resume normal execution after a break-point causes execution to halt</td>
+  </tr>
+  <tr>
+    <td>printConflictTree([firedOnly])</td>
+    <td>Print a formatted list of rule names that have appeared on the agenda during the last or current match cycle.  Each node's children are those activations that were on the agenda at the time that that node was fired.  If [firedOnly] is equal to true, only activations that were fired will be displayed (default value is false).  Activations which called checkSAI are preceded by a three-character string representing which fields of the student SAI matched the SAI predicted by the tutor.  Each character represents one field of the SAI; a letter in that position signifies that that field was matched, and a '-' signifies that it was not.*  For example, the string 'SA-' would mean that the Selection and Action fields of the two SAIs matched, and the Input field did not.  This string is followed by a letter, which signifies the ultimate result of the match as follows:
+      <ul>
+        <li>"M"="match", the SAI predicted by the activation matched student input</li>
+        <li>"N"="no match", the predicted SAI did not match student input</li>
+        <li>"S"="step", the predicted SAI both matched student input and ended the search</li>
+      </ul>
+    </td>
+  </tr>
 </table>
+*Note that the SAI string is only relevant when using the built-in SAI comparison function.  Match results from a custom comparator will always display '---', even if the input matched.
 
 ### Logging Custom Fields
 Custom fields are a way for models to generate arbitrary name-value pairs and return them to the tracer environment for logging.  Authors can make use of custom fields by declaring a global variable called "custom_fields" in their model and asserting it into working memory in their bootstrap rule.  Fields can be set by calling `modify(custom_fields, [name], [value]);`.  At the end of every match cycle, any custom fields that were set during that match will be propagated out to the tracer.  Here's an example:
