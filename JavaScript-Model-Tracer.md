@@ -113,9 +113,11 @@ Backtracking is disabled by default in the model tracer.  To enable it, add the 
 Any time a model predicts a potential student step, its prediction can be checked against the most recent student input by calling the function `checkSAI(predictedSAI, optionalComparator, isBuggyStep)`, where:
 * predictedSAI is the step predicted by the model, in the form of an object with the properties "selection", "action", and "input".  
 * optionalComparator is an optional comparison function, which should take as arguments two SAI objects and return `true` or `false`.  If this parameter is omitted the comparison will be based on equality of the two SAIs' selection, action, and input properties.  
-* isBuggyStep is a boolean representing whether the predicted step should be considered a correct action.  If this parameter is `false` or omitted, the step is considered correct.  
+* isBuggyStep is a boolean representing whether the predicted step should be considered a correct action.  If this parameter is `false` or omitted, and none of the fields of predictedSAI have the value "not_specified", the step is considered correct.  
 
-Authors can have the `checkSAI` function ignore any of the selection, action, and input properties by setting those they want ignored to the string: `"not_specified"`.  
+`checkSAI` returns the result of the comparison as a boolean value: `true` if the student input matches the tutor prediction, `false` if not.
+
+Authors can have the `checkSAI` function ignore any of the selection, action, and input properties by setting those they want ignored to the string: `"not_specified"`.  This is useful for pruning the search space the tutor explores while deferring actual evaluation until further down the chain. A predicted SAI with any field set to `"not_specified"` will not be considered a correct step.  To match any value for a given field **and** have that prediction be considered correct, i.e. wildcard matching, set that field to `"don't_care"` instead. 
 
 Here's an example of how this function might be used in an addition model:
 ````
