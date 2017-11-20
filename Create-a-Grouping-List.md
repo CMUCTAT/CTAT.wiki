@@ -26,3 +26,5 @@ From the **Edit Group** dialog you can delete components from the group, add oth
 > **Note**
 >
 > Deleting a component from the group or deleting a Grouping List does not delete any of the components in the group. 
+
+[[Back to top | Create a Grouping List]]
