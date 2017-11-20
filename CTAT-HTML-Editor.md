@@ -7,9 +7,6 @@
    1. [Component palette](#component-palette)
    1. [Properties panel](#properties-panel)
    1. [Status bar](#status-bar)
-3. [Using the tools](#using-the-tools)
-   1. [Create a Grouping List](#create-a-grouping-list)
-   1. [Create a Multiple Choice question](#create-a-multiple-choice-question)
 
 ## Introduction
 The CTAT HTML Editor is a web-based tool that supports drag-and-drop interface building without coding HTML directly. The editor allows users to quickly build tutor interfaces using CTAT components. 
@@ -144,78 +141,5 @@ The status bar beneath the stage area provides useful information as you work on
 1. The package, folder, and file name of the current interface, e.g., "MyFractionAddition/HTML/fractionAddition".
 1. The type of the component currently under the mouse pointer, such as, "CTAT Text Input" or "Background".
 1. The x,y coordinates of the mouse pointer on the stage, relative to the background.
-
-## Using the tools
-
-### Create a Grouping List
-Interface components can be grouped together so that they function as a unit. This is especially useful when you want to hide or show some interface components based on actions taken by students in your tutor. You can create a group of components in two ways: by putting components in a Grouping Container, or by creating a list of components to be grouped. Using a **[[Grouping Container|CTATGroupingComponent]]** to create a physical group makes sense when the components are near each other. When they are not near each other (or anytime you prefer not to use a container), you can use the Grouping List dialog to define a logical group.
-
-To define a **Grouping List**, 
-1. Click to select all of the components you want to add to the group. 
-1. Then click on **Grouping List** in the Component palette. This will open a dialog listing all of the components that were selected.
-1. Enter a name for the group, e.g., "group2" in the **Group ID** field.
-1. Click the **Save Group** button.
-
-![Group List dialog](http://ctat.pact.cs.cmu.edu/images/wiki/group-list-dialog.png)
-
-_Group List dialog_
-
-A Grouping List is not visible in your tutor interface. 
-To view, edit, or delete a group:
-1. Click on **Groups** in the **View** menu. Names of defined groups are displayed in a submenu.
-2. Move the mouse over the group name ("group2") in the submenu that you want to view. The background of the interface components in the group turns green as shown below.
-3. Click the group name in the submenu. The **Edit Group** dialog opens.
-
-![Group List view](http://ctat.pact.cs.cmu.edu/images/wiki/group-list-view.png)
-
-_View or edit a Group List_
-
-From the **Edit Group** dialog you can delete components from the group, add other components to the group, or delete the entire group.
-
-> **Note**
->
-> Deleting a component from the group or deleting a Grouping List does not delete any of the components in the group. 
-
-### Create a Multiple Choice question
-With the editor, you can create a group of components that work together for multiple choice questions. You can create the group by selecting the **Multiple Choice** widget from the Components palette or by adding components manually and configuring them to work together. 
-
-Before creating a multiple-choice question, you should consider the following:
-* Should the student be able to select more than one choice? If the answer is "No", use radio buttons. If "Yes", use check boxes.
-* Should each selected choice be evaluated as correct or incorrect when the student makes the selection? If the answer is "No", include a **Submit Button**.
-
-Typically, for multiple-choice questions that have only one correct answer, you would use a group of radio buttons without a submit button. For example, if the choices for the question are "Yes", "No", and "Maybe", clicking the correct choice evaluates as correct and disables all of the choices. 
-
-However, for questions that require more than one choice be selected for the correct answer, you would typically use a group of check boxes with a submit button. For example, if the choices for the question are "Una", "Uno", and "Un", and the correct choices are "Una" and "Un", the student can select both choices then submit both at the same time to have their answer evaluated as correct. 
- 
-#### Using the Multiple Choice widget
-The multiple choice widget allows you to configure a group of components using either check boxes or radio buttons. 
-
-_TBA_
-
-#### Creating your own Multiple Choice widget
-These are the steps you might take to create a multiple-choice question with more than one correct choice.  
-
-1. Add an HTML Container to your interface. 
-   > **Note**: If you set an ID for the container of your components, make sure you do not use the Group Name.
-2. Add a Text Field component at the top of the container. This will be the question.
-3. Add two or more Check Box components to the container. For each, set the following attributes in the Properties panel: 
-   1. Set a unique **ID** for the check box, 
-   1. Un-check the **Tutored** attribute,
-   1. Set the text for the choice in the **Label** attribute, and 
-   1. Set the **Group Name** to be the same for all check boxes (e.g., "cbGroup").
-
-![Multiple choice check box settings](http://ctat.pact.cs.cmu.edu/images/wiki/manual-multi-choice.png)
-
-_Settings for a multiple choice check box_
-
-4. Add a Submit Button component below the check boxes. Set the following attributes in the Properties panel:
-   1. Set a unique **ID**, (e.g., "submitCheck"), 
-   1. Set the **Label** (e.g., "Submit" or "Check"), and 
-   1. Set the **Target ID** to the **Group Name** used for the check boxes.
-
-![Multiple choice submit button settings](http://ctat.pact.cs.cmu.edu/images/wiki/manual-multi-choice-submit.png)
-
-_Settings for a multiple choice Submit button_
-
 
 [[Back to top | CTAT HTML Editor]]
