@@ -1,6 +1,6 @@
 ## Table of Contents
 1. [Introduction](#introduction)
-1. [Create a Grouping List](#create-a-grouping-list)
+1. [Define a Grouping List](#define-a-grouping-list)
 1. [Edit a Grouping List](#edit-a-grouping-list)
 
 ## Introduction
