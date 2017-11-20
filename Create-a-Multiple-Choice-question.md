@@ -39,3 +39,5 @@ _Settings for a multiple choice check box_
 ![Multiple choice submit button settings](http://ctat.pact.cs.cmu.edu/images/wiki/manual-multi-choice-submit.png)
 
 _Settings for a multiple choice Submit button_
+
+[[Back to top | Create a Multiple Choice question]]
