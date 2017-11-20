@@ -1,6 +1,10 @@
-With the HTML editor, you can create a group of components that work together for multiple choice questions. You can create the group by selecting the **Multiple Choice** widget from the Components palette or by adding components manually and configuring them to work together. 
+## Table of Contents
+1. [Introduction](#introduction)
+1. [Using the Multiple Choice widget](#using-the-multiple-choice-widget)
+1. [Creating your own Multiple Choice widget](#creating-your-own-multiple-choice-widget)
 
-### Considerations
+### Introduction
+With the HTML editor, you can create a group of components that work together for questions that have multiple correct answers. You can create the group by selecting the **Multiple Choice** widget from the Components palette or by adding components manually and configuring them to work together. 
 
 Before creating a multiple-choice question, you should consider the following:
 * Should the student be able to select more than one choice? If the answer is "No", use radio buttons. If "Yes", use check boxes.
