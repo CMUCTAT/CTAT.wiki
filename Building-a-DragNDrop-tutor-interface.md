@@ -1,9 +1,12 @@
-## Building a DragNDrop tutor interface in the CTAT HTML editor
-In this tutorial, you will create a student interface for sorting items with the [[CTATDragNDrop]] component. You will use the CTAT HTML Editor to construct your interface. 
+## Table of Contents
+1. [Introduction](#introduction)
+1. [Add the DragNDrop components](#add-the-dragndrop-components)
+1. [Add a submit button](#add-a-submit-button)
+1. [Create the items to be dragged](#create-the-items-to-be-dragged)
+1. [Finish and test the interface](#finish-and-test-the-interface)
 
-> ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important** 
->    
-> If you have never used the CTAT HTML Editor, please see the requirements and instructions in [[Quick Start]].
+### Introduction
+In this tutorial, you will create a student interface for sorting items with the [[CTATDragNDrop]] component.
 
 A drag-and-drop component can be either tutored or untutored. If the component is set to be tutored, items dropped into it by the student are evaluated as correct or incorrect immediately. This might be desirable if the correct step requires that only one item be moved to the destination component, but if the correct step requires moving more than one item, you most likely want to use untutored drag-and-drop components with a Submit button to evaluate the items it contains all together. 
 
@@ -55,5 +58,5 @@ The text fields are now draggable items contained in the "source" component.
 ### Finish and test the interface
 Finish the interface by adding a Hint Widget and Text Fields to be used as the problem statement and the label above the destination drag-and-drop as shown in the example interface above. Now you can launch your tutor interface to connect to the authoring tools and create a behavior graph.
 
-
+[[Back to top | Building a DragNDrop tutor interface]]
 
