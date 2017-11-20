@@ -31,6 +31,7 @@
   + [[Glossary]]
 + [[CTAT HTML Editor]]
   + [[Create a Grouping List]]
+  + [[Create a Multiple Choice question]]
   + [[Building a DragNDrop tutor interface]]
 + [[Deploying your Tutor]]
 + [[Logging]]
