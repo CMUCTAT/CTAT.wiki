@@ -6,9 +6,7 @@
 1. [Finish and test the interface](#finish-and-test-the-interface)
 
 ### Introduction
-In this tutorial, you will create a student interface for sorting items with the [[CTATDragNDrop]] component.
-
-A drag-and-drop component can be either tutored or untutored. If the component is set to be tutored, items dropped into it by the student are evaluated as correct or incorrect immediately. This might be desirable if the correct step requires that only one item be moved to the destination component, but if the correct step requires moving more than one item, you most likely want to use untutored drag-and-drop components with a Submit button to evaluate the items it contains all together. 
+In this tutorial, you will learn how to create a student interface for sorting items using the [[CTATDragNDrop]] component. A drag-and-drop component can be either tutored or untutored. If the component is set to be tutored, items dropped into it by the student are evaluated as correct or incorrect immediately. This might be desirable if the correct step requires that only one item be moved to the destination component, but if the correct step requires moving more than one item, you most likely want to use untutored drag-and-drop components with a Submit button to evaluate the items it contains all together. 
 
 This tutor requires moving more than one item, so you will create an interface that uses untutored drag-and-drop components with a Submit button similar to the one shown below. The tutored part of the interface will contain two drag-and-drop components, one submit button, and three text fields. These text fields will be the draggable items. The interface will also contain a hint widget and text fields for labels and instructions for the student.
 
