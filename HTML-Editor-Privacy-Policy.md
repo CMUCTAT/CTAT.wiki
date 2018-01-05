@@ -1,0 +1,1 @@
+The CTAT HTML Editor permits users to save their work to one of several cloud-storage platforms after asking the users to authenticate themselves to that platform. The privacy policy of the chosen platform applies to any work saved there. The CTAT application makes no other use of the work.
