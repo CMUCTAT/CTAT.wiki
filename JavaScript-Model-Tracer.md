@@ -387,7 +387,7 @@ where--
 * *80* is the port number in your Apache server's **Listen** directive; default is 80;
 * *CTAT* is the file system path (may descend through several folders) below Apache's **DocumentRoot** to your packages;
 * *FractionAddition/HTML/fractionAddition.html* is the package path to your student interface file;
-* *../CognitiveModel/1416.nools* is the path to the top-level, problem-specific .nools file, relative to the student interface.
+* *../CognitiveModel/1416.nools* is the path to the top-level, problem-specific **.nools** file, relative to the student interface.
 
 #### Use the browser's developer tools
 On the Chrome and Firefox browsers, the Developer Tools invoked from the hamburger menus at the upper right corner provide interactive debugging aids and access to the `printAgenda()` and other functions described above. The most useful tabs on the tools panel are these:
@@ -395,4 +395,5 @@ On the Chrome and Firefox browsers, the Developer Tools invoked from the hamburg
 * **Console** provides interactive access to the `printAgenda()` and other functions described above.
 
 #### Tips with the Console
-* If you see your rules printed to the console, scroll up to look for a syntax error description.
+* If the user interface fails to load and you see your rules printed to the console, scroll up to look for a syntax error description. The beginning of the error diagnostic shows where the rule parser failed, but the actual error might be earlier in your text. We recommend text editors that help you match parentheses, including Sublime (<https://www.sublimetext.com/>) and many others.
+* Pressing the up-arrow repeatedly at the console prompt retrieves prior entries. You may want to develop a macro, e.g., `printFacts(); printConflictTree(), printAgenda()` to reenter by this means after every step.
