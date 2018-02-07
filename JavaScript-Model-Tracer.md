@@ -12,6 +12,7 @@ This page details the ways in which rule authors can organize production rule mo
 [Browser Console Interactivity](#interacting-with-the-rule-engine-at-run-time)  
 [Logging Custom Fields](#logging-custom-fields)  
 [Defining Skills](#defining-skills)  
+[Hints and Techniques](#hints-and-techniques)
 
 ### Overview
 The JavaScript Model Tracer uses the nools forward-chaining production rule engine to run tutor models. There are, however, differences between rule files written for use directly with nools and tutor models written for use with the model tracer.  One important difference is that the model tracer uses its own version of the `modify` function to alter facts in working memory.  To modify facts in tutor models, use the following function signature: `modify(<fact>, <property>, <value>)` rather than the signature described in the nools documentation.  
@@ -373,3 +374,25 @@ global skill_definitions = [
   }
 ];
 ````
+
+### Hints and Techniques
+Some tips that might help.
+
+#### Use a local web server
+We recommend the Apache HTTP server available for no charge at <http://httpd.apache.org/>. It is implemented for Windows and Linux and comes pre-installed on recent releases of the MacOSX operating system. If you set Apache's **DocumentRoot** directive to a parent of the CTAT directory available to the HTML Editor, then you can test your student interfaces in your browser with URLs like this:
+````
+ http://localhost:80/CTAT/FractionAddition/HTML/fractionAddition.html?question_file=../CognitiveModel/1416.nools
+````
+where--
+* *80* is the port number in your Apache server's **Listen** directive; default is 80;
+* *CTAT* is the file system path (may descend through several folders) below Apache's **DocumentRoot** to your packages;
+* *FractionAddition/HTML/fractionAddition.html* is the package path to your student interface file;
+* *../CognitiveModel/1416.nools* is the path to the top-level, problem-specific .nools file, relative to the student interface.
+
+#### Use the browser's developer tools
+On the Chrome and Firefox browsers, the Developer Tools invoked from the hamburger menus at the upper right corner provide interactive debugging aids and access to the `printAgenda()` and other functions described above. The most useful tabs on the tools panel are these:
+* **Network** shows the browser's requests to the network, including downloads of all the files retrieved by your HTML page, including those referred to by <link>, <a> or <script> tags and those loaded by JavaScript;
+* **Console** provides interactive access to the `printAgenda()` and other functions described above.
+
+#### Tips with the Console
+* If you see your rules printed to the console, scroll up to look for a syntax error description.
