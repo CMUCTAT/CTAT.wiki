@@ -101,6 +101,49 @@ when {
   
 ***Important:*** *be sure to call* `halt()` *at the end of the* `then` *block in your bootstrap rule to prevent the rule engine from starting to execute immediately on load*
 
+**Fact references to other facts**: If you want properties in your facts to refer to other facts (to create trees or other data structures, e.g.), it is usually best to use names, not direct object references, and then include patterns in your rules find the facts themselves. Straight object references to facts in working memory don't always work. To use names instead, you will need a string-valued "name" property in each of your fact types, and you will typically want to give each fact a unique name. To see what this means, assume you have the following 2 types:
+````
+define InterfaceElement {  // represents a user interface component in working memory
+  name: null,                 // component's name, the selection in a selection-action-input tuple
+  value: null,                // component's current value, the input in selection-action-input
+  constructor: function(n) {
+    this.name = n;
+  }
+}
+define Problem {
+  interfaceElement1: null,  // reference to the name of a fact representing the component used on the 1st step
+  constructor: function(ie1Name) {
+    this.interfaceElement1 = ie1Name;
+  }
+}
+````
+Then we recommend you initialize working memory as follows:
+````
+rule bootstrap {
+  when {
+    s: Boolean s === false from false;
+  }
+  then {
+    let ie1 = assert(new InterfaceElement("step1TextInput"));
+    assert(new Problem(ie1.name));  // do not use ie1 -- store the unique name instead of the reference
+    halt();
+  }
+}
+rule Step1 {
+  when {
+    prob : Problem {interfaceElement1: sel};
+    ie : InterfaceElement ie.name == sel && ie.value == null;  // match on the name
+  }
+  then {
+    assert(new Hint("Type 33 in text input "+sel+"."));
+    if(checkSAI({selection: sel, action: "UpdateTextField", input: 33})) {
+      modify(ie, "value", 33);
+      halt();
+    }
+  }
+}
+````
+
 ### Backtracking
 
 Backtracking allows the model tracer to explore all possible solution paths independently of one another.  It accomplishes this by saving the state of the model any time it finds more than one new rule activation on the agenda.  If at a later point there are no more activations on the agenda and `halt()` has not been called, the tracer "backtracks" by restoring the model to the state that was most recently saved, then fires the activation subsequent to the one fired last time the model was at that point.  This will continue until the search is ended by a call to `halt()` or all possible activation chains have been fired.  
