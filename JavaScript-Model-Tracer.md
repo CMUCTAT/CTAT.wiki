@@ -321,7 +321,7 @@ The following table lists a set of functions and their uses that are callable at
   </tr>
   <tr>
     <td>printMatch([CTNodeID])</td>
-    <td>If an SAI match check was made as a result of firing the activation associated with [CTNodeID], prints the student/tutor SAIs and the result of the check</td>
+    <td>If an SAI match-check (function `checkSAI()`) was made as a result of firing the activation associated with [CTNodeID], prints the student/tutor SAIs and the result of the check; the argument should be just integer inside the brackets beside the node in the `printConflictTree()` output</td>
   </tr>
   <tr>
     <td>whyNot([ruleName])</td>
