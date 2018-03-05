@@ -1,0 +1,519 @@
+# Logic Expressions
+
+CTAT comes with a module that allows manipulation of propositional logic expressions. The module provides functions for parsing, generating, evaluating, testing, comparing, and performing various transformations on logic expressions. 
+
+All functions that take expressions as arguments can work with either strings or parse trees generated in previous parse steps. However authors should not rely on a particular structure of the parse tree, as that could change without notice in the future. All tree manipulation should be done through the functions below.
+
+All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for logicParse and logicStringify, which are meant to convert between the two types. When a function takes two expressions as arguments, the result type follows the type of the first expression.
+
+Search functions return results that contain location information. This information is useful to improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
+
+Functions return `null` if they run into an error (like a parse error for instance). Occasionally a function might return `undefined`, such cases are documented explicitly.
+
+## Logic Language
+
+The logic expressions accepted by the logic module consists of a set of operands connected with operators specific to propositional logic. Parentheses can also be used to group subexpressions inside larger expressions (or even around the whole expression, although it won't have any effect in this case).
+
+* Operands can be either logic variables or logic constants (*true* and *false*).
+  * Logic variables are represented by single letters, either upper case or lower case
+  * Logic constants are represented by the strings `TRUE`, `true`, `T`, `1`, or `⊤` for *true*, and `FALSE`, `false`, `F`, `0`, or `⊥` for *false*.
+* Operators are any of the following list, in precedence order (with the associated accepted representations):
+  * *NOT*: negation, unary operator represented by one of: `¬`, `~`, `!`, `-`
+  * *AND*: conjunction, binary operator represented by one of: `∧`, `&`, `&&`, `*`, `.`
+  * *NAND*: negated conjunction, binary operator represented by one of: `⊼`, `↑`
+  * *OR*: disjunction, binary operator represented by one of: `∨`, `|`, `||`, `+`
+  * *NOR*: negated disjunction, binary operator represented by one of: `⊽`, `↓`
+  * *IF*: implication, binary operator represented by one of: `⇒`, `→`, `⊃`, `=>`, `->`
+  * *IFF*: bi-implication, binary operator represented by one of: `⇔`, `↔`, `≡`, `⊙`, `<=>`, `<->`
+  * *XOR*: exclusive disjunction, binary operator represented by one of: `⊕`, `≠`, `≢`, `⊻`, `^`, `<~>`
+
+### Examples of propositional logic expressions
+
+```
+¬(¬P ∨ ¬Q)
+¬P ∨ ¬R ∧ Q
+P → Q → R ↔ P ∧ Q → R
+¬((P ∨ Q) ∧ ¬R)
+```
+
+## Transformation Rules
+
+Some of the functions below take one or a list of transformation rules, and they apply those rules to expressions given as arguments. These rules correspond to propositional logic axioms or theorems. Most rules can be applied in two different directions, as indicated below. The forward direction is taken to be the direction that is useful in the process of reducing an expression to one of the normal forms, even if it results in a more complex expression. Here's a list of the rules that can be applied to expressions. The transformation formulas below are considered formula schemas, in that the variables can be consistently substituted with any other expressions.
+
+### Index
+* [truth](#truth)
+* [domination](#domination)
+* [negation](#negation)
+* [identity](#identity)
+* [idempotence](#idempotence)
+* [absorption](#absorption)
+* [inverseAbsorption](#inverseabsorption)
+* [commutativity](#commutativity)
+* [associativity](#associativity)
+* [distributivity](#distributivity)
+* [deMorgan](#demorgan)
+* [doubleNegation](#doublenegation)
+* [implication](#implication)
+* [biimplication](#biimplication)
+* [biimplicationToImplication](#biimplicationtoimplication)
+* [exclusiveDisjunction](#exclusivedisjunction)
+* [exclusiveDisjunctionToImplication](#exclusivedisjunctiontoimplication)
+
+### truth
+* **Description:** Transforms negated logic constants into the opposite values.
+* **Formulas:**
+  * *forward:*  
+  `¬TRUE` => `FALSE`  
+  `¬FALSE` => `TRUE`
+  * *reverse:*  
+  `TRUE` => `¬FALSE`  
+  `FALSE` => `¬TRUE`
+
+### domination
+* **Description:** Reduces conjunction/disjunction expressions to constants. Can only be applied in forward direction.
+* **Formulas:**
+  * *forward:*  
+  `P ∧ FALSE` => `FALSE`  
+  `P ∨ TRUE` => `TRUE`
+  * *reverse:* N/A
+
+### negation
+* **Description:** Reduces conjunction/disjunction expressions with opposite terms to constants. Can only be applied in forward direction.
+* **Formulas:**
+  * *forward:*  
+  `P ∧ ¬P` => `FALSE`  
+  `P ∨ ¬P` => `TRUE`
+  * *reverse:* N/A
+
+### identity
+* **Description:** Removes or adds redundant constants from conjunction/disjunction expressions.
+* **Formulas:**
+  * *forward:*  
+  `P ∧ TRUE` => `P`  
+  `P ∨ FALSE` => `P`
+  * *reverse:*  
+  `P` => `P ∧ TRUE`  
+  `P` => `P ∨ FALSE`
+
+### idempotence
+* **Description:** Removes redundant terms from conjunction/disjunction expressions.
+* **Formulas:**
+  * *forward:*  
+  `P ∧ P` => `P`  
+  `P ∨ P` => `P`
+  * *reverse:*  
+  `P` => `P ∧ P`  
+  `P` => `P ∨ P`
+
+### absorption
+* **Description:** Removes redundant terms from staggered conjunction/disjunction expressions. Can only be applied in forward direction.
+* **Formulas:**
+  * *forward:*  
+  `P ∧ (P ∨ Q)` => `P`  
+  `P ∨ (P ∧ Q)` => `P`
+  * *reverse:* N/A
+
+### inverseAbsorption
+* **Description:** Removes redundant inverse terms from staggered conjunction/disjunction expressions. Can only be applied in forward direction.
+* **Formulas:**
+  * *forward:*  
+  `P ∧ (¬P ∨ Q)` => `P ∧ Q`  
+  `P ∨ (¬P ∧ Q)` => `P ∨ Q`
+  * *reverse:* N/A
+
+### commutativity
+* **Description:** Reversed order of operands for conjunction/disjunction expressions. The two directions have identical effect.
+* **Formulas:**
+  * *forward:*
+  * *reverse:*  
+  `P ∧ Q` => `Q ∧ P`  
+  `P ∨ Q` => `Q ∨ P`
+
+### associativity
+* **Description:** Flattens staggered conjunction/disjunction expressions with the same operator. The two directions have identical effect.
+* **Formulas:**
+  * *forward:*
+  * *reverse:*  
+  `P ∧ (Q ∧ R)` => `P ∧ Q ∧ R`  
+  `P ∨ (Q ∨ R)` => `P ∨ Q ∨ R`
+
+### distributivity
+* **Description:** Spreads one operator over the other in staggered conjunction/disjunction expressions.
+* **Formulas:**
+  * *forward:*  
+  `P ∧ (Q ∨ R)` => `(P ∧ Q) ∨ (P ∧ R)`  
+  `P ∨ (Q ∧ R)` => `(P ∨ Q) ∧ (P ∨ R)`
+  * *reverse:*  
+  `(P ∧ Q) ∨ (P ∧ R)` => `P ∧ (Q ∨ R)`  
+  `(P ∨ Q) ∧ (P ∨ R)` => `P ∨ (Q ∧ R)`
+
+### deMorgan
+* **Description:** Spreads negation over terms of conjunction/disjunction expressions.
+* **Formulas:**
+  * *forward:*  
+  `¬(P ∧ Q)` => `¬P ∨ ¬Q`  
+  `¬(P ∨ Q)` => `¬P ∧ ¬Q`
+  * *reverse:*  
+  `¬P ∨ ¬Q` => `¬(P ∧ Q)`  
+  `¬P ∧ ¬Q` => `¬(P ∨ Q)`
+
+### doubleNegation
+* **Description:** Eliminates two successive negation operators.
+* **Formulas:**
+  * *forward:*  
+  `¬¬P` => `P`
+  * *reverse:*  
+  `P` => `¬¬P`
+
+### implication
+* **Description:** Eliminates or introduces an implication operator based on its definition.
+* **Formulas:**
+  * *forward:*  
+  `P → Q` => `¬P ∨ Q`
+  * *reverse:*  
+  `¬P ∨ Q` => `P → Q`
+
+### biimplication
+* **Description:** Eliminates or introduces an bi-implication operator based on its definition.
+* **Formulas:**
+  * *forward:*  
+  `P ↔ Q` => `(P ∧ Q) ∨ (¬P ∧ ¬Q)`
+  * *reverse:*  
+  `(P ∧ Q) ∨ (¬P ∧ ¬Q)` => `P ↔ Q`
+
+### biimplicationToImplication
+* **Description:** Eliminates or introduces an bi-implication operator based on a definition involving implication operators.
+* **Formulas:**
+  * *forward:*  
+  `P ↔ Q` => `(P → Q) ∧ (Q → P)`
+  * *reverse:*  
+  `(P → Q) ∧ (Q → P)` => `P ↔ Q`
+
+### exclusiveDisjunction
+* **Description:** Eliminates or introduces an exclusive disjunction operator based on its definition.
+* **Formulas:**
+  * *forward:*  
+  `P ⊕ Q` => `(¬P ∧ Q) ∨ (P ∧ ¬Q)`
+  * *reverse:*  
+  `(¬P ∧ Q) ∨ (P ∧ ¬Q)` => `P ⊕ Q`
+
+### exclusiveDisjunctionToImplication
+* **Description:** Eliminates or introduces an exclusive disjunction operator based on a definition involving implication operators.
+* **Formulas:**
+  * *forward:*  
+  `P ⊕ Q` => `(P → ¬Q) ∧ (¬Q → P)`
+  * *reverse:*  
+  `(P → ¬Q) ∧ (¬Q → P)` => `P ⊕ Q`
+
+## Function Index
+
+* [logicParse](#logicparse)
+* [logicStringify](#logicstringify)
+* [logicEvaluate](#logicevaluate)
+* [logicSort](#logicsort)
+* [logicGetOperator](#logicgetoperator)
+* [logicGetOperands](#logicgetoperands)
+* [logicFindOperators](#logicfindoperators)
+* [logicFindExpressions](#logicfindexpressions)
+* [logicFindRules](#logicfindrules)
+* [logicApplyRules](#logicapplyrules)
+* [logicReplaceExpression](#logicreplaceexpression)
+* [logicSimplifyNNF](#logicsimplifynnf)
+* [logicSimplifyCNF](#logicsimplifycnf)
+* [logicSimplifyDNF](#logicsimplifydnf)
+* [logicValid](#logicvalid)
+* [logicValued](#logicvalued)
+* [logicSorted](#logicsorted)
+* [logicSimplifiedNNF](#logicsimplifiednnf)
+* [logicSimplifiedCNF](#logicsimplifiedcnf)
+* [logicSimplifiedDNF](#logicsimplifieddnf)
+* [logicIdentical](#logicidentical)
+* [logicEqual](#logicequal)
+* [logicEquivalent](#logicequivalent)
+
+## Basic Functions
+
+### logicParse
+
+**logicParse**(*expression*)
+
+* **Arguments:**
+  * *expression* - a logic expression to parse, as a string or a tree
+* **Result:** a parse tree representing the given expression
+* **Description:** Parses the given expression and returns the parse tree. If the expression cannot be parsed, it returns `null`. If the expression is already a parse tree it is returned unchanged.
+* **Usage Examples:**  
+`logicParse("¬P ∨ ¬R ∧ Q")` returns a parse tree representing the expression
+
+### logicStringify
+
+**logicStringify**(*expression*, *parenthesized = false*)
+
+* **Arguments:**
+  * *expression* - a logic expression to stringify, as a string or a tree
+  * *parenthesized* - a boolean indicating parenthesization, defaulting to `false`
+* **Result:** a logic expression string representing the given expression
+* **Description:** Generates a logic expression string representing the same expression as the input parse tree. When *parenthesized* is `false`, the generated expression will only have the minimum number of parentheses necessary to keep the original expression structure. If *parenthesized* is `true`, each binary operator will have its subexpression enclosed in parentheses. If the input expression is a string it is returned unchanged.
+* **Usage Examples:**  
+`logicStringify(t)` returns `¬P ∨ ¬R ∧ Q` if `t` is the tree generated from the same expression by `logicParse`  
+`logicStringify(t, true)` returns `¬P ∨ (¬R ∧ Q)` for the same tree
+
+### logicEvaluate
+
+**logicEvaluate**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to evaluate, as a string or a tree
+* **Result:** a logic value (`true` or `false`) representing the expression value, or `undefined` if unknown
+* **Description:** Returns a logic value determined by evaluating the given logic expression according to the operators' truth tables. Variables in the expression are evaluated against their values in the tutor's variable table. Missing variables are considered 'unknown', which might lead to the whole expression to evaluate to 'unknown'. In this case the function returns `undefined`.
+* **Usage Examples:**  
+`logicEvaluate("P ∧ TRUE")` returns `false` if the value of variable `P` in the variable table is `false`, or it returns `undefined` if the variable is missing  
+`logicEvaluate("P ∨ TRUE")` returns `true` no matter what the value of variable `P` is or whether it is even defined
+
+### logicSort
+
+**logicSort**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to sort, as a string or a tree
+* **Result:** a logic expression as a string or a tree, representing the sorted expression
+* **Description:** Returns the expression sorted structurally. The sorting moves more complex subexpressions towards the end of the expression.
+* **Usage Examples:**  
+`logicSort("¬R ∧ Q ∨ ¬P")` returns `"¬P ∨ Q ∧ ¬R"`
+
+## Expression Inspection
+
+### logicGetOperator
+
+**logicGetOperator**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to search, as a string or a tree
+* **Result:** an operator string representing the main operator in the expression
+* **Description:** Returns the main operator of the given expression, as the string name in the operator list above.
+* **Usage Examples:**  
+`logicGetOperator("¬R ∧ Q ∨ ¬P")` returns `"OR"`  
+`logicGetOperator("¬(¬P ∨ ¬Q)")` returns `"NOT"`  
+`logicGetOperator("P → Q → R ↔ P ∧ Q → R")` returns `"IFF"`
+
+### logicGetOperands
+
+**logicGetOperands**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to search, as a string or a tree
+* **Result:** an array of subexpressions as strings or trees, representing the operands for the main expression operator
+* **Description:** Returns the list (as a javascript array) of operands for the main operator in the given expression. The components of the list are either strings or parse trees, depending on the type of the given expression. The list is sorted in the order the operands occur in the expression.
+* **Usage Examples:**  
+`logicGetOperands("¬R ∧ Q ∨ ¬P")` returns `["¬R ∧ Q", "¬P"]`  
+`logicGetOperands("¬(¬P ∨ ¬Q)")` returns `["¬P ∨ ¬Q"]`  
+`logicGetOperands("P → Q → R ↔ P ∧ Q → R")` returns `["P → Q → R", "P ∧ Q → R"]`
+
+## Expression Search
+
+### logicFindOperators
+
+**logicFindOperators**(*expression*, *operator*)
+* **Arguments:**
+  * *expression* - a logic expression to search, as a string or a tree
+  * *operator* - an operator string to search for
+* **Result:** an array of expressions as strings or trees, representing subexpressions with the given operator
+* **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that have the given operator as the main operator. The operator is one of the string names in the list of operators above. The result subexpressions include location information.
+* **Usage Examples:**  
+`logicFindOperators("¬(¬P ∨ ¬Q)", "NOT")` returns `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
+`logicFindOperators("P → Q → R ↔ P ∧ Q → R", "IF")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`
+
+### logicFindExpressions
+
+**logicFindExpressions**(*expression*, *subexpression*)
+* **Arguments:**
+  * *expression* - a logic expression to search, as a string or a tree
+  * *subexpression* - a logic subexpression to search for, as a string or a tree
+* **Result:** an array of expressions as strings or trees, representing subexpressions equal to the given subexpression
+* **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that are equal to the given subexpression. The test is done at the parse tree level, not at the string level. The result subexpressions include location information.
+* **Usage Examples:**  
+`logicFindExpressions("P → Q → R ↔ P ∧ Q → R", "Q → R")` returns `["Q → R"]`  
+`logicFindExpressions("P ∨ Q ∨ R ∨ S", "Q ∨ R")` returns `["Q ∨ R"]`  
+
+### logicFindRules
+
+**logicFindRules**(*expression*, *rule*, *reverse = false*)
+* **Arguments:**
+  * *expression* - a logic expression to search, as a string or a tree
+  * *rule* - a rule name string to search for
+  * *reverse* - a boolean indicating direction, defaulting to `false`
+* **Result:** an array of expressions as strings or trees, representing subexpressions that the given rule can be applied to in the indicated direction
+* **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules above. *reverse* specifies whether the rule should be applied in 'reverse' direction, see the list of rules.
+* **Usage Examples:**  
+`logicFindRules("¬(¬P ∨ ¬Q)", "deMorgan")` returns `["¬(¬P ∨ ¬Q)"]`  
+`logicFindRules("¬(¬P ∨ ¬Q)", "deMorgan", true)` returns `["¬P ∨ ¬Q"]`  
+`logicFindRules("P → Q → R ↔ P ∧ Q → R", "implication")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`
+
+## Expression Transformations
+
+### logicApplyRules
+
+**logicApplyRules**(*expression*, *rules*, *reverse = false*, *global = false*)
+* **Arguments:**
+  * *expression* - a logic expression to transform, as a string or a tree
+  * *rules* - a rule name string or an array of rule name strings to apply
+  * *reverse* - a boolean indicating direction, defaulting to `false`
+  * *global* - a boolean indicating transformation scope, defaulting to `false`
+* **Result:** an expression as a string or tree, representing the result of applying the given rules to the given expression
+* **Description:** Returns an expression that is the result of applying the rule or rules in the given second argument to the expression in the first argument. *reverse* indicates whether the rules are applied in the 'reverse' direction. *global* indicates whether the rules are applied to the whole expression rather than only to the main operator in the expression.
+* **Usage Examples:**  
+`logicApplyRules("¬(¬P ∨ ¬Q)", "deMorgan")` returns `"¬¬P ∧ ¬¬Q"`  
+`logicApplyRules("¬(¬P ∨ ¬Q)", "deMorgan", true, true)` returns `"¬¬(P ∧ Q)"`  
+`logicApplyRules("P → Q → R ↔ P ∧ Q → R", "implication", false, true)` returns `"¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R"`
+
+### logicReplaceExpression
+
+**logicReplaceExpression**(*expression*, *oldsubexpression*, *newsubexpression*, *location = null*)
+* **Arguments:**
+  * *expression* - a logic expression to change, as a string or a tree
+  * *oldsubexpression* - a logic subexpression to replace, as a string or a tree
+  * *newsubexpression* - a logic subexpression to replace with, as a string or a tree
+  * *location* - an integer representing the old subexpression index
+* **Result:** an expression as a string or tree, representing the result of the replacement
+* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in *expression*. If *oldsubexpression* is obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If it is a new subexpression, the *location* parameter can be a 0-based index to select among multiple occurrences of the given old subexpression.
+* **Usage Examples:**  
+`logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 0)` returns `"V ∧ W ∨ Q ∨ P ∧ S"`  
+`logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 1)` returns `"P ∨ Q ∨ (V ∧ W) ∧ S"`
+
+## Expression Simplifications
+
+### logicSimplifyNNF
+
+**logicSimplifyNNF**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to simplify as a string or a tree
+* **Result:** a negative normal form expression as a string or tree
+* **Description:** Returns an expression that represents the given expression reduced to negative normal form.
+* **Usage Examples:**  
+`logicSimplifyNNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
+`logicSimplifyNNF("¬((P ∨ Q) ∧ ¬R)")` returns `"R ∨ ¬P ∧ ¬Q"`
+
+### logicSimplifyCNF
+
+**logicSimplifyCNF**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to simplify as a string or a tree
+* **Result:** a conjunctive normal form expression as a string or tree
+* **Description:** Returns an expression that represents the given expression reduced to conjunctive normal form.
+* **Usage Examples:**  
+`logicSimplifyNNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
+`logicSimplifyNNF("¬((P ∨ Q) ∧ ¬R)")` returns `"(R ∨ ¬P) ∧ (R ∨ ¬Q)"`
+
+### logicSimplifyDNF
+
+**logicSimplifyDNF**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to simplify as a string or a tree
+* **Result:** a disjunctive normal form expression as a string or tree
+* **Description:** Returns an expression that represents the given expression reduced to disjunctive normal form.
+* **Usage Examples:**  
+`logicSimplifyNNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
+`logicSimplifyNNF("¬((P ∨ Q) ∧ ¬R)")` returns `"R ∨ ¬P ∧ ¬Q"`
+
+## Basic Expression Tests
+
+### logicValid
+
+**logicValid**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to test as a string or a tree
+* **Result:** a boolean value
+* **Description:** Returns a boolean value that indicates whether the given expression is valid or not. Expression validity is checked by attempting to parse it.
+* **Usage Examples:**  
+`logicValid("¬(¬P ∨ ¬Q)")` returns `true`  
+`logicValid("¬(¬P ∨ ¬Q")` returns `false`
+
+### logicValued
+
+**logicValued**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to test as a string or a tree
+* **Result:** a boolean value
+* **Description:** Returns a boolean value that indicates whether the given expression can be evaluated to a logic value. The test is performed by attempting to evaluate the expression against variable values in the tutor's variable table. If the expression's value is unknown because of missing variable values, `undefined` is returned.
+* **Usage Examples:**  
+`logicValid("¬(¬P ∨ ¬Q)")` returns `true` if variables `P` and `Q` are defined in the variable table, otherwise `undefined`  
+`logicValid("¬(¬P ∨ ¬Q")` returns `null`
+
+### logicSorted
+
+**logicSorted**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to test as a string or a tree
+* **Result:** a boolean value
+* **Description:** Returns a boolean value that indicates whether the given expression is sorted. The testing is done by sorting the expression and comparing the result against the original parsed expression.
+* **Usage Examples:**  
+`logicSorted("¬((P ∨ Q) ∧ ¬R)")` returns `false`  
+`logicSorted("¬(¬R ∧ (P ∨ Q))")` returns `true`
+
+## Expression Simplification Tests
+
+### logicSimplifiedNNF
+
+**logicSimplifiedNNF**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to test as a string or a tree
+* **Result:** a boolean value
+* **Description:** Returns a boolean value that indicates whether the given expression is in negative normal form. The test is done by reducing the expression to negative normal form and comparing the result against the original parsed expression.
+* **Usage Examples:**  
+`logicSimplifiedNNF("¬(¬P ∨ ¬Q)")` returns `false`  
+`logicSimplifiedNNF("¬P ∨ ¬Q")` returns `true`
+
+### logicSimplifiedCNF
+
+**logicSimplifiedCNF**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to test as a string or a tree
+* **Result:** a boolean value
+* **Description:** Returns a boolean value that indicates whether the given expression is in conjunctive normal form. The test is done by reducing the expression to conjunctive normal form and comparing the result against the original parsed expression.
+* **Usage Examples:**  
+`logicSimplifiedCNF("¬((P ∨ Q) ∧ ¬R)")` returns `false`  
+`logicSimplifiedCNF("(P ∨ Q) ∧ ¬R")` returns `true`
+
+### logicSimplifiedDNF
+
+**logicSimplifiedDNF**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to test as a string or a tree
+* **Result:** a boolean value
+* **Description:** Returns a boolean value that indicates whether the given expression is in disjunctive normal form. The test is done by reducing the expression to disjunctive normal form and comparing the result against the original parsed expression.
+* **Usage Examples:**  
+`logicSimplifiedDNF("(P ∨ Q) ∧ ¬R")` returns `false`  
+`logicSimplifiedDNF("P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`
+
+## Expression Comparison Tests
+
+### logicIdentical
+
+**logicIdentical**(*expression1*, *expression2*)
+* **Arguments:**
+  * *expression1* - a logic expression to compare as a string or a tree
+  * *expression2* - a logic expression to compare as a string or a tree
+* **Result:** a boolean value
+* **Description:** Returns a boolean value that indicates whether the two given expressions are identical. Identity is tested by parsing and sorting the two expressions and comparing the results, so two expressions ordered differently are still considered identical.
+* **Usage Examples:**  
+`logicIdentical("(P ∨ Q) ∧ ¬R", "¬R ∧ (P ∨ Q)")` returns `true`  
+`logicIdentical("(P ∨ Q) ∧ ¬R", "P ∨ Q ∧ ¬R")` returns `false`
+
+### logicEqual
+
+**logicEqual**(*expression1*, *expression2*)
+* **Arguments:**
+  * *expression1* - a logic expression to compare as a string or a tree
+  * *expression2* - a logic expression to compare as a string or a tree
+* **Result:** a boolean value
+* **Description:** Returns a boolean value that indicates whether the two given expressions evaluate to the same logic value. The test is performed by evaluating the two expressions against variable values in the tutor's variable table, and comparing the results. If one of the two expressions evaluates to `undefined`, the comparison result is also `undefined`.
+* **Usage Examples:**  
+`logicEqual("P", "Q")` returns `true` if variables `P` and `Q` have the same value in the variable table  
+`logicEqual("P", "Q")` returns `undefined` if at least one of the two variables is missing from the variable table
+
+### logicEquivalent
+
+**logicEquivalent**(*expression1*, *expression2*)
+* **Arguments:**
+  * *expression1* - a logic expression to compare as a string or a tree
+  * *expression2* - a logic expression to compare as a string or a tree
+* **Result:** a boolean value
+* **Description:** Returns a boolean value that indicates whether the two given expressions are semantically equivalent. The test is performed by reducing the two expressions to disjunctive normal form and comparing the results.
+* **Usage Examples:**  
+`logicEquivalent("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`  
+`logicEquivalent("¬(¬P ∨ ¬Q)", "P ∧ Q")` returns `true`
