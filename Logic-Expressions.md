@@ -4,7 +4,7 @@ CTAT comes with a module that allows manipulation of propositional logic express
 
 All functions that take expressions as arguments can work with either strings or parse trees generated in previous parse steps. However authors should not rely on a particular structure of the parse tree, as that could change without notice in the future. All tree manipulation should be done through the functions below.
 
-All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for logicParse and logicStringify, which are meant to convert between the two types. When a function takes two expressions as arguments, the result type follows the type of the first expression.
+All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for **logicParse** and **logicStringify**, which are meant to convert between the two types. When a function takes two expressions as arguments, the result type follows the type of the first expression.
 
 Search functions return results that contain location information. This information is useful to improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
 
@@ -213,9 +213,9 @@ Some of the functions below take one or a list of transformation rules, and they
 * [logicSort](#logicsort)
 * [logicGetOperator](#logicgetoperator)
 * [logicGetOperands](#logicgetoperands)
-* [logicFindOperators](#logicfindoperators)
-* [logicFindExpressions](#logicfindexpressions)
-* [logicFindRules](#logicfindrules)
+* [logicFindOperator](#logicfindoperator)
+* [logicFindExpression](#logicfindexpression)
+* [logicFindRule](#logicfindrule)
 * [logicApplyRules](#logicapplyrules)
 * [logicReplaceExpression](#logicreplaceexpression)
 * [logicSimplifyNNF](#logicsimplifynnf)
@@ -246,16 +246,15 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ### logicStringify
 
-**logicStringify**(*expression*, *parenthesized = false*)
+**logicStringify**(*expression*)
 
 * **Arguments:**
   * *expression* - a logic expression to stringify, as a string or a tree
-  * *parenthesized* - a boolean indicating parenthesization, defaulting to `false`
 * **Result:** a logic expression string representing the given expression
-* **Description:** Generates a logic expression string representing the same expression as the input parse tree. When *parenthesized* is `false`, the generated expression will only have the minimum number of parentheses necessary to keep the original expression structure. If *parenthesized* is `true`, each binary operator will have its subexpression enclosed in parentheses. If the input expression is a string it is returned unchanged.
+* **Description:** Generates a logic expression string representing the same expression as the input parse tree. When *strictMode* is `false`, the generated expression will only have the minimum number of parentheses necessary to keep the original expression structure. If *strictMode* is `true`, each binary operator will have its subexpression enclosed in parentheses. If the input expression is a string it is returned unchanged.
 * **Usage Examples:**  
 `logicStringify(t)` returns `¬P ∨ ¬R ∧ Q` if `t` is the tree generated from the same expression by `logicParse`  
-`logicStringify(t, true)` returns `¬P ∨ (¬R ∧ Q)` for the same tree
+`logicStringify(t)` returns `¬P ∨ (¬R ∧ Q)` for the same tree with *strictMode* set to `true`
 
 ### logicEvaluate
 
@@ -306,33 +305,33 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ## Expression Search
 
-### logicFindOperators
+### logicFindOperator
 
-**logicFindOperators**(*expression*, *operator*)
+**logicFindOperator**(*expression*, *operator*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *operator* - an operator string to search for
 * **Result:** an array of expressions as strings or trees, representing subexpressions with the given operator
 * **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that have the given operator as the main operator. The operator is one of the string names in the list of operators above. The result subexpressions include location information.
 * **Usage Examples:**  
-`logicFindOperators("¬(¬P ∨ ¬Q)", "NOT")` returns `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
-`logicFindOperators("P → Q → R ↔ P ∧ Q → R", "IF")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`
+`logicFindOperator("¬(¬P ∨ ¬Q)", "NOT")` returns `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
+`logicFindOperator("P → Q → R ↔ P ∧ Q → R", "IF")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`
 
-### logicFindExpressions
+### logicFindExpression
 
-**logicFindExpressions**(*expression*, *subexpression*)
+**logicFindExpression**(*expression*, *subexpression*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *subexpression* - a logic subexpression to search for, as a string or a tree
 * **Result:** an array of expressions as strings or trees, representing subexpressions equal to the given subexpression
 * **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that are equal to the given subexpression. The test is done at the parse tree level, not at the string level. The result subexpressions include location information.
 * **Usage Examples:**  
-`logicFindExpressions("P → Q → R ↔ P ∧ Q → R", "Q → R")` returns `["Q → R"]`  
-`logicFindExpressions("P ∨ Q ∨ R ∨ S", "Q ∨ R")` returns `["Q ∨ R"]`  
+`logicFindExpression("P → Q → R ↔ P ∧ Q → R", "Q → R")` returns `["Q → R"]`  
+`logicFindExpression("P ∨ Q ∨ R ∨ S", "Q ∨ R")` returns `["Q ∨ R"]`  
 
-### logicFindRules
+### logicFindRule
 
-**logicFindRules**(*expression*, *rule*, *reverse = false*)
+**logicFindRule**(*expression*, *rule*, *reverse = false*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *rule* - a rule name string to search for
@@ -340,9 +339,9 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Result:** an array of expressions as strings or trees, representing subexpressions that the given rule can be applied to in the indicated direction
 * **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules above. *reverse* specifies whether the rule should be applied in 'reverse' direction, see the list of rules.
 * **Usage Examples:**  
-`logicFindRules("¬(¬P ∨ ¬Q)", "deMorgan")` returns `["¬(¬P ∨ ¬Q)"]`  
-`logicFindRules("¬(¬P ∨ ¬Q)", "deMorgan", true)` returns `["¬P ∨ ¬Q"]`  
-`logicFindRules("P → Q → R ↔ P ∧ Q → R", "implication")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`
+`logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan")` returns `["¬(¬P ∨ ¬Q)"]`  
+`logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", true)` returns `["¬P ∨ ¬Q"]`  
+`logicFindRule("P → Q → R ↔ P ∧ Q → R", "implication")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`
 
 ## Expression Transformations
 
