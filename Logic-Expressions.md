@@ -36,6 +36,22 @@ P → Q → R ↔ P ∧ Q → R
 ¬((P ∨ Q) ∧ ¬R)
 ```
 
+The language can be used in two modes: a strict mode and a non-strict mode. In strict mode all binary operator subexpressions need to be enclose in parentheses when used as operands in other expressions. In non-strict mode there's no such requirement, the parser using usual rules of precedence and associativity to interpret the expression. The language mode can be set using **logicSetMode**.
+
+### Examples of strict mode expressions
+
+```
+¬P ∨ (¬R ∧ Q)
+(P ∨ R) ∨ Q
+```
+
+### Examples of non-strict mode expressions
+
+```
+¬P ∨ ¬R ∧ Q
+P ∨ R ∨ Q
+```
+
 ## Transformation Rules
 
 Some of the functions below take one or a list of transformation rules, and they apply those rules to expressions given as arguments. These rules correspond to propositional logic axioms or theorems. Most rules can be applied in two different directions, as indicated below. The forward direction is taken to be the direction that is useful in the process of reducing an expression to one of the normal forms, even if it results in a more complex expression. Here's a list of the rules that can be applied to expressions. The transformation formulas below are considered formula schemas, in that the variables can be consistently substituted with any other expressions.
@@ -207,7 +223,9 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ## Function Index
 
+* [logicSetMode](#logicsetmode)
 * [logicParse](#logicparse)
+* [logicGetError](#logicgeterror)
 * [logicStringify](#logicstringify)
 * [logicEvaluate](#logicevaluate)
 * [logicSort](#logicsort)
@@ -233,6 +251,17 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ## Basic Functions
 
+### logicSetMode
+
+**logicSetMode**(*object*)
+
+* **Arguments:**
+  * *object* - an object containing settings as key-value pairs
+* **Result:** the object argument
+* **Description:** Sets the language mode to the settings given in the input object. Currently only a *strictMode* setting is supported, which determines whether the language works in strict mode or not.
+* **Usage Examples:**  
+`logicSetMode({strictMode: true})` sets the language to strict mode
+
 ### logicParse
 
 **logicParse**(*expression*)
@@ -243,6 +272,17 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Description:** Parses the given expression and returns the parse tree. If the expression cannot be parsed, it returns `null`. If the expression is already a parse tree it is returned unchanged.
 * **Usage Examples:**  
 `logicParse("¬P ∨ ¬R ∧ Q")` returns a parse tree representing the expression
+
+### logicGetError
+
+**logicGetError**(*expression*)
+
+* **Arguments:**
+  * *expression* - a logic expression to parse, as a string or a tree
+* **Result:** an error object describing a parse error generated while parsing the given expression
+* **Description:** Parses the given expression and returns `null` if successful. If the expression cannot be parsed, it returns the error object generated during the parse. The error object contains two properties: a `message` string and a `hash` of additional information. If the expression is already a parse tree it also returns `null`.
+* **Usage Examples:**  
+`logicGettError("¬P ∨ ¬R ∧ Q")` returns an error in strict mode
 
 ### logicStringify
 
