@@ -331,6 +331,18 @@ Some of the functions below take one or a list of transformation rules, and they
 `logicGetOperator("¬(¬P ∨ ¬Q)")` returns `"NOT"`  
 `logicGetOperator("P → Q → R ↔ P ∧ Q → R")` returns `"IFF"`
 
+### logicGetOperators
+
+**logicGetOperators**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to search, as a string or a tree
+* **Result:** an array of operator strings representing all operators in the expression
+* **Description:** Returns the list (as a javascript array) of operators of the given expression, as string names in the operator list above. The list is sorted by the order of the operators in the expression (inorder tree traversal) and can contain duplicates.
+* **Usage Examples:**  
+`logicGetOperators("¬R ∧ Q ∨ ¬P")` returns `["NOT", "AND", "OR", "NOT"]`  
+`logicGetOperators("¬(¬P ∨ ¬Q)")` returns `["NOT", "NOT", "OR", "NOT"]`  
+`logicGetOperators("P → Q → R ↔ P ∧ Q → R")` returns `["IF", "IF", "IFF", "AND", "IF"]`
+
 ### logicGetOperands
 
 **logicGetOperands**(*expression*)
@@ -352,7 +364,7 @@ Some of the functions below take one or a list of transformation rules, and they
   * *expression* - a logic expression to search, as a string or a tree
   * *operator* - an operator string to search for
 * **Result:** an array of expressions as strings or trees, representing subexpressions with the given operator
-* **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that have the given operator as the main operator. The operator is one of the string names in the list of operators above. The result subexpressions include location information.
+* **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that have the given operator as the main operator. The operator is one of the string names in the list of operators above. The result subexpressions include location information. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
 * **Usage Examples:**  
 `logicFindOperator("¬(¬P ∨ ¬Q)", "NOT")` returns `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
 `logicFindOperator("P → Q → R ↔ P ∧ Q → R", "IF")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`
@@ -364,7 +376,7 @@ Some of the functions below take one or a list of transformation rules, and they
   * *expression* - a logic expression to search, as a string or a tree
   * *subexpression* - a logic subexpression to search for, as a string or a tree
 * **Result:** an array of expressions as strings or trees, representing subexpressions equal to the given subexpression
-* **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that are equal to the given subexpression. The test is done at the parse tree level, not at the string level. The result subexpressions include location information.
+* **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that are equal to the given subexpression. The test is done at the parse tree level, not at the string level. The result subexpressions include location information. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
 * **Usage Examples:**  
 `logicFindExpression("P → Q → R ↔ P ∧ Q → R", "Q → R")` returns `["Q → R"]`  
 `logicFindExpression("P ∨ Q ∨ R ∨ S", "Q ∨ R")` returns `["Q ∨ R"]`  
@@ -377,7 +389,7 @@ Some of the functions below take one or a list of transformation rules, and they
   * *rule* - a rule name string to search for
   * *reverse* - a boolean indicating direction, defaulting to `false`
 * **Result:** an array of expressions as strings or trees, representing subexpressions that the given rule can be applied to in the indicated direction
-* **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules above. *reverse* specifies whether the rule should be applied in 'reverse' direction, see the list of rules.
+* **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules above. *reverse* specifies whether the rule should be applied in 'reverse' direction, see the list of rules. The result subexpressions include location information. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
 * **Usage Examples:**  
 `logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan")` returns `["¬(¬P ∨ ¬Q)"]`  
 `logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", true)` returns `["¬P ∨ ¬Q"]`  
