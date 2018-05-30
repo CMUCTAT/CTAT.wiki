@@ -230,6 +230,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * [logicEvaluate](#logicevaluate)
 * [logicSort](#logicsort)
 * [logicGetOperator](#logicgetoperator)
+* [logicGetOperators](#logicgetoperators)
 * [logicGetOperands](#logicgetoperands)
 * [logicFindOperator](#logicfindoperator)
 * [logicFindExpression](#logicfindexpression)
