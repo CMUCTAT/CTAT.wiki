@@ -283,7 +283,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Result:** an error object describing a parse error generated while parsing the given expression
 * **Description:** Parses the given expression and returns `null` if successful. If the expression cannot be parsed, it returns the error object generated during the parse. The error object contains two properties: a `message` string and a `hash` of additional information. If the expression is already a parse tree it also returns `null`.
 * **Usage Examples:**  
-`logicGettError("¬P ∨ ¬R ∧ Q")` returns an error in strict mode
+`logicGetError("¬P ∨ ¬R ∧ Q")` returns an error in strict mode
 
 ### logicStringify
 
