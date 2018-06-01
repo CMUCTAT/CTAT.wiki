@@ -231,6 +231,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * [logicSort](#logicsort)
 * [logicGetOperator](#logicgetoperator)
 * [logicGetOperators](#logicgetoperators)
+* [logicGetVariables](#logicgetvariables)
 * [logicGetOperands](#logicgetoperands)
 * [logicFindOperator](#logicfindoperator)
 * [logicFindExpression](#logicfindexpression)
@@ -343,6 +344,18 @@ Some of the functions below take one or a list of transformation rules, and they
 `logicGetOperators("¬R ∧ Q ∨ ¬P")` returns `["NOT", "AND", "OR", "NOT"]`  
 `logicGetOperators("¬(¬P ∨ ¬Q)")` returns `["NOT", "NOT", "OR", "NOT"]`  
 `logicGetOperators("P → Q → R ↔ P ∧ Q → R")` returns `["IF", "IF", "IFF", "AND", "IF"]`
+
+### logicGetVariables
+
+**logicGetVariables**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to search, as a string or a tree
+* **Result:** an array of strings representing all variables in the expression
+* **Description:** Returns the list (as a javascript array) of variables of the given expression. The list is sorted by the order of the variables in the expression (inorder tree traversal) and can contain duplicates.
+* **Usage Examples:**  
+`logicGetVariables("¬R ∧ Q ∨ ¬P")` returns `["R", "Q", "P"]`  
+`logicGetVariables("¬(¬P ∨ ¬Q)")` returns `["P", "Q"]`  
+`logicGetVariables("P → Q → R ↔ P ∧ Q → R")` returns `["P", "Q", "P", "Q", "R"]`
 
 ### logicGetOperands
 
