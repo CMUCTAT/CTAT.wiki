@@ -339,7 +339,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
 * **Result:** an array of operator strings representing all operators in the expression
-* **Description:** Returns the list (as a javascript array) of operators of the given expression, as string names in the operator list above. The list is sorted by the order of the operators in the expression (inorder tree traversal) and can contain duplicates.
+* **Description:** Returns the list (as a javascript array) of operators in the given expression, as string names in the operator list above. The list is sorted by the order of the operators in the expression (inorder tree traversal) and can contain duplicates.
 * **Usage Examples:**  
 `logicGetOperators("¬R ∧ Q ∨ ¬P")` returns `["NOT", "AND", "OR", "NOT"]`  
 `logicGetOperators("¬(¬P ∨ ¬Q)")` returns `["NOT", "NOT", "OR", "NOT"]`  
@@ -351,7 +351,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
 * **Result:** an array of strings representing all variables in the expression
-* **Description:** Returns the list (as a javascript array) of variables of the given expression. The list is sorted by the order of the variables in the expression (inorder tree traversal) and can contain duplicates.
+* **Description:** Returns the list (as a javascript array) of variables names in the given expression. The list is sorted by the order of the variables in the expression (inorder tree traversal) and can contain duplicates.
 * **Usage Examples:**  
 `logicGetVariables("¬R ∧ Q ∨ ¬P")` returns `["R", "Q", "P"]`  
 `logicGetVariables("¬(¬P ∨ ¬Q)")` returns `["P", "Q"]`  
