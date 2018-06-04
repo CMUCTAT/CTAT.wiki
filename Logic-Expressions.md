@@ -435,7 +435,7 @@ Some of the functions below take one or a list of transformation rules, and they
   * *newsubexpression* - a logic subexpression to replace with, as a string or a tree
   * *location* - an integer representing the old subexpression index
 * **Result:** an expression as a string or tree, representing the result of the replacement
-* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in *expression*. If *oldsubexpression* is obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If it is a new subexpression, the *location* parameter can be a 0-based index to select among multiple occurrences of the given old subexpression.
+* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in *expression*. The *location* parameter can be a 0-based index used to select among multiple occurrences of the given old subexpression. If the *location* parameter is missing and *oldsubexpression* is obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *oldsubexpression* does not include location information, *location* defaults to 0.
 * **Usage Examples:**  
 `logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 0)` returns `"V ∧ W ∨ Q ∨ P ∧ S"`  
 `logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 1)` returns `"P ∨ Q ∨ (V ∧ W) ∧ S"`
