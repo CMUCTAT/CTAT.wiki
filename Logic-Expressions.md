@@ -428,7 +428,7 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ### logicReplaceExpression
 
-**logicReplaceExpression**(*expression*, *oldsubexpression*, *newsubexpression*, *location = null*)
+**logicReplaceExpression**(*expression*, *oldsubexpression*, *newsubexpression*, *location = 0*)
 * **Arguments:**
   * *expression* - a logic expression to change, as a string or a tree
   * *oldsubexpression* - a logic subexpression to replace, as a string or a tree
