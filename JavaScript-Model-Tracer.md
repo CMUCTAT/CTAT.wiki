@@ -209,6 +209,12 @@ Authors can use the `setProblemAttribute(<attribute>, <value>)` function from in
     <td>true, false</td>
     <td>If true, a fact of type "IsHintMatch" will be asserted in working memory at the start of every hint match cycle, and retracted at the end of the cycle.  The "IsHintMatch" type must be defined in any model that sets this parameter to true.</td>
     <td>false</td>
+  </tr>
+  <tr>
+    <td>"hint_out_of_order"</td>
+    <td>true, false</td>
+    <td>If true, the model tracer will provide feedback to the tutor interface when a step is taken out of order (meaning there were no steps predicted by the model during the last match cycle which shared the "selection" property of the input).</td>
+    <td>false</td>
   </tr> 
 </table>
 
