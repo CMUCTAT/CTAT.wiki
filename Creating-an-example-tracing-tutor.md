@@ -153,7 +153,7 @@ _Figure: Editing hints for a link_
 
 ### Skill labels
 
-In this step you will add skill names (also known as production rule names or knowledge component labels) to the links in the behavior graph. The skill names correspond to the skills the student needs to perform in order to complete the problem. Later, if you create production rules for your tutor, you will create production rules that correspond to each skill name. When creating an Example-Tracing tutor, you do not need production rules, but the skill names will also be used for knowledge tracing.
+In this step you will add skill names (also known as production rule names or knowledge component labels) to the links in the behavior graph. The skill names correspond to the skills the student needs to perform in order to complete the problem. Later, if you create production rules for your tutor, you will create production rules that correspond to each skill name. When creating an Example-Tracing tutor, you do not need production rules, but the skill names will also be used for knowledge tracing. For more on skills, see [[Skill Attributes and Behavior|Skill-Attributes-and-Behavior]].
 
 To view and edit skills, you need to turn on the skill name display. This allows you to view the skill labels for each link. To do so, select **View &gt; Show Skill Labels** from the CTAT menu. You should see some labels with "unnamed" appear on the graph. These labels are the skill names.
 
