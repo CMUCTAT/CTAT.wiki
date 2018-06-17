@@ -4,31 +4,32 @@ A page on what attributes CTAT skills have, how they should behave, and where th
 
 The attributes for each skill are as follows. The current pKnown value is updated step-by-step (see also notes on behavior, below) and shown on the CTAT Skill Meter.
 
-||= Name ||= Description ||
-||name||Unique name for the skill within the category (namespace)||
-||label||Name visible to the student in the skill meter display||
-||category||Namespace for the skill name||
-||description||Description shown on skill reports||
-||pKnown||The probability that the student has mastered the skill||
-||pGuess||The probability that the student would guess correctly without having mastered the skill||
-||pSlip||The probability that the student would err after having mastered the skill||
-||pLearn||The probability that the student would come to master the skill||
-||history||A bit vector showing the student's most recent performance on steps demonstrating this skill||
+|= Name |= Description |
+|name|Unique name for the skill within the category (namespace)|
+|label|Name visible to the student in the skill meter display|
+|category|Namespace for the skill name|
+|description|Description shown on skill reports|
+|pKnown|The probability that the student has mastered the skill|
+|pGuess|The probability that the student would guess correctly without having mastered the skill|
+|pSlip|The probability that the student would err after having mastered the skill|
+|pLearn|The probability that the student would come to master the skill|
+|history|A bit vector showing the student's most recent performance on steps demonstrating this skill|
 
 **More explanation on the //history// attribute:**
 
     The //history// attribute is a bit vector recording recent performance-based updates to its associated skill. Each time the skill is updated, the existing history value is shifted left 1 bit and the new performance result (1 for correct, 0 for hint or incorrect) is stored in the history's least significant bit. Note that history is updated only when pKnown is updated--that is, only on the 1st attempt at a step. The TutorShop maintains the history value with the other skill attributes in the student model; it provides all current attribute values at problem start time. During problem execution, the tutoring service updates the value and, at the end of a problem, sends it in the problem summary's skills element to the TutorShop.
 
     For example, if skill S is associated with 2 links having SAIs (tf1,UpdateTextField,one), (tf2,UpdateTextField,two) and initially has history 3 (11 in binary), you could get this sequence:
-    ||=Selection||=Action||=Input||=Grade||=History||=Notes||
-    ||tf1||UpdateTextField||||hint||6||binary 110: shift left 1 bit and insert 0 (for hint or incorrect) as lsb||
-    ||tf1||UpdateTextField ||wrong||incorrect||6||no change: not 1st attempt at step||
-    ||tf1||UpdateTextField ||one||correct||6||no change: not 1st attempt at step||
-    ||tf2||UpdateTextField ||two||correct||13||binary 1101: shift left 1 bit and insert 1 (for correct) as lsb||
+    |=Selection|=Action|=Input|=Grade|=History|=Notes|
+    |tf1|UpdateTextField||hint|6|binary 110: shift left 1 bit and insert 0 (for hint or incorrect) as lsb|
+    |tf1|UpdateTextField |wrong|incorrect|6|no change: not 1st attempt at step|
+    |tf1|UpdateTextField |one|correct|6|no change: not 1st attempt at step|
+    |tf2|UpdateTextField |two|correct|13|binary 1101: shift left 1 bit and insert 1 (for correct) as lsb|
 
 Here are example skills from an exercise in adding fractions:
 
 <Skills>
+
   <Skill name="reduce-numerator" label="reduce-numerator" category="fraction-addition" description="Calculate numerator when reducing a fraction to lowest terms." pKnown="0.25" pGuess="0.1" pSlip="0.2" pLearn="0.15" history="0"/>
 
   <Skill name="reduce-denominator" label="reduce-denominator" category="fraction-addition" description="Calculate denominator when reducing a fraction to lowest terms." pKnown="0.25" pGuess="0.1" pSlip="0.2" pLearn="0.15"  history="0"/>
