@@ -236,7 +236,7 @@ then {
 ````
 
 ### Setting Tracing Flags
-As the rule engine executes student input against a model, it produces tracing information that can be useful for debugging the model or just following along with changes to the model's state.  Distinct types of tracing information are each associated with their own flag, and which flags are set determines what information is made visible at run-time.  Users can set flags using the function `setTracerLogFlags([flag1], [flag2], ... [flagN]);`  Information is printed to the browser console (f12 to open in Firefox and Chrome).
+As the rule engine executes student input against a model, it produces tracing information that can be useful for debugging the model or just following along with changes to the model's state.  Distinct types of tracing information are each associated with their own flag, and which flags are set determines what information is made visible at run-time.  Users can set flags using the function `setTracerLogFlags([flag1], [flag2], ... [flagN]);`  Information is printed to the browser console (f12 to open in Firefox and Chrome).  Users can unset flags using the function `unsetTracerLogFlags([flag1], [flag2], ... [flagN]);`
 Valid flags are listed in the table below:
 <table>
   <tr>
