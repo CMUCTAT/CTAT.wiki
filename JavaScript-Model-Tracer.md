@@ -236,7 +236,7 @@ then {
 ````
 
 ### Setting Tracing Flags
-As the rule engine executes student input against a model, it produces tracing information that can be useful for debugging the model or just following along with changes to the model's state.  Distinct types of tracing information are each associated with their own flag, and which flags are set determines what information is made visible at run-time.  Users can set flags using the function `setTracerLogFlags([flag1], [flag2], ... [flagN]);`  Information is printed to the browser console (f12 to open in Firefox and Chrome).  Users can unset flags using the function `unsetTracerLogFlags([flag1], [flag2], ... [flagN]);`
+As the rule engine executes student input against a model, it produces tracing information that can be useful for debugging the model or just following along with changes to the model's state.  Distinct types of tracing information are each associated with their own flag, and which flags are set determines what information is made visible at run-time.  Users can set flags using the function `setTracerLogFlags([flag1], [flag2], ... [flagN]);`  Information is printed to the browser console (f12 to open in Firefox and Chrome).  Users can unset flags using the function `unsetTracerLogFlags([flag1], [flag2], ... [flagN]);`  To print which flags are set and which are not, use the function `getTracerLogFlags()`
 Valid flags are listed in the table below:
 <table>
   <tr>
@@ -330,6 +330,23 @@ The following table lists a set of functions and their uses that are callable at
   <tr>
     <td>printFacts([factType])</td>
     <td>Print all facts of type [factType], or, if no type is provided, print all facts in working memory</td>
+  </tr>
+  <tr>
+    <td>getFact([factID/type])</td>
+    <td>Returns the fact with ID [factID].  If a type string is passed instead, returns the first fact of that type found. 
+ If neither is passed, returns the first fact found.</td>
+  </tr>
+  <tr>
+    <td>getFacts([type])</td>
+    <td>Returns a list of all facts of type [factType].  If no type is provided, returns a list of all facts. </td>
+  </tr>
+  <tr>
+    <td>printBreakpoints()</td>
+    <td>Prints the names of all rules on which breakpoints are currently set</td>
+  </tr>
+  <tr>
+    <td>printRules([substr])</td>
+    <td>Prints the names of all rules whose name contains [substr].  If [substr] is not provided, prints the names of all rules.</td>
   </tr>
   <tr>
     <td>printMatch([CTNodeID])</td>
