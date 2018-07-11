@@ -1,5 +1,6 @@
 # Table of Contents
 1. [Deploying your Tutor](#deploying-your-tutor)
+   1. [Local, running tutors for local testing](#running-tutors-for-local-testing)
    1. [TutorShop, a Custom LMS for CTAT tutors](#tutorshop-a-custom-lms-for-ctat-tutors)
       1. [Create a package .zip file](#create-a-package-zip-file)
       1. [Deploy to TutorShop](#deploy-to-tutorshop)
@@ -19,6 +20,44 @@ Please take the following criteria into account if you want to deploy to one of 
 -   Always use an "https" source for external files, e.g. .css and .js files not bundled with your tutor. For example `<https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js>` is a valid url to use
     but `<http://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js>` might not work in all environments. 
 -   If you have added configuration parameters (such as logging parameters and the BRD file name) in your html file, they can be overwritten by the LMS. For example, if you have the **question\_file** parameter set in your .html file, it is only used when you run your tutor through your own web server. In every other case, the BRD file name will be provided by the LMS.
+
+## Running Tutors for Local Testing
+
+Most of the time you will want a quick and easy way to try out your tutor and get a sense of what it looks like deployed on a server or learner management system (LMS). One very quick and easy way to do this is to run an instance of the node web server through javascript. Follow the steps below to get started:
+
+1. Create a new directory where you can try out your tutor
+
+2. Change to that directory and create another sub folder called 'content', that is where you can place your tutor files as-is.
+
+3. In your test directory create a javascript file called: server.js In that file past the following code:
+
+```
+const http = require('http');
+
+const hostname = '127.0.0.1';
+const port = 3000;
+
+const server = http.createServer((req, res) => {
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/plain');
+});
+
+server.listen(port, hostname, () => {
+  console.log(`Node test server running at http://${hostname}:${port}/`);
+});
+```
+
+4. Now create a file called run.sh and paste the content below in it (you can also run this directly from the command line)
+
+```
+http-server
+```
+
+Execute the script and you will be able to go to the URL below to see your tutor:
+
+```
+http://localhost:3000/content
+```
 
 ## TutorShop, a Custom LMS for CTAT tutors
 TutorShop was designed to support deployment of CTAT tutors. You can upload a .zip file containing your interface, graphs, and other assets needed for your tutor, set some configuration parameters in TutorShop, and test your tutors.
