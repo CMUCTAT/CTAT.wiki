@@ -7,7 +7,7 @@ This was created to address math text styling issues with the existing CTATTextI
 ````
 
 ## Running Example
-Create Example CTATMathInput Page, UpdateMathField or UpdateTextField?
+(live example will be up soon)
 
 [CTATMathInput Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATTextInput.html)
 
@@ -25,7 +25,7 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
-| UpdateMathField | a string | Modifies the value. |
+| UpdateTextField | a string | Modifies the value. |
 
 ## Styling
 ````css
