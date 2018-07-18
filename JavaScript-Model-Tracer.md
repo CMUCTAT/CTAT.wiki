@@ -309,6 +309,11 @@ Valid flags are listed in the table below:
     <td>The TPA fact asserted</td>
     <td>A TPA fact has been asserted</td>
   </tr>
+  <tr>
+    <td>"conflict_tree"</td>
+    <td>The conflict tree for the last match cycle</td>
+    <td>A match cycle finishes</td>
+  </tr>
 </table>
 
 ### Interacting With the Rule Engine at Run-time
