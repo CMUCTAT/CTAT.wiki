@@ -88,4 +88,5 @@
 
 + [[JavaScript Model Tracer]]
 + [[CTATDragSource]]
++ [[CTATMathInput]]
 </details>
