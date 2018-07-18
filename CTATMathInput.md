@@ -38,10 +38,4 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
     text-indent: 0;
     text-rendering: auto
 }
-.CTATTextInput>input[type="text"] {
-	width: inherit;
-	height: inherit;
-	font-size: inherit;
-	background-color: inherit;
-}
 ````
