@@ -37,8 +37,8 @@ Example using [[CTATTextField]] component items contained by a CTATDragSource wi
 ````
 
 ## Running Example
-In this example, the user is asked to put the blue circle into the sink bucket.
-[CTATDragSource Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATDragNDrop.html)
+(live example will be up soon) In this example, the user is asked to put the blue circle into the sink bucket.
+[CTATDragNDrop Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATDragNDrop.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
