@@ -9,7 +9,7 @@ This was created to address math text styling issues with the existing CTATTextI
 ## Running Example
 (live example will be up soon)
 
-[CTATMathInput Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATTextInput.html)
+[CTATTextInput Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATTextInput.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
