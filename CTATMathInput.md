@@ -29,7 +29,7 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 
 ## Styling
 ````css
-.CTATMathInput { width: 100px; display: inline-block; }
+.CTATMathInput { width: 100px; display: inline-block; background-color: white; border-style:solid;}
 
 .katex {
     font: 400 1.21em KaTeX_Main,Times New Roman,serif;
