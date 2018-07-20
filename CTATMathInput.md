@@ -1,6 +1,8 @@
 # CTATMathInput
 This was created to address math text styling issues with the existing CTATTextInput. The KaTex-style math formatting for input is done with Guppy API under the MIT License, a Javascript-based WYSIWYG editor for mathematics, and gets submitted when an enter is pressed while it has focus.
 
+In order to initialize CTATMathInput instances, one has to include the relevant Guppy API dependencies that can be found on the CTAT src directory.
+
 ## Code
 ````html
 <div id="math_input" class="CTATMathInput"></div>
