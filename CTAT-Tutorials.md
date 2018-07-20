@@ -4,8 +4,8 @@ To build HTML tutors with CTAT you need the installed authoring tools and an HTM
 
 Once you are set up, you can work through the following tutorials:
 
-* [[Building an HTML student interface for fraction addition|Building-an-HTML-student-interface]] using the CTAT HTML Editor
-* [[Creating an Example-Tracing tutor for fraction addition|Creating-an-example-tracing-tutor]]
+* [[Building an HTML student interface for fraction addition|Building-an-HTML-student-interface]] using the CTAT HTML Editor; there is also a step-by-step animated tutorial [[here|https://gracegsy.github.io/CTAT%20Prototype/tutorial-html-interface.html]]
+* [[Creating an Example-Tracing tutor for fraction addition|Creating-an-example-tracing-tutor]]; there is also a step-by-step animated tutorial [[here|https://gracegsy.github.io/CTAT%20Prototype/tutorial-example-tracing.html]]
 * [[Creating a Quiz]]
 * [[Creating a Cognitive Tutor for fraction addition|Creating a Cognitive Tutor]]
 
