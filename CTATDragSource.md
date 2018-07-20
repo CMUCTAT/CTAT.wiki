@@ -1,23 +1,25 @@
 # CTATDragSource
 
-The CTATDragSource component is designed to support bucket-sorting style tasks, building on and differing from CTATDragSource by allowing for the creation of clones when an element is dragged from the source div. Generally, you will use one CTATDragSource 'source' component, one or more CTATDragSource 'destination' components and optionally one CTATDragSource 'trashcan' component to provide this basic interaction. Use the data-ctat-purpose attribute to specify if the CTATDragSource instance is 'source' where clones will be created, 'destination' or 'trashcan' where items will be deleted. CTATDragSource instances will only accept dropped items from other CTATDragSource instances if they share the same `name` attribute value (the **Group Name** property in the CTAT HTML Editor).
+The CTATDragSource component is designed to support bucket-sorting style tasks, building from and differing with CTATDragSource by allowing for the creation of clones when an element is dragged from the source div. Generally, you will use one CTATDragSource 'source' component, one or more CTATDragSource 'destination' components and optionally one CTATDragSource 'trashcan' component to provide this basic interaction. 
+
+Use the data-ctat-purpose attribute to specify if the CTATDragSource instance is 'source' where clones will be created, 'destination' or 'trashcan' where items will be deleted. CTATDragSource instances will only accept dropped items from other CTATDragSource instances if they share the same `name` attribute value (the **Group Name** property in the CTAT HTML Editor).
 
 A CTATDragSource can contain CTAT components, non-CTAT components, or both. In the first example below, `dndcircle`, `dndtext`, and `dndimg` are the children that users can drag to another CTATDragSource component with a `name="dndGroup1"` attribute. 
 
-To add items to a CTATDragSource, simply add them as child entities; in the CTAT HTML editor, drag components into your source **DragSource** to make them child entities. All child entities of the CTATDragSource should have an `id` attribute, as the `id`s are used to indicate to the CTAT tracer which items were dropped into the destination CTATDragSource.
+To add items to a CTATDragSource, simply add them as child entities. In the CTAT HTML editor, drag components into your source **DragSource** to make them child entities. All child entities of the CTATDragSource should have an `id` attribute, as the `id`s are used to indicate to the CTAT tracer which items were dropped into the destination CTATDragSource.
 
 ## Code
 Example using non-CTAT component items contained by a CTATDragSource:
 ```html
 <div id="source" class="CTATDragSource" ctat-data-purpose="source" name="dsGroup1">
-  <div id="dndcircle" style="width:48px;height:48px;">
+  <div id="dscircle" style="width:48px;height:48px;">
     <svg width="48" height="48">
        <circle cx="24" cy="24" r="20" stroke="darkblue"
               fill="blue" stroke-width="2px"/>
     </svg>
   </div>
-  <div id="dndtext">Square</div>
-  <img id="dndimg" src="CTAT-icon.svg"/>
+  <div id="dstext">Square</div>
+  <img id="dsimg" src="CTAT-icon.svg"/>
   <!-- Additional non-interactive items -->
 </div>
 ```
@@ -50,6 +52,7 @@ Example using [[CTATTextField]] component items contained by a CTATDragSource wi
 + `data-ctat-show-feedback`: `true` or `false`. Default is `true` unless `data-ctat-tutor="false"`. Determines if grading feedback is shown on the component.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
++ `data-ctat-max-overflow`: An integer. Default is infinity. If this component contains more than this number of children, then it will remove the first child.
 + `data-ctat-max-cardinality`: An integer. Default is infinity. If this component contains this number or more children, then it will reject any attempts to drop more objects into it.
 
 ## Action-Input
@@ -79,7 +82,7 @@ When a [[CTATSubmitButton]] is used with a CTATDragSource, it will emit a SAI wh
 ## Mass Production
 Example for mass producing CTATTextField component items contained by a CTATDragSource:
 ````html
-<div id="dndSource" class="CTATDragSource" data-ctat-tutor="false" tabindex="4" style="width: 100px; height:150px;>
+<div id="dsSource" class="CTATDragSource" data-ctat-tutor="false" tabindex="4" style="width: 100px; height:150px;>
  <div id="item1" class="CTATTextField" data-ctat-tutor="false"
       style="background-color: lightblue; width:50px;">%(dnd-op1)%</div>
  <div id="item2" class="CTATTextField" data-ctat-tutor="false"
