@@ -523,7 +523,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
 * **Result:** a boolean value
-* **Description:** Returns a boolean value that indicates whether the given expression is in negative normal form. The test is done by reducing the expression to negative normal form and comparing the result against the original parsed expression.
+* **Description:** Returns a boolean value that indicates whether the given expression is in simplified negative normal form. The test is done by reducing the expression to negative normal form, simplifying it, and comparing the result against the original parsed expression.
 * **Usage Examples:**  
 `logicSimplifiedNNF("¬(¬P ∨ ¬Q)")` returns `false`  
 `logicSimplifiedNNF("¬P ∨ ¬Q")` returns `true`
@@ -534,7 +534,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
 * **Result:** a boolean value
-* **Description:** Returns a boolean value that indicates whether the given expression is in conjunctive normal form. The test is done by reducing the expression to conjunctive normal form and comparing the result against the original parsed expression.
+* **Description:** Returns a boolean value that indicates whether the given expression is in simplified conjunctive normal form. The test is done by reducing the expression to conjunctive normal form, simplifying it, and comparing the result against the original parsed expression.
 * **Usage Examples:**  
 `logicSimplifiedCNF("¬((P ∨ Q) ∧ ¬R)")` returns `false`  
 `logicSimplifiedCNF("(P ∨ Q) ∧ ¬R")` returns `true`
@@ -545,7 +545,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
 * **Result:** a boolean value
-* **Description:** Returns a boolean value that indicates whether the given expression is in disjunctive normal form. The test is done by reducing the expression to disjunctive normal form and comparing the result against the original parsed expression.
+* **Description:** Returns a boolean value that indicates whether the given expression is in simplified disjunctive normal form. The test is done by reducing the expression to disjunctive normal form, simplifying it, and comparing the result against the original parsed expression.
 * **Usage Examples:**  
 `logicSimplifiedDNF("(P ∨ Q) ∧ ¬R")` returns `false`  
 `logicSimplifiedDNF("P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`
@@ -566,12 +566,13 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ### logicEqual
 
-**logicEqual**(*expression1*, *expression2*)
+**logicEqual**(*expression1*, *expression2*, *bindings = null*)
 * **Arguments:**
   * *expression1* - a logic expression to compare as a string or a tree
   * *expression2* - a logic expression to compare as a string or a tree
+  * *bindings* - an object representing a list of variable bindings
 * **Result:** a boolean value
-* **Description:** Returns a boolean value that indicates whether the two given expressions evaluate to the same logic value. The test is performed by evaluating the two expressions against variable values in the tutor's variable table, and comparing the results. If one of the two expressions evaluates to `undefined`, the comparison result is also `undefined`.
+* **Description:** Returns a boolean value that indicates whether the two given expressions evaluate to the same logic value. The test is performed by evaluating the two expressions using function `logicEvaluate`, and comparing the results. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. If one of the two expressions evaluates to `undefined`, the comparison result is also `undefined`.
 * **Usage Examples:**  
 `logicEqual("P", "Q")` returns `true` if variables `P` and `Q` have the same value in the variable table  
 `logicEqual("P", "Q")` returns `undefined` if at least one of the two variables is missing from the variable table
