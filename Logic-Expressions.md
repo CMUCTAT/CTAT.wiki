@@ -444,22 +444,24 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ### logicSimplifyNNF
 
-**logicSimplifyNNF**(*expression*)
+**logicSimplifyNNF**(*expression*, *steps = false*)
 * **Arguments:**
   * *expression* - a logic expression to simplify as a string or a tree
+  * *steps* - a boolean indicating whether the result should include the number of steps, defaulting to `false`
 * **Result:** a negative normal form expression as a string or tree
-* **Description:** Returns an expression that represents the given expression reduced to negative normal form.
+* **Description:** Returns an expression that represents the given expression reduced to negative normal form. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
 `logicSimplifyNNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
 `logicSimplifyNNF("¬((P ∨ Q) ∧ ¬R)")` returns `"R ∨ ¬P ∧ ¬Q"`
 
 ### logicSimplifyCNF
 
-**logicSimplifyCNF**(*expression*)
+**logicSimplifyCNF**(*expression*, *steps = false*)
 * **Arguments:**
   * *expression* - a logic expression to simplify as a string or a tree
+  * *steps* - a boolean indicating whether the result should include the number of steps, defaulting to `false`
 * **Result:** a conjunctive normal form expression as a string or tree
-* **Description:** Returns an expression that represents the given expression reduced to conjunctive normal form.
+* **Description:** Returns an expression that represents the given expression reduced to conjunctive normal form. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
 `logicSimplifyNNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
 `logicSimplifyNNF("¬((P ∨ Q) ∧ ¬R)")` returns `"(R ∨ ¬P) ∧ (R ∨ ¬Q)"`
