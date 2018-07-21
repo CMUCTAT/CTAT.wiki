@@ -19,10 +19,10 @@ The logic expressions accepted by the logic module consists of a set of operands
   * Logic constants are represented by the strings `TRUE`, `true`, `T`, `1`, or `⊤` for *true*, and `FALSE`, `false`, `F`, `0`, or `⊥` for *false*.
 * Operators are any of the following list, in precedence order (with the associated accepted representations):
   * *NOT*: negation, unary operator represented by one of: `¬`, `~`, `!`, `-`
-  * *AND*: conjunction, binary operator represented by one of: `∧`, `&`, `&&`, `*`, `.`
-  * *NAND*: negated conjunction, binary operator represented by one of: `⊼`, `↑`
-  * *OR*: disjunction, binary operator represented by one of: `∨`, `|`, `||`, `+`
-  * *NOR*: negated disjunction, binary operator represented by one of: `⊽`, `↓`
+  * *AND*: conjunction, binary operator represented by one of: `∧`, `/\`, `&`, `&&`, `*`, `.`
+  * *NAND*: negated conjunction, binary operator represented by one of: `⊼`, `↑`, `~/\`, `~&`, `~&&`, `!/\`, `!&`, `!&&`, `-/\`, `-&`, `-&&`
+  * *OR*: disjunction, binary operator represented by one of: `∨`, `\/`, `|`, `||`, `+`
+  * *NOR*: negated disjunction, binary operator represented by one of: `⊽`, `↓`, `~\/`, `~|`, `~||`, `!\/`, `!|`, `!||`, `-\/`, `-|`, `-||`
   * *IF*: implication, binary operator represented by one of: `⇒`, `→`, `⊃`, `=>`, `->`
   * *IFF*: bi-implication, binary operator represented by one of: `⇔`, `↔`, `≡`, `⊙`, `<=>`, `<->`
   * *XOR*: exclusive disjunction, binary operator represented by one of: `⊕`, `≠`, `≢`, `⊻`, `^`, `<~>`
