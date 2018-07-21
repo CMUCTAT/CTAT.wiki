@@ -300,11 +300,12 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ### logicEvaluate
 
-**logicEvaluate**(*expression*)
+**logicEvaluate**(*expression*, *bindings = null*)
 * **Arguments:**
   * *expression* - a logic expression to evaluate, as a string or a tree
+  * *bindings* - an object representing a list of variable bindings
 * **Result:** a logic value (`true` or `false`) representing the expression value, or `undefined` if unknown
-* **Description:** Returns a logic value determined by evaluating the given logic expression according to the operators' truth tables. Variables in the expression are evaluated against their values in the tutor's variable table. Missing variables are considered 'unknown', which might lead to the whole expression to evaluate to 'unknown'. In this case the function returns `undefined`.
+* **Description:** Returns a logic value determined by evaluating the given logic expression according to the operators' truth tables. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Missing variables are considered unknown, which might lead to the whole expression to evaluate to unknown. In this case the function returns `undefined`.
 * **Usage Examples:**  
 `logicEvaluate("P ∧ TRUE")` returns `false` if the value of variable `P` in the variable table is `false`, or it returns `undefined` if the variable is missing  
 `logicEvaluate("P ∨ TRUE")` returns `true` no matter what the value of variable `P` is or whether it is even defined
@@ -493,11 +494,12 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ### logicValued
 
-**logicValued**(*expression*)
+**logicValued**(*expression*, *bindings = null*)
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
+  * *bindings* - an object representing a list of variable bindings
 * **Result:** a boolean value
-* **Description:** Returns a boolean value that indicates whether the given expression can be evaluated to a logic value. The test is performed by attempting to evaluate the expression against variable values in the tutor's variable table. If the expression's value is unknown because of missing variable values, `undefined` is returned.
+* **Description:** Returns a boolean value that indicates whether the given expression can be evaluated to a logic value. The test is performed by attempting to evaluate the expression using function `logicEvaluate`. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. If the expression's value is unknown because of missing variable values, `undefined` is returned.
 * **Usage Examples:**  
 `logicValid("¬(¬P ∨ ¬Q)")` returns `true` if variables `P` and `Q` are defined in the variable table, otherwise `undefined`  
 `logicValid("¬(¬P ∨ ¬Q")` returns `null`
