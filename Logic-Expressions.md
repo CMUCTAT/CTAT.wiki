@@ -250,6 +250,8 @@ Some of the functions below take one or a list of transformation rules, and they
 * [logicIdentical](#logicidentical)
 * [logicEqual](#logicequal)
 * [logicEquivalent](#logicequivalent)
+* [logicSemanticEquivalent](#logicsemanticequivalent)
+* [logicFindCounterExample](#logicfindcounterexample)
 
 ## Basic Functions
 
@@ -449,7 +451,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to simplify as a string or a tree
   * *steps* - a boolean indicating whether the result should include the number of steps, defaulting to `false`
-* **Result:** a negative normal form expression as a string or tree
+* **Result:** a negative normal form expression equivalent to the given expression, as a string or tree
 * **Description:** Returns an expression that represents the given expression reduced to negative normal form and simplified. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
 `logicSimplifyNNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
@@ -461,7 +463,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to simplify as a string or a tree
   * *steps* - a boolean indicating whether the result should include the number of steps, defaulting to `false`
-* **Result:** a conjunctive normal form expression as a string or tree
+* **Result:** a conjunctive normal form expression equivalent to the given expression, as a string or tree
 * **Description:** Returns an expression that represents the given expression reduced to conjunctive normal form and simplified. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
 `logicSimplifyCNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
@@ -473,7 +475,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to simplify as a string or a tree
   * *steps* - a boolean indicating whether the result should include the number of steps, defaulting to `false`
-* **Result:** a disjunctive normal form expression as a string or tree
+* **Result:** a disjunctive normal form expression equivalent to the given expression, as a string or tree
 * **Description:** Returns an expression that represents the given expression reduced to disjunctive normal form and simplified. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
 `logicSimplifyDNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
@@ -486,7 +488,7 @@ Some of the functions below take one or a list of transformation rules, and they
 **logicValid**(*expression*)
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
-* **Result:** a boolean value
+* **Result:** a boolean value indication whether the given expression is valid or not
 * **Description:** Returns a boolean value that indicates whether the given expression is valid or not. Expression validity is checked by attempting to parse it.
 * **Usage Examples:**  
 `logicValid("¬(¬P ∨ ¬Q)")` returns `true`  
@@ -498,8 +500,8 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
   * *bindings* - an object representing a list of variable bindings
-* **Result:** a boolean value
-* **Description:** Returns a boolean value that indicates whether the given expression can be evaluated to a logic value. The test is performed by attempting to evaluate the expression using function `logicEvaluate`. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. If the expression's value is unknown because of missing variable values, `undefined` is returned.
+* **Result:** a boolean value indicating whether the given expression has a value or is unknown
+* **Description:** Returns a boolean value that indicates whether the given expression can be evaluated to a logic value or not (because some variables might be unknown). The test is performed by attempting to evaluate the expression using function `logicEvaluate`. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument.
 * **Usage Examples:**  
 `logicValid("¬(¬P ∨ ¬Q)")` returns `true` if variables `P` and `Q` are defined in the variable table, otherwise `undefined`  
 `logicValid("¬(¬P ∨ ¬Q")` returns `null`
@@ -509,7 +511,7 @@ Some of the functions below take one or a list of transformation rules, and they
 **logicSorted**(*expression*)
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
-* **Result:** a boolean value
+* **Result:** a boolean value indicating whether the given expression is sorted
 * **Description:** Returns a boolean value that indicates whether the given expression is sorted. The testing is done by sorting the expression and comparing the result against the original parsed expression.
 * **Usage Examples:**  
 `logicSorted("¬((P ∨ Q) ∧ ¬R)")` returns `false`  
@@ -522,7 +524,7 @@ Some of the functions below take one or a list of transformation rules, and they
 **logicSimplifiedNNF**(*expression*)
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
-* **Result:** a boolean value
+* **Result:** a boolean value indicating if the given expression is simplified NNF
 * **Description:** Returns a boolean value that indicates whether the given expression is in simplified negative normal form. The test is done by reducing the expression to negative normal form, simplifying it, and comparing the result against the original parsed expression.
 * **Usage Examples:**  
 `logicSimplifiedNNF("¬(¬P ∨ ¬Q)")` returns `false`  
@@ -533,7 +535,7 @@ Some of the functions below take one or a list of transformation rules, and they
 **logicSimplifiedCNF**(*expression*)
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
-* **Result:** a boolean value
+* **Result:** a boolean value indicating if the given expression is simplified CNF
 * **Description:** Returns a boolean value that indicates whether the given expression is in simplified conjunctive normal form. The test is done by reducing the expression to conjunctive normal form, simplifying it, and comparing the result against the original parsed expression.
 * **Usage Examples:**  
 `logicSimplifiedCNF("¬((P ∨ Q) ∧ ¬R)")` returns `false`  
@@ -544,7 +546,7 @@ Some of the functions below take one or a list of transformation rules, and they
 **logicSimplifiedDNF**(*expression*)
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
-* **Result:** a boolean value
+* **Result:** a boolean value indicating if the given expression is simplified DNF
 * **Description:** Returns a boolean value that indicates whether the given expression is in simplified disjunctive normal form. The test is done by reducing the expression to disjunctive normal form, simplifying it, and comparing the result against the original parsed expression.
 * **Usage Examples:**  
 `logicSimplifiedDNF("(P ∨ Q) ∧ ¬R")` returns `false`  
@@ -580,6 +582,18 @@ Some of the functions below take one or a list of transformation rules, and they
 ### logicEquivalent
 
 **logicEquivalent**(*expression1*, *expression2*)
+* **Arguments:**
+  * *expression1* - a logic expression to compare as a string or a tree
+  * *expression2* - a logic expression to compare as a string or a tree
+* **Result:** a boolean value
+* **Description:** Returns a boolean value that indicates whether the two given expressions are semantically equivalent. The test is performed by reducing the two expressions to disjunctive normal form and comparing the results.
+* **Usage Examples:**  
+`logicEquivalent("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`  
+`logicEquivalent("¬(¬P ∨ ¬Q)", "P ∧ Q")` returns `true`
+
+### logicSemanticEquivalent
+
+**logicSemanticEquivalent**(*expression1*, *expression2*)
 * **Arguments:**
   * *expression1* - a logic expression to compare as a string or a tree
   * *expression2* - a logic expression to compare as a string or a tree
