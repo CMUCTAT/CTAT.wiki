@@ -560,7 +560,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression1* - a logic expression to compare as a string or a tree
   * *expression2* - a logic expression to compare as a string or a tree
-* **Result:** a boolean value
+* **Result:** a boolean value indicating whether the given expressions are identical
 * **Description:** Returns a boolean value that indicates whether the two given expressions are identical. Identity is tested by parsing and sorting the two expressions and comparing the results, so two expressions ordered differently are still considered identical.
 * **Usage Examples:**  
 `logicIdentical("(P ∨ Q) ∧ ¬R", "¬R ∧ (P ∨ Q)")` returns `true`  
@@ -573,7 +573,7 @@ Some of the functions below take one or a list of transformation rules, and they
   * *expression1* - a logic expression to compare as a string or a tree
   * *expression2* - a logic expression to compare as a string or a tree
   * *bindings* - an object representing a list of variable bindings
-* **Result:** a boolean value
+* **Result:** a boolean value indicating whether the given expressions have the same value
 * **Description:** Returns a boolean value that indicates whether the two given expressions evaluate to the same logic value. The test is performed by evaluating the two expressions using function `logicEvaluate`, and comparing the results. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. If one of the two expressions evaluates to `undefined`, the comparison result is also `undefined`.
 * **Usage Examples:**  
 `logicEqual("P", "Q")` returns `true` if variables `P` and `Q` have the same value in the variable table  
@@ -585,11 +585,11 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression1* - a logic expression to compare as a string or a tree
   * *expression2* - a logic expression to compare as a string or a tree
-* **Result:** a boolean value
-* **Description:** Returns a boolean value that indicates whether the two given expressions are semantically equivalent. The test is performed by reducing the two expressions to disjunctive normal form and comparing the results.
+* **Result:** a boolean value indicating whether the given expressions are equivalent
+* **Description:** Returns a boolean value that indicates whether the two given expressions are equivalent. The test is performed by reducing the two expressions to simplified disjunctive normal form and comparing the results.
 * **Usage Examples:**  
 `logicEquivalent("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`  
-`logicEquivalent("¬(¬P ∨ ¬Q)", "P ∧ Q")` returns `true`
+`logicEquivalent("¬(¬P ∨ ¬Q)", "P ∨ Q")` returns `false`
 
 ### logicSemanticEquivalent
 
@@ -597,8 +597,20 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression1* - a logic expression to compare as a string or a tree
   * *expression2* - a logic expression to compare as a string or a tree
-* **Result:** a boolean value
-* **Description:** Returns a boolean value that indicates whether the two given expressions are semantically equivalent. The test is performed by reducing the two expressions to disjunctive normal form and comparing the results.
+* **Result:** a boolean value indicating whether the given expressions are semantically equivalent
+* **Description:** Returns a boolean value that indicates whether the two given expressions are semantically equivalent. The test is performed by computing all truth table values for the two expressions and checking whether their values are the same for all combinations of input variables.
 * **Usage Examples:**  
-`logicEquivalent("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`  
-`logicEquivalent("¬(¬P ∨ ¬Q)", "P ∧ Q")` returns `true`
+`logicSemanticEquivalent("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`  
+`logicSemanticEquivalent("¬(¬P ∨ ¬Q)", "P ∨ Q")` returns `false`
+
+### logicFindCounterExample
+
+**logicFindCounterExample**(*expression1*, *expression2*)
+* **Arguments:**
+  * *expression1* - a logic expression to compare as a string or a tree
+  * *expression2* - a logic expression to compare as a string or a tree
+* **Result:** a variable binding object showing a case where the values of the given expressions are different, or `undefined`
+* **Description:** Returns an object containing a list of variable bindings for which the two expressions have different values. The test is performed by computing all truth table values for the two expressions and checking whether their values are the same for all combinations of input variables. If no difference is found for any binding set, it returns `undefined`.
+* **Usage Examples:**  
+`logicFindCounterExample("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` returns `undefined`  
+`logicFindCounterExample("¬(¬P ∨ ¬Q)", "P ∨ Q")` returns `{ P: true, Q: false }`
