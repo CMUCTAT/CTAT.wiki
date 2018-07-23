@@ -541,8 +541,8 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Result:** a boolean value indicating if the given expression is in CNF
 * **Description:** Returns a boolean value that indicates whether the given expression is in conjunctive normal form. The test is done by checking the conditions for the conjunctive normal form.
 * **Usage Examples:**  
-`logicSimplifiedCNF("¬((P ∨ Q) ∧ ¬R)")` returns `false`  
-`logicSimplifiedCNF("(P ∨ Q) ∧ ¬R")` returns `true`
+`logicCheckCNF("¬((P ∨ Q) ∧ ¬R)")` returns `false`  
+`logicCheckCNF("(P ∨ Q) ∧ ¬R")` returns `true`
 
 ### logicCheckDNF
 
@@ -552,8 +552,8 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Result:** a boolean value indicating if the given expression is in DNF
 * **Description:** Returns a boolean value that indicates whether the given expression is in disjunctive normal form. The test is done by checking the conditions for the disjunctive normal form.
 * **Usage Examples:**  
-`logicSimplifiedDNF("(P ∨ Q) ∧ ¬R")` returns `false`  
-`logicSimplifiedDNF("P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`
+`logicCheckDNF("(P ∨ Q) ∧ ¬R")` returns `false`  
+`logicCheckDNF("P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`
 
 ## Expression Simplification Tests
 
