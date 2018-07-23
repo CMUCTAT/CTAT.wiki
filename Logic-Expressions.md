@@ -244,6 +244,9 @@ Some of the functions below take one or a list of transformation rules, and they
 * [logicValid](#logicvalid)
 * [logicValued](#logicvalued)
 * [logicSorted](#logicsorted)
+* [logicCheckNNF[(#logicchecknnf)
+* [logicCheckCNF[(#logiccheckcnf)
+* [logicCheckDNF[(#logiccheckdnf)
 * [logicSimplifiedNNF](#logicsimplifiednnf)
 * [logicSimplifiedCNF](#logicsimplifiedcnf)
 * [logicSimplifiedDNF](#logicsimplifieddnf)
@@ -516,6 +519,41 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Usage Examples:**  
 `logicSorted("¬((P ∨ Q) ∧ ¬R)")` returns `false`  
 `logicSorted("¬(¬R ∧ (P ∨ Q))")` returns `true`
+
+## Expression Normal Form Tests
+
+### logicCheckNNF
+
+**logicCheckNNF**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to test as a string or a tree
+* **Result:** a boolean value indicating if the given expression is in NNF
+* **Description:** Returns a boolean value that indicates whether the given expression is in negative normal form. The test is done by checking the conditions for the negative normal form.
+* **Usage Examples:**  
+`logicCheckNNF("¬(¬P ∨ ¬Q)")` returns `false`  
+`logicCheckNNF("¬P ∨ ¬Q")` returns `true`
+
+### logicCheckCNF
+
+**logicCheckCNF**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to test as a string or a tree
+* **Result:** a boolean value indicating if the given expression is in CNF
+* **Description:** Returns a boolean value that indicates whether the given expression is in conjunctive normal form. The test is done by checking the conditions for the conjunctive normal form.
+* **Usage Examples:**  
+`logicSimplifiedCNF("¬((P ∨ Q) ∧ ¬R)")` returns `false`  
+`logicSimplifiedCNF("(P ∨ Q) ∧ ¬R")` returns `true`
+
+### logicCheckDNF
+
+**logicCheckDNF**(*expression*)
+* **Arguments:**
+  * *expression* - a logic expression to test as a string or a tree
+* **Result:** a boolean value indicating if the given expression is in DNF
+* **Description:** Returns a boolean value that indicates whether the given expression is in disjunctive normal form. The test is done by checking the conditions for the disjunctive normal form.
+* **Usage Examples:**  
+`logicSimplifiedDNF("(P ∨ Q) ∧ ¬R")` returns `false`  
+`logicSimplifiedDNF("P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`
 
 ## Expression Simplification Tests
 
