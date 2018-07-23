@@ -329,26 +329,28 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ### logicGetOperator
 
-**logicGetOperator**(*expression*)
+**logicGetOperator**(*expression*, *symbol = false*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
+  * *symbol* - a boolean indicating whether the result should be the actual symbol used, or rather the operator name
 * **Result:** an operator string representing the main operator in the expression
-* **Description:** Returns the main operator of the given expression, as the string name in the operator list above.
+* **Description:** Returns the main operator of the given expression. If *symbol* is true, it will return the actual symbol used in the expression, otherwise it will return the operator name in the operator list above.
 * **Usage Examples:**  
 `logicGetOperator("¬R ∧ Q ∨ ¬P")` returns `"OR"`  
-`logicGetOperator("¬(¬P ∨ ¬Q)")` returns `"NOT"`  
+`logicGetOperator("¬(¬P ∨ ¬Q)", true)` returns `"¬"`  
 `logicGetOperator("P → Q → R ↔ P ∧ Q → R")` returns `"IFF"`
 
 ### logicGetOperators
 
-**logicGetOperators**(*expression*)
+**logicGetOperators**(*expression*, *symbols = false*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
+  * *symbols* - a boolean indicating whether the results should be the actual symbols used, or rather operator names
 * **Result:** an array of operator strings representing all operators in the expression
-* **Description:** Returns the list (as a javascript array) of operators in the given expression, as string names in the operator list above. The list is sorted by the order of the operators in the expression (inorder tree traversal) and can contain duplicates.
+* **Description:** Returns the list (as a Javascript array) of operators in the given expression. If *symbols* is true, it will return the actual symbols used in the expression, otherwise it will return the operator names in the operator list above. The list is sorted by the order of the operators in the expression (inorder tree traversal) and can contain duplicates.
 * **Usage Examples:**  
 `logicGetOperators("¬R ∧ Q ∨ ¬P")` returns `["NOT", "AND", "OR", "NOT"]`  
-`logicGetOperators("¬(¬P ∨ ¬Q)")` returns `["NOT", "NOT", "OR", "NOT"]`  
+`logicGetOperators("¬(¬P ∨ ¬Q)", true)` returns `["¬", "¬", "∨", "¬"]`  
 `logicGetOperators("P → Q → R ↔ P ∧ Q → R")` returns `["IF", "IF", "IFF", "AND", "IF"]`
 
 ### logicGetVariables
