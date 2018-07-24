@@ -381,15 +381,17 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ### logicFindOperator
 
-**logicFindOperator**(*expression*, *operator*)
+**logicFindOperator**(*expression*, *operator*, *subexpressions = 'none')
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *operator* - an operator string to search for
+  * *subexpressions* - a string indicating which subexpressions to collect for multiple operand nodes
 * **Result:** an array of expressions as strings or trees, representing subexpressions with the given operator
 * **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that have the given operator as the main operator. The operator is one of the string names in the list of operators above. The result subexpressions include location information. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
 * **Usage Examples:**  
-`logicFindOperator("¬(¬P ∨ ¬Q)", "NOT")` returns `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
+`logicFindOperator("¬(¬P ∨ ¬Q)", "NOT")` returns `[ { [String: '¬(¬P ∨ ¬Q)'] path: [] }, { [String: '¬P'] path: [ 'right', 0 ] }, { [String: '¬Q'] path: [ 'right', 1 ] } ]`  
 `logicFindOperator("P → Q → R ↔ P ∧ Q → R", "IF")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`
+`logicFindOperator()` returns ``
 
 ### logicFindExpression
 
