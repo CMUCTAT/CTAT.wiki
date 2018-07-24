@@ -308,7 +308,7 @@ Some of the functions below take one or a list of transformation rules, and they
 **logicEvaluate**(*expression*, *bindings = null*)
 * **Arguments:**
   * *expression* - a logic expression to evaluate, as a string or a tree
-  * *bindings* - an object representing a list of variable bindings
+  * *bindings* - an optional object representing a list of variable bindings
 * **Result:** a logic value (`true` or `false`) representing the expression value, or `undefined` if unknown
 * **Description:** Returns a logic value determined by evaluating the given logic expression according to the operators' truth tables. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Missing variables are considered unknown, which might lead to the whole expression to evaluate to unknown. In this case the function returns `undefined`.
 * **Usage Examples:**  
@@ -332,7 +332,7 @@ Some of the functions below take one or a list of transformation rules, and they
 **logicGetOperator**(*expression*, *symbol = false*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
-  * *symbol* - a boolean indicating whether the result should be the actual symbol used, or rather the operator name
+  * *symbol* - an optional boolean indicating whether the result should be the actual symbol used, or rather the operator name
 * **Result:** an operator string representing the main operator in the expression
 * **Description:** Returns the main operator of the given expression. If *symbol* is true, it will return the actual symbol used in the expression, otherwise it will return the operator name in the operator list above.
 * **Usage Examples:**  
@@ -345,7 +345,7 @@ Some of the functions below take one or a list of transformation rules, and they
 **logicGetOperators**(*expression*, *symbols = false*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
-  * *symbols* - a boolean indicating whether the results should be the actual symbols used, or rather operator names
+  * *symbols* - an optional boolean indicating whether the results should be the actual symbols used, or rather operator names
 * **Result:** an array of operator strings representing all operators in the expression
 * **Description:** Returns the list (as a Javascript array) of operators in the given expression. If *symbols* is true, it will return the actual symbols used in the expression, otherwise it will return the operator names in the operator list above. The list is sorted by the order of the operators in the expression (inorder tree traversal) and can contain duplicates.
 * **Usage Examples:**  
@@ -385,7 +385,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *operator* - an operator string to search for
-  * *subexpressions* - a string indicating which subexpressions to collect for multiple operand nodes (defaulting to 'none')
+  * *subexpressions* - an optional string indicating which subexpressions to collect for multiple operand nodes
 * **Result:** an array of expressions as strings or trees, representing subexpressions with the given operator
 * **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that have the given operator as the main operator. The operator is one of the string names in the list of operators above. The result subexpressions include location information (not displayed in examples below). The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).  
 For expressions containing chains of *AND* or *OR* operators, the *subexpressions* parameter indicates what kind of associativity to apply when determining what subexpressions to return: *'left'* means left associativity, *'right'* means right associativity, *'none'* means no associativity, so only the whole expression is returned.
@@ -414,7 +414,7 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *rule* - a rule name string to search for
-  * *reverse* - a boolean indicating direction, defaulting to `false`
+  * *reverse* - an optional boolean indicating direction
 * **Result:** an array of expressions as strings or trees, representing subexpressions that the given rule can be applied to in the indicated direction
 * **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules above. *reverse* specifies whether the rule should be applied in 'reverse' direction, see the list of rules. The result subexpressions include location information. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
 * **Usage Examples:**  
@@ -430,8 +430,8 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
 * **Arguments:**
   * *expression* - a logic expression to transform, as a string or a tree
   * *rules* - a rule name string or an array of rule name strings to apply
-  * *reverse* - a boolean indicating direction, defaulting to `false`
-  * *global* - a boolean indicating transformation scope, defaulting to `false`
+  * *reverse* - an optional boolean indicating direction
+  * *global* - an optional boolean indicating transformation scope
 * **Result:** an expression as a string or tree, representing the result of applying the given rules to the given expression
 * **Description:** Returns an expression that is the result of applying the rule or rules in the given second argument to the expression in the first argument. *reverse* indicates whether the rules are applied in the 'reverse' direction. *global* indicates whether the rules are applied to the whole expression rather than only to the main operator in the expression.
 * **Usage Examples:**  
@@ -446,7 +446,7 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
   * *expression* - a logic expression to change, as a string or a tree
   * *oldsubexpression* - a logic subexpression to replace, as a string or a tree
   * *newsubexpression* - a logic subexpression to replace with, as a string or a tree
-  * *location* - an integer representing the old subexpression index
+  * *location* - an optional integer representing the old subexpression index
 * **Result:** an expression as a string or tree, representing the result of the replacement
 * **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in *expression*. The *location* parameter can be a 0-based index used to select among multiple occurrences of the given old subexpression. If the *location* parameter is missing and *oldsubexpression* is obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *oldsubexpression* does not include location information, *location* defaults to 0.
 * **Usage Examples:**  
@@ -460,7 +460,7 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
 **logicSimplifyNNF**(*expression*, *steps = false*)
 * **Arguments:**
   * *expression* - a logic expression to simplify as a string or a tree
-  * *steps* - a boolean indicating whether the result should include the number of steps, defaulting to `false`
+  * *steps* - an optional boolean indicating whether the result should include the number of steps
 * **Result:** a negative normal form expression equivalent to the given expression, as a string or tree
 * **Description:** Returns an expression that represents the given expression reduced to negative normal form and simplified. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
@@ -472,7 +472,7 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
 **logicSimplifyCNF**(*expression*, *steps = false*)
 * **Arguments:**
   * *expression* - a logic expression to simplify as a string or a tree
-  * *steps* - a boolean indicating whether the result should include the number of steps, defaulting to `false`
+  * *steps* - an optional boolean indicating whether the result should include the number of steps
 * **Result:** a conjunctive normal form expression equivalent to the given expression, as a string or tree
 * **Description:** Returns an expression that represents the given expression reduced to conjunctive normal form and simplified. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
@@ -484,7 +484,7 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
 **logicSimplifyDNF**(*expression*, *steps = false*)
 * **Arguments:**
   * *expression* - a logic expression to simplify as a string or a tree
-  * *steps* - a boolean indicating whether the result should include the number of steps, defaulting to `false`
+  * *steps* - an optional boolean indicating whether the result should include the number of steps
 * **Result:** a disjunctive normal form expression equivalent to the given expression, as a string or tree
 * **Description:** Returns an expression that represents the given expression reduced to disjunctive normal form and simplified. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
@@ -509,7 +509,7 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
 **logicValued**(*expression*, *bindings = null*)
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
-  * *bindings* - an object representing a list of variable bindings
+  * *bindings* - an optional object representing a list of variable bindings
 * **Result:** a boolean value indicating whether the given expression has a value or is unknown
 * **Description:** Returns a boolean value that indicates whether the given expression can be evaluated to a logic value or not (because some variables might be unknown). The test is performed by attempting to evaluate the expression using function `logicEvaluate`. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument.
 * **Usage Examples:**  
@@ -617,7 +617,7 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
 * **Arguments:**
   * *expression1* - a logic expression to compare as a string or a tree
   * *expression2* - a logic expression to compare as a string or a tree
-  * *bindings* - an object representing a list of variable bindings
+  * *bindings* - an optional object representing a list of variable bindings
 * **Result:** a boolean value indicating whether the given expressions have the same value
 * **Description:** Returns a boolean value that indicates whether the two given expressions evaluate to the same logic value. The test is performed by evaluating the two expressions using function `logicEvaluate`, and comparing the results. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. If one of the two expressions evaluates to `undefined`, the comparison result is also `undefined`.
 * **Usage Examples:**  
