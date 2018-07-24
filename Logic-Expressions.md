@@ -390,9 +390,9 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that have the given operator as the main operator. The operator is one of the string names in the list of operators above. The result subexpressions include location information (not displayed in examples below). The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal). For expressions containing chains of *AND* or *OR* operators, the *subexpressions* parameter indicates what kind of associativity to apply when determining what subexpressions to return: 'left' means left associativity, 'right' means right associativity, 'none' means no associativity, so only the whole expression is returned.
 * **Usage Examples:**  
 `logicFindOperator("¬(¬P ∨ ¬Q)", "NOT")` returns `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
-`logicFindOperator("P → Q → R ↔ P ∧ Q → R", "IF")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`
-`logicFindOperator("P ∧ Q ∧ R", "AND")` returns `"P ∧ Q ∧ R"`
-`logicFindOperator("P ∧ Q ∧ R", "AND", "left")` returns `["P ∧ Q", "P ∧ Q ∧ R"]`
+`logicFindOperator("P → Q → R ↔ P ∧ Q → R", "IF")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`  
+`logicFindOperator("P ∧ Q ∧ R", "AND")` returns `"P ∧ Q ∧ R"`  
+`logicFindOperator("P ∧ Q ∧ R", "AND", "left")` returns `["P ∧ Q", "P ∧ Q ∧ R"]`  
 `logicFindOperator("P ∧ Q ∧ R", "AND", "right")` returns `["P & Q & R", "Q ∧ R"]`
 
 ### logicFindExpression
