@@ -15,6 +15,8 @@ Table of Contents
     4. [Save your changes](#save-your-changes)
 6. [Test your tutor](#test-your-tutor)
 
+### Note: Much of the information here is also presented in this **[[step-by-step animated tutorial|https://gracegsy.github.io/CTAT%20Prototype/tutorial-example-tracing.html]]**.
+
 ### Prerequisites:
 
 -  CTAT 4.2+
