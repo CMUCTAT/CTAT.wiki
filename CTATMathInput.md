@@ -18,6 +18,7 @@ In order to initialize CTATMathInput instances, one has to include the relevant 
 + `class`: *Required.*  The class list, must include `CTATMathInput` and no other CTAT\<component\> classes.
 + `data-ctat-enabled`: `true` or `false`. Default is `true`. Controls if the component will accept student interaction.
 + `data-ctat-tutor`: `true` or `false`. Default is `true`. Controls if direct actions on the component trigger grading.
++ `data-ctat-highlight`: Optional. Put `none` if you do not want the math text to be highlighted (limegreen on correct, red on incorrect and yellow on hint). Controls if the math text will be colored on feedback.
 + `data-ctat-show-feedback`: `true` or `false`. Default is `true` unless `data-ctat-tutor="false"`. Determines if grading feedback is shown on the component.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
