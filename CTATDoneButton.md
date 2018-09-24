@@ -22,11 +22,12 @@ For example, try the [CTATRadioButton example](https://cdn.rawgit.com/CMUCTAT/CT
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 
 ## Action-Input
-In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas), this component supports the following actions:
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas), this component supports the following actions. In later releases, the Done button sends an SAI with a special input value "completeSequence" used by some learner management systems; the input does not appear on the button.
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | ButtonPressed | -1 | The selection will always be "done" |
+| ButtonPressed | completeSequence | The selection will always be "done" |
 
 ## Styling
 ````css
