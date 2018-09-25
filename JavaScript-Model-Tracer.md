@@ -7,6 +7,7 @@ This page details the ways in which rule authors can organize production rule mo
 [Initializing Working Memory](#initializing-working-memory)  
 [Backtracking](#backtracking)  
 [Evaluating Student Input](#evaluating-student-input)  
+[Providing Feedback Messages](#providing-feedback-messages)  
 [Configuring Model Behavior](#configuring-model-behavior)  
 [Setting Tracing Flags](#setting-tracing-flags)  
 [Browser Console Interactivity](#interacting-with-the-rule-engine-at-run-time)  
@@ -177,6 +178,31 @@ rule DetermineSum {
     if (checkSAI(predictedSAI)) {
       modify(sum, "value", ans);
       halt();
+    }
+  }
+}
+````  
+
+### Providing Feedback Messages
+
+To send a feedback message to the student, authors can call the function `setSuccessOrBugMsg(message)`, where:
+* message is a string whose text is to be rendered in the CTATHintWindow or other feedback component. If the string begins with `<html>` and ends with `</html>`, then the CTATHintWindow will render the HTML markup.
+
+In the example below, a buggy rule calls `setSuccessOrBugMsg()` to provide an error message for any input value. The rule is meant to work in tandem with the DetermineSum rule above, but its salience is lower in order that the other rule be fired first.
+````
+rule BuggyDetermineSum {
+  salience: -2;  // ensure that this rule fires after corresponding correct rule since any input will match
+  when {
+    a1: Addend a1.value !== null;
+    a2: Addend a2.value !== null && a2 !== a1;
+    sum: Sum sum.value === null;
+  }
+  then {
+    var ans = a1.value + a2.value;
+    var predictedSAI = {selection: sum.inputComponentName, action: "UpdateTextField", input: "don't_care"};
+    if (checkSAI(predictedSAI, null, true)) {  // 3rd argument true for buggy rules
+      setSuccessOrBugMsg("<html>Your sum should be <b>"+ans+"</b> instead.</html>");
+      backtrack();
     }
   }
 }
