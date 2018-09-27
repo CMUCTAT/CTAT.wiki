@@ -195,7 +195,7 @@ rule DetermineDecimalSum {
     var predictedSAI = {selection: sum.inputComponentName, action: "UpdateTextField", input: ans};
     if (checkSAI(predictedSAI, function(s, t) {
         return s.selection == t.selection && parseFloat(s.input).toFixed(2) == parseFloat(t.input).toFixed(2);
-    }) {
+    })) {
       modify(sum, "value", ans);
       halt();
     }
