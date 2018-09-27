@@ -268,6 +268,12 @@ Authors can use the `setProblemAttribute(<attribute>, <value>)` function from in
     <td>If true, the model tracer will explore all permutations of a given set of activations on the agenda at a given point.  If false, the tracer will only create branch points (backtracking checkpoints) at states where there is at least one new activation, and at least two total activations, on the agenda.</td>
     <td>true</td>
   </tr>
+  <tr>
+    <td>"substitute_input"</td>
+    <td>true, false</td>
+    <td>If true, the tracer will replace matched student SAIs in the interface with the SAI predicted by the tutor to which the student SAI matched.</td>
+    <td>false</td>
+  </tr>
 </table>
 
 So, using the bootstrap rule from the previous section as an example, we could put the engine in backtracking mode by changing the `then` block like so:
