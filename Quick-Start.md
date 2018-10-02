@@ -70,8 +70,10 @@ These are steps you only need to do once.
 ### Set up the CTAT HTML editor
 
 > **Note** 
-> ![Image of example warning when pop-ups are blocked in the browser for CTAT](https://github.com/CMUCTAT/CTAT/wiki/images/popups-blocked.png)
+>
 > When you first open the CTAT HTML Editor you will have to ensure that popups are not blocked since the tools rely on cloud storage for loading and saving of tutor projects.
+
+![Image of example warning when pop-ups are blocked in the browser for CTAT](https://github.com/CMUCTAT/CTAT/wiki/images/popup-blocked.png)
 
 1. In your browser, open the [CTAT HTML editor](https://cdn.ctat.cs.cmu.edu/html-editor/editor.html) in a new browser tab or window. 
 1. In the editor web page, choose **Google Drive** or **Dropbox** and login if prompted. 
