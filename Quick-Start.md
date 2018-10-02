@@ -11,9 +11,11 @@
 
 ![CTAT Overview](https://github.com/CMUCTAT/CTAT/wiki/images/ctat-overview.png)
 
-This page provides instructions for setting up and using the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors and the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly). CTAT is an installed application and the CTAT HTML Editor is a web site hosted by the CTAT team at Carnegie Mellon University. 
+This page provides instructions for setting up and using the Cognitive Tutor Authoring Tools (CTAT) and the CTAT HTML Editor to create a kind of intelligent tutoring system called an example-tracing tutor. A example-tracing tutor built with CTAT has at least 2 parts:
+   * a student user interface (a .html file), which can be created using drag-and-drop actions on the CTAT HTML Editor web site;
+   * a behavior graph (.brd) file, which can be built by demonstrating tutor behavior once you've installed the CTAT Behavior Recorder application and created the user interface.
 
-## Download the CTAT Behavior Recorder
+## Download and install the CTAT Behavior Recorder application
 
 Download the CTAT 4.3.0 installation package appropriate for your machine:
    * **Windows 7 and above**: [CTAT_windows_4_3_0.exe](http://ctat.pact.cs.cmu.edu/downloads/release43/CTAT_windows_4_3_0.exe)
@@ -41,7 +43,7 @@ These are steps you only need to do once.
 
 > **Note** 
 > 
-> When you first open the CTAT HTML Editor you will have to ensure that popups are not blocked since the tools rely on cloud storage for loading and saving of tutor projects.
+> When you first open the CTAT HTML Editor you will have to ensure that popups are not blocked since the tools rely on cloud storage for loading and saving of tutor projects. After you have logged in to your cloud storage account, you may need to refresh the browser page for the HTML editor to connect. Once you see "Successfully connected" in the editor's status bar (lower left corner), you should be able to save files.
 > 
 > ![Image of example warning when pop-ups are blocked in the browser for CTAT](https://github.com/CMUCTAT/CTAT/wiki/images/popup-blocked.png)
 
