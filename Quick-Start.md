@@ -1,7 +1,7 @@
 # Quick Start
 
 ## Table of Contents
-1. [Download CTAT](#download-ctat)
+1. [Download the CTAT Behavior Recorder](#download-the-ctat-behavior-recorder)
 1. [Installation and Start up](#installation-and-start-up)
 1. [Creating your First Tutor](#creating-your-first-tutor)
 1. [Adding Files, Features, and More Tutors to your Package](#adding-files-features-and-more-tutors-to-your-package)
@@ -10,7 +10,7 @@
 
 This page provides instructions for setting up and using the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors and the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly). CTAT is an installed application and the CTAT HTML Editor is a web site hosted by the CTAT team at Carnegie Mellon University. 
 
-## Download CTAT
+## Download the CTAT Behavior Recorder
 
 Download the CTAT 4.3.0 installation package appropriate for your machine:
    * **Windows 7 and above**: [CTAT_windows_4_3_0.exe](http://ctat.pact.cs.cmu.edu/downloads/release43/CTAT_windows_4_3_0.exe)
@@ -34,7 +34,7 @@ These are steps you only need to do once.
    * **Windows**: To run the installer, locate it in Windows Explorer, and double-click the executable. If you are using Windows 10, when you double-click the installer, a warning message appears. To install, click More info and chose Run anyway.
 1. Launch **CTAT for HTML and Flash**. When prompted to select a _CTAT Workspace_, choose the synced **CTAT** folder you created for your cloud app. Or, if you've already installed CTAT, you can change the CTAT Workspace by selecting **Tools** > **CTAT Preferences** from the Authoring Tools menu. (Note that it is not _required_ that you set your workspace to the synced **CTAT** folder, but most users find it helpful.)
 
-### Set up the CTAT HTML editor
+### Loading the CTAT HTML editor
 
 > **Note** 
 > 
