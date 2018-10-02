@@ -6,41 +6,9 @@
 1. [Creating your First Tutor](#creating-your-first-tutor)
 1. [Adding Files, Features, and More Tutors to your Package](#adding-files-features-and-more-tutors-to-your-package)
 1. [Exporting your Package for Deployment](#exporting-your-package-for-deployment)
+1. [Requirements](#requirements)
 
 This page provides instructions for setting up and using the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors and the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly). CTAT is an installed application and the CTAT HTML Editor is a web site hosted by the CTAT team at Carnegie Mellon University. 
-
-## Requirements
-### CTAT Requirements
-The Cognitive Tutor Authoring Tools is an application you download and install on your computer.
-#### System Requirements:
-- Windows 7 and above or Mac OS X 10.7.3 (Lion) and above.
-- The CTAT installer and Authoring Tools require the Java Runtime Environment (JRE) version 1.7 (also known as Java 7) or greater. Not sure if you have Java? This [page](https://www.java.com/en/download/help/version_manual.xml) explains how to check. 
-
-  If you do not have Java, open [java.com](http://java.com), click on the **Free Java Download** button, then click the **Agree and Start Free Download** button. After the download completes, find the downloaded file and double click it to install Java.
-
-#### Software Requirements:
-- CTAT 4.2.0 or later.
-- CTAT cognitive tutors require a program for editing Jess production rules. CTAT provides a Jess editor plug-in for the Eclipse IDE. Eclipse is recommended, though not required.
-
-  If you do not already have Eclipse installed, we recommend using the Kepler (4.3) release of the [Eclipse IDE](https://eclipse.org/downloads/packages/release/Kepler/SR2) (select "Eclipse IDE for Java Developers"). Eclipse should be configured according to the [[configuration instructions|Configuring Eclipse for production rule editing]]. If you are unsure whether you need the 32-bit installer or the 64-bit installer for Eclipse, we suggest using the 32-bit version.
-
-  > On Mac OS X, the Keplar release of the Eclipse IDE requires an older version of Java (Java 6). You can either install Java 6 and the Keplar release, or install a newer version of Eclipse and install the extra plugin as described in the  [[configuration instructions|Configuring Eclipse for production rule editing]]. Instructions for downloading and installing Java 6 are available [here](https://support.apple.com/kb/DL1572) on the Apple web site.
-
-### HTML Editor Requirements
-The HTML editor, which runs in a browser, requires cloud storage for saving the tutor interfaces you build. The editor currently supports Google Drive and Dropbox. 
-
-- Either the [Chrome](https://www.google.com/chrome/) browser or [Firefox](https://www.mozilla.org/en-US/firefox/products/). The editor uses site cookies, so you need to allow them in your browser. For example, to allow cookies in Chrome, go to **Settings** > **Privacy** > **Content Settings...** and uncheck "Block third-party cookies and site data". (On Macs, the Settings are under **File** > **Preferences**; click on "Show advanced settings..." to see the Privacy settings.)  _**Note**: Internet Explorer is not supported._
-- An account for [Google Drive](https://drive.google.com) or [Dropbox](https://www.dropbox.com/) access.
-- (Recommended, but not strictly required) the Google Drive or Dropbox app for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive) or [Dropbox Basic](https://www.dropbox.com/).
-
-A cloud folder is needed because the CTAT HTML Editor cannot read or write to the local disk, as is typically true of programs that run in a browser. The editor saves your interface files to the cloud, which you can then access locally after the app syncs your files. Reasons for syncing the cloud folder to a local one (instead of using a cloud folder without syncing) are:
-*  It helps to keep all of the files for given tutor together in a single place. This simplifies later deployment of the tutor.
-*  You might like having your files locally, not just in the cloud. After you have completed editing your interface, you can open it from CTAT to work on graphs for your tutor.
-*  You will be able to _run_ (though not edit and save) your local copy of the interface while offline. Within CTAT, use command **File > Launch HTML Interface**.
-
-> **Note** 
->
-> Offline interface editing using the CTAT HTML Editor is not recommended. While offline, you will not be able to save changes to your tutor interface until you are back online. The CTAT HTML Editor requires an internet connection to access cloud storage and other files hosted on the web site. 
 
 ## Download CTAT
 
@@ -114,5 +82,38 @@ If your tutors need other files, such as images, CSS stylesheets, or other JavaS
 ## Exporting your Package for Deployment
 
 Export your package to a .zip file by choosing **Download Package** from the **File** menu. You can then deploy the package to a Learner Management System (LMS), such as TutorShop. See [[Deploying your Tutor]] for more information.
+
+## Requirements
+### CTAT Requirements
+The Cognitive Tutor Authoring Tools is an application you download and install on your computer.
+#### System Requirements:
+- Windows 7 and above or Mac OS X 10.7.3 (Lion) and above.
+- The CTAT installer and Authoring Tools require the Java Runtime Environment (JRE) version 1.7 (also known as Java 7) or greater. Not sure if you have Java? This [page](https://www.java.com/en/download/help/version_manual.xml) explains how to check. 
+
+  If you do not have Java, open [java.com](http://java.com), click on the **Free Java Download** button, then click the **Agree and Start Free Download** button. After the download completes, find the downloaded file and double click it to install Java.
+
+#### Software Requirements:
+- CTAT 4.2.0 or later.
+- CTAT cognitive tutors require a program for editing Jess production rules. CTAT provides a Jess editor plug-in for the Eclipse IDE. Eclipse is recommended, though not required.
+
+  If you do not already have Eclipse installed, we recommend using the Kepler (4.3) release of the [Eclipse IDE](https://eclipse.org/downloads/packages/release/Kepler/SR2) (select "Eclipse IDE for Java Developers"). Eclipse should be configured according to the [[configuration instructions|Configuring Eclipse for production rule editing]]. If you are unsure whether you need the 32-bit installer or the 64-bit installer for Eclipse, we suggest using the 32-bit version.
+
+  > On Mac OS X, the Keplar release of the Eclipse IDE requires an older version of Java (Java 6). You can either install Java 6 and the Keplar release, or install a newer version of Eclipse and install the extra plugin as described in the  [[configuration instructions|Configuring Eclipse for production rule editing]]. Instructions for downloading and installing Java 6 are available [here](https://support.apple.com/kb/DL1572) on the Apple web site.
+
+### HTML Editor Requirements
+The HTML editor, which runs in a browser, requires cloud storage for saving the tutor interfaces you build. The editor currently supports Google Drive and Dropbox. 
+
+- Either the [Chrome](https://www.google.com/chrome/) browser or [Firefox](https://www.mozilla.org/en-US/firefox/products/). The editor uses site cookies, so you need to allow them in your browser. For example, to allow cookies in Chrome, go to **Settings** > **Privacy** > **Content Settings...** and uncheck "Block third-party cookies and site data". (On Macs, the Settings are under **File** > **Preferences**; click on "Show advanced settings..." to see the Privacy settings.)  _**Note**: Internet Explorer is not supported._
+- An account for [Google Drive](https://drive.google.com) or [Dropbox](https://www.dropbox.com/) access.
+- (Recommended, but not strictly required) the Google Drive or Dropbox app for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive) or [Dropbox Basic](https://www.dropbox.com/).
+
+A cloud folder is needed because the CTAT HTML Editor cannot read or write to the local disk, as is typically true of programs that run in a browser. The editor saves your interface files to the cloud, which you can then access locally after the app syncs your files. Reasons for syncing the cloud folder to a local one (instead of using a cloud folder without syncing) are:
+*  It helps to keep all of the files for given tutor together in a single place. This simplifies later deployment of the tutor.
+*  You might like having your files locally, not just in the cloud. After you have completed editing your interface, you can open it from CTAT to work on graphs for your tutor.
+*  You will be able to _run_ (though not edit and save) your local copy of the interface while offline. Within CTAT, use command **File > Launch HTML Interface**.
+
+> **Note** 
+>
+> Offline interface editing using the CTAT HTML Editor is not recommended. While offline, you will not be able to save changes to your tutor interface until you are back online. The CTAT HTML Editor requires an internet connection to access cloud storage and other files hosted on the web site. 
 
 [[Next Topic >> |Component Overview]]
