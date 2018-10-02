@@ -1,7 +1,6 @@
 # Quick Start
 
 ## Table of Contents
-1. [Requirements](#requirements)
 1. [Download CTAT](#download-ctat)
 1. [Installation and Start up](#installation-and-start-up)
 1. [Creating your First Tutor](#creating-your-first-tutor)
