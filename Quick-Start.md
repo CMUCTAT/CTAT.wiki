@@ -8,6 +8,9 @@
 1. [Exporting your Package for Deployment](#exporting-your-package-for-deployment)
 1. [Requirements](#requirements)
 
+![CTAT Overview](https://github.com/CMUCTAT/CTAT/wiki/images/ctat-overview.png)
+
+
 This page provides instructions for setting up and using the Cognitive Tutor Authoring Tools (CTAT) to create example-tracing tutors and the CTAT HTML Editor (which supports drag-and-drop interface building, without coding HTML directly). CTAT is an installed application and the CTAT HTML Editor is a web site hosted by the CTAT team at Carnegie Mellon University. 
 
 ## Download the CTAT Behavior Recorder
