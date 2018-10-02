@@ -1,6 +1,12 @@
 # Cognitive Tutor Authoring Tools
 The documentation on this site will help you understand what a tutor is, how tutors work, and how to build your own tutor using the Cognitive Tutor Authoring Tools (CTAT) and CTAT HTML Editor developed by Carnegie Mellon University.  
 
+## Resources
+
+* [[Quick Start]] guide for instructions on setting up to build a CTAT tutor and downloading and installing CTAT.
+* [[Frequently Asked Questions|FAQ]]
+* [Google User Group](https://groups.google.com/forum/#!forum/ctat-users) for questions and help with CTAT
+
 ## Project News
 
 ### CTAT 4.3.0 Released
@@ -25,8 +31,3 @@ Read more in the [[release notes|Release Notes]]. Download the latest release of
 
 **[[Archived News|Archived News]]**
 
-## Resources
-
-* [[Quick Start]] guide for instructions on setting up to build a CTAT tutor and downloading and installing CTAT.
-* [[Frequently Asked Questions|FAQ]]
-* [Google User Group](https://groups.google.com/forum/#!forum/ctat-users) for questions and help with CTAT
