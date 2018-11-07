@@ -1,5 +1,5 @@
 # Cognitive Tutor Authoring Tools
-The documentation on this site will help you understand what a tutor is, how tutors work, and how to build your own tutor using the Cognitive Tutor Authoring Tools (CTAT) and CTAT HTML Editor developed by Carnegie Mellon University.  
+The documentation on this site will help you understand what a tutor is, how tutors work, and how to build your own tutor using the Cognitive Tutor Authoring Tools (CTAT) and CTAT HTML Editor developed by Carnegie Mellon University. [This page](https://cdn.ctat.cs.cmu.edu/filesForWebSites/AppendixfromAlevenEtAl_IJAIED2016_Example-TracingTutorsIntelligentTutorDevelopmentForNon-programmers.pdf) provides images of a variety of tutors built with CTAT. 
 
 ## Resources
 
