@@ -495,7 +495,7 @@ global skill_definitions = [
   }
 ];
 ````
-Skills also don't necessarily have to be bound to a particular rule.  Authors can track skills that don't directly correspond to specific rules by including the "Skill" fact definition in their model.  Any Skill type fact that is asserted along a successful chain of rule firings will by added to the list of associated skills reported to the tracer.  For example:
+Following the match cycle, all skills in the skill_definitions map whose ruleName property matches the name of a rule fired along the successful chain will be added to the list of skills reported to the tracer.  Authors can also write rules which manually add skills to that list by asserting facts of the type "Skill".  Any Skill type fact that is asserted along a successful chain of rule firings will also be added to the list of associated skills.  For example:
 ````
 //Skill fact definition
 define Skill {
@@ -507,12 +507,12 @@ define Skill {
   }
 }
 
-rule AssertSkill {
+rule rule1 {
   when {
     /* some constraint */
   } then {
     /* ... */
-    assert(new Skill("skill1", "skills));
+    assert(new Skill("skill1", "skills"));
     /* ... */
   }
 }
