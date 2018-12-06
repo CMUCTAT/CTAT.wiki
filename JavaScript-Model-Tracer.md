@@ -443,37 +443,29 @@ The following table lists a set of functions and their uses that are callable at
 *Note that the SAI string is only relevant when using the built-in SAI comparison function.  Match results from a custom comparator will always display '---', even if the input matched.
 
 ### Logging Custom Fields
-Custom fields are a way for models to generate arbitrary name-value pairs and return them to the tracer environment for logging.  Authors can make use of custom fields by declaring a global variable called "custom_fields" in their model and asserting it into working memory in their bootstrap rule.  Fields can be set by calling `modify(custom_fields, [name], [value]);`.  At the end of every match cycle, any custom fields that were set during that match will be propagated out to the tracer.  Here's an example:
+Custom fields are a way for models to generate arbitrary name-value pairs and return them to the tracer environment for logging.  Authors can make use of custom fields by including the CustomField fact definition in their model, and asserting a CustomField fact when they want a field to be logged.  At the end of every match cycle, any CustomField facts that were asserted during that match will be propagated out to the tracer.  Here's an example:
 ````
-global custom_fields = {
-  field1: null,
-  field2: null
+//CustomField fact definition
+define CustomField {
+  name: null,
+  value: null,
+  constructor: function(n, v) {
+    this.name = n;
+    this.value = v;
+  }
 };
 
-rule bootstrap {
-  when {
-    bool: Boolean bool === true from true;
-  }
-  then {
-    /*...*/
-    assert(custom_fields);
-    /*...*/
-  }
-}
-
-rule setFields {
+rule SayHello {
   when {
     /*  (some constraint here)  */
   }
   then {
     /*...*/
-    modify(custom_fields, "field1", "hello");
-    modify(custom_fields, "field2", "world!");
+    assert(new CustomField("msg", "hello world!"));
     /*...*/
   }
 }
 ````
-***Important:*** *the name of the variable used to store custom fields must be exactly "custom_fields" or the tracer environment won't be able to find it*
 
 ### Defining Skills
 Authors can associate rules with skills by declaring a global variable called "skill_definitions" and initializing it to an array of objects, each of which represents a skill.  These objects must have the following properties:
@@ -503,6 +495,29 @@ global skill_definitions = [
   }
 ];
 ````
+Skills also don't necessarily have to be bound to a particular rule.  Authors can track skills that don't directly correspond to specific rules by including the "Skill" fact definition in their model.  Any Skill type fact that is asserted along a successful chain of rule firings will by added to the list of associated skills reported to the tracer.  For example:
+````
+//Skill fact definition
+define Skill {
+  name: null,
+  category: null,
+  constructor: function(n, c) {
+    this.name = n;
+    this.category = c;
+  }
+}
+
+rule AssertSkill {
+  when {
+    /* some constraint */
+  } then {
+    /* ... */
+    assert(new Skill("skill1", "skills));
+    /* ... */
+  }
+}
+````
+
 
 ### Hints and Techniques
 Some tips that might help.
