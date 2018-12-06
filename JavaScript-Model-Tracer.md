@@ -495,7 +495,7 @@ global skill_definitions = [
   }
 ];
 ````
-Following the match cycle, all skills in the skill_definitions map whose ruleName property matches the name of a rule fired along the successful chain will be added to the list of skills reported to the tracer.  Authors can also write rules which manually add skills to that list by asserting facts of the type "Skill".  Any Skill type fact that is asserted along a successful chain of rule firings will also be added to the list of associated skills.  For example:
+Following the match cycle, all skills in the skill_definitions map whose ruleName property matches the name of a rule fired along the successful chain will be added to the list of skills reported to the tracer.  Rules can also explicitly add skills to that list by asserting facts of the type "Skill".  Any Skill type fact that is asserted along a successful chain of rule firings will also be added to the list of associated skills.  For example:
 ````
 //Skill fact definition
 define Skill {
