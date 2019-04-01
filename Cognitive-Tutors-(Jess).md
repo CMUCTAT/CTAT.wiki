@@ -1,6 +1,6 @@
-# Cognitive Tutors (Jess)
+# Cognitive Tutors (rule-based)
 
-This section describes the files that form a cognitive model and tutor, and the programming and debugging tools available in CTAT for working with a cognitive tutor. For a full tutorial, see [[Creating a Cognitive Tutor for fraction addition|Creating a Cognitive Tutor]].
+CTAT supports two different engines for tutors whose domain knowledge is encoded in production rules, an artificial-intelligence technology used in expert systems. For new tutors, we recommend the JavaScript-based Nools engine described in the section [JavaScript Model Tracer](https://github.com/CMUCTAT/CTAT/wiki/JavaScript-Model-Tracer). The rest of this section details the support for cognitive tutors using Jess, the [Java Expert System Shell](https://jessrules.com/). Both sections describe the files that form a cognitive model and tutor, and the programming and debugging tools available in CTAT. For a full tutorial, see [[Creating a Cognitive Tutor for fraction addition|Creating a Cognitive Tutor]].
 
 ## Table of Contents
 1. [Files and file types](#files-and-file-types)
