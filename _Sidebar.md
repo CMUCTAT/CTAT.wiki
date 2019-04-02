@@ -23,7 +23,7 @@
   + [[CTAT Basics]]
   + [[CTAT Behavior Graphs]]
   + [[Example-tracing Tutors]]
-  + [[Cognitive Tutors (Jess)]]
+  + [[Cognitive Tutors (rule-based)]]
   + [[Dynamic Interfaces]]
   + [[Mass Production]]
   + [[Generalizing an example-tracing tutor with formulas|Using Formulas]]
