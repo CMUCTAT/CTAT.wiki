@@ -1,4 +1,4 @@
-The JavaScript code for the CTAT components described at [HTML Component Overview](https://github.com/CMUCTAT/CTAT/wiki/Component-Overview) is maintained in a prototype inheritance hierarchy. In the code in HTML5/src/, the base classes for the individual components are in CTATComponents/, while the superclasses are in CTATComponentHierarchy/. You follow the chain of inheritance through these calls at the bottom of each class's code:
+The JavaScript code for the CTAT components described at [HTML Component Overview](https://github.com/CMUCTAT/CTAT/wiki/Component-Overview) is maintained in a prototype inheritance hierarchy. In the code in `HTML5/src/`, the base classes for the individual components are in `CTATComponents/` while the superclasses are in `CTATComponentHierarchy/`. You follow the chain of inheritance through these calls at the bottom of each class's code:
 
   `thisClass.prototype = Object.create(parentClass.prototype);`
 
