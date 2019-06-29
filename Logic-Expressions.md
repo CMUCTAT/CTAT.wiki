@@ -237,7 +237,9 @@ Some of the functions below take one or a list of transformation rules, and they
 * [logicFindExpression](#logicfindexpression)
 * [logicFindRule](#logicfindrule)
 * [logicApplyRules](#logicapplyrules)
+* [logicCreateExpression](#logiccreateexpression)
 * [logicReplaceExpression](#logicreplaceexpression)
+* [logicDeleteExpression](#logicdeleteexpression)
 * [logicSimplifyNNF](#logicsimplifynnf)
 * [logicSimplifyCNF](#logicsimplifycnf)
 * [logicSimplifyDNF](#logicsimplifydnf)
@@ -387,7 +389,7 @@ Some of the functions below take one or a list of transformation rules, and they
   * *operator* - an operator string to search for
   * *subexpressions* - an optional string indicating which subexpressions to collect for multiple operand nodes
 * **Result:** an array of expressions as strings or trees, representing subexpressions with the given operator
-* **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that have the given operator as the main operator. The operator is one of the string names in the list of operators above. The result subexpressions include location information (not shown in examples below). The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).  
+* **Description:** Returns a list of subexpressions of the given *expression* (including possibly the whole expression) that have the given *operator* as the main operator. The *operator* is one of the string names in the list of operators above. The result subexpressions include location information (not shown in examples below). The list is sorted by the order of the subexpression operators in the *expression* (inorder tree traversal).  
 For expressions containing chains of *AND* or *OR* operators, the *subexpressions* parameter indicates what kind of associativity to apply when determining what subexpressions to return: *'left'* means left associativity, *'right'* means right associativity, *'none'* means no associativity, so only the whole expression is returned.
 * **Usage Examples:**  
 `logicFindOperator("¬(¬P ∨ ¬Q)", "NOT")` returns `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
@@ -439,6 +441,18 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
 `logicApplyRules("¬(¬P ∨ ¬Q)", "deMorgan", true, true)` returns `"¬¬(P ∧ Q)"`  
 `logicApplyRules("P → Q → R ↔ P ∧ Q → R", "implication", false, true)` returns `"¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R"`
 
+### logicCreateExpression
+
+**logicCreateExpression**(*operator*, *expression...*)
+* **Arguments:**
+  * *operator* - an operator string to use in new expression
+  * *expression...* - a sequence of one or more logic expressions, each specified as a string or a tree
+* **Result:** a new expression as a string or tree, representing the result of the creating a new expression with the given operator and operands
+* **Description:** Returns a new expression created by using the given *operator* as the main operator and the given *expression...* as its operands. Returns null if not enough operands are provided. Ignores any extra operands (but 'AND' and 'OR' operators can take any number of operands higher or equal than 2). The *operator* is one of the string names in the list of operators above.
+* **Usage Examples:**  
+`logicCreateExpression("OR", "P", "Q ∨ P ∧ S")` returns `"P ∨ Q ∨ P ∧ S"`  
+`logicCreateExpression("AND", "P ∨ Q ∨ P ∧ S", "Q")` returns `"(P ∨ Q ∨ P ∧ S) ∧ Q"`
+
 ### logicReplaceExpression
 
 **logicReplaceExpression**(*expression*, *oldsubexpression*, *newsubexpression*, *location = 0*)
@@ -452,6 +466,19 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
 * **Usage Examples:**  
 `logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 0)` returns `"V ∧ W ∨ Q ∨ P ∧ S"`  
 `logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 1)` returns `"P ∨ Q ∨ (V ∧ W) ∧ S"`
+
+### logicDeleteExpression
+
+**logicDeleteExpression**(*expression*, *subexpression*, *location = 0*)
+* **Arguments:**
+  * *expression* - a logic expression to change, as a string or a tree
+  * *subexpression* - a logic subexpression to delete, as a string or a tree
+  * *location* - an optional integer representing the subexpression index
+* **Result:** an expression as a string or tree, representing the result of the deletion
+* **Description:** Returns a new expression that is the result of deleting the *subexpression*, together with its corresponding operators, from *expression*. The *location* parameter can be a 0-based index used to select among multiple occurrences of the given subexpression. If the *location* parameter is missing and *subexpression* is obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *subexpression* does not include location information, *location* defaults to 0.
+* **Usage Examples:**  
+`logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", 0)` returns `"Q ∨ P ∧ S"`  
+`logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", 1)` returns `"P ∨ Q ∨ S"`
 
 ## Expression Simplifications
 
