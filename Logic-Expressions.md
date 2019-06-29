@@ -462,7 +462,7 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
   * *newsubexpression* - a logic subexpression to replace with, as a string or a tree
   * *location* - an optional integer representing the old subexpression index
 * **Result:** an expression as a string or tree, representing the result of the replacement
-* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in *expression*. The *location* parameter can be a 0-based index used to select among multiple occurrences of the given old subexpression. If the *location* parameter is missing and *oldsubexpression* is obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *oldsubexpression* does not include location information, *location* defaults to 0.
+* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in *expression*. The *location* parameter can be a 0-based index used to select among multiple occurrences of the given *oldsubexpression*. If the *location* parameter is missing and *oldsubexpression* is obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *oldsubexpression* does not include location information, *location* defaults to 0.
 * **Usage Examples:**  
 `logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 0)` returns `"V ∧ W ∨ Q ∨ P ∧ S"`  
 `logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 1)` returns `"P ∨ Q ∨ (V ∧ W) ∧ S"`
@@ -475,7 +475,7 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
   * *subexpression* - a logic subexpression to delete, as a string or a tree
   * *location* - an optional integer representing the subexpression index
 * **Result:** an expression as a string or tree, representing the result of the deletion
-* **Description:** Returns a new expression that is the result of deleting the *subexpression*, together with its corresponding operators, from *expression*. The *location* parameter can be a 0-based index used to select among multiple occurrences of the given subexpression. If the *location* parameter is missing and *subexpression* is obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *subexpression* does not include location information, *location* defaults to 0.
+* **Description:** Returns a new expression that is the result of deleting the *subexpression*, together with its corresponding operators, from *expression*. The *location* parameter can be a 0-based index used to select among multiple occurrences of the given *subexpression*. If the *location* parameter is missing and *subexpression* is obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *subexpression* does not include location information, *location* defaults to 0.
 * **Usage Examples:**  
 `logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", 0)` returns `"Q ∨ P ∧ S"`  
 `logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", 1)` returns `"P ∨ Q ∨ S"`
