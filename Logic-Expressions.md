@@ -447,7 +447,7 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
 * **Arguments:**
   * *operator* - an operator string to use in new expression
   * *expression...* - a sequence of one or more logic expressions, each specified as a string or a tree
-* **Result:** a new expression as a string or tree, representing the result of the creating a new expression with the given operator and operands
+* **Result:** a new expression as a string or tree, representing the result of creating a new expression with the given operator and operands
 * **Description:** Returns a new expression created by using the given *operator* as the main operator and the given *expression...* as its operands. Returns null if not enough operands are provided. Ignores any extra operands (but 'AND' and 'OR' operators can take any number of operands higher or equal than 2). The *operator* is one of the string names in the list of operators above.
 * **Usage Examples:**  
 `logicCreateExpression("OR", "P", "Q ∨ P ∧ S")` returns `"P ∨ Q ∨ P ∧ S"`  
