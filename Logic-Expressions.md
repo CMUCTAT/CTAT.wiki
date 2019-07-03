@@ -4,9 +4,9 @@ CTAT comes with a module that allows manipulation of propositional logic express
 
 All functions that take expressions as arguments can work with either strings or parse trees generated in previous parse steps. However authors should not rely on a particular structure of the parse tree, as that could change without notice in the future. All tree manipulation should be done through the functions below.
 
-All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for **logicParse** and **logicStringify**, which are meant to convert between the two types. When a function takes two expressions as arguments, the result type follows the type of the first expression.
+All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for **logicParse** and **logicStringify**, which are meant to convert between the two types. When a function takes two or more expressions as arguments, the result type follows the type of the first expression.
 
-Search functions return results that contain location information. This information is useful to improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
+Search functions return parse tree results that contain location information. This information is useful to improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
 
 Functions return `null` if they run into an error (like a parse error for instance). Occasionally a function might return `undefined`, such cases are documented explicitly.
 
@@ -361,7 +361,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
 * **Result:** an array of strings representing all variables in the expression
-* **Description:** Returns the list (as a javascript array) of variables names in the given expression. The list is sorted by the order of the variables in the expression (inorder tree traversal) and can contain duplicates.
+* **Description:** Returns the list (as a Javascript array) of variables names in the given expression. The list is sorted by the order of the variables in the expression (inorder tree traversal) and can contain duplicates.
 * **Usage Examples:**  
 `logicGetVariables("¬R ∧ Q ∨ ¬P")` returns `["R", "Q", "P"]`  
 `logicGetVariables("¬(¬P ∨ ¬Q)")` returns `["P", "Q"]`  
@@ -373,7 +373,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
 * **Result:** an array of subexpressions as strings or trees, representing the operands for the main expression operator
-* **Description:** Returns the list (as a javascript array) of operands for the main operator in the given expression. The components of the list are either strings or parse trees, depending on the type of the given expression. The list is sorted in the order the operands occur in the expression.
+* **Description:** Returns the list (as a Javascript array) of operands for the main operator in the given expression. The components of the list are either strings or parse trees, depending on the type of the given expression. The list is sorted in the order the operands occur in the expression.
 * **Usage Examples:**  
 `logicGetOperands("¬R ∧ Q ∨ ¬P")` returns `["¬R ∧ Q", "¬P"]`  
 `logicGetOperands("¬(¬P ∨ ¬Q)")` returns `["¬P ∨ ¬Q"]`  
@@ -389,7 +389,7 @@ Some of the functions below take one or a list of transformation rules, and they
   * *operator* - an operator string to search for
   * *subexpressions* - an optional string indicating which subexpressions to collect for multiple operand nodes
 * **Result:** an array of expressions as strings or trees, representing subexpressions with the given operator
-* **Description:** Returns a list of subexpressions of the given *expression* (including possibly the whole expression) that have the given *operator* as the main operator. The *operator* is one of the string names in the list of operators above. The result subexpressions include location information (not shown in examples below). The list is sorted by the order of the subexpression operators in the *expression* (inorder tree traversal).  
+* **Description:** Returns a list of subexpressions of the given *expression* (including possibly the whole expression) that have the given *operator* as the main operator. The *operator* is one of the string names in the list of operators above. The parse tree result subexpressions include location information. The list is sorted by the order of the subexpression operators in the *expression* (inorder tree traversal).  
 For expressions containing chains of *AND* or *OR* operators, the *subexpressions* parameter indicates what kind of associativity to apply when determining what subexpressions to return: *'left'* means left associativity, *'right'* means right associativity, *'none'* means no associativity, so only the whole expression is returned.
 * **Usage Examples:**  
 `logicFindOperator("¬(¬P ∨ ¬Q)", "NOT")` returns `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
@@ -405,7 +405,7 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
   * *expression* - a logic expression to search, as a string or a tree
   * *subexpression* - a logic subexpression to search for, as a string or a tree
 * **Result:** an array of expressions as strings or trees, representing subexpressions equal to the given subexpression
-* **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that are equal to the given subexpression. The test is done at the parse tree level, not at the string level. The result subexpressions include location information (not shown in examples below). The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
+* **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that are equal to the given subexpression. The test is done at the parse tree level, not at the string level. The parse tree result subexpressions include location information. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
 * **Usage Examples:**  
 `logicFindExpression("P → Q → R ↔ P ∧ Q → R", "Q → R")` returns `["Q → R"]`  
 `logicFindExpression("P ∨ Q ∨ R ∨ S", "Q ∨ R")` returns `["Q ∨ R"]`  
@@ -418,7 +418,7 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
   * *rule* - a rule name string to search for
   * *reverse* - an optional boolean indicating direction
 * **Result:** an array of expressions as strings or trees, representing subexpressions that the given rule can be applied to in the indicated direction
-* **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules above. *reverse* specifies whether the rule should be applied in 'reverse' direction, see the list of rules. The result subexpressions include location information (not shown in examples below). The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
+* **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules above. *reverse* specifies whether the rule should be applied in 'reverse' direction, see the list of rules. The parse tree result subexpressions include location information. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
 * **Usage Examples:**  
 `logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan")` returns `["¬(¬P ∨ ¬Q)"]`  
 `logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", true)` returns `["¬P ∨ ¬Q"]`  
@@ -455,27 +455,27 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
 
 ### logicReplaceExpression
 
-**logicReplaceExpression**(*expression*, *oldsubexpression*, *newsubexpression*, *location = 0*)
+**logicReplaceExpression**(*expression*, *oldsubexpression*, *newsubexpression*, *index = 0*)
 * **Arguments:**
   * *expression* - a logic expression to change, as a string or a tree
   * *oldsubexpression* - a logic subexpression to replace, as a string or a tree
   * *newsubexpression* - a logic subexpression to replace with, as a string or a tree
-  * *location* - an optional integer representing the old subexpression index
+  * *index* - an optional integer representing the old subexpression index
 * **Result:** an expression as a string or tree, representing the result of the replacement
-* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in *expression*. The *location* parameter can be a 0-based index used to select among multiple occurrences of the given *oldsubexpression*. If the *location* parameter is missing and *oldsubexpression* is obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *oldsubexpression* does not include location information, *location* defaults to 0.
+* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *oldsubexpression*. If the *index* parameter is missing and *oldsubexpression* is a parse tree obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *subexpression* does not include location information, *index* defaults to 0.
 * **Usage Examples:**  
 `logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 0)` returns `"V ∧ W ∨ Q ∨ P ∧ S"`  
 `logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 1)` returns `"P ∨ Q ∨ (V ∧ W) ∧ S"`
 
 ### logicDeleteExpression
 
-**logicDeleteExpression**(*expression*, *subexpression*, *location = 0*)
+**logicDeleteExpression**(*expression*, *subexpression*, *index = 0*)
 * **Arguments:**
   * *expression* - a logic expression to change, as a string or a tree
   * *subexpression* - a logic subexpression to delete, as a string or a tree
-  * *location* - an optional integer representing the subexpression index
+  * *index* - an optional integer representing the subexpression index
 * **Result:** an expression as a string or tree, representing the result of the deletion
-* **Description:** Returns a new expression that is the result of deleting the *subexpression*, together with its corresponding operators, from *expression*. The *location* parameter can be a 0-based index used to select among multiple occurrences of the given *subexpression*. If the *location* parameter is missing and *subexpression* is obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *subexpression* does not include location information, *location* defaults to 0.
+* **Description:** Returns a new expression that is the result of deleting the *subexpression*, together with its corresponding operators, from *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *subexpression*. If the *index* parameter is missing and *subexpression* is a parse tree obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *subexpression* does not include location information, *index* defaults to 0.
 * **Usage Examples:**  
 `logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", 0)` returns `"Q ∨ P ∧ S"`  
 `logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", 1)` returns `"P ∨ Q ∨ S"`
@@ -489,10 +489,10 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
   * *expression* - a logic expression to simplify as a string or a tree
   * *steps* - an optional boolean indicating whether the result should include the number of steps
 * **Result:** a negative normal form expression equivalent to the given expression, as a string or tree
-* **Description:** Returns an expression that represents the given expression reduced to negative normal form and simplified. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
+* **Description:** Returns an expression that represents the given expression reduced to negative normal form and simplified. If *steps* is `true`, then the parse tree result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
 `logicSimplifyNNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
-`logicSimplifyNNF("¬((P ∨ Q) ∧ ¬R)", true)` returns `{ [String: "R ∨ ¬P ∧ ¬Q"] steps: 5 }`
+`logicSimplifyNNF("¬((P ∨ Q) ∧ ¬R)")` returns `"R ∨ ¬P ∧ ¬Q"`
 
 ### logicSimplifyCNF
 
@@ -501,10 +501,10 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
   * *expression* - a logic expression to simplify as a string or a tree
   * *steps* - an optional boolean indicating whether the result should include the number of steps
 * **Result:** a conjunctive normal form expression equivalent to the given expression, as a string or tree
-* **Description:** Returns an expression that represents the given expression reduced to conjunctive normal form and simplified. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
+* **Description:** Returns an expression that represents the given expression reduced to conjunctive normal form and simplified. If *steps* is `true`, then the parse tree result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
 `logicSimplifyCNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
-`logicSimplifyCNF("¬((P ∨ Q) ∧ ¬R)", true)` returns `{ [String: "(¬P ∨ R) ∧ (¬Q ∨ R)"] steps: 6 }"`
+`logicSimplifyCNF("¬((P ∨ Q) ∧ ¬R)")` returns `"(¬P ∨ R) ∧ (¬Q ∨ R)"`
 
 ### logicSimplifyDNF
 
@@ -513,10 +513,10 @@ For expressions containing chains of *AND* or *OR* operators, the *subexpression
   * *expression* - a logic expression to simplify as a string or a tree
   * *steps* - an optional boolean indicating whether the result should include the number of steps
 * **Result:** a disjunctive normal form expression equivalent to the given expression, as a string or tree
-* **Description:** Returns an expression that represents the given expression reduced to disjunctive normal form and simplified. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
+* **Description:** Returns an expression that represents the given expression reduced to disjunctive normal form and simplified. If *steps* is `true`, then the parse tree result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
 `logicSimplifyDNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
-`logicSimplifyDNF("¬((P ∨ Q) ∧ ¬R)", true)` returns `{ [String: "R ∨ ¬P ∧ ¬Q"] steps: 15 }`
+`logicSimplifyDNF("¬((P ∨ Q) ∧ ¬R)")` returns `"R ∨ ¬P ∧ ¬Q"`
 
 ## Basic Expression Tests
 
