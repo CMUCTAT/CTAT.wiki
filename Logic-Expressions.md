@@ -1,6 +1,6 @@
 # Logic Expressions
 
-CTAT comes with a module that allows manipulation of propositional logic expressions. The module provides functions for parsing, generating, evaluating, searching, testing, comparing, and performing various transformations on logic expressions. 
+CTAT comes with a module that allows manipulation of propositional logic expressions. The module consists of a grammar and functions for parsing, generating, evaluating, searching, testing, comparing, and performing various transformations on logic expressions. 
 
 All functions that take expressions as arguments can work with either strings or parse trees generated in previous parse steps. However authors should not rely on a particular structure of the parse tree, as that could change without notice in the future. All tree manipulation should be done through the functions below.
 
@@ -12,10 +12,10 @@ Functions return `null` if they run into an error (like a parse error for instan
 
 ## Logic Language
 
-The logic expressions accepted by the logic module consists of a set of operands connected with operators specific to propositional logic. Parentheses can also be used to group subexpressions inside larger expressions (or even around the whole expression, although it won't have any effect in this case).
+The logic expressions accepted by the logic grammar consist of a set of operands connected with operators specific to propositional logic. Parentheses can also be used to group subexpressions inside larger expressions (or even around the whole expression, although it won't have any effect in this case).
 
 * Operands can be either logic variables or logic constants (*true* and *false*).
-  * Logic variables are represented by single letters, either upper case or lower case
+  * Logic variables are represented by single letters, either upper case or lower case, optionally followed by one or more digits.
   * Logic constants are represented by the strings `TRUE`, `true`, `T`, `1`, or `⊤` for *true*, and `FALSE`, `false`, `F`, `0`, or `⊥` for *false*.
 * Operators are any of the following list, in precedence order (with the associated accepted representations):
   * *NOT*: negation, unary operator represented by one of: `¬`, `~`, `!`, `-`
