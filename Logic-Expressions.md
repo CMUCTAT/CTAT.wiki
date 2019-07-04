@@ -2,7 +2,7 @@
 
 CTAT comes with a module that allows manipulation of propositional logic expressions. The module consists of a grammar and functions for parsing, generating, evaluating, searching, testing, comparing, and performing various transformations on logic expressions. 
 
-All functions that take expressions as arguments can work with either strings or parse trees generated in previous parse steps. However authors should not rely on a particular structure of the parse tree, as that could change without notice in the future. All tree manipulation should be done through the functions below.
+All functions that take expressions as arguments can work with either strings or parse trees generated in previous function calls. Authors should not rely on a particular structure of these parse trees, as that could change without notice in the future. All tree manipulation should be done through the functions below.
 
 All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for **logicParse** and **logicStringify**, which are meant to convert between the two types. When a function takes two or more expressions as arguments, the result type follows the type of the first expression.
 
