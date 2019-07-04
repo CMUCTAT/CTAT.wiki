@@ -24,7 +24,7 @@ The logic expressions accepted by the logic module consists of a set of operands
   * *OR*: disjunction, binary operator represented by one of: `∨`, `\/`, `|`, `||`, `+`
   * *NOR*: negated disjunction, binary operator represented by one of: `⊽`, `↓`, `~\/`, `~|`, `~||`, `!\/`, `!|`, `!||`, `-\/`, `-|`, `-||`
   * *IF*: implication, binary operator represented by one of: `⇒`, `→`, `⊃`, `=>`, `->`
-  * *IFF*: bi-implication, binary operator represented by one of: `⇔`, `↔`, `≡`, `⊙`, `<=>`, `<->`
+  * *IFF*: bi-implication, binary operator represented by one of: `⇔`, `↔`, `≡`, `⊙`, `<=>`, `<->`, `=`
   * *XOR*: exclusive disjunction, binary operator represented by one of: `⊕`, `≠`, `≢`, `⊻`, `^`, `<~>`
 
 ### Examples of propositional logic expressions
