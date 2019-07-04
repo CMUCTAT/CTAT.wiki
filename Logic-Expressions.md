@@ -1,6 +1,6 @@
 # Logic Expressions
 
-CTAT comes with a module that allows manipulation of propositional logic expressions. The module provides functions for parsing, generating, evaluating, testing, comparing, and performing various transformations on logic expressions. 
+CTAT comes with a module that allows manipulation of propositional logic expressions. The module provides functions for parsing, generating, evaluating, searching, testing, comparing, and performing various transformations on logic expressions. 
 
 All functions that take expressions as arguments can work with either strings or parse trees generated in previous parse steps. However authors should not rely on a particular structure of the parse tree, as that could change without notice in the future. All tree manipulation should be done through the functions below.
 
