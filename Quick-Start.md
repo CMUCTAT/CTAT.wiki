@@ -26,11 +26,10 @@ Download the CTAT 4.3.0 installation package appropriate for your machine:
 These are steps you only need to do once.
 
 ### Install and setup your cloud app
-1. Install the Google Drive or Dropbox app; create an account on the cloud site if you do not have one already.
+1. Install the Google Drive app; create an account on the cloud site if you do not have one already.
 1. Set up the app:
-   * In the Google Drive app, create a folder named **CTAT** at the root level of your synced Google Drive folder, or
-   * In the Dropbox app, create a folder named **CTAT** in the **Apps** directory of your synced Dropbox folder.
-1. Tell the app to sync the **CTAT** folder to the **CTAT** folder on your local drive. Note: It is possible to sync only certain cloud folders to your local machine. See [Change your sync settings](https://support.google.com/drive/answer/2375083?hl=en&ref_topic=6069785) for Google Drive or [Use Selective Sync](https://www.dropbox.com/en/help/4456) for Dropbox.
+   * In the Google Drive app, create a folder named **CTAT** at the root level of your synced Google Drive folder.
+1. Tell the app to sync the **CTAT** folder to the **CTAT** folder on your local drive. Note: It is possible to sync only certain cloud folders to your local machine. See [Change your sync settings](https://support.google.com/drive/answer/2375083?hl=en&ref_topic=6069785) for Google Drive.
 
 ### Install and set up the Authoring Tools
 
@@ -48,7 +47,7 @@ These are steps you only need to do once.
 > ![Image of example warning when pop-ups are blocked in the browser for CTAT](https://github.com/CMUCTAT/CTAT/wiki/images/popup-blocked.png)
 
 1. In your browser, open the [CTAT HTML editor](http://cdn.ctat.cs.cmu.edu/html-editor/editor.html) in a new browser tab or window. 
-1. In the editor web page, choose **Google Drive** or **Dropbox** and login if prompted. 
+1. In the editor web page, choose **Google Drive** and login if prompted. (_N.B._: Dropbox is no longer supported).
 1. Create a _package_ for your tutor by choosing **File** > **New Package** from the menu. At the prompt, enter a meaningful name for your package, e.g. "MyFractionAddition". A _package_ is a folder with a specific layout that will hold all of the HTML files, behavior graph files, and other assets (such as images) for one or more tutors. The package folder will be created as a sub-folder of your **CTAT** folder.
 
 ## Creating your First Tutor
@@ -106,11 +105,11 @@ The Cognitive Tutor Authoring Tools is an application you download and install o
   > On Mac OS X, the Keplar release of the Eclipse IDE requires an older version of Java (Java 6). You can either install Java 6 and the Keplar release, or install a newer version of Eclipse and install the extra plugin as described in the  [[configuration instructions|Configuring Eclipse for production rule editing]]. Instructions for downloading and installing Java 6 are available [here](https://support.apple.com/kb/DL1572) on the Apple web site.
 
 ### HTML Editor Requirements
-The HTML editor, which runs in a browser, requires cloud storage for saving the tutor interfaces you build. The editor currently supports Google Drive and Dropbox. 
+The HTML editor, which runs in a browser, requires cloud storage for saving the tutor interfaces you build. The editor currently supports Google Drive. (N.B.: Dropbox was supported but has changed its validation status).
 
 - Either the [Chrome](https://www.google.com/chrome/) browser or [Firefox](https://www.mozilla.org/en-US/firefox/products/). The editor uses site cookies, so you need to allow them in your browser. For example, to allow cookies in Chrome, go to **Settings** > **Privacy** > **Content Settings...** and uncheck "Block third-party cookies and site data". (On Macs, the Settings are under **File** > **Preferences**; click on "Show advanced settings..." to see the Privacy settings.)  _**Note**: Internet Explorer is not supported._
-- An account for [Google Drive](https://drive.google.com) or [Dropbox](https://www.dropbox.com/) access.
-- (Recommended, but not strictly required) the Google Drive or Dropbox app for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive) or [Dropbox Basic](https://www.dropbox.com/).
+- An account for [Google Drive](https://drive.google.com) access.
+- (Recommended, but not strictly required) the Google Drive app for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive).
 
 A cloud folder is needed because the CTAT HTML Editor cannot read or write to the local disk, as is typically true of programs that run in a browser. The editor saves your interface files to the cloud, which you can then access locally after the app syncs your files. Reasons for syncing the cloud folder to a local one (instead of using a cloud folder without syncing) are:
 *  It helps to keep all of the files for given tutor together in a single place. This simplifies later deployment of the tutor.
