@@ -391,7 +391,8 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Description:** Returns a subexpression with the same operator as the top level operator in the given *expression*, and the operands a subrange of the operands of the given *expression*'s top level operator, between indices *start* and *end*. The range must include at least 2 operands, otherwise the result is *null*.
 * **Usage Examples:**  
 `logicGetExpression("¬R ∧ Q ∧ ¬P", 0, 1)` returns `"¬R ∧ Q"`  
-`logicGetExpression("¬P ∨ ¬Q ∨ R", 1)` returns `"¬Q ∨ R"`
+`logicGetExpression("¬P ∨ ¬Q ∨ R ∧ S", 1)` returns `"¬Q ∨ R ∧ S"`  
+`logicGetExpression("¬P ∧ Q ∨ ¬Q ∧ R")` returns `"¬P ∧ Q ∨ ¬Q ∧ R"`
 
 ## Expression Search
 
