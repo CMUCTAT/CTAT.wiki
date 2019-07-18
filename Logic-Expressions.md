@@ -387,7 +387,7 @@ Some of the functions below take one or a list of transformation rules, and they
   * *expression* - a logic expression to search, as a string or a tree
   * *start* - an optional integer representing the start index (defaulting to 0)
   * *end* - an optional integer representing the end index (defaulting to the last operand index)
-* **Result:** a subexpression as string or tree, representing the given expression with a selected range of operands
+* **Result:** a subexpression as string or tree, representing the given expression's top operator with a selected range of operands
 * **Description:** Returns a subexpression with the same operator as the top level operator in the given *expression*, and the operands a subrange of the operands of the given *expression*'s top level operator, between indices *start* and *end*. The range must include at least 2 operands, otherwise the result is *null*.
 * **Usage Examples:**  
 `logicGetExpression("¬R ∧ Q ∧ ¬P", 0, 1)` returns `"¬R ∧ Q"`  
