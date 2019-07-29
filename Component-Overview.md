@@ -3,7 +3,7 @@
 1. [CTAT HTML Components](#ctat-html-components)
 1. [Parameters of all tutorable components](#parameters-of-all-tutorable-components)
 
-This page provides a quick introduction to the HTML components provided by CTAT and the parameters common to those components that provide tutoring. 
+This page provides a quick introduction to the HTML components provided by CTAT and the parameters common to those components that provide tutoring. Several templates for HTML interfaces are available in the [Templates/mathtutor_templates](https://github.com/CMUCTAT/CTAT/tree/master/Templates/mathtutor_templates) folder in the code section of this repository.
 
 ## CTAT HTML Components
 CTAT provides a set of CTAT-enabled HTML components for use in tutors. Components that are _tutorable_ allow you to model actions a student must do to complete a problem, while those that are _not tutorable_ provide support for tutorable actions. For detailed usage information on these components, click on the component name.
