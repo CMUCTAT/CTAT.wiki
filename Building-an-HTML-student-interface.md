@@ -15,7 +15,7 @@ Building an HTML student interface for fraction addition
 ### Note: Much of the information here is also demonstrated in this **[[step-by-step animated tutorial |http://cmuctat.github.io/CTAT/tutorial-html-interface.html]]**.
 
 In this tutorial, you will create a student interface for solving fraction addition problems. You will use the 
-CTAT HTML Editor to construct your interface. 
+CTAT HTML Editor to construct your interface. You can instead create CTAT student interfaces by writing HTML with a text editor; for information, see [HTML Component Overview](https://github.com/CMUCTAT/CTAT/wiki/Component-Overview).
 
 > ![](http://ctat.pact.cs.cmu.edu/images/alert_32.gif) **Important** 
 >    
