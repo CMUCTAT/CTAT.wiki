@@ -46,7 +46,7 @@ These are steps you only need to do once.
 > 
 > ![Image of example warning when pop-ups are blocked in the browser for CTAT](https://github.com/CMUCTAT/CTAT/wiki/images/popup-blocked.png)
 
-1. In your browser, open the [CTAT HTML editor](http://cdn.ctat.cs.cmu.edu/html-editor/editor.html) in a new browser tab or window. 
+1. In your browser, open the [CTAT HTML editor](https://cdn.ctat.cs.cmu.edu/html-editor/editor.html) in a new browser tab or window. 
 1. In the editor web page, choose **Google Drive** and login if prompted. (_N.B._: Dropbox is no longer supported).
 1. Create a _package_ for your tutor by choosing **File** > **New Package** from the menu. At the prompt, enter a meaningful name for your package, e.g. "MyFractionAddition". A _package_ is a folder with a specific layout that will hold all of the HTML files, behavior graph files, and other assets (such as images) for one or more tutors. The package folder will be created as a sub-folder of your **CTAT** folder.
 
