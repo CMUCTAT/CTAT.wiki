@@ -30,7 +30,7 @@ _The finished fraction addition interface._
 
 ## Create a Package
 
-The first step in building a student interface is to open the [**CTAT HTML Editor**](http://cdn.ctat.cs.cmu.edu/html-editor/editor.html) in a separate tab or browser window. Log in to either Google Drive or Dropbox.
+The first step in building a student interface is to open the [**CTAT HTML Editor**](https://cdn.ctat.cs.cmu.edu/html-editor/editor.html) in a separate tab or browser window. Log in to either Google Drive or Dropbox.
 
 Once you've launched the editor, create a new package for your interface:
 
