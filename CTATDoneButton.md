@@ -22,7 +22,7 @@ For example, try the [CTATRadioButton example](https://cdn.rawgit.com/CMUCTAT/CT
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 
 ## Action-Input
-In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas), this component supports the following actions. In later releases, the Done button sends an SAI with a special input value "completeSequence" used by some learner management systems; the input does not appear on the button.
+In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas), this component supports the following actions. In later releases, the Done button sends an SAI with a special input value "completeSequence" used by some learner management systems; the input does not appear on the button. If you need to model a done step and want to match any input from the component (because the selection and action are specific enough to distinguish the step), then you can use [Any Match](https://github.com/CMUCTAT/CTAT/wiki/Example-tracing-Tutors#input-matching) for example-tracing tutors and the [special "don't_care" value](https://github.com/CMUCTAT/CTAT/wiki/JavaScript-Model-Tracer#evaluating-student-input) for rule-based tutors. 
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
