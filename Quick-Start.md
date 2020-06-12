@@ -36,7 +36,8 @@ These are steps you only need to do once.
 1. Install CTAT by running the installer appropriate for your machine. 
    * **Macintosh OSX**: To run the installer, locate it in the Finder, press the Control key and click the app icon, then choose Open from the popup menu. (Note: If you try to run the installer by double-clicking the app icon, a message is displayed saying that it is from an "unidentified developer" because the installer is signed with a certificate not provided by Apple.)
    * **Windows**: To run the installer, locate it in Windows Explorer, and double-click the executable. If you are using Windows 10, when you double-click the installer, a warning message appears. To install, click More info and chose Run anyway.
-1. Launch **CTAT for HTML and Flash**. When prompted to select a _CTAT Workspace_, choose the synced **CTAT** folder you created for your cloud app. Or, if you've already installed CTAT, you can change the CTAT Workspace by selecting **Tools** > **CTAT Preferences** from the Authoring Tools menu. (Note that it is not _required_ that you set your workspace to the synced **CTAT** folder, but most users find it helpful.)
+1. Launch **CTAT for HTML and Flash**.\* When prompted to select a _CTAT Workspace_, choose the synced **CTAT** folder you created for your cloud app. Or, if you've already installed CTAT, you can change the CTAT Workspace by selecting **Tools** > **CTAT Preferences** from the Authoring Tools menu. (Note that it is not _required_ that you set your workspace to the synced **CTAT** folder, but most users find it helpful.)\
+\*Do not launch **CTAT for Java** unless you have a student interface implemented with CTAT's older Java-based components.
 
 ## Loading the CTAT HTML editor
 
