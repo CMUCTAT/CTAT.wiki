@@ -1,6 +1,7 @@
 # Quick Start
 
 ## Table of Contents
+1. [Ensure that Java 8 is installed on your machine](#ensure-that-Java-8-is-installed-on-your-machine)
 1. [Download the CTAT Behavior Recorder](#download-the-ctat-behavior-recorder)
 1. [Installation and Start up](#installation-and-start-up)
 1. [Loading the CTAT HTML editor](#loading-the-ctat-html-editor)
@@ -15,12 +16,22 @@ This page provides instructions for setting up and using the Cognitive Tutor Aut
    * a student user interface (a .html file), which can be created using drag-and-drop actions on the CTAT HTML Editor web site;
    * a behavior graph (.brd) file, which can be built by demonstrating tutor behavior once you've installed the CTAT Behavior Recorder application and created the user interface.
 
+## Ensure that Java 8 is installed on your machine
+
+At a command prompt, enter "java -version". If you see something similar to the following, then Java 8 is installed. 
+
+        java version "1.8.0_241"
+        Java(TM) SE Runtime Environment (build 1.8.0_241-b07)
+        Java HotSpot(TM) 64-Bit Server VM (build 25.241-b07, mixed mode)
+
+If you see a different version, go to [Java Downloads for All Operating Systems - Recommended Version 8](https://www.java.com/en/download/manual.jsp) and install the proper version for your machine and operating system. If you have trouble due to an earlier Java installation on a Mac, see also [How do I uninstall Java on my Mac?](https://www.java.com/en/download/help/mac_uninstall_java.xml).
+
 ## Download and install the CTAT Behavior Recorder application
 
-Download the CTAT 4.3.0 installation package appropriate for your machine:
-   * **Windows 7 and above**: [CTAT_windows_4_3_0.exe](http://ctat.pact.cs.cmu.edu/downloads/release43/CTAT_windows_4_3_0.exe)
-   * **Mac OS X**: [CTAT_macos_4_3_0.dmg](http://ctat.pact.cs.cmu.edu/downloads/release43/CTAT_macos_4_3_0.dmg)
-   * **Linux**: [CTAT_unix_4_3_0.sh.gz](http://ctat.pact.cs.cmu.edu/downloads/release43/CTAT_unix_4_3_0.sh.gz)
+Download the CTAT 4.4.0 installation package appropriate for your machine:
+   * **Windows 7 and above**: [CTAT_windows_4_4_0.exe](https://cdn.ctat.cs.cmu.edu/releases/CTAT_4_4/CTAT_windows_4_4_0.exe)
+   * **Mac OS X**: [CTAT_macos_4_4_0.dmg](https://cdn.ctat.cs.cmu.edu/releases/CTAT_4_4/CTAT_macos_4_4_0.dmg)
+   * **Linux**: [CTAT_unix_4_4_0.sh.gz](https://cdn.ctat.cs.cmu.edu/releases/CTAT_4_4/CTAT_unix_4_4_0.sh.gz)
 
 ## Installation and Start up
 These are steps you only need to do once.
