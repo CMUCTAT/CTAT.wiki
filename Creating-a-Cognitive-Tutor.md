@@ -3,6 +3,7 @@ Creating a Cognitive Tutor for fraction addition
  
 ## Table of Contents
 
+Note: [Alternative Tool Set](alternative-tool-set)
 1. [The CTAT Jess Tools](#the-ctat-jess-tools)
 2. [Examining Working Memory](#examining-working-memory)
 3. [Examining Templates, Facts, and Production Rules in Eclipse](#examining-templates-facts-and-production-rules-in-eclipse)
@@ -19,11 +20,9 @@ Creating a Cognitive Tutor for fraction addition
 8. [Why Not](#why-not)
 9. [Conclusion](#conclusion)
 
-In this tutorial you will learn to create and modify production rules for a fraction addition tutor. You will use the CTAT Jess tools along with the fraction addition materials supplied with CTAT to analyze and modify your cognitive model.
+### Alternative Tool Set
 
-> **Note**
->
-> Jess tutors rely on the Java-based model tracer. The model tracer is included in the Authoring Tool environment and the Java Tutoring Service. A JavaScript-based model tracer is not yet available.
+This tutorial describes how to create and modify production rules for a fraction addition tutor with the CTAT Jess tools and the fraction addition materials supplied with CTAT. However, since the release of CTAT 4.4, we now recommend using the [JavaScript Model Tracer](https://github.com/CMUCTAT/CTAT/wiki/JavaScript-Model-Tracer) instead of Jess. Jess tutors rely on a server-based Java-language model tracer, which is supported in the Authoring Tool environment and the Java Tutoring Service. The JavaScript-based model tracer, however, needs no server-based model tracer, so its use is not limited by server capacity. The Nools production rule language differs from Jess, but the overall concepts for building cognitive tutors are the same, and many of the authoring tools described here are available in the browser developer tools' console for JavaScript.
 
 ### Prerequisites:
 
