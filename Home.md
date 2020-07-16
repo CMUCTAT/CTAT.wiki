@@ -9,6 +9,12 @@ The documentation on this site will help you understand what a tutor is, how tut
 
 ## Project News
 
+### CTAT 4.4.0 Released
+_July 16, 2020_ - This release supports cognitive tutors whose production rule engines run client-side, in the student's browser, instead of on a remote server. As a result, use of rule-based tutors is no longer constrained by server capacity.
+- The new production rule system is described on this page: [JavaScript Model Tracer](https://github.com/CMUCTAT/CTAT/wiki/JavaScript-Model-Tracer).
+- Improved support for collaborative tutors deployed from Tutorshop.
+- Various fixes.
+
 ### CTAT 4.3.0 Released
 _June 30, 2017_ - This release includes a few new features in support of HTML tutor interfaces, as well as several fixes. Changes include:
 - Support for collaboration with HTML tutors.
