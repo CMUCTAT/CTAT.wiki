@@ -3,7 +3,7 @@ Creating a Cognitive Tutor for fraction addition
  
 ## Table of Contents
 
-Note: [Alternative Tool Set](alternative-tool-set)
+Note: [Alternative Tool Set](#alternative-tool-set)
 1. [The CTAT Jess Tools](#the-ctat-jess-tools)
 2. [Examining Working Memory](#examining-working-memory)
 3. [Examining Templates, Facts, and Production Rules in Eclipse](#examining-templates-facts-and-production-rules-in-eclipse)
