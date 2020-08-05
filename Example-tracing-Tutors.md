@@ -106,7 +106,7 @@ When CTAT compares a student action with that defined on a link, it can do so pr
 - Example 2: "abc\*xyz" would match "abcxyz", or "abc123xyz".
 
 **Regular Expression Match**  
-  A value that is entirely matched by the regular expression is considered a match. If the regular expression matches a substring but not the whole string, it is not considered a match. Uses the JavaScript regular expression engine. A regular expression can be used for selection, action, and/or input. Regular expression matching and formula matching (below) are the most powerful types of matching in CTAT.
+  A value that is entirely matched by the regular expression is considered a match. If the regular expression matches a substring but not the whole string, it is not considered a match. (Note: this behavior will change in a future release, when the matcher will return "match" when only part of the student input matches; authors can use the regex commands '^' and '$' to preserve current behavior). Uses the JavaScript regular expression engine. A regular expression can be used for selection, action, and/or input. Regular expression matching and formula matching (below) are the most powerful types of matching in CTAT.
 
 Below are six examples that illustrate some of the regular expression conventions. For a complete reference and tutorial, see [Oracle's Java Regular Expression Lesson](http://docs.oracle.com/javase/tutorial/essential/regex/).
 - _Example 1_: The regular expression `^cat$` would match "cat", but not "a cat", "cat one", or "Cat"; the `^` character specifies beginning of a line, and `$` specifies end of a line.
