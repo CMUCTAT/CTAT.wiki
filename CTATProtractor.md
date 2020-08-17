@@ -53,6 +53,9 @@ Valid CTAT controller components include [CTATButton](https://github.com/CMUCTAT
 the associated part of the number line; for example, it can be
 configured to submit just the denominator for grading.
 
+* Image below illustrates label set 1 and label set 2 on a `CTATProtractor` with `data-ctat-complabels="3"`
+![CTAT Label Diagram](https://jmkopko.github.io/protractor/Assets/label_diagram.png)
+##
 ## Action-Input
 
 In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas) this component supports the following actions:
