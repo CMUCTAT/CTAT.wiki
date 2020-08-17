@@ -11,7 +11,7 @@ basic CTATProtractor allows a user to move a single ray around a compass.
 User can move ray A around the protractor:
 
 ```jsx
-<div id="protractor" class="CTATProtractor" data-ctat-numrays="1"></div>
+<div id="protractor" class="CTATProtractor"></div>
 ```
 
 ## 
