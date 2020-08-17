@@ -4,7 +4,7 @@ This component shows a user a protractor with movable rays and supports
 various types of manipulation depending on how it is configured. A very
 basic CTATProtractor allows a user to move a single ray around a compass.
 
-## 
+
 
 ## Code
 
@@ -13,14 +13,12 @@ User can move ray A around the protractor:
 ```jsx
 <div id="protractor" class="CTATProtractor"></div>
 ```
-
-## 
-
+ 
 ## Running Example
 
 CTATProtractor Example (*\*under development\**)
 
-##
+
 ## Attributes and Settings
 
 - `id`: *Required.* The name of the component, must be a valid html id name.
@@ -55,14 +53,17 @@ configured to submit just the denominator for grading.
 
 * Image below illustrates label set 1 and label set 2 on a `CTATProtractor` with `data-ctat-complabels="3"`
 ![CTAT Label Diagram](https://jmkopko.github.io/protractor/Assets/label_diagram.png)
-##
+
+
 ## Action-Input
 
 In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas) this component supports the following actions:
 
-SpecifiedAngleSet	a number or JSON string	Moves a specified interactive protray to a specified angle.  Number inputs only move ray A, according to angle ABD.  JSON string should take the form {"angle_name": angle_value} - for example, {"ABC": 123} will move ray A to a position such that angle ABC is 123 degrees, and angle ABD is 57 degrees.  See note about SpecifiedAngleSet in Example Tracing.
-resetLabels	a list of numbers or fractions	separated by ;'s
-resetRadians	a number or fraction	Change the minimum to the given value.
+| Action      | Input | Notes |
+|:-----------:|:-----:|:------|
+| SpecifiedAngleSet | a number or JSON string | Moves a specified interactive ray to a specified angle.  Number inputs only move ray A, according to angle ABD.  JSON string should take the form `{"angle_name": angle_value}` - for example, `{"ABC": 123}` will move ray A to a position such that angle ABC is 123 degrees, and angle ABD is 57 degrees.  *See section on *[Correctness Checking](#correctnesschecking) |
+| resetLabels | an int between 0 and 3 | Redraws the label sets according to the value, as per `data-ctat-complabels`|
+| resetRadians | an int between 0 and 3 | Redraws the label sets according to the value, as per `data-ctat-radians`|
 
 ## Styling
 
@@ -147,7 +148,56 @@ Here is a list of the default styles included in CTAT.css that govern various as
 }
 ```
 
-## 
+## Correctness Checking
+Special Javascript functions are required to successfully check whether student manipulations of the protractor match the desired input.  These functions should be included in a JS file linked to the HTML file that specifies the interface.  They will be called in the .BRD file for the problem:
+
+The function below checks whether the student input falls within a certain range, allowing some tolerance for so students do not have to get the ray on the exact degree:
+```jsx
+function checkInputRange(angleName, lower, upper, input) {
+  inp = JSON.parse(input);
+  inpAngle = Math.abs(inp[angleName]);
+
+  return (inpAngle >= lower && inpAngle <= upper);
+}
+```
+An example of a correctly configured student-input matcher for setting angle EBA to 120 degrees with a tolerance of 2 degrees in either direction is shown below:
+
+![Example Example Matcher Image](https://jmkopko.github.io/protractor/Assets/example_example-matcher.png)
+
+Based on these values, as long as the student moves ray E such that the measure of angle EBA is between 118 and 122 degrees, the tutor will accept it as correct, and it will then move ray E so that the angle EBA measures exactly 120 degrees.
+
+Note that the matcher must be set to "boolean".
+
+Also, please note that the JSON string for "Replace Student Input" MUST be surrounded by single quotes, but the JSON string for "Demonstrated Value - Input" must NOT have any quotes.  This is necessary for hint highlighting and correctness highlighting to work.
+
+For angles that are *not* ABC, if you do *not* want to replace student input with a precise value and want correctness highlighting to work properly, pass a null value for the angle (e.g. `'{"EBA": null}'`).
+
+## Dynamically Accessing Angle Measures
+If you would like to access the measures of specific angles that have been set for the protractor (e.g. for the purposes of hint/bug messages), you will need special Javascript functions in a problem file, similar to [Correctness Checking](#correctnesschecking):
+
+```jsx
+window.onload = function () {
+  protractor = this.CTATShellTools.findComponent('your_protractor_id_here')[0];
+}
+
+function angleReturner(name) {
+  if (name === "ABC") {
+    return Math.round(protractor.angleABC);
+  } else if (name === "ABD") {
+    return Math.round(protractor.angleABD);
+  } else if (name === "EBC") {
+    return Math.round(protractor.angleEBC);
+  } else if (name === "EBD") {
+    return Math.round(protractor.angleEBD);
+  } else if (name === "ABE" || name === "EBA") {
+    return Math.round(protractor.angleABE);
+  } else {
+    return "INVALID ANGLE NAME PASSED!"
+  }
+}
+```
+Calls to `angleReturner()` with a specified angle name will give you the current value of that angle on the protractor. (e.g. `angleReturner("ABD")` will give the current measurement of angle ABD).
+
 
 ## Mass Production
 
