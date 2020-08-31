@@ -1,9 +1,22 @@
 # CTATProtractor
 
 This component shows a user a protractor with movable rays and supports
-various types of manipulation depending on how it is configured. A very
-basic CTATProtractor allows a user to move a single ray around a compass.
+a number of configuration options. A very basic CTATProtractor allows a user 
+to move a single ray between 0 and 180 degrees.
 
+Up to two movable rays can be added to the protractor, as well as two non-movable 'base' rays that
+are the basis for angle measures. 
+
+The protractor supports up to two sets of labels.  The values for each label set run in
+opposite directions - to help learners understand complimentary angles, for example.
+These labels can also be configured to display as radians.
+
+
+Image below illustrates label set 1 and label set 2 on a `CTATProtractor` with `data-ctat-complabels="3"`
+![CTAT Label Diagram](https://jmkopko.github.io/protractor/Assets/label_diagram.png)
+
+
+Users click and drag on the handles of the interactive rays (points A and E above) to set their position on the protractor.  Users can set custom tick mark intervals on the protractor, and can put it into 'snap' mode so that clicking and dragging is locked to the tick marks.
 
 
 ## Code
@@ -24,9 +37,9 @@ CTATProtractor Example (*\*under development\**)
 - `id`: *Required.* The name of the component, must be a valid html id name.
 - `class`: *Required.* The class list, must include `"CTATProtractor"` and no other CTAT<component> classes.
 - `data-ctat-protrays`: Number of rays present. Default is `"1"`. Maximum is `"3"`. `"0"` is interactive ray A, `"1"` adds static ray C, `"2"` adds static ray D, `"3"` adds second interactive ray E.
-- `data-ctat-complabels`: Sets which compass labels display. Default is `"2"`. Maximum is `"3"`. `"0"` is no labels, `"1"` displays label set 1, `"2"` label set 2, `"3"` displays both label sets.*
-- `data-ctat-radians`: Sets whether compass labels display in radians. Default is `"0"`. Maximum is `"3"`. `"0"` is no radians, `"1"` sets label set 1 to radians, `"2"`  sets label set 2 to radians, `"3"` sets both label sets to radians. *
-- `data-ctat-interval`: Sets the compass tick mark & snap interval in degrees. Default is `"15"`. Maximum is `"90"`. Value must evenly divide 180, or else interval remains default.
+- `data-ctat-complabels`: Sets which compass labels display. Default is `"2"`. Maximum is `"3"`. `"0"` is no labels, `"1"` displays label set 1, `"2"` displays label set 2, `"3"` displays both label sets.*
+- `data-ctat-radians`: Sets whether angle labels display in radians. Default is `"0"`. Maximum is `"3"`. `"0"` is no radians, `"1"` sets label set 1 to radians, `"2"`  sets label set 2 to radians, `"3"` sets both label sets to radians. *
+- `data-ctat-interval`: Sets the angle tick mark & snap interval in degrees. Default is `"15"`. Maximum is `"90"`. Value must evenly divide 180, or else interval remains default.
 - `data-ctat-snap`: `true` or `false`. Default is `false`.  If true, interactive rays will snap to intervals while being moved.
 
 *\*Under development:\**
@@ -43,16 +56,11 @@ radian labels that are visible. Default is "".
 - `data-ctat-ctrl-interval`: A list of ; deliminated ids of
 CTAT controller components that the user interacts with to change the
 value of the tickmark/snapping interval. Default is "".
-- `data-ctat-ctrl-snap`: A list of ; deliminated ids of
-CTAT controller components that the user interacts with to change the
-whether snapping is turned on. Default is "".
+
 
 Valid CTAT controller components include [CTATButton](https://github.com/CMUCTAT/CTAT/wiki/CTATButton), [CTATImageButton](https://github.com/CMUCTAT/CTAT/wiki/CTATImageButton), [CTATTextInput](https://github.com/CMUCTAT/CTAT/wiki/CTATTextInput), and [CTATNumericStepper](https://github.com/CMUCTAT/CTAT/wiki/CTATNumericStepper). [CTATSubmitButton](https://github.com/CMUCTAT/CTAT/wiki/CTATSubmitButton) can also be used as a controller component to do grading on demand for
-the associated part of the number line; for example, it can be
-configured to submit just the denominator for grading.
+the protractor.
 
-* Image below illustrates label set 1 and label set 2 on a `CTATProtractor` with `data-ctat-complabels="3"`
-![CTAT Label Diagram](https://jmkopko.github.io/protractor/Assets/label_diagram.png)
 
 
 ## Action-Input
@@ -206,6 +214,10 @@ Calls to `angleReturner()` with a specified angle name will give you the current
 Example for mass producing the protray count, compass labels, radians, and interval for a CTATProtractor:
 
 ```jsx
-<div id="protractor" class="CTATProtractor" data-ctat-protrays="%(protrays)%" data-ctat-complabels="%(complabels)%" data-ctat-radians="%(radians)%" data-ctat-interval="%(interval)%">
+<div id="protractor" class="CTATProtractor" 
+     data-ctat-protrays="%(protrays)%" 
+     data-ctat-complabels="%(complabels)%" 
+     data-ctat-radians="%(radians)%" 
+     data-ctat-interval="%(interval)%">
 </div>
 ```
