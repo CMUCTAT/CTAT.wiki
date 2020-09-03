@@ -110,6 +110,6 @@ Example for mass producing the minimum, maximum, and tick marks for a CTATNumber
   data-ctat-minimum="%(nl-min)%"
   data-ctat-maximum="%(nl-max)%" 
   data-ctat-large-tick-step="%(nl-large-tick)%"
-  data-ctat-small-tick-step="%(nl-small-tick)%"
+  data-ctat-small-tick-step="%(nl-small-tick)%">
 </div>
 ````
