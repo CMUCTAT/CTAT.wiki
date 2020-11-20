@@ -313,7 +313,7 @@ startStateEndListener =
   }
 };
 
-CTATCommShell.commShell.addGlobalEventListener(startStateEndListener);
+document.addEventListener("tutorInitialized", function() {CTATCommShell.commShell.addGlobalEventListener(startStateEndListener)});
 ```
 Here is a more elaborate example showing one use of the AssociatedRules message. This message provides the selection-action-input of the tutor engine's answer to the last step attempted by the student. The code below will show this answer in a call to alert() when the tutor evaluates the student's entry as incorrect.
 ```javascript
@@ -337,7 +337,7 @@ assocRulesListener =
     }
 };
 
-CTATCommShell.commShell.addGlobalEventListener(assocRulesListener);
+document.addEventListener("tutorInitialized", function() {CTATCommShell.commShell.addGlobalEventListener(assocRulesListener)});
 ```
 Events as the result of an incoming tutoring message:
 
