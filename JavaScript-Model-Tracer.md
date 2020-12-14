@@ -468,16 +468,14 @@ rule SayHello {
 ````
 
 ### Defining Skills
-Authors can associate rules with skills by declaring a global variable called "skill_definitions" and initializing it to an array of objects, each of which represents a skill.  These objects must have the following properties:
+Authors can associate rules with skills by declaring a global variable called "skill_definitions" and initializing it to an array of objects, each of which represents a skill.  These objects should have the following properties:
  * ruleName: the name of the rule associated with this skill
  * category: the category the skill belongs to
  * opportunities: the number of opportunities to exercise this skill that exist in this problem  
+ * skillName: the name of the skill (_optional: defaults to_ ruleName)
+ * label: the display name for the skill (_optional: defaults to_ skillName)  
 
-The following properties are optional:
- * skillName: the name of the skill (defaults to ruleName)
- * label: the display name for the skill (defaults to skillName)  
-
-An example skill declaration might look like this:
+Following the match cycle, all skills in the skill_definitions map whose ruleName property matches the name of a rule fired along the successful chain will be added to the list of skills reported to the tracer.  An example skill declaration might look like this:
 ````
 global skill_definitions = [
   {
@@ -495,7 +493,7 @@ global skill_definitions = [
   }
 ];
 ````
-Following the match cycle, all skills in the skill_definitions map whose ruleName property matches the name of a rule fired along the successful chain will be added to the list of skills reported to the tracer.  Rules can also explicitly add skills to that list by asserting facts of the type "Skill".  Any Skill type fact that is asserted along a successful chain of rule firings will also be added to the list of associated skills.  For example:
+Rules can also be associated with skills individually under explicit program control by asserting facts of the type "Skill".  Any Skill type fact that is asserted along a successful chain of rule firings will also be added to the list of associated skills.  This method requires a definition of the Skill fact type. For example:
 ````
 //Skill fact definition
 define Skill {
