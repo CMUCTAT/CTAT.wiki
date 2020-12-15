@@ -46,6 +46,7 @@
 + [[HTML Examples|Examples]]
 + [[CTATAudioButton]]
 + [[CTATButton]]
++ [[CTATChatPanel]]
 + [[CTATCheckBox]]
 + [[CTATComboBox]]
 + [[CTATDoneButton]]
@@ -86,7 +87,6 @@
 <details>
   <summary><b>In Development</b></summary>
 
-+ [[JavaScript Model Tracer]]
 + [[CTATDragSource]]
 + [[CTATMathInput]]
 + [[CTATProtractor]]
