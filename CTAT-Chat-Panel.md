@@ -29,7 +29,10 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 
 | Action | Input | Notes |
 |:--:|:--:|:--|
-| UpdateTextField | a string | Modifies the value. |
+| processSend | a string | sends text only to others' panels, not to the local panel |
+| sendCompMessage | a string | sends text only to the local panel with a prefix attributing it to "Computer" or some system actor |
+| sendCompMessage | a string | sends text to all partners with a prefix attributing it to "Computer" or some system actor | 
+| addOwnMessage | a string | sends input text and time to collaborating partner | 
 | typingIndicator | a string | Notifies when collaborating partner is typing |
 | CheckTime | a string | Removes typing notification after 2 seconds of idle time |
 ## Styling
@@ -59,13 +62,5 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 	border-left: 2px solid rgb(211, 211, 211); 
 	border-right: 2px solid rgb(211, 211, 211);  
 	background-color: white;
-}
-
-.katex {
-    font: 400 1.21em KaTeX_Main,Times New Roman,serif;
-    line-height: 1.2;
-    white-space: nowrap;
-    text-indent: 0;
-    text-rendering: auto
 }
 ````
