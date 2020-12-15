@@ -31,7 +31,7 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 |:--:|:--:|:--|
 | processSend | a string | sends text only to others' panels, not to the local panel |
 | sendCompMessage | a string | sends text only to the local panel with a prefix attributing it to "Computer" or some system actor |
-| sendCompMessage | a string | sends text to all partners with a prefix attributing it to "Computer" or some system actor | 
+| sendCompMessageBroadcast | a string | sends text to all partners with a prefix attributing it to "Computer" or some system actor | 
 | addOwnMessage | a string | sends input text and time to collaborating partner | 
 | typingIndicator | a string | Notifies when collaborating partner is typing |
 | CheckTime | a string | Removes typing notification after 2 seconds of idle time |
