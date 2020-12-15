@@ -30,7 +30,8 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 | Action | Input | Notes |
 |:--:|:--:|:--|
 | UpdateTextField | a string | Modifies the value. |
-| CheckTime | a string | Notifies when collaborating partner is typing |
+| typingIndicator | a string | Notifies when collaborating partner is typing |
+| CheckTime | a string | Removes typing notification after 2 seconds of idle time |
 ## Styling
 ````css
 .CTATChatPanel { 
