@@ -1,5 +1,6 @@
 # CTATChatPanel
-_Available in CTATv4.5 and later_ This component enables users of collaborative tutors to communicate via typed chat messages. Unlike most CTAT components, entries are ungraded by default.
+_Available in CTATv4.5 and later_ This component enables users of collaborative tutors to communicate via typed chat messages. Unlike most CTAT components, entries are ungraded by default. To use the Chat Panel effectively, Chat Panel must be connected to Tutorshop with a Web Socket connection to multiple members of the collaborating team. 
+
 
 ## Code
 ````html
@@ -32,7 +33,32 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 
 ## Styling
 ````css
-.CTATChatPanel { width: 100px; display: inline-block; background-color: white; border-style:solid;}
+.CTATChatPanel { 
+    width: 300px; 
+    height: 50px;
+    margin: 10px;
+    display: flex;
+    background-color: white; 
+    position: relative;
+    flex-direction: column; 
+}
+.CTATChatPanel--chat-area{
+	height: 70%; 
+	width: 100%; 
+	border: 2px solid rgb(211, 211, 211); 
+	overflow-y: auto; 
+	padding: 7px; 
+	background-color: white;
+}
+
+.CTATChatPanel--input-div{
+	flex-direction: row; 
+	height: 18%; 
+	width: 72%; 
+	border-left: 2px solid rgb(211, 211, 211); 
+	border-right: 2px solid rgb(211, 211, 211);  
+	background-color: white;
+}
 
 .katex {
     font: 400 1.21em KaTeX_Main,Times New Roman,serif;
