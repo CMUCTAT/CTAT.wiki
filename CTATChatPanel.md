@@ -23,6 +23,8 @@ _Available in CTATv4.5 and later_ This component enables users of collaborative 
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
 + `data-ctat-submit-on-blur`: `true` or `false`. Default is `true`. If false the component will not submit the content for grading when the cursor focus exits.
 + `data-ctat-submit-on-enter`: `true` or `false`. Default is `true`. If false the component will not submit the content for grading when the user presses the Enter key.
++ `data-ctat-warning-text`: "_string_". Default is `""`. If set, displays _string_ in a fixed panel as a notice to the user. This feature can be used to give instructions or warn the user that, e.g., chat texts should not be abusive.
++ `data-ctat-warning-img`: "_URL_". Default is `""`, i.e., no image. If set, should be the relative or absolute URL of an image to be displayed beside the `data-ctat-warning-text`, above.
 
 ## Action-Input
 In addition to the common Actions listed in [Often Used TPAs](https://github.com/CMUCTAT/CTAT/wiki/Dynamic-interfaces#often-used-tpas) this component supports the following actions:
