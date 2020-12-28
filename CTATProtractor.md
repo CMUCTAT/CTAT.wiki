@@ -11,6 +11,7 @@ The protractor supports up to two sets of labels.  One set runs along the inside
 
 Users click and drag on the interactive points to set the position of the rays on the protractor.  Users can set custom tick mark intervals on the protractor, and can put it into 'snap' mode so that clicking and dragging is locked to the tick marks.
 
+\* _Note: correct/incorrect/hint highlighting only currently works in Firefox.  Necessary update for Chromium slated for version 89 (noted at version 87)_
 
 ## Code
 
