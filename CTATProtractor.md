@@ -100,19 +100,18 @@ Here is a list of the default styles included in CTAT.css that govern various as
 
 ```jsx
 .CTATProtractor {
-  border: 2px solid cornflowerblue;
-
   min-height: 200px;
   min-width: 400px;
   max-width: 1000px;
   max-height: 500px;
-
-  flex: 1;
+  display: contents;
 }
 
 .CTATProtractor--container {
   height: auto;
   width: 100%;
+  outline: 2px solid cornflowerblue;
+  outline-offset: -2px;
 }
 
 .CTATProtractor--compass {
