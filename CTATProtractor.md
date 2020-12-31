@@ -23,7 +23,7 @@ User can move ray A around the protractor:
  
 ## Running Example
 
-CTATProtractor Example (*\*under development\**)
+[CTATProtractorExample](https://github.com/CMUCTAT/CTAT/docs/CTATProtractor Example/CTATProtractor.html)
 
 
 ## Attributes and Settings
