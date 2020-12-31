@@ -23,7 +23,7 @@ User can move ray A around the protractor:
  
 ## Running Example
 
-[CTATProtractor Example](https://github.com/CMUCTAT/CTAT/docs/CTATProtractor%20Example/CTATProtractor.html)
+[CTATProtractor Example](https://raw.githack.com/CMUCTAT/CTAT/master/docs/CTATProtractor%20Example/CTATProtractor.html)
 
 
 ## Attributes and Settings
@@ -77,11 +77,11 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 
 For example, in the protractor below, there are two interactive points (A and E) and two base points (C and D), making a total of five possible angles in the protractor.
 
-![Example Protractor](https://jmkopko.github.io/protractor/Assets/angle_ex1.png)
+![Example Protractor](https://github.com/CMUCTAT/CTAT/blob/master/docs/CTATProtractor%20Example/angle_ex1.png)
 
 Let's look at the case of moving point E 15 degrees to the left:
 
-![Moved Example Protractor](https://jmkopko.github.io/protractor/Assets/angle_ex2.png)
+![Moved Example Protractor](https://github.com/CMUCTAT/CTAT/blob/master/docs/CTATProtractor%20Example/angle_ex2.png)
 
 If we are operating in "open" mode, setAngle will report all possible angles created from that change:
 > "ABC":75, "ABD":105, "EBC":120, "EBD":60, "ABE":45
