@@ -2,7 +2,7 @@
 
 ## Table of Contents
 1. [Ensure that Java 8 is installed on your machine](#ensure-that-Java-8-is-installed-on-your-machine)
-1. [Download the CTAT Behavior Recorder](#download-the-ctat-behavior-recorder)
+1. [Download and install the CTAT Behavior Recorder application](#download-and-install-the-ctat-behavior-recorder-application)
 1. [Installation and Start up](#installation-and-start-up)
 1. [Loading the CTAT HTML editor](#loading-the-ctat-html-editor)
 1. [Creating your First Tutor](#creating-your-first-tutor)
@@ -37,10 +37,10 @@ Download the CTAT 4.4.0 installation package appropriate for your machine:
 These are steps you only need to do once.
 
 ### Install and setup your cloud app
-1. Install the Google Drive app; create an account on the cloud site if you do not have one already.
+1. Install the Google Drive [Backup & Sync](https://g.co/getdrive) app; create an account on the cloud site if you do not have one already.
 1. Set up the app:
-   * In the Google Drive app, create a folder named **CTAT** at the root level of your synced Google Drive folder.
-1. Tell the app to sync the **CTAT** folder to the **CTAT** folder on your local drive. Note: It is possible to sync only certain cloud folders to your local machine. See [Change your sync settings](https://support.google.com/drive/answer/2375083?hl=en&ref_topic=6069785) for Google Drive.
+   * In the Google Drive app, create a folder named **CTAT** in the root folder "My Drive" of your Google Drive.
+1. Tell the app to sync the **CTAT** folder to the **CTAT** folder on your local drive. Note: It is possible to sync only certain cloud folders to your local machine. See "Choose what to sync from Google Drive" on [Back up & sync files with Google Drive](https://support.google.com/drive/answer/2374987) for Google Drive.
 
 ### Install and set up the Authoring Tools
 
@@ -101,7 +101,7 @@ Export your package to a .zip file by choosing **Download Package** from the **F
 
 ## Requirements
 ### CTAT Requirements
-The Cognitive Tutor Authoring Tools is an application you download and install on your computer.
+The Cognitive Tutor Authoring Tools is an application you download and install on your computer. You will need privileges to install software on your computer.
 #### System Requirements:
 - Windows 7 and above or Mac OS X 10.7.3 (Lion) and above.
 - The CTAT installer and Authoring Tools require the Java Runtime Environment (JRE) version 1.7 or 1.8 (also known as Java 7 or Java 8). Do **not** use Java 10 or higher. Not sure if you have Java? This [page](https://www.java.com/en/download/help/version_manual.xml) explains how to check. 
@@ -114,14 +114,15 @@ The Cognitive Tutor Authoring Tools is an application you download and install o
 
   If you do not already have Eclipse installed, we recommend using the Kepler (4.3) release of the [Eclipse IDE](https://eclipse.org/downloads/packages/release/Kepler/SR2) (select "Eclipse IDE for Java Developers"). Eclipse should be configured according to the [[configuration instructions|Configuring Eclipse for production rule editing]]. If you are unsure whether you need the 32-bit installer or the 64-bit installer for Eclipse, we suggest using the 32-bit version.
 
-  > On Mac OS X, the Keplar release of the Eclipse IDE requires an older version of Java (Java 6). You can either install Java 6 and the Keplar release, or install a newer version of Eclipse and install the extra plugin as described in the  [[configuration instructions|Configuring Eclipse for production rule editing]]. Instructions for downloading and installing Java 6 are available [here](https://support.apple.com/kb/DL1572) on the Apple web site.
+  > On Mac OS X, the Kepler release of the Eclipse IDE requires an older version of Java (Java 6). You can either install Java 6 and the Keplar release, or install a newer version of Eclipse and install the extra plugin as described in the  [[configuration instructions|Configuring Eclipse for production rule editing]]. Instructions for downloading and installing Java 6 are available [here](https://support.apple.com/kb/DL1572) on the Apple web site.
 
 ### HTML Editor Requirements
 The HTML editor, which runs in a browser, requires cloud storage for saving the tutor interfaces you build. The editor currently supports Google Drive. (N.B.: Dropbox was supported but has changed its validation status).
 
 - Either the [Chrome](https://www.google.com/chrome/) browser or [Firefox](https://www.mozilla.org/en-US/firefox/products/). The editor uses site cookies, so you need to allow them in your browser. For example, to allow cookies in Chrome, go to **Settings** > **Privacy** > **Content Settings...** and uncheck "Block third-party cookies and site data". (On Macs, the Settings are under **File** > **Preferences**; click on "Show advanced settings..." to see the Privacy settings.)  _**Note**: Internet Explorer is not supported._
 - An account for [Google Drive](https://drive.google.com) access.
-- (Recommended, but not strictly required) the Google Drive app for syncing a cloud folder to a local one: [Google Drive](https://g.co/getdrive).
+- A folder named CTAT at the top level "My Drive" of your Google drive.
+- (Recommended, but not strictly required) the Google Drive app for syncing a cloud folder to a local one: [Backup and Sync](https://g.co/getdrive). See, in particular, the instructions "Choose what to sync from Google Drive" on [this page](https://support.google.com/drive/answer/2374987?hl=en): choose your CTAT folder to sync it to your local Google Drive folder.
 
 A cloud folder is needed because the CTAT HTML Editor cannot read or write to the local disk, as is typically true of programs that run in a browser. The editor saves your interface files to the cloud, which you can then access locally after the app syncs your files. Reasons for syncing the cloud folder to a local one (instead of using a cloud folder without syncing) are:
 *  It helps to keep all of the files for given tutor together in a single place. This simplifies later deployment of the tutor.
