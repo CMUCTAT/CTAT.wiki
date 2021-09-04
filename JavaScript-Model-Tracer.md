@@ -468,32 +468,37 @@ rule SayHello {
 ````
 
 ### Defining Skills
-Authors can associate rules with skills by declaring a global variable called "skill_definitions" and initializing it to an array of objects, each of which represents a skill.  These objects should have the following properties:
+Authors can associate rules with skills by declaring a global variable called "skill_definitions" in the problem-specific .nools file. The object must be initialized to an array of objects, each of which represents a skill.  When the package is uploaded to Tutorshop, Tutorshop will look for this global object definition in the problem file to determine the skills automatically.  These objects should have the following properties:
  * ruleName: the name of the rule associated with this skill
  * category: the category the skill belongs to
  * opportunities: the number of opportunities to exercise this skill that exist in this problem  
  * skillName: the name of the skill (_optional: defaults to_ ruleName)
- * label: the display name for the skill (_optional: defaults to_ skillName)  
+ * label: the display name for the skill (_optional: defaults to_ skillName)
+ * description: a description of the skill, seen in Tutorshop (_optional: defaults to_ skillName)  
 
 Following the match cycle, all skills in the skill_definitions map whose ruleName property matches the name of a rule fired along the successful chain will be added to the list of skills reported to the tracer.  An example skill declaration might look like this:
 ````
+//In the problem-specific .nools file
 global skill_definitions = [
   {
-    ruleName: "rule1",
-    category: "skills",
-    opportunities: 4,
-    skillName: "skill-1"  
+    skillName: "given",
+    category: "squaring",
+    ruleName: "enterGiven",
+    opportunities: 1,
+    label: "Enter Given",
+    description: "Choose a number the algorithm supports"
   },
   {
-    ruleName: "rule2",
-    category: "skills",
+    skillName: "firstPart",
+    category: "squaring",
+    ruleName: "findFirstPart",
     opportunities: 2,
-    skillName: "skill-2",
-    label: "skill Too"
+    label: "Find First Part",
+    description: "Modify the given number in the 1st step of the algorithm"
   }
 ];
 ````
-Rules can also be associated with skills individually under explicit program control by asserting facts of the type "Skill".  Any Skill type fact that is asserted along a successful chain of rule firings will also be added to the list of associated skills.  This method requires a definition of the Skill fact type. For example:
+Rules can instead be associated with skills individually under explicit program control by asserting facts of the type "Skill".  Any Skill type fact that is asserted along a successful chain of rule firings will also be added to the list of associated skills.  This method requires a definition of the Skill fact type. With this method, Tutorshop will not be able to determine the skills automatically upon upload. For example:
 ````
 //Skill fact definition
 define Skill {
@@ -505,13 +510,16 @@ define Skill {
   }
 }
 
+//Skill fact assertion
 rule rule1 {
   when {
     /* some constraint */
   } then {
     /* ... */
-    assert(new Skill("skill1", "skills"));
-    /* ... */
+    assert(new Skill("given", "squaring"));
+    if(checkSAI(...)) {
+      /* ... */
+    }
   }
 }
 ````
