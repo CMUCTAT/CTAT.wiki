@@ -407,7 +407,7 @@ The following table lists a set of functions and their uses that are callable at
   </tr>
   <tr>
     <td>printMatch([CTNodeID])</td>
-    <td>If an SAI match-check (function `checkSAI()`) was made as a result of firing the activation associated with [CTNodeID], prints the student/tutor SAIs and the result of the check; the argument should be just integer inside the brackets beside the node in the `printConflictTree()` output</td>
+    <td>If an SAI match-check (function `checkSAI()`) was made as a result of firing the activation associated with [CTNodeID], prints the student/tutor SAIs and the result of the check; the argument should be the integer inside the brackets beside the node in the `printConflictTree()` output</td>
   </tr>
   <tr>
     <td>whyNot([ruleName])</td>
@@ -436,6 +436,13 @@ The following table lists a set of functions and their uses that are callable at
         <li>"M"="match", the SAI predicted by the activation matched student input</li>
         <li>"N"="no match", the predicted SAI did not match student input</li>
         <li>"S"="step", the predicted SAI both matched student input and ended the search</li>
+      </ul>
+Activation nodes in the conflict tree may be suffixed by a special character indicating the state or result of the activation, as follows:
+      <ul>
+        <li>"" [no suffix]="new", the activation has not been fired</li>
+        <li>"<b>*</b>"="fired", the activation was fired</li>
+        <li>"<b>&lt;</b>"="backtrack", the tracer backtracked after firing the activation</li>
+        <li>"<b>!</b>"="halt", the tracer halted after firing the activation</li>
       </ul>
     </td>
   </tr>
