@@ -505,7 +505,8 @@ global skill_definitions = [
   }
 ];
 ````
-Rules can instead be associated with skills individually under explicit program control by asserting facts of the type "Skill".  Any Skill type fact that is asserted along a successful chain of rule firings will also be added to the list of associated skills.  This method requires a definition of the Skill fact type. With this method, Tutorshop will not be able to determine the skills automatically upon upload. For example:
+Rules can _instead_ be associated with skills individually under explicit program control by asserting facts of the type "Skill" from a rule's then clause.  This method requires a definition of the Skill fact type. With this method, Tutorshop will not be able to determine the skills automatically upon upload. For example:
+
 ````
 //Skill fact definition
 define Skill {
@@ -531,6 +532,14 @@ rule rule1 {
 }
 ````
 
+When a skill is asserted by this method, the tracer associates that skill with the current chain of rule activations being fired. After the cycle is complete, the full set of these chains constitutes the search space or conflict tree for that cycle, where a single chain is a path through the conflict tree from root to leaf.  The tracer then selects one chain from this set to be the model's step prediction. If, during the match cycle, a correct (non-buggy) checkSAI call was successful, then the rule chain along which that call was made will be selected. Otherwise, the tracer selects a chain based on the following priorities (highest to lowest):
+<ul>
+  <li>the cycle was a hint cycle AND the chain generated hints</li>
+  <li>the model-set priority was highest (set by calling setChainPriority(n))</li>
+  <li>the SAI predicted by the chain matches the student selection</li>
+  <li>the chain was predicted first by the model (rule salience)</li>
+</ul>
+Once the tracer has selected a chain, it passes that info--including the associated skills--back to the controlling CTAT code.
 
 ### Hints and Techniques
 Some tips that might help.
