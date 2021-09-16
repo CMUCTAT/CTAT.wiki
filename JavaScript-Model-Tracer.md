@@ -539,7 +539,7 @@ When a skill is asserted by this method, the tracer associates that skill with t
   <li>the SAI predicted by the chain matches the student selection</li>
   <li>the chain was predicted first by the model (rule salience)</li>
 </ul>
-Once the tracer has selected a chain, it passes that info--including the associated skills--back to the controlling CTAT code.
+Once the tracer has selected a chain, it passes that info--including the associated skills--back to the controlling CTAT code. See [[Skill Attributes and Behavior|Skill-Attributes-and-Behavior]].
 
 ### Hints and Techniques
 Some tips that might help.
