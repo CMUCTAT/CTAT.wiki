@@ -35,13 +35,13 @@ A sample request and response are shown below. First, the JSON request from Tuto
 {
   "skills":[
     {
-      "skill_id":414,"p_initial":1.0,"p_known":1.0,"initial_opportunity_count":3,"opportunity_count":3,"history":3555,
+      "skill_id":414,"p_initial":1.0,"p_known":1.0,"initial_opportunity_count":3,"opportunity_count":11,"history":3555,
       "user":{
         "school_id":14,"standard_id":101,"user_role_id":8,"first_name":"student","last_name":"0","middle_name":"",
             "username":"stu0","email_address":"","date_of_birth":"1998-08-23","status":"Active"
       }
     },{
-      "skill_id":412,"p_initial":0.93,"p_known":0.93,"initial_opportunity_count":1,"opportunity_count":1,"history":13,
+      "skill_id":412,"p_initial":0.93,"p_known":0.93,"initial_opportunity_count":1,"opportunity_count":4,"history":13,
       "user":{
         "school_id":14,"standard_id":101,"user_role_id":8,"first_name":"student","last_name":"0","middle_name":"",
             "username":"stu0","email_address":"","date_of_birth":"1998-08-23","status":"Active"
