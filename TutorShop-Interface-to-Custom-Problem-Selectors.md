@@ -93,7 +93,7 @@ The **history** property's value is an integer which encodes a bit vector record
 
 For example, using the 2nd skill in the sample request above,
 ```JSON
-{ "skill_id":412,"p_initial":0.93,"p_known":0.93,"initial_opportunity_count":1,"opportunity_count":1,"history":13, ...}
+{ "skill_id":412,"p_initial":0.93,"p_known":0.93,"initial_opportunity_count":1,"opportunity_count":4,"history":13, ...}
 ```
 the history value, decimal 13, is 1101 in binary, meaning that among the student's last 4 opportunities at any step to learn or demonstrate skill 412, the first attempts at that step were scored as follows (right-to-left--that is, latest first):
 
