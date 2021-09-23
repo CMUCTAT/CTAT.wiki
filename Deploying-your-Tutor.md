@@ -88,14 +88,14 @@ This is the same directory structure that the CTAT HTML Editor uses by default.
 Once you have an account on TutorShop and a package .zip file, you can deploy it to TutorShop.
 
 **To deploy the package on the TutorShop LMS:** 
-1. Log in to TutorShop, click on **Packages** in the menu, then click the **Import Packages** button at the lower right; wait a bit for TutorShop to revise its package list.
+1. Log in to TutorShop, click on **Packages** in the menu, then click the **Load Packages** button at the lower right; wait a bit for TutorShop to revise its package list.
 2. After a pause, you'll see a split screen. Depending on the access you have been given, you will see either
    * A tree of folders (with root **AllTutors**) above and a list of packages below (if you have access to SVN), or 
    * A tree with one folder above for the project you have access to and a list of packages below for that project, or
    * No folder above and no packages below. 
-2. Scroll to the bottom of the page, click the **Load Zip** button near the bottom center, and browse to find your package's .zip file. TutorShop will create a package named for the folder inside your .zip file (e.g., "MyTutor"). If you're revising an existing package, TutorShop will just replace its files.
+2. Scroll to the bottom of the page, click the **Upload Zip** button near the bottom center, and use the file chooser dialogue to find your package's .zip file. TutorShop will create a package named for the folder inside your .zip file (e.g., "MyTutor"). If you're revising an existing package, TutorShop will just replace its files.
 3. Find and click on your package in the list; note the search box at the upper right.
-4. On your Package's detail screen (e.g., titled "Package: MyTutor") first choose the **Problems** tab and define the problems in your package. For TutorShop, a _problem_ is a pairing of a student interface (.html file) with a behavior graph (.brd file). Within a package, any pairing is possible; often many .brd files are paired with a single student interface. All problems in a package can share any additional files, such as images and others found in the HTML/Assets subfolder. 
+4. On your Package's detail screen (e.g., titled "Package: MyTutor") first choose the **Problems** tab and define the problems in your package. For TutorShop, a _problem_ is defined by pairing a student interface (.html file) with a problem-specific behavior graph (.brd file) or model file (.nools). Within a package, any pairing is possible; often many .brd files are paired with a single student interface. All problems in a package can share any additional files, such as images and others found in the HTML/Assets subfolder. 
    > **Note**: When selecting a student interface, be sure to select the **.html** file, not the **.ed.html** file.
 5. On the **Problem Sets** tab, define a _problem set_, which is a group of problems sequenced by an outer loop mechanism (could be random, a fixed order, adaptive or custom). All problems in a problem set must be in a single package.
    > **Note**: Some or all of the problems defined in the preceding step need to be added to the **Problems** tab in the problem set.
