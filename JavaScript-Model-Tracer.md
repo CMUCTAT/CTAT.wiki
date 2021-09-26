@@ -475,7 +475,7 @@ rule SayHello {
 ````
 
 ### Defining Skills
-Authors can associate rules with skills by declaring a global variable called "skill_definitions" in the problem-specific .nools file. The object must be initialized to an array of objects, each of which represents a skill.  When the package is uploaded to Tutorshop, Tutorshop will look for this global object definition in the problem file to determine the skills automatically.  These objects should have the following properties:
+Authors can associate rules with skills in one of two ways.  First, an author can declare a global variable called "skill_definitions" in the problem-specific .nools file. The object must be initialized to an array of objects, each of which represents a skill.  When the package is uploaded to Tutorshop, Tutorshop will look for this global object definition in the problem file to determine the skills automatically.  These objects should have the following properties:
  * ruleName: the name of the rule associated with this skill
  * category: the category the skill belongs to
  * opportunities: the number of opportunities to exercise this skill that exist in this problem  
@@ -505,7 +505,7 @@ global skill_definitions = [
   }
 ];
 ````
-Rules can _instead_ be associated with skills individually under explicit program control by asserting facts of the type "Skill" from a rule's then clause.  This method requires a definition of the Skill fact type. With this method, Tutorshop will not be able to determine the skills automatically upon upload. For example:
+Second, rules can _instead_ be associated with skills individually under explicit program control by asserting facts of the type "Skill" from a rule's then clause.  This method requires a definition of the Skill fact type. With this method, Tutorshop will not be able to determine the skills automatically upon upload. For example:
 
 ````
 //Skill fact definition
