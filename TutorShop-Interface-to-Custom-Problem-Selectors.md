@@ -35,7 +35,7 @@ A sample request and response are shown below. First, the JSON request from Tuto
 {
   "skills":[
     {
-      "skill_id":414,"p_initial":1.0,"p_known":1.0,"initial_opportunity_count":3,"opportunity_count":11,"history":3555,
+      "skill_id":414,"p_initial":1.0,"p_known":1.0,"initial_opportunity_count":3,"opportunity_count":12,"history":3555,
       "user":{
         "school_id":14,"standard_id":101,"user_role_id":8,"first_name":"student","last_name":"0","middle_name":"",
             "username":"stu0","email_address":"","date_of_birth":"1998-08-23","status":"Active"
@@ -89,13 +89,13 @@ A skill, also called a knowledge component, represents the student's mastery of 
 
 The array includes an element for each skill whose value might have been recalculated in the most recent problem set. Each array element includes a skill identifier and a number **p_known**, the most-recently-calculated probability that the student has mastered the skill. The **initial_probability** property is the value of that probability at the beginning of the problem set.
 
-The **history** property's value is an integer which encodes a bit vector recording the student's performance on that skill. The bit vector is revised only on a student's first attempt on a step: a 1 bit records a correct answer, a 0 bit records a hint request or incorrect answer. The latest result is in the vector's least significant bit (LSB). Each time the tutor revises the history, it shifts prior results leftward by 1 bit position. The **opportunity_count** property is incremented once each time a new bit is appended to the vector: hence the difference between the count at the end of a problem and the count at the end of the prior problem is the number of updates in the most recent problem. (N.B.: the **initial_opportunity_count** property is different; it changes only at the start of a problem set, not on each problem).
+The **history** property's value is an integer which encodes a bit vector recording the student's performance on that skill. The bit vector is revised only on a student's _first_ attempt on a new step associated with that skill; second and later attempts on the step will not change the bit vector. A 1 bit records a correct answer, a 0 bit records a hint request or incorrect answer. The latest result is in the vector's least significant bit (LSB). Each time the tutor revises the history, it shifts prior results leftward by 1 bit position. The **opportunity_count** property is incremented once each time a new bit is appended to the vector: hence the difference between the count at the end of a problem and the count at the end of the prior problem is the number of updates in the most recent problem. (_N.B._: the **initial_opportunity_count** property is different; it changes only at the start of a problem set, not on each problem).
 
 For example, using the 2nd skill in the sample request above,
 ```JSON
 { "skill_id":412,"p_initial":0.93,"p_known":0.93,"initial_opportunity_count":1,"opportunity_count":4,"history":13, ...}
 ```
-the history value, decimal 13, is 1101 in binary, meaning that among the student's last 4 opportunities at any step to learn or demonstrate skill 412, the first attempts at that step were scored as follows (right-to-left--that is, latest first):
+the history value, decimal 13, is 1101 in binary, meaning that among the student's last 4 opportunities at any step to learn or demonstrate skill 412, the first attempts at that step were scored as follows (right-to-left--that is, latest listed first):
 
 bit position|opportunity at step using this skill|bit value|score
 ---|---|---|---
