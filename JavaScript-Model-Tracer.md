@@ -476,7 +476,7 @@ rule SayHello {
 
 ### Defining Skills
 Authors can associate rules with skills in one of two ways.  First, an author can declare a global variable called "skill_definitions" in the problem-specific .nools file. The object must be initialized to an array of objects, each of which represents a skill.  When the package is uploaded to Tutorshop, Tutorshop will look for this global object definition in the problem file to determine the skills automatically.  These objects should have the following properties:
- * ruleName: the name of the rule associated with this skill
+ * ruleName: the name of the rule associated with this skill; _optional from CTAT release 4.5 onwards_
  * category: the category the skill belongs to
  * opportunities: the number of opportunities to exercise this skill that exist in this problem  
  * skillName: the name of the skill (_optional: defaults to_ ruleName)
@@ -505,9 +505,21 @@ global skill_definitions = [
   }
 ];
 ````
-Second, rules can _instead_ be associated with skills individually under explicit program control by asserting facts of the type "Skill" from a rule's then clause.  This method requires a definition of the Skill fact type. With this method, Tutorshop will not be able to determine the skills automatically upon upload. For example:
+Second, rules can _instead_ be associated with skills individually under explicit program control by asserting facts of the type "Skill" from a rule's then clause.  This method requires a definition of the Skill fact type. With this method, Tutorshop will not be able to determine the skills automatically upon upload _unless (from CTAT release 4.5 onwards) a_ skills_definitions _map is defined as shown above, **but with the optional ruleName property omitted**_. For example:
 
 ````
+//skill_definitions without ruleName: CTAT release 4.5 onward
+global skill_definitions = [
+  {
+    skillName: "given",
+    category: "squaring",
+    opportunities: 1,
+    label: "Enter Given",
+    description: "Choose a number the algorithm supports"
+  },
+  . . .
+];
+
 //Skill fact definition
 define Skill {
   name: null,
