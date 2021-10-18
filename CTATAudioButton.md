@@ -10,7 +10,7 @@ The CTATAudioButton is meant to deliver an audio clip to the user. The reason to
 ```
 
 ## Running Example
-[CTATAudioButton Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATAudioButton.html)
+[CTATAudioButton Example](https://cdn.ctat.cs.cmu.edu/CMUCTAT/CTAT/Examples/CTATAudioButton.html)
 
 ## Attributes and Settings
 
