@@ -10,7 +10,7 @@ _Available in CTATv4.5 and later_ This component enables users of collaborative 
 ## Running Example
 (live example will be up soon)
 
-[CTATTextInput Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATTextInput.html)
+[CTATTextInput Example](https://cdn.ctat.cs.cmu.edu/CMUCTAT/CTAT/Examples/CTATTextInput.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
