@@ -20,7 +20,7 @@ Tutorable video player, will be graded based on a student clicking play/pause:
 ````
 
 ## Running Example (graded)
-[CTATVideo Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATVideo.html)
+[CTATVideo Example](<https://cdn.jsdelivr.net/gh/CMUCTAT/CTAT@latest/Examples/CTATVideo.html>)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
