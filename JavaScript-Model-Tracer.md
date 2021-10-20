@@ -6,7 +6,8 @@ This page details the ways in which rule authors can organize production rule mo
 [Model Structure](#model-structure)  
 [Initializing Working Memory](#initializing-working-memory)  
 [Backtracking](#backtracking)  
-[Evaluating Student Input](#evaluating-student-input)  
+[Evaluating Student Input](#evaluating-student-input)
+[Correct Step Prediction](#step-prediction)
 [Providing Feedback Messages](#providing-feedback-messages)  
 [Configuring Model Behavior](#configuring-model-behavior)  
 [Setting Tracing Flags](#setting-tracing-flags)  
@@ -202,6 +203,17 @@ rule DetermineDecimalSum {
   }
 }
 ````
+
+### Correct Step Prediction
+
+As the model runs, the tracer keeps track of series or "chains" of subsequent rule firings.  Once the match cycle is complete, the full set of these chains constitutes the search space or conflict tree for that cycle, where a single chain is a path through the conflict tree from root to leaf.  The tracer then selects one chain from this set to represent the model's step prediction, or the proper step for the student to take at that point. If, during the match cycle, a correct (non-buggy) checkSAI call was successful, then the rule chain along which that call was made will be selected. Otherwise, the tracer selects a chain based on the following priorities (highest to lowest):
+<ul>
+  <li>the cycle was a hint cycle AND the chain generated hints</li>
+  <li>the model-set priority was highest (set by calling setChainPriority(n))</li>
+  <li>the SAI predicted by the chain matches the student selection</li>
+  <li>the chain was predicted first by the model (rule salience)</li>
+</ul>
+Once the tracer has selected a chain, it passes that info back to the controlling CTAT code. Which chain is selected will determine a number of things, such as which skills are credited/debited for that interaction, what feedback will be provided, and, if the student action was a hint request, which hints will be shown.  See [[Skill Attributes and Behavior|Skill-Attributes-and-Behavior]].
 
 ### Providing Feedback Messages
 
@@ -544,14 +556,7 @@ rule rule1 {
 }
 ````
 
-When a skill is asserted by this method, the tracer associates that skill with the current chain of rule activations being fired. After the cycle is complete, the full set of these chains constitutes the search space or conflict tree for that cycle, where a single chain is a path through the conflict tree from root to leaf.  The tracer then selects one chain from this set to be the model's step prediction. If, during the match cycle, a correct (non-buggy) checkSAI call was successful, then the rule chain along which that call was made will be selected. Otherwise, the tracer selects a chain based on the following priorities (highest to lowest):
-<ul>
-  <li>the cycle was a hint cycle AND the chain generated hints</li>
-  <li>the model-set priority was highest (set by calling setChainPriority(n))</li>
-  <li>the SAI predicted by the chain matches the student selection</li>
-  <li>the chain was predicted first by the model (rule salience)</li>
-</ul>
-Once the tracer has selected a chain, it passes that info--including the associated skills--back to the controlling CTAT code. See [[Skill Attributes and Behavior|Skill-Attributes-and-Behavior]].
+When a skill is asserted by this method, the tracer associates that skill with the current chain of rule activations being fired. For more info on how the tracer chooses a chain to represent an interaction, see [[Correct Step Prediction]]
 
 ### Hints and Techniques
 Some tips that might help.
