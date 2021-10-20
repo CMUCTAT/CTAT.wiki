@@ -213,7 +213,7 @@ As the model runs, the tracer keeps track of series or "chains" of subsequent ru
   <li>the SAI predicted by the chain matches the student selection</li>
   <li>the chain was predicted first by the model (rule salience)</li>
 </ul>
-Once the tracer has selected a chain, it passes that info back to the controlling CTAT code. Which chain is selected will determine a number of things, such as which skills are credited/debited for that interaction, what feedback will be provided, and, if the student action was a hint request, which hints will be shown.  See [[Skill Attributes and Behavior|Skill-Attributes-and-Behavior]].
+Once the tracer has selected a chain, it passes that info back to the controlling CTAT code. Which chain is selected will determine a number of things, such as which skills are credited/debited for that interaction, what feedback will be provided, and, if the student action was a hint request, which hints will be shown.  
 
 ### Providing Feedback Messages
 
@@ -556,7 +556,9 @@ rule rule1 {
 }
 ````
 
-When a skill is asserted by this method, the tracer associates that skill with the current chain of rule activations being fired. For more info on how the tracer chooses a chain to represent an interaction, see [[Correct Step Prediction]]
+When a skill is asserted by this method, the tracer associates that skill with the current chain of rule activations being fired. For more info on how the tracer chooses a chain to represent an interaction, see [[Correct Step Prediction|step-prediction]]
+
+For more information about skills, see [[Skill Attributes and Behavior|Skill-Attributes-and-Behavior]].
 
 ### Hints and Techniques
 Some tips that might help.
