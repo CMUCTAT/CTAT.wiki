@@ -556,7 +556,7 @@ rule rule1 {
 }
 ````
 
-When a skill is asserted by this method, the tracer associates that skill with the current chain of rule activations being fired. For more info on how the tracer chooses a chain to represent an interaction, see [[Correct Step Prediction|step-prediction]]
+When a skill is asserted by this method, the tracer associates that skill with the current chain of rule activations being fired. For more info on how the tracer chooses a chain to represent an interaction, see [[Correct Step Prediction|#correct-step-prediction]]
 
 For more information about skills, see [[Skill Attributes and Behavior|Skill-Attributes-and-Behavior]].
 
