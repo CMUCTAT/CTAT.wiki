@@ -9,7 +9,7 @@ User can add a single point to the number line between 0 and 10:
 ````
 
 ## Running Example
-[CTATNumberLine Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATNumberLine.html)
+[CTATNumberLine Example](https://cdn.ctat.cs.cmu.edu/CMUCTAT/CTAT/Examples/CTATNumberLine.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
