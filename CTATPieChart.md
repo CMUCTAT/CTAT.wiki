@@ -8,7 +8,7 @@ A component for visualizing and manipulating fractions. This component displays 
 ````
 
 ## Running Example
-[CTATPieChart Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATPieChart.html)
+[CTATPieChart Example](https://cdn.ctat.cs.cmu.edu/CMUCTAT/CTAT/Examples/CTATPieChart.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
