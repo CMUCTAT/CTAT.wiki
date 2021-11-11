@@ -7,7 +7,7 @@ This is used to display the tutor's current estimates of the student's mastery o
 ````
 
 ## Running Example
-[Fraction Addition](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/FractionAddition.html)
+[Fraction Addition](https://cdn.ctat.cs.cmu.edu/CMUCTAT/CTAT/Examples/FractionAddition.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
