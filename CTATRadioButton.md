@@ -10,7 +10,7 @@ A single selection item. Useful for limiting student to selecting a single answe
 ````
 
 ## Running Example
-[CTATRadioButton Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATRadioButton.html)
+[CTATRadioButton Example](https://cdn.ctat.cs.cmu.edu/CMUCTAT/CTAT/Examples/CTATRadioButton.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
