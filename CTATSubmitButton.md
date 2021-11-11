@@ -7,7 +7,7 @@ This component is used in conjunction with other components. It does not get gra
 ````
 
 ## Running Example
-[CTATSubmitButton Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATSubmitButton.html)
+[CTATSubmitButton Example](https://cdn.ctat.cs.cmu.edu/CMUCTAT/CTAT/Examples/CTATSubmitButton.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
