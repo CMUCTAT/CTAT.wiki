@@ -9,7 +9,7 @@ This component is meant to display non-interactive text delivered by the tutor; 
 ````
 
 ## Running Example
-[CTATTextField Example](https://cdn.rawgit.com/CMUCTAT/CTAT/latest/Examples/CTATTextField.html)
+[CTATTextField Example](https://cdn.ctat.cs.cmu.edu/CMUCTAT/CTAT/Examples/CTATTextField.html)
 
 ## Attributes and Settings
 + `id`: *Required.* The name of the component, must be a valid html id name.
