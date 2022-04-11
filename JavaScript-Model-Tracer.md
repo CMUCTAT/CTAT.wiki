@@ -213,7 +213,7 @@ As the model runs, the tracer keeps track of series or "chains" of subsequent ru
   <li>the SAI predicted by the chain matches the student selection</li>
   <li>the chain was predicted first by the model (rule salience)</li>
 </ul>
-Once the tracer has selected a chain, it passes that info back to the controlling CTAT code. Which chain is selected will determine a number of things, such as which skills are credited/debited for that interaction, what feedback will be provided, and, if the student action was a hint request, which hints will be shown.  
+Once the tracer has selected a chain, it passes that info back to the controlling CTAT code. Which chain is selected will determine a number of things, such as which skills are credited/debited for that interaction, what feedback will be provided, and, if the student action was a hint request, which hints will be shown. When the tutor is logging in the DataShop format, the selected chain and checkSAI call will determine the selection, action and input (SAI) in the tutor_message; these, in turn, affect the DataShop's default step name. See [Guide to the Tutor Message format](https://pslcdatashop.web.cmu.edu/dtd/guide/).
 
 ### Providing Feedback Messages
 
