@@ -22,7 +22,7 @@ Here is a minimal template with some comments about where to hook in your code:
 <script src="https://cdn.ctat.cs.cmu.edu/releases/current/ctatloader.js"></script>
 <script>
 function ctatOnload() {
-      initTutor({"question_file":'MyCTATComponent.brd'});
+      initTutor({"question_file":'MyBehaviorGraph.brd'});
 };
 </script>
 </head>
@@ -30,8 +30,8 @@ function ctatOnload() {
     <!-- Put your tutor here -->
     <!-- An instance of your custom component should be a div
          with a class attribute that includes the name of
-         your custom component -->
-    <!-- For example: <div class="MyComponent"></div> -->
+         your custom component with the prefix "CTAT" -->
+    <!-- For example: <div class="CTATNewComponent"></div> -->
 </body>
 </html>
 ```
@@ -42,7 +42,7 @@ Here is a basic outline of the JavaScript that can be used as a base for your cu
  * My custom component
  */
 var CustomComponent = function() {
-    CTAT.Component.Base.Tutorable.call(this, "CustomComponent", "myComponent");
+    CTAT.Component.Base.Tutorable.call(this, "CTATNewComponent", "myComponent");  // 2nd argument is class name
 
     /**
      * This function is called when CTAT initialized the tutor.
