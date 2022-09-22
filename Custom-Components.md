@@ -13,13 +13,13 @@ Here is a minimal template with some comments about where to hook in your code:
 <head>
 <meta charset="UTF-8">
 <title>My CTAT Component</title>
-<link rel="stylesheet" href="https://cdn.ctat.cs.cmu.edu/releases/latest/CTAT.min.css"/>
+<link rel="stylesheet" href="https://cdn.ctat.cs.cmu.edu/releases/current/CTAT.css"/>
 <link rel="stylesheet" href="css/ctat_example.css"/>
-<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
-<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
-<!-- Add script tag pointing to your custom component code here! -->
+<script src="https://cdn.ctat.cs.cmu.edu/releases/current/jquery.min.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/current/ctat.min.js"></script>
+<!-- Add script tag pointing to your custom component code here -->
 <!-- For example: <script src="js/MyComponent.js"></script> -->
-<script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctatloader.js"></script>
+<script src="https://cdn.ctat.cs.cmu.edu/releases/current/ctatloader.js"></script>
 <script>
 function ctatOnload() {
       initTutor({"question_file":'MyCTATComponent.brd'});
