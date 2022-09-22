@@ -93,28 +93,6 @@ var CustomComponent = function() {
 	// perform action with input
     };
 
-    /**
-     * This is run during the generation of InterfaceDescription messages and
-     * it generates interface actions for options set by the author in the
-     * html code.
-     * @returns {Array<CTATSAI>} of SAIs.
-     */
-    this.getConfigurationActions = function () {
-	var actions = [];
-	var $div = $(this.getDivWrap());
-	if ($div.attr('data-some-attribute')) {
-	    var sai = new CTATSAI();
-	    sai.setSelection(this.getName());
-	    sai.setAction('action');
-	    sai.setInput($div.attr('data-some-attribute'));
-	    actions.push(sai);
-	} // repeat if block for each of the parameters that
-	// authors can manipulate.
-	// As a reminder, custom attributes in html should have the
-	// 'data-' prefix
-	return actions;
-    };
-
     // Add additional code such as event listeners that get the component to
     // work.
 
@@ -147,7 +125,6 @@ The next step will to add event listeners and configuration actions that emit th
 
 In order for a [[CTATSubmitButton]] to work with your component, `updateSAI()` should be defined and it should update the current SAI using `setActionInput(action,input)`.
 
-If there are configuration actions that correspond to settings on the `<div>` that the tutor should be aware of or can manipulate, they should be added to the `getConfigurationActions()` method. That method should return an array of `CTATSAI`'s.
 
 ## Styling Components
 
