@@ -107,8 +107,8 @@ The syntax of these tags is: `<%=markStart|markEnd(<name>, <IDs>, [data])%>` whe
 + `[data]`: (string) *Optional.* Any additional data the author wants to include in the event.
 
 When a "markStart" or "markEnd" tag is reached during the speaking of a hint or feedback, two things happen: 
-+ <name> is added or removed to the class list of the components named in <IDs> (added if it is a "markStart" tag, removed if it is a "markEnd" tag).  Authors can add CSS to style these classes as needed.  
-+ An event is dispatched on the components named in <IDs>.  The type of the event is either "markstart" or "markend".  The `detail` property of the event object is an object with the properties `name` and `data`.  `name` stores the value of <name> from the tag, and `data` stores the value of [data], if it was included.  Authors can use event listeners to add custom handling of mark tags beyond the addition/removal of CSS classes.  
++ The name of the event is added to or removed from the class list(s) of the component(s) named in the tag (added if it is a "markStart" tag, removed if it is a "markEnd" tag).  Authors can add CSS to style these classes as needed.  
++ An event is dispatched on the components named in the tag.  The type of the event is either "markstart" or "markend".  The `detail` property of the event object is an object with the properties `name` and `data`.  `name` stores the value of <name> from the tag, and `data` stores the value of [data], if it was included.  Authors can use event listeners to add custom handling of mark tags beyond the addition/removal of CSS classes.  
 
 Here's an example hint string containing mark tags:
 
