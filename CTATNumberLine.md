@@ -28,6 +28,10 @@ User can add a single point to the number line between 0 and 10:
 + `data-ctat-point-size`: The radius of the dots representing points on the number line in pixels. Default is "7".
 + `data-ctat-snap`: If this is "true", then the user can only add points where there are tick marks and the user's point cursor will snap to the closest tick mark to the cursor when the cursor is over the CTATNumberLine additionally, the Input in the SAI will be the label of the tick mark, for example if the label on the selected tick mark is "1/2" then the input will be "1/2", not "0.5". If it is "false" the user's point cursor will be on the number line at the closest point to the cursor and the Input will be a decimal value. Default is "false".
 + `data-ctat-rotation`: The number of degrees to rotate the number line clockwise around the midpoint. Default is "0".
++ `data-ctat-label-points`: "true" or "false".  If true, labels will appear beneath user-added points which reflect the values of those points.  Default is "false".
++ `data-ctat-label-cursor`: "true" or "false".  If true, a label will appear beneath the cursor its current value.  Default is "false".
++ `data-ctat-segment-size`: A number defining the size of the line segments the number line can be divided into by the user.  If this value is nonzero, whenever a point evaluated as correct is added to the number line, if the distance between that point and another correct point, or between that point and zero, is a multiple of the segment size, a line segment will be created between those two points.  Line segments equal to the segment size will be colored green; those longer will be colored gray.  Gray segments can be divided into green segments by adding points inside them.  A value of "0" will disable this feature.  Default is "0".
++ `data-ctat-hide-denominator-ticks`: "true" or "false".  If true, ticks defined by the `data-ctat-denominator` attribute will be hidden.  Default is "false".  
 + `data-ctat-ctrl-max`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the maximum value of the number line. Default is "".
 + `data-ctat-ctrl-min`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the minimum value of the number line. Default is "".
 + `data-ctat-ctrl-large-tick`: A list of ; deliminated ids of CTAT controller components that the user interacts with to change the large tick mark step value. Default is "".
@@ -50,6 +54,12 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 | set_small_step | a number or fraction | Change the value of `data-ctat-small-tick-step` |
 | set_denominator | a number | Change the value of `data-ctat-denominator` |
 | set_precision | an integer | Set the number of decimal places to print numbers (see [Number.prototype.toPrecision()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toPrecision) for more information on appropriate values). |
+| set_label_points | "true"/"false" | Change the value of `data-ctat-label-points` |
+| set_label_cursor | "true"/"false" | Change the value of `data-ctat-label-cursor` |
+| set_segment_size | a number       | Change the value of `data-ctat-segment-size` |
+| set_hide_denominator_ticks | "true"/"false" | Change the value of `data-ctat-hide-denominator-ticks` |
+| hide_denominator_ticks | N/A | Change the value of `data-ctat-hide-denominator-ticks` to "true" |
+| show_denominator_ticks | N/A | Change the value of `data-ctat-hide-denominator-ticks` to "false" |
 
 ## Styling
 Here is a list of the default styles included in CTAT.css that govern various aspects of the look of the number line. 
