@@ -6,9 +6,9 @@ All functions that take expressions as arguments can work with either strings or
 
 All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for [logicParse](#logicparse) and [logicStringify](#logicstringify), which are meant to convert between the two types. When a function takes two or more expressions as arguments, the result type follows the type of the first expression.
 
-Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](#logicfindexpression), [logicFindRule](#logicfindrule)) return parse tree results that contain location information. This information is useful to improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
+Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](#logicfindexpression), [logicFindRule](#logicfindrule)) return parse tree results that contain location information. This information is useful to guide or improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
 
-On demand through an option parameter, some functions can return extra information, like the number of steps applied for simplification functions. When such functions are used with parse trees, the extra information is attached as a property of the parse tree. When they are used with strings, the strings are boxed in a corresponding class object, so the property can be attached to it.
+On demand through an option parameter, some functions can return extra information, like the number of steps applied for simplification functions. When such functions are used with parse trees, the extra information is attached as a property of the parse tree result. When they are used with strings, the resulting strings are boxed in a corresponding class object, so the property can be attached to it.
 
 Functions return `null` if they run into an error (like a parse error for instance). Occasionally a function might return `undefined`, such cases are documented explicitly.
 
@@ -16,18 +16,20 @@ Functions return `null` if they run into an error (like a parse error for instan
 
 The logic expressions accepted by the logic grammar consist of a set of operands connected with operators specific to propositional logic. Parentheses can also be used to group subexpressions inside larger expressions (or even around the whole expression, although it won't have any effect in this case).
 
-* Operands can be either logic variables or logic constants (*true* and *false*).
+* Operands can be either logic variables (representing propositions) or logic constants (*true* and *false*).
   * Logic variables are represented by single letters, either upper case or lower case, optionally followed by one or more digits.
-  * Logic constants are represented by the strings `TRUE`, `true`, `T`, `1`, or `⊤` for *true*, and `FALSE`, `false`, `F`, `0`, or `⊥` for *false*.
+  * Logic constants are represented by the strings `⊤`, `TRUE`, `true`, `T`, `1` for *true*, and `⊥`, `FALSE`, `false`, `F`, `0` for *false*.
 * Operators are any of the following list, in precedence order (with the associated accepted representations):
   * *NOT*: negation, unary operator represented by one of: `¬`, `~`, `!`, `-`
   * *AND*: conjunction, binary operator represented by one of: `∧`, `/\`, `&`, `&&`, `*`, `.`
   * *NAND*: negated conjunction, binary operator represented by one of: `⊼`, `↑`, `~/\`, `~&`, `~&&`, `!/\`, `!&`, `!&&`, `-/\`, `-&`, `-&&`
   * *OR*: disjunction, binary operator represented by one of: `∨`, `\/`, `|`, `||`, `+`
   * *NOR*: negated disjunction, binary operator represented by one of: `⊽`, `↓`, `~\/`, `~|`, `~||`, `!\/`, `!|`, `!||`, `-\/`, `-|`, `-||`
-  * *IF*: implication, binary operator represented by one of: `⇒`, `→`, `⊃`, `=>`, `->`
-  * *IFF*: bi-implication, binary operator represented by one of: `⇔`, `↔`, `≡`, `⊙`, `<=>`, `<->`, `=`
+  * *IF*: implication, binary operator represented by one of: `→`, `⇒`, `⊃`, `=>`, `->`
+  * *IFF*: bi-implication, binary operator represented by one of: `↔`, `⇔`, `≡`, `⊙`, `<=>`, `<->`, `=`
   * *XOR*: exclusive disjunction, binary operator represented by one of: `⊕`, `≠`, `≢`, `⊻`, `^`, `<~>`
+
+For generated expressions, the grammar will use the first symbol in each group by default. This can be changed through the use of language options, see below.
 
 ### Examples of propositional logic expressions
 
@@ -38,7 +40,9 @@ P → Q → R ↔ P ∧ Q → R
 ¬((P ∨ Q) ∧ ¬R)
 ```
 
-The language can be used in two modes: a strict mode and a non-strict mode. In strict mode all binary operator subexpressions need to be enclose in parentheses when used as operands in other expressions. In non-strict mode there's no such requirement, the parser using usual rules of precedence and associativity to interpret the expression. The language mode can be set using **logicSetMode**.
+The accepted language can be customized through a number of options set with the help of the [logicSetOptions](#logicsetoptions) function.
+
+The language can be used in two modes: a strict mode and a non-strict mode. In strict mode all binary operator subexpressions need to be enclosed in parentheses when used as operands in other expressions. In non-strict mode there's no such requirement, the parser using usual rules of precedence and associativity to interpret the expression. The language mode can be set using **logicSetMode**.
 
 ### Examples of strict mode expressions
 
@@ -225,7 +229,7 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ## Function Index
 
-* [logicSetMode](#logicsetmode)
+* [logicSetOptions](#logicsetoptions)
 * [logicParse](#logicparse)
 * [logicGetError](#logicgeterror)
 * [logicStringify](#logicstringify)
@@ -263,16 +267,16 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ## Basic Functions
 
-### logicSetMode
+### logicSetOptions
 
-**logicSetMode**(*object*)
+**logicSetOptions**(*object*)
 
 * **Arguments:**
   * *object* - an object containing settings as key-value pairs
 * **Result:** the object argument
 * **Description:** Sets the language mode to the settings given in the input object. Currently only a *strictMode* setting is supported, which determines whether the language works in strict mode or not.
 * **Usage Examples:**  
-`logicSetMode({strictMode: true})` sets the language to strict mode
+`logicSetOptions({strictMode: true})` sets the language to strict mode
 
 ### logicParse
 
