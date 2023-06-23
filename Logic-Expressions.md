@@ -4,7 +4,7 @@ CTAT comes with a module that allows manipulation of propositional logic express
 
 All functions that take expressions as arguments can work with either strings or parse trees generated in previous function calls. Authors should not rely on a particular structure of these parse trees, as that could change without notice in the future. All tree manipulation should be done through the functions below.
 
-All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for **logicParse** and **logicStringify**, which are meant to convert between the two types. When a function takes two or more expressions as arguments, the result type follows the type of the first expression.
+All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for [logicParse](#logicparse) and [logicStringify](logicstringify), which are meant to convert between the two types. When a function takes two or more expressions as arguments, the result type follows the type of the first expression.
 
 Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](#logicfindexpression), [logicFindRule](#logicfindrule)) return parse tree results that contain location information. This information is useful to improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
 
