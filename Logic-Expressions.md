@@ -6,7 +6,9 @@ All functions that take expressions as arguments can work with either strings or
 
 All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for **logicParse** and **logicStringify**, which are meant to convert between the two types. When a function takes two or more expressions as arguments, the result type follows the type of the first expression.
 
-Search functions return parse tree results that contain location information. This information is useful to improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
+Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](#logicfindexpression), [logicFindRule](#logicfindrule)) return parse tree results that contain location information. This information is useful to improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
+
+On demand through an option parameter, some functions can return extra information, like the number of steps applied for simplification functions. When such functions are used with parse trees, the extra information is attached as a property of the parse tree. When they are used with strings, the strings are boxed in a corresponding class object, so the property can be attached to it.
 
 Functions return `null` if they run into an error (like a parse error for instance). Occasionally a function might return `undefined`, such cases are documented explicitly.
 
