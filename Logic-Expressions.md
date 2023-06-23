@@ -40,23 +40,31 @@ P → Q → R ↔ P ∧ Q → R
 ¬((P ∨ Q) ∧ ¬R)
 ```
 
-The accepted language can be customized through a number of options set with the help of the [logicSetOptions](#logicsetoptions) function.
+The accepted language can be customized through a number of options set with the help of the [logicSetOptions](#logicsetoptions) function. These options are:
 
-The language can be used in two modes: a strict mode and a non-strict mode. In strict mode all binary operator subexpressions need to be enclosed in parentheses when used as operands in other expressions. In non-strict mode there's no such requirement, the parser using usual rules of precedence and associativity to interpret the expression. The language mode can be set using **logicSetMode**.
+* **strictParentheses**: In strict parentheses mode all binary operator subexpressions need to be enclosed in parentheses when used as operands in other expressions. In non-strict parentheses mode there's no such requirement, the parser using usual rules of precedence and associativity to interpret the expression. 
 
-### Examples of strict mode expressions
+#### Examples of strict parentheses mode expressions
 
 ```
 ¬P ∨ (¬R ∧ Q)
 (P ∨ R) ∨ Q
 ```
 
-### Examples of non-strict mode expressions
+#### Examples of non-strict parentheses mode expressions
 
 ```
 ¬P ∨ ¬R ∧ Q
 P ∨ R ∨ Q
 ```
+
+* **operatorStrings**: Is an object that specifies the symbols the grammar should use for the given operators in generated expressions, and also the accepted operator symbols when strictOperators mode is used.
+
+* **strictOperators**: In strict operators mode the grammar will only accept operators represented as one of the symbols in the list given as the operatorStrings option. In non-strict operators mode the grammar will accept all operator symbols in the list above.
+
+* **constantStrings**: Is an object that specifies the symbols the grammar should use for constants in generated expressions, and also the accepted constant symbols when strictOperators mode is used.
+
+* **strictConstants**: In strict constants mode the grammar will only accept constants represented as one of the symbols in the list given as the constantStrings option. In non-strict constants mode the grammar will accept all constant symbols in the list above.
 
 ## Transformation Rules
 
