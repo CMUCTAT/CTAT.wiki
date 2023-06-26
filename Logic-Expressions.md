@@ -417,8 +417,8 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Result:** a subexpression as string or tree, representing the given expression's top operator with a selected range of operands
 * **Description:** Returns a subexpression with the same operator as the top level operator in the given *expression*, and the operands a subrange of the operands of the given *expression*'s top level operator, between indices *start* and *end* - 1. If the range includes only 1 operand (*start* + 1 = *end*), the respective operand is returned as is. If *start* < 0 or *end* > *last* + 1, 0 or *last* + 1 are used instead. If *start* ≥ *end* the result is *undefined*. Operands can be subexpressions.
 * **Usage Examples:**  
-`logicGetExpression("¬R ∧ Q ∧ ¬P", {start: 0, end: 2})` returns `"¬R ∧ Q"`, 
-`logicGetExpression("¬P ∨ ¬Q ∨ R ∧ S", {start: 1})` returns `"¬Q ∨ R ∧ S"`, 
+`logicGetExpression("¬R ∧ Q ∧ ¬P", {start: 0, end: 2})` returns `"¬R ∧ Q"`  
+`logicGetExpression("¬P ∨ ¬Q ∨ R ∧ S", {start: 1})` returns `"¬Q ∨ R ∧ S"`  
 `logicGetExpression("¬P ∧ Q ∨ ¬Q ∧ R")` returns `"¬P ∧ Q ∨ ¬Q ∧ R"`  
 `logicGetExpression("¬P ∧ Q ∨ ¬Q ∧ R", {start: 1, end: 2})` returns `"¬Q ∧ R"`
 
