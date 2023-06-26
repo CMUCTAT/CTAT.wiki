@@ -10,7 +10,7 @@ Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](
 
 On demand through an option parameter, some functions can return extra information, like the number of steps applied for simplification functions. When such functions are used with parse trees, the extra information is attached as a property of the parse tree result. When they are used with strings, the resulting strings are boxed in a corresponding class object, so the property can be attached to it.
 
-By default functions return `null` if they run into an error (like a parse error for instance). Occasionally a function might return `undefined`, such cases are documented explicitly. This behavior can be changed using the *parseErrors* parser options below.
+By default functions return `null` if they run into an error (like a parse error for instance). This behavior can be changed using the *parseErrors* parser option below. Occasionally a function might return `undefined`, such cases are documented explicitly.
 
 ## Logic Language
 
@@ -68,7 +68,7 @@ The accepted language can be customized through a number of options set with the
 
 * **strictConstants**: In strict constants mode the grammar will only accept constants represented as one of the symbols in the list given as the *constantStrings* option. In non-strict constants mode the grammar will accept all constant symbols listed above. The default is `false`.
 
-* **parseErrors**: When
+* **parseErrors**: When set to `true`, it lets functions raise an exception on errors like ungrammatical expressions. When `false`, in case of an error these functions return `null`.
 
 ## Transformation Rules
 
@@ -286,9 +286,14 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *object* - an object containing settings as key-value pairs
 * **Result:** the object argument
-* **Description:** Sets the language/parser mode to the settings given in the input object. 
+* **Description:** Sets the language/parser options to the settings given in the input object. These options are described in section [Language/parser options](#language/parser-options) above. Several options can be set in the same object.
 * **Usage Examples:**  
-`logicSetOptions({strictMode: true})` sets the language to strict mode
+`logicSetOptions({strictParentheses: true})` sets the language to strict parentheses mode  
+`logicSetOptions({operatorStrings: {NOT: '~', AND: '&', OR: '|'})` sets the language operator symbols to the ones specified in the given object  
+`logicSetOptions({strictOperators: true})` sets the language to strict operators mode  
+`logicSetOptions({constantStrings: {true: 'TRUE', false: 'FALSE'})` sets the language constant symbols to the ones specified in the given object  
+`logicSetOptions({strictConstants: true})` sets the language to strict constant mode  
+`logicSetOptions({parseErrors: true})` sets the parser to the mode where it will raise exceptions in case of errors
 
 ### logicParse
 
@@ -297,7 +302,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to parse, as a string or a tree
 * **Result:** a parse tree representing the given expression
-* **Description:** Parses the given expression and returns the parse tree. If the expression cannot be parsed, it returns `null`. If the expression is already a parse tree it is returned unchanged.
+* **Description:** Parses the given expression and returns the parse tree. If the expression cannot be parsed, it returns `null` or raises a parse error, depending on the value of the *parseErrors* option. If the expression is already a parse tree it is returned unchanged.
 * **Usage Examples:**  
 `logicParse("¬P ∨ ¬R ∧ Q")` returns a parse tree representing the expression
 
@@ -319,10 +324,10 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to stringify, as a string or a tree
 * **Result:** a logic expression string representing the given expression
-* **Description:** Generates a logic expression string representing the same expression as the input parse tree. When *strictMode* is `false`, the generated expression will only have the minimum number of parentheses necessary to keep the original expression structure. If *strictMode* is `true`, each binary operator will have its subexpression enclosed in parentheses. If the input expression is a string it is returned unchanged.
+* **Description:** Generates a logic expression string representing the same expression as the input parse tree. When *strictParentheses* is `false`, the generated expression will only have the minimum number of parentheses necessary to keep the original expression structure. If *strictParentheses* is `true`, each binary operator will have its subexpression enclosed in parentheses. If the input expression is a string it is returned unchanged.
 * **Usage Examples:**  
 `logicStringify(t)` returns `¬P ∨ ¬R ∧ Q` if `t` is the tree generated from the same expression by `logicParse`  
-`logicStringify(t)` returns `¬P ∨ (¬R ∧ Q)` for the same tree with *strictMode* set to `true`
+`logicStringify(t)` returns `¬P ∨ (¬R ∧ Q)` for the same tree with *strictParentheses* set to `true`
 
 ### logicEvaluate
 
