@@ -8,9 +8,11 @@ All functions that return expressions can generate them either as strings or par
 
 Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](#logicfindexpression), [logicFindRule](#logicfindrule)) return parse tree results that contain location information. This information is useful to guide or improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
 
-On demand through an option parameter, some functions can return extra information, like the number of steps applied for simplification functions. When such functions are used with parse trees, the extra information is attached as a property of the parse tree result. When they are used with strings, the resulting strings are boxed in a corresponding class object, so the property can be attached to it.
+Some functions can take a few option parameters that affect how the function is working or what kind of results it is returning. These options are accepted as an optional javascript object where the keys are the parameter names and the values select the various options (most often `true` or `false`).
 
-By default functions return `null` if they run into an error (like a parse error for instance). This behavior can be changed using the *parseErrors* parser option below. Occasionally a function might return `undefined`, such cases are documented explicitly.
+On demand through an option parameter, some functions can return extra information, like the number of steps applied in case of simplification functions. When such functions are used with parse trees, the extra information is attached as a property of the parse tree result. When they are used with strings, the resulting strings are boxed in a corresponding class object, so the property can be attached to it.
+
+By default functions return `null` if they run into an error (like a parse error for instance). This behavior can be changed using the *parseErrors* parser option below. Occasionally a function might return `undefined`, such cases are documented explicitly below.
 
 ## Logic Language
 
@@ -18,7 +20,7 @@ The logic expressions accepted by the logic grammar consist of a set of operands
 
 * Operands can be either logic variables (representing propositions) or logic constants (*true* and *false*).
   * Logic variables are represented by single letters, either upper case or lower case, optionally followed by one or more digits.
-  * Logic constants are represented by the strings `⊤`, `TRUE`, `true`, `T`, `1` for *true*, and `⊥`, `FALSE`, `false`, `F`, `0` for *false*.
+  * Logic constants are represented by the symbols `⊤`, `TRUE`, `true`, `T`, `1` for *true*, and `⊥`, `FALSE`, `false`, `F`, `0` for *false*.
 * Operators are any of the following list, in precedence order (with the associated accepted representations):
   * *NOT*: negation, unary operator represented by one of: `¬`, `~`, `!`, `-`
   * *AND*: conjunction, binary operator represented by one of: `∧`, `/\`, `&`, `&&`, `*`, `.`
@@ -60,13 +62,13 @@ The accepted language can be customized through a number of options set with the
   P ∨ R ∨ Q
   ```
 
-* **operatorStrings**: This option specifies the symbols the grammar will use for the given operators in generated expressions, and also the operator symbols it will accept when parsing expressions with *strictOperators* mode enabled. The defaults are all symbols listed above for parsing, and the first symbols in each list for generation.
+* **operatorSymbols**: This option specifies the symbols the grammar will use for the given operators in generated expressions, and also the operator symbols it will accept when parsing expressions with *strictOperators* mode enabled. The defaults are all symbols listed above for parsing, and the first symbols in each list for generation.
 
-* **strictOperators**: In strict operators mode the grammar will only accept operators represented as one of the symbols in the list given as the *operatorStrings* option. In non-strict operators mode the grammar will accept all operator symbols listed above. The default is `false`.
+* **strictOperators**: In strict operators mode the grammar will only accept operators represented as one of the symbols in the list given as the *operatorSymbols* option. In non-strict operators mode the grammar will accept all operator symbols listed above. The default is `false`.
 
-* **constantStrings**: This option specifies the symbols the grammar will use for constants (*true*, *false*) in generated expressions, and also the constant symbols it will accept when parsing expressions with *strictOperators* mode enabled. The defaults are all symbols listed above for parsing, and the first symbols in each list for generation.
+* **constantSymbols**: This option specifies the symbols the grammar will use for constants (*true*, *false*) in generated expressions, and also the constant symbols it will accept when parsing expressions with *strictOperators* mode enabled. The defaults are all symbols listed above for parsing, and the first symbols in each list for generation.
 
-* **strictConstants**: In strict constants mode the grammar will only accept constants represented as one of the symbols in the list given as the *constantStrings* option. In non-strict constants mode the grammar will accept all constant symbols listed above. The default is `false`.
+* **strictConstants**: In strict constants mode the grammar will only accept constants represented as one of the symbols in the list given as the *constantSymbols* option. In non-strict constants mode the grammar will accept all constant symbols listed above. The default is `false`.
 
 * **parseErrors**: When set to `true`, it lets functions raise an exception on errors like ungrammatical expressions. When `false`, in case of an error these functions return `null`.
 
@@ -289,9 +291,9 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Description:** Sets the language/parser options to the settings given in the input object. These options are described in section [Language/parser options](#language/parser-options) above. Several options can be set in the same object.
 * **Usage Examples:**  
 `logicSetOptions({strictParentheses: true})` sets the language to strict parentheses mode  
-`logicSetOptions({operatorStrings: {NOT: '~', AND: '&', OR: '|'})` sets the language operator symbols to the ones specified in the given object  
+`logicSetOptions({operatorSymbols: {NOT: '~', AND: '&', OR: '|'})` sets the language operator symbols to the ones specified in the given object  
 `logicSetOptions({strictOperators: true})` sets the language to strict operators mode  
-`logicSetOptions({constantStrings: {true: 'TRUE', false: 'FALSE'})` sets the language constant symbols to the ones specified in the given object  
+`logicSetOptions({constantSymbols: {true: 'TRUE', false: 'FALSE'})` sets the language constant symbols to the ones specified in the given object  
 `logicSetOptions({strictConstants: true})` sets the language to strict constant mode  
 `logicSetOptions({parseErrors: true})` sets the parser to the mode where it will raise exceptions in case of errors
 
@@ -324,7 +326,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *expression* - a logic expression to stringify, as a string or a tree
 * **Result:** a logic expression string representing the given expression
-* **Description:** Generates a logic expression string representing the same expression as the input parse tree. When *strictParentheses* is `false`, the generated expression will only have the minimum number of parentheses necessary to keep the original expression structure. If *strictParentheses* is `true`, each binary operator will have its subexpression enclosed in parentheses. If the input expression is a string it is returned unchanged.
+* **Description:** Generates a logic expression string representing the same expression as the input parse tree. When *strictParentheses* language option is `false`, the generated expression will only have the minimum number of parentheses necessary to keep the original expression structure. If *strictParentheses* is `true`, each binary operator will have its subexpression enclosed in parentheses. If the input expression is a string it is returned unchanged.
 * **Usage Examples:**  
 `logicStringify(t)` returns `¬P ∨ ¬R ∧ Q` if `t` is the tree generated from the same expression by `logicParse`  
 `logicStringify(t)` returns `¬P ∨ (¬R ∧ Q)` for the same tree with *strictParentheses* set to `true`
@@ -334,12 +336,14 @@ Some of the functions below take one or a list of transformation rules, and they
 **logicEvaluate**(*expression*, *bindings = null*)
 * **Arguments:**
   * *expression* - a logic expression to evaluate, as a string or a tree
-  * *bindings* - an optional object representing a list of variable bindings
+  * *bindings* - an optional object representing an object of variable bindings
 * **Result:** a logic value (`true` or `false`) representing the expression value, or `undefined` if unknown
 * **Description:** Returns a logic value determined by evaluating the given logic expression according to the operators' truth tables. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Missing variables are considered unknown, which might lead to the whole expression to evaluate to unknown. In this case the function returns `undefined`.
 * **Usage Examples:**  
-`logicEvaluate("P ∧ TRUE")` returns `false` if the value of variable `P` in the variable table is `false`, or it returns `undefined` if the variable is missing  
-`logicEvaluate("P ∨ TRUE")` returns `true` no matter what the value of variable `P` is or whether it is even defined
+`logicEvaluate("P ∧ TRUE", {P: 'FALSE'})` returns `false`  
+`logicEvaluate("P ∧ TRUE", {P: 'TRUE'})` returns `true`  
+`logicEvaluate("P ∧ TRUE")` returns `undefined`   
+`logicEvaluate("P ∨ TRUE")` returns `true` no matter what the value of variable `P` is
 
 ### logicSort
 
@@ -355,28 +359,28 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ### logicGetOperator
 
-**logicGetOperator**(*expression*, *symbol = false*)
+**logicGetOperator**(*expression*, *{symbol = false}*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
-  * *symbol* - an optional boolean indicating whether the result should be the actual symbol used, or rather the operator name
+  * *symbol* - an option boolean indicating whether the result should be the actual symbol used, or rather the operator name
 * **Result:** an operator string representing the main operator in the expression
 * **Description:** Returns the main operator of the given expression. If *symbol* is true, it will return the actual symbol used in the expression, otherwise it will return the operator name in the operator list above.
 * **Usage Examples:**  
 `logicGetOperator("¬R ∧ Q ∨ ¬P")` returns `"OR"`  
-`logicGetOperator("¬(¬P ∨ ¬Q)", true)` returns `"¬"`  
+`logicGetOperator("¬(¬P ∨ ¬Q)", {symbol: true})` returns `"¬"`  
 `logicGetOperator("P → Q → R ↔ P ∧ Q → R")` returns `"IFF"`
 
 ### logicGetOperators
 
-**logicGetOperators**(*expression*, *symbols = false*)
+**logicGetOperators**(*expression*, *{symbols = false}*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
-  * *symbols* - an optional boolean indicating whether the results should be the actual symbols used, or rather operator names
+  * *symbols* - an option boolean indicating whether the results should be the actual symbols used, or rather operator names
 * **Result:** an array of operator strings representing all operators in the expression
 * **Description:** Returns the list (as a Javascript array) of operators in the given expression. If *symbols* is true, it will return the actual symbols used in the expression, otherwise it will return the operator names in the operator list above. The list is sorted by the order of the operators in the expression (inorder tree traversal) and can contain duplicates.
 * **Usage Examples:**  
 `logicGetOperators("¬R ∧ Q ∨ ¬P")` returns `["NOT", "AND", "OR", "NOT"]`  
-`logicGetOperators("¬(¬P ∨ ¬Q)", true)` returns `["¬", "¬", "∨", "¬"]`  
+`logicGetOperators("¬(¬P ∨ ¬Q)", {symbols: true})` returns `["¬", "¬", "∨", "¬"]`  
 `logicGetOperators("P → Q → R ↔ P ∧ Q → R")` returns `["IF", "IF", "IFF", "AND", "IF"]`
 
 ### logicGetVariables
@@ -405,17 +409,18 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ### logicGetExpression
 
-**logicGetExpression**(*expression*, *start = 0*, *end = length - 1*)
+**logicGetExpression**(*expression*, *{start = 0, end = last + 1}*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
-  * *start* - an optional integer representing the start index (defaulting to 0)
-  * *end* - an optional integer representing the end index (defaulting to the last operand index)
+  * *start* - an optional integer representing the start operand index (defaulting to 0)
+  * *end* - an optional integer representing the index past the end operand (defaulting to the end of the expression)
 * **Result:** a subexpression as string or tree, representing the given expression's top operator with a selected range of operands
-* **Description:** Returns a subexpression with the same operator as the top level operator in the given *expression*, and the operands a subrange of the operands of the given *expression*'s top level operator, between indices *start* and *end*. The range must include at least 2 operands, otherwise the result is *null*.
+* **Description:** Returns a subexpression with the same operator as the top level operator in the given *expression*, and the operands a subrange of the operands of the given *expression*'s top level operator, between indices *start* and *end* - 1. If the range includes only 1 operand (*start* + 1 = *end*), the respective operand is returned as is. If *start* < 0 or *end* > *last* + 1, 0 or *last* + 1 are used instead. If *start* >= *end* the result is *undefined*. Operands can be subexpressions.
 * **Usage Examples:**  
-`logicGetExpression("¬R ∧ Q ∧ ¬P", 0, 1)` returns `"¬R ∧ Q"`  
-`logicGetExpression("¬P ∨ ¬Q ∨ R ∧ S", 1)` returns `"¬Q ∨ R ∧ S"`  
-`logicGetExpression("¬P ∧ Q ∨ ¬Q ∧ R")` returns `"¬P ∧ Q ∨ ¬Q ∧ R"`
+`logicGetExpression("¬R ∧ Q ∧ ¬P", {start: 0, end: 2})` returns `"¬R ∧ Q"`  
+`logicGetExpression("¬P ∨ ¬Q ∨ R ∧ S", {start: 1})` returns `"¬Q ∨ R ∧ S"`  
+`logicGetExpression("¬P ∧ Q ∨ ¬Q ∧ R")` returns `"¬P ∧ Q ∨ ¬Q ∧ R"`  
+`logicGetExpression("¬P ∧ Q ∨ ¬Q ∧ R", {start: 1, end: 2})` returns `"¬Q ∧ R"`
 
 ## Expression Search
 
