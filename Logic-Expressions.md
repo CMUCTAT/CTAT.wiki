@@ -10,7 +10,7 @@ Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](
 
 On demand through an option parameter, some functions can return extra information, like the number of steps applied for simplification functions. When such functions are used with parse trees, the extra information is attached as a property of the parse tree result. When they are used with strings, the resulting strings are boxed in a corresponding class object, so the property can be attached to it.
 
-Functions return `null` if they run into an error (like a parse error for instance). Occasionally a function might return `undefined`, such cases are documented explicitly.
+By default functions return `null` if they run into an error (like a parse error for instance). Occasionally a function might return `undefined`, such cases are documented explicitly. This behavior can be changed using the *parseErrors* parser options below.
 
 ## Logic Language
 
@@ -31,7 +31,7 @@ The logic expressions accepted by the logic grammar consist of a set of operands
 
 For generated expressions, the grammar will use the first symbol in each group by default. This can be changed through the use of language options, see below.
 
-### Examples of propositional logic expressions
+#### Examples of propositional logic expressions
 
 ```
 ¬(¬P ∨ ¬Q)
@@ -40,38 +40,42 @@ P → Q → R ↔ P ∧ Q → R
 ¬((P ∨ Q) ∧ ¬R)
 ```
 
+### Language/parser options
+
 The accepted language can be customized through a number of options set with the help of the [logicSetOptions](#logicsetoptions) function. These options are:
 
-* **strictParentheses**: In strict parentheses mode all binary operator subexpressions need to be enclosed in parentheses when used as operands in other expressions. In non-strict parentheses mode there's no such requirement, the parser using usual rules of precedence and associativity to interpret the expression. 
+* **strictParentheses**: In strict parentheses mode all binary operator subexpressions need to be enclosed in parentheses when used as operands in other expressions. In non-strict parentheses mode there's no such requirement, the parser using usual rules of precedence and associativity to interpret the expression. The default is `false`.
 
-#### Examples of strict parentheses mode expressions
+  #### Examples of strict parentheses mode expressions
 
-```
-¬P ∨ (¬R ∧ Q)
-(P ∨ R) ∨ Q
-```
+  ```
+  ¬P ∨ (¬R ∧ Q)
+  (P ∨ R) ∨ Q
+  ```
 
-#### Examples of non-strict parentheses mode expressions
+  #### Examples of non-strict parentheses mode expressions
 
-```
-¬P ∨ ¬R ∧ Q
-P ∨ R ∨ Q
-```
+  ```
+  ¬P ∨ ¬R ∧ Q
+  P ∨ R ∨ Q
+  ```
 
-* **operatorStrings**: Is an object that specifies the symbols the grammar should use for the given operators in generated expressions, and also the accepted operator symbols when strictOperators mode is used.
+* **operatorStrings**: This option specifies the symbols the grammar will use for the given operators in generated expressions, and also the operator symbols it will accept when parsing expressions with *strictOperators* mode enabled. The defaults are all symbols listed above for parsing, and the first symbols in each list for generation.
 
-* **strictOperators**: In strict operators mode the grammar will only accept operators represented as one of the symbols in the list given as the operatorStrings option. In non-strict operators mode the grammar will accept all operator symbols in the list above.
+* **strictOperators**: In strict operators mode the grammar will only accept operators represented as one of the symbols in the list given as the *operatorStrings* option. In non-strict operators mode the grammar will accept all operator symbols listed above. The default is `false`.
 
-* **constantStrings**: Is an object that specifies the symbols the grammar should use for constants in generated expressions, and also the accepted constant symbols when strictOperators mode is used.
+* **constantStrings**: This option specifies the symbols the grammar will use for constants (*true*, *false*) in generated expressions, and also the constant symbols it will accept when parsing expressions with *strictOperators* mode enabled. The defaults are all symbols listed above for parsing, and the first symbols in each list for generation.
 
-* **strictConstants**: In strict constants mode the grammar will only accept constants represented as one of the symbols in the list given as the constantStrings option. In non-strict constants mode the grammar will accept all constant symbols in the list above.
+* **strictConstants**: In strict constants mode the grammar will only accept constants represented as one of the symbols in the list given as the *constantStrings* option. In non-strict constants mode the grammar will accept all constant symbols listed above. The default is `false`.
+
+* **parseErrors**: When
 
 ## Transformation Rules
 
 Some of the functions below take one or a list of transformation rules, and they apply those rules to expressions given as arguments. These rules correspond to propositional logic axioms or theorems. Most rules can be applied in two different directions, as indicated below. The forward direction is taken to be the direction that is useful in the process of reducing an expression to one of the normal forms, even if it results in a more complex expression. Here's a list of the rules that can be applied to expressions. The transformation formulas below are considered formula schemas, in that the variables can be consistently substituted with any other expressions.
 
 ### Index
-* [truth](#truth)
+* [truthValues](#truthValues)
 * [domination](#domination)
 * [negation](#negation)
 * [identity](#identity)
@@ -89,7 +93,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * [exclusiveDisjunction](#exclusivedisjunction)
 * [exclusiveDisjunctionToImplication](#exclusivedisjunctiontoimplication)
 
-### truth
+### truthValues
 * **Description:** Transforms negated logic constants into the opposite values.
 * **Formulas:**
   * *forward:*  
@@ -282,7 +286,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Arguments:**
   * *object* - an object containing settings as key-value pairs
 * **Result:** the object argument
-* **Description:** Sets the language mode to the settings given in the input object. Currently only a *strictMode* setting is supported, which determines whether the language works in strict mode or not.
+* **Description:** Sets the language/parser mode to the settings given in the input object. 
 * **Usage Examples:**  
 `logicSetOptions({strictMode: true})` sets the language to strict mode
 
