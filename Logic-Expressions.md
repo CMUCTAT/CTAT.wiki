@@ -491,9 +491,9 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** an expression as a string or tree, representing the result of applying the given rules to the given expression
 * **Description:** Returns an expression that is the result of applying the rule or rules in the given second argument to the expression in the first argument. *reverse* indicates whether the rules are applied in the 'reverse' direction. *global* indicates whether the rules are applied to the whole expression rather than only to the main operator in the expression.
 * **Usage Examples:**  
-`logicApplyRules("¬(¬P ∨ ¬Q)", "deMorgan")` returns `"¬¬P ∧ ¬¬Q"`  
-`logicApplyRules("¬(¬P ∨ ¬Q)", "deMorgan", true, true)` returns `"¬¬(P ∧ Q)"`  
-`logicApplyRules("P → Q → R ↔ P ∧ Q → R", "implication", false, true)` returns `"¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R"`
+`logicApplyRules("¬(¬P ∨ ¬Q)", "deMorgan")` => `"¬¬P ∧ ¬¬Q"`  
+`logicApplyRules("¬(¬P ∨ ¬Q)", "deMorgan", true, true)` => `"¬¬(P ∧ Q)"`  
+`logicApplyRules("P → Q → R ↔ P ∧ Q → R", "implication", false, true)` => `"¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R"`
 
 ### logicCreateExpression
 
@@ -504,8 +504,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a new expression as a string or tree, representing the result of creating a new expression with the given operator and operands
 * **Description:** Returns a new expression created by using the given *operator* as the main operator and the given *expression...* as its operands. Returns null if not enough operands are provided. Ignores any extra operands (but 'AND' and 'OR' operators can take any number of operands higher or equal than 2). The *operator* is one of the string names in the list of operators above.
 * **Usage Examples:**  
-`logicCreateExpression("OR", "P", "Q ∨ P ∧ S")` returns `"P ∨ Q ∨ P ∧ S"`  
-`logicCreateExpression("AND", "P ∨ Q ∨ P ∧ S", "Q")` returns `"(P ∨ Q ∨ P ∧ S) ∧ Q"`
+`logicCreateExpression("OR", "P", "Q ∨ P ∧ S")` => `"P ∨ Q ∨ P ∧ S"`  
+`logicCreateExpression("AND", "P ∨ Q ∨ P ∧ S", "Q")` => `"(P ∨ Q ∨ P ∧ S) ∧ Q"`
 
 ### logicReplaceExpression
 
@@ -518,8 +518,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** an expression as a string or tree, representing the result of the replacement
 * **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *oldsubexpression*. If the *index* parameter is missing and *oldsubexpression* is a parse tree obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *subexpression* does not include location information, *index* defaults to 0.
 * **Usage Examples:**  
-`logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 0)` returns `"V ∧ W ∨ Q ∨ P ∧ S"`  
-`logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 1)` returns `"P ∨ Q ∨ (V ∧ W) ∧ S"`
+`logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 0)` => `"V ∧ W ∨ Q ∨ P ∧ S"`  
+`logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 1)` => `"P ∨ Q ∨ (V ∧ W) ∧ S"`
 
 ### logicDeleteExpression
 
@@ -531,8 +531,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** an expression as a string or tree, representing the result of the deletion
 * **Description:** Returns a new expression that is the result of deleting the *subexpression*, together with its corresponding operators, from *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *subexpression*. If the *index* parameter is missing and *subexpression* is a parse tree obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *subexpression* does not include location information, *index* defaults to 0.
 * **Usage Examples:**  
-`logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", 0)` returns `"Q ∨ P ∧ S"`  
-`logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", 1)` returns `"P ∨ Q ∨ S"`
+`logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", 0)` => `"Q ∨ P ∧ S"`  
+`logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", 1)` => `"P ∨ Q ∨ S"`
 
 ## Expression Simplifications
 
@@ -545,8 +545,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a negative normal form expression equivalent to the given expression, as a string or tree
 * **Description:** Returns an expression that represents the given expression reduced to negative normal form and simplified. If *steps* is `true`, then the parse tree result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
-`logicSimplifyNNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
-`logicSimplifyNNF("¬((P ∨ Q) ∧ ¬R)")` returns `"R ∨ ¬P ∧ ¬Q"`
+`logicSimplifyNNF("¬(¬P ∨ ¬Q)")` => `"P ∧ Q"`  
+`logicSimplifyNNF("¬((P ∨ Q) ∧ ¬R)")` => `"R ∨ ¬P ∧ ¬Q"`
 
 ### logicSimplifyCNF
 
@@ -557,8 +557,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a conjunctive normal form expression equivalent to the given expression, as a string or tree
 * **Description:** Returns an expression that represents the given expression reduced to conjunctive normal form and simplified. If *steps* is `true`, then the parse tree result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
-`logicSimplifyCNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
-`logicSimplifyCNF("¬((P ∨ Q) ∧ ¬R)")` returns `"(¬P ∨ R) ∧ (¬Q ∨ R)"`
+`logicSimplifyCNF("¬(¬P ∨ ¬Q)")` => `"P ∧ Q"`  
+`logicSimplifyCNF("¬((P ∨ Q) ∧ ¬R)")` => `"(¬P ∨ R) ∧ (¬Q ∨ R)"`
 
 ### logicSimplifyDNF
 
@@ -569,8 +569,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a disjunctive normal form expression equivalent to the given expression, as a string or tree
 * **Description:** Returns an expression that represents the given expression reduced to disjunctive normal form and simplified. If *steps* is `true`, then the parse tree result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
-`logicSimplifyDNF("¬(¬P ∨ ¬Q)")` returns `"P ∧ Q"`  
-`logicSimplifyDNF("¬((P ∨ Q) ∧ ¬R)")` returns `"R ∨ ¬P ∧ ¬Q"`
+`logicSimplifyDNF("¬(¬P ∨ ¬Q)")` => `"P ∧ Q"`  
+`logicSimplifyDNF("¬((P ∨ Q) ∧ ¬R)")` => `"R ∨ ¬P ∧ ¬Q"`
 
 ## Basic Expression Tests
 
@@ -582,8 +582,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indication whether the given expression is valid or not
 * **Description:** Returns a boolean value that indicates whether the given expression is valid or not. Expression validity is checked by attempting to parse it.
 * **Usage Examples:**  
-`logicValid("¬(¬P ∨ ¬Q)")` returns `true`  
-`logicValid("¬(¬P ∨ ¬Q")` returns `false`
+`logicValid("¬(¬P ∨ ¬Q)")` => `true`  
+`logicValid("¬(¬P ∨ ¬Q")` => `false`
 
 ### logicValued
 
@@ -594,8 +594,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indicating whether the given expression has a value or is unknown
 * **Description:** Returns a boolean value that indicates whether the given expression can be evaluated to a logic value or not (because some variables might be unknown). The test is performed by attempting to evaluate the expression using function `logicEvaluate`. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument.
 * **Usage Examples:**  
-`logicValid("¬(¬P ∨ ¬Q)")` returns `true` if variables `P` and `Q` are defined in the variable table, otherwise `undefined`  
-`logicValid("¬(¬P ∨ ¬Q")` returns `null`
+`logicValid("¬(¬P ∨ ¬Q)")` => `true` if variables `P` and `Q` are defined in the variable table, otherwise `undefined`  
+`logicValid("¬(¬P ∨ ¬Q")` => `null`
 
 ### logicSorted
 
@@ -605,8 +605,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indicating whether the given expression is sorted
 * **Description:** Returns a boolean value that indicates whether the given expression is sorted. The testing is done by sorting the expression and comparing the result against the original parsed expression.
 * **Usage Examples:**  
-`logicSorted("¬((P ∨ Q) ∧ ¬R)")` returns `false`  
-`logicSorted("¬(¬R ∧ (P ∨ Q))")` returns `true`
+`logicSorted("¬((P ∨ Q) ∧ ¬R)")` => `false`  
+`logicSorted("¬(¬R ∧ (P ∨ Q))")` => `true`
 
 ## Expression Normal Form Tests
 
@@ -618,8 +618,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indicating if the given expression is in NNF
 * **Description:** Returns a boolean value that indicates whether the given expression is in negative normal form. The test is done by checking the conditions for the negative normal form.
 * **Usage Examples:**  
-`logicCheckNNF("¬(¬P ∨ ¬Q)")` returns `false`  
-`logicCheckNNF("¬P ∨ ¬Q")` returns `true`
+`logicCheckNNF("¬(¬P ∨ ¬Q)")` => `false`  
+`logicCheckNNF("¬P ∨ ¬Q")` => `true`
 
 ### logicCheckCNF
 
@@ -629,8 +629,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indicating if the given expression is in CNF
 * **Description:** Returns a boolean value that indicates whether the given expression is in conjunctive normal form. The test is done by checking the conditions for the conjunctive normal form.
 * **Usage Examples:**  
-`logicCheckCNF("¬((P ∨ Q) ∧ ¬R)")` returns `false`  
-`logicCheckCNF("(P ∨ Q) ∧ ¬R")` returns `true`
+`logicCheckCNF("¬((P ∨ Q) ∧ ¬R)")` => `false`  
+`logicCheckCNF("(P ∨ Q) ∧ ¬R")` => `true`
 
 ### logicCheckDNF
 
@@ -640,8 +640,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indicating if the given expression is in DNF
 * **Description:** Returns a boolean value that indicates whether the given expression is in disjunctive normal form. The test is done by checking the conditions for the disjunctive normal form.
 * **Usage Examples:**  
-`logicCheckDNF("(P ∨ Q) ∧ ¬R")` returns `false`  
-`logicCheckDNF("P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`
+`logicCheckDNF("(P ∨ Q) ∧ ¬R")` => `false`  
+`logicCheckDNF("P ∧ ¬R ∨ Q ∧ ¬R")` => `true`
 
 ## Expression Simplification Tests
 
@@ -653,8 +653,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indicating if the given expression is simplified NNF
 * **Description:** Returns a boolean value that indicates whether the given expression is in simplified negative normal form. The test is done by reducing the expression to negative normal form, simplifying it, and comparing the result against the original parsed expression.
 * **Usage Examples:**  
-`logicSimplifiedNNF("¬(¬P ∨ ¬Q)")` returns `false`  
-`logicSimplifiedNNF("¬P ∨ ¬Q")` returns `true`
+`logicSimplifiedNNF("¬(¬P ∨ ¬Q)")` => `false`  
+`logicSimplifiedNNF("¬P ∨ ¬Q")` => `true`
 
 ### logicSimplifiedCNF
 
@@ -664,8 +664,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indicating if the given expression is simplified CNF
 * **Description:** Returns a boolean value that indicates whether the given expression is in simplified conjunctive normal form. The test is done by reducing the expression to conjunctive normal form, simplifying it, and comparing the result against the original parsed expression.
 * **Usage Examples:**  
-`logicSimplifiedCNF("¬((P ∨ Q) ∧ ¬R)")` returns `false`  
-`logicSimplifiedCNF("(P ∨ Q) ∧ ¬R")` returns `true`
+`logicSimplifiedCNF("¬((P ∨ Q) ∧ ¬R)")` => `false`  
+`logicSimplifiedCNF("(P ∨ Q) ∧ ¬R")` => `true`
 
 ### logicSimplifiedDNF
 
@@ -675,8 +675,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indicating if the given expression is simplified DNF
 * **Description:** Returns a boolean value that indicates whether the given expression is in simplified disjunctive normal form. The test is done by reducing the expression to disjunctive normal form, simplifying it, and comparing the result against the original parsed expression.
 * **Usage Examples:**  
-`logicSimplifiedDNF("(P ∨ Q) ∧ ¬R")` returns `false`  
-`logicSimplifiedDNF("P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`
+`logicSimplifiedDNF("(P ∨ Q) ∧ ¬R")` => `false`  
+`logicSimplifiedDNF("P ∧ ¬R ∨ Q ∧ ¬R")` => `true`
 
 ## Expression Comparison Tests
 
@@ -689,8 +689,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indicating whether the given expressions are identical
 * **Description:** Returns a boolean value that indicates whether the two given expressions are identical. Identity is tested by parsing and sorting the two expressions and comparing the results, so two expressions ordered differently are still considered identical.
 * **Usage Examples:**  
-`logicIdentical("(P ∨ Q) ∧ ¬R", "¬R ∧ (P ∨ Q)")` returns `true`  
-`logicIdentical("(P ∨ Q) ∧ ¬R", "P ∨ Q ∧ ¬R")` returns `false`
+`logicIdentical("(P ∨ Q) ∧ ¬R", "¬R ∧ (P ∨ Q)")` => `true`  
+`logicIdentical("(P ∨ Q) ∧ ¬R", "P ∨ Q ∧ ¬R")` => `false`
 
 ### logicEqual
 
@@ -702,8 +702,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indicating whether the given expressions have the same value
 * **Description:** Returns a boolean value that indicates whether the two given expressions evaluate to the same logic value. The test is performed by evaluating the two expressions using function `logicEvaluate`, and comparing the results. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. If one of the two expressions evaluates to `undefined`, the comparison result is also `undefined`.
 * **Usage Examples:**  
-`logicEqual("P", "Q")` returns `true` if variables `P` and `Q` have the same value in the variable table  
-`logicEqual("P", "Q")` returns `undefined` if at least one of the two variables is missing from the variable table
+`logicEqual("P", "Q")` => `true` if variables `P` and `Q` have the same value in the variable table  
+`logicEqual("P", "Q")` => `undefined` if at least one of the two variables is missing from the variable table
 
 ### logicEquivalent
 
@@ -714,8 +714,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indicating whether the given expressions are equivalent
 * **Description:** Returns a boolean value that indicates whether the two given expressions are equivalent. The test is performed by reducing the two expressions to simplified disjunctive normal form and comparing the results.
 * **Usage Examples:**  
-`logicEquivalent("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`  
-`logicEquivalent("¬(¬P ∨ ¬Q)", "P ∨ Q")` returns `false`
+`logicEquivalent("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` => `true`  
+`logicEquivalent("¬(¬P ∨ ¬Q)", "P ∨ Q")` => `false`
 
 ### logicSemanticEquivalent
 
@@ -726,8 +726,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a boolean value indicating whether the given expressions are semantically equivalent
 * **Description:** Returns a boolean value that indicates whether the two given expressions are semantically equivalent. The test is performed by computing all truth table values for the two expressions and checking whether their values are the same for all combinations of input variables.
 * **Usage Examples:**  
-`logicSemanticEquivalent("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` returns `true`  
-`logicSemanticEquivalent("¬(¬P ∨ ¬Q)", "P ∨ Q")` returns `false`
+`logicSemanticEquivalent("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` => `true`  
+`logicSemanticEquivalent("¬(¬P ∨ ¬Q)", "P ∨ Q")` => `false`
 
 ### logicFindCounterExample
 
@@ -738,5 +738,5 @@ If *paths* is set to `true`, the result will include location information in the
 * **Result:** a variable binding object showing a case where the values of the given expressions are different, or `undefined`
 * **Description:** Returns an object containing a list of variable bindings for which the two expressions have different values. The test is performed by computing all truth table values for the two expressions and checking whether their values are the same for all combinations of input variables. If no difference is found for any binding set, it returns `undefined`.
 * **Usage Examples:**  
-`logicFindCounterExample("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` returns `undefined`  
-`logicFindCounterExample("¬(¬P ∨ ¬Q)", "P ∨ Q")` returns `{ P: true, Q: false }`
+`logicFindCounterExample("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` => `undefined`  
+`logicFindCounterExample("¬(¬P ∨ ¬Q)", "P ∨ Q")` => `{ P: true, Q: false }`
