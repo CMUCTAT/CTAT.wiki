@@ -416,8 +416,8 @@ This group of functions search a given expression for generic types of elements 
 **logicGetExpression**(*expression*, *{start = 0, end = last + 1}*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
-  * *start* - an optional integer representing the start operand index (defaulting to 0)
-  * *end* - an optional integer representing the index past the end operand (defaulting to the end of the expression)
+  * *start* - an option integer representing the start operand index (defaulting to 0)
+  * *end* - an option integer representing the index past the end operand (defaulting to the end of the expression)
 * **Result:** a subexpression as string or tree, representing the given expression's main operator with a selected range of operands
 * **Description:** Returns a subexpression with the same operator as the main operator in the given *expression*, and the operands a subrange of the operands of the given *expression*'s main operator, between indices *start* and *end* - 1. If the range includes only 1 operand (*start* + 1 = *end*), the respective operand is returned as is. If *start* < 0 or *end* > *last* + 1, 0 or *last* + 1 are used instead. If *start* ≥ *end* the result is *undefined*. Operands can be subexpressions.
 * **Usage Examples:**  
@@ -436,7 +436,7 @@ This group of functions search a given expression for occurrences of specific el
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *operator* - an operator string representing the name of the operator to search for
-  * *paths* - an option string indicating whether to return location information in the result
+  * *paths* - an option boolean indicating whether to return location information in the result
 * **Result:** an array of expressions as (possibly boxed) strings or trees, representing subexpressions with the given operator
 * **Description:** Returns a list of subexpressions of the given *expression* (including possibly the whole expression) that have the given *operator* as its main operator. The *operator* is one of the string names in the list of operators above. The list is sorted by the order of the subexpression operators in the *expression* (inorder tree traversal).  
 If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
@@ -452,7 +452,7 @@ If *paths* is set to `true`, the result will include location information in the
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *subexpression* - a logic subexpression to search for, as a string or a tree
-  * *paths* - an option string indicating whether to return location information in the result
+  * *paths* - an option boolean indicating whether to return location information in the result
 * **Result:** an array of expressions as strings or trees, representing subexpressions equal to the given subexpression
 * **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that are equal to the given subexpression. The test is done at the parse tree level, not at the string level. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
 If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
@@ -466,10 +466,10 @@ If *paths* is set to `true`, the result will include location information in the
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *rule* - a rule name string to search for
-  * *reverse* - an option boolean indicating direction
-  * *paths* - an option string indicating whether to return location information in the result
+  * *reverse* - an option boolean indicating application direction
+  * *paths* - an option boolean indicating whether to return location information in the result
 * **Result:** an array of expressions as strings or trees, representing subexpressions that the given rule can be applied to in the indicated direction
-* **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules above. *reverse* specifies whether the rule should be applied in 'reverse' direction, see the list of rules. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
+* **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules in section [Transformation Rules](#transformation-rules). *reverse* specifies whether the rule should be applied in 'reverse' direction, see the rule descriptions. The list is sorted in the order of the subexpression operators in the expression (inorder tree traversal).
 If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * **Usage Examples:**  
 `logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan")` => `["¬(¬P ∨ ¬Q)"]`  
