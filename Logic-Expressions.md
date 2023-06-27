@@ -428,49 +428,53 @@ This group of functions search a given expression for generic types of elements 
 
 ## Expression Search
 
-This group of functions search a given expression for occurrences of specific elements and return a list of subexpressions that contains those elements. The result contains location information that can be used in subsequent modification operations.
+This group of functions search a given expression for occurrences of specific elements and return a list of subexpressions that contains those elements. The result contains location information that can be used in subsequent transformation operations.
 
 ### logicFindOperator
 
-**logicFindOperator**(*expression*, *operator*, *{subexpressions = 'none'}*)
+**logicFindOperator**(*expression*, *operator*, *{paths = false}*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *operator* - an operator string representing the name of the operator to search for
-  * *subexpressions* - an option string indicating which subexpressions to collect for multiple operand nodes
-* **Result:** an array of expressions as strings or trees, representing subexpressions with the given operator
-* **Description:** Returns a list of subexpressions of the given *expression* (including possibly the whole expression) that have the given *operator* as the main operator. The *operator* is one of the string names in the list of operators above. The parse tree result subexpressions include location information. The list is sorted by the order of the subexpression operators in the *expression* (inorder tree traversal).  
-For expressions containing multiple *AND* or *OR* operators, the *subexpressions* parameter indicates what kind of associativity to apply when determining what subexpressions to return: *'left'* means left associativity, *'right'* means right associativity, *'none'* means no associativity, so only the whole expression is returned.
+  * *paths* - an option string indicating whether to return location information in the result
+* **Result:** an array of expressions as (possibly boxed) strings or trees, representing subexpressions with the given operator
+* **Description:** Returns a list of subexpressions of the given *expression* (including possibly the whole expression) that have the given *operator* as its main operator. The *operator* is one of the string names in the list of operators above. The list is sorted by the order of the subexpression operators in the *expression* (inorder tree traversal).  
+If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * **Usage Examples:**  
 `logicFindOperator("¬(¬P ∨ ¬Q)", "NOT")` returns `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
 `logicFindOperator("P → Q → R ↔ P ∧ Q → R", "IF")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`  
-`logicFindOperator("P ∧ Q ∧ R", "AND")` returns `"P ∧ Q ∧ R"`  
-`logicFindOperator("P ∧ Q ∧ R", "AND", {subexpressions: "left"})` returns `["P ∧ Q", "P ∧ Q ∧ R"]`  
-`logicFindOperator("P ∧ Q ∧ R", "AND", {subexpressions: "right"})` returns `["Q ∧ R"]`
+`logicFindOperator("P ∧ Q ∧ R", "AND")` returns `["P ∧ Q", "P ∧ Q ∧ R"]`  
+`logicFindOperator("P ∧ Q ∧ R", "AND", {paths: true})` returns `[[String: 'P ∧ Q'] {path: [[0, 2]]}, [String: 'P ∧ Q ∧ R'] {path: []}]`
 
 ### logicFindExpression
 
-**logicFindExpression**(*expression*, *subexpression*)
+**logicFindExpression**(*expression*, *subexpression*, *{paths = false}*))
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *subexpression* - a logic subexpression to search for, as a string or a tree
+  * *paths* - an option string indicating whether to return location information in the result
 * **Result:** an array of expressions as strings or trees, representing subexpressions equal to the given subexpression
-* **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that are equal to the given subexpression. The test is done at the parse tree level, not at the string level. The parse tree result subexpressions include location information. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
+* **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that are equal to the given subexpression. The test is done at the parse tree level, not at the string level. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
+If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * **Usage Examples:**  
 `logicFindExpression("P → Q → R ↔ P ∧ Q → R", "Q → R")` returns `["Q → R"]`  
-`logicFindExpression("P ∨ Q ∨ R ∨ S", "Q ∨ R")` returns `["Q ∨ R"]`  
+`logicFindExpression("P ∨ Q ∨ R ∨ S", "Q ∨ R", {paths: true})` returns `[String: 'Q ∨ R'] {path: [[1, 3]]}`  
 
 ### logicFindRule
 
-**logicFindRule**(*expression*, *rule*, *reverse = false*)
+**logicFindRule**(*expression*, *rule*, *{reverse = false, paths = false}*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *rule* - a rule name string to search for
   * *reverse* - an optional boolean indicating direction
-* **Result:** an array of expressions as strings or trees, representing subexpressions that the given rule can be applied to in the indicated direction
-* **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules above. *reverse* specifies whether the rule should be applied in 'reverse' direction, see the list of rules. The parse tree result subexpressions include location information. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
+  * *paths* - an option string indicating whether to return location information in * **Result:** an array of expressions as strings or trees, representing subexpressions that the given rule can be applied to in the indicated direction
+* **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules above. *reverse* specifies whether the rule should be applied in 'reverse' direction, see the list of rules. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
+If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * **Usage Examples:**  
 `logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan")` returns `["¬(¬P ∨ ¬Q)"]`  
-`logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", true)` returns `["¬P ∨ ¬Q"]`  
+`logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true})` returns `["¬P ∨ ¬Q"]`  
+`logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true, paths: true})
+[[String: '¬P ∨ ¬Q'] {path: ['right']}]`  
 `logicFindRule("P → Q → R ↔ P ∧ Q → R", "implication")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`
 
 ## Expression Transformations
