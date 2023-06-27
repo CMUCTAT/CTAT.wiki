@@ -281,6 +281,8 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ## Basic Functions
 
+These functions perform basic operations on expressions, like parsing, generating strings, sorting, evaluating, etc.
+
 ### logicSetOptions
 
 **logicSetOptions**(*object*)
@@ -357,9 +359,11 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ## Expression Inspection
 
-### logicGetOperator
+This group of functions search a given expression for generic types of elements and return the ones found.
 
-**logicGetOperator**(*expression*, *{symbol = false}*)
+### logicGetMainOperator
+
+**logicGetMainOperator**(*expression*, *{symbol = false}*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *symbol* - an option boolean indicating whether the result should be the actual symbol used, or rather the operator name
@@ -414,8 +418,8 @@ Some of the functions below take one or a list of transformation rules, and they
   * *expression* - a logic expression to search, as a string or a tree
   * *start* - an optional integer representing the start operand index (defaulting to 0)
   * *end* - an optional integer representing the index past the end operand (defaulting to the end of the expression)
-* **Result:** a subexpression as string or tree, representing the given expression's top operator with a selected range of operands
-* **Description:** Returns a subexpression with the same operator as the top level operator in the given *expression*, and the operands a subrange of the operands of the given *expression*'s top level operator, between indices *start* and *end* - 1. If the range includes only 1 operand (*start* + 1 = *end*), the respective operand is returned as is. If *start* < 0 or *end* > *last* + 1, 0 or *last* + 1 are used instead. If *start* ≥ *end* the result is *undefined*. Operands can be subexpressions.
+* **Result:** a subexpression as string or tree, representing the given expression's main operator with a selected range of operands
+* **Description:** Returns a subexpression with the same operator as the main operator in the given *expression*, and the operands a subrange of the operands of the given *expression*'s main operator, between indices *start* and *end* - 1. If the range includes only 1 operand (*start* + 1 = *end*), the respective operand is returned as is. If *start* < 0 or *end* > *last* + 1, 0 or *last* + 1 are used instead. If *start* ≥ *end* the result is *undefined*. Operands can be subexpressions.
 * **Usage Examples:**  
 `logicGetExpression("¬R ∧ Q ∧ ¬P", {start: 0, end: 2})` returns `"¬R ∧ Q"`  
 `logicGetExpression("¬P ∨ ¬Q ∨ R ∧ S", {start: 1})` returns `"¬Q ∨ R ∧ S"`  
@@ -424,22 +428,24 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ## Expression Search
 
+This group of functions search a given expression for occurrences of specific elements and return a list of subexpressions that contains those elements. The result contains location information that can be used in subsequent modification operations.
+
 ### logicFindOperator
 
-**logicFindOperator**(*expression*, *operator*, *subexpressions = 'none'*)
+**logicFindOperator**(*expression*, *operator*, *{subexpressions = 'none'}*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
-  * *operator* - an operator string to search for
-  * *subexpressions* - an optional string indicating which subexpressions to collect for multiple operand nodes
+  * *operator* - an operator string representing the name of the operator to search for
+  * *subexpressions* - an option string indicating which subexpressions to collect for multiple operand nodes
 * **Result:** an array of expressions as strings or trees, representing subexpressions with the given operator
 * **Description:** Returns a list of subexpressions of the given *expression* (including possibly the whole expression) that have the given *operator* as the main operator. The *operator* is one of the string names in the list of operators above. The parse tree result subexpressions include location information. The list is sorted by the order of the subexpression operators in the *expression* (inorder tree traversal).  
-For expressions containing chains of *AND* or *OR* operators, the *subexpressions* parameter indicates what kind of associativity to apply when determining what subexpressions to return: *'left'* means left associativity, *'right'* means right associativity, *'none'* means no associativity, so only the whole expression is returned.
+For expressions containing multiple *AND* or *OR* operators, the *subexpressions* parameter indicates what kind of associativity to apply when determining what subexpressions to return: *'left'* means left associativity, *'right'* means right associativity, *'none'* means no associativity, so only the whole expression is returned.
 * **Usage Examples:**  
 `logicFindOperator("¬(¬P ∨ ¬Q)", "NOT")` returns `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
 `logicFindOperator("P → Q → R ↔ P ∧ Q → R", "IF")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`  
 `logicFindOperator("P ∧ Q ∧ R", "AND")` returns `"P ∧ Q ∧ R"`  
-`logicFindOperator("P ∧ Q ∧ R", "AND", "left")` returns `["P ∧ Q", "P ∧ Q ∧ R"]`  
-`logicFindOperator("P ∧ Q ∧ R", "AND", "right")` returns `["P & Q & R", "Q ∧ R"]`
+`logicFindOperator("P ∧ Q ∧ R", "AND", {subexpressions: "left"})` returns `["P ∧ Q", "P ∧ Q ∧ R"]`  
+`logicFindOperator("P ∧ Q ∧ R", "AND", {subexpressions: "right"})` returns `["Q ∧ R"]`
 
 ### logicFindExpression
 
