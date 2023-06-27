@@ -466,7 +466,7 @@ If *paths* is set to `true`, the result will include location information in the
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *rule* - a rule name string to search for
-  * *reverse* - an optional boolean indicating direction
+  * *reverse* - an option boolean indicating direction
   * *paths* - an option string indicating whether to return location information in * **Result:** an array of expressions as strings or trees, representing subexpressions that the given rule can be applied to in the indicated direction
 * **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules above. *reverse* specifies whether the rule should be applied in 'reverse' direction, see the list of rules. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
 If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
