@@ -293,9 +293,9 @@ These functions perform basic operations on expressions, like parsing, generatin
 * **Description:** Sets the language/parser options to the settings given in the input object. These options are described in section [Language/parser options](#language/parser-options) above. Several options can be set in the same object. Returns the current set of options.
 * **Usage Examples:**  
 `logicSetOptions({strictParentheses: true})` sets the language to strict parentheses mode  
-`logicSetOptions({operatorSymbols: {NOT: '~', AND: '&', OR: '|'})` sets the language operator symbols to the ones specified in the given object  
+`logicSetOptions({operatorSymbols: {NOT: "~", AND: "&", OR: "|"})` sets the language operator symbols to the ones specified in the given object  
 `logicSetOptions({strictOperators: true})` sets the language to strict operators mode  
-`logicSetOptions({constantSymbols: {true: 'TRUE', false: 'FALSE'})` sets the language constant symbols to the ones specified in the given object  
+`logicSetOptions({constantSymbols: {true: "TRUE", false: "FALSE"})` sets the language constant symbols to the ones specified in the given object  
 `logicSetOptions({strictConstants: true})` sets the language to strict constant mode  
 `logicSetOptions({parseErrors: true})` sets the parser to the mode where it will raise exceptions in case of errors
 
@@ -342,8 +342,8 @@ These functions perform basic operations on expressions, like parsing, generatin
 * **Result:** a logic value (`true` or `false`) representing the expression value, or `undefined` if unknown
 * **Description:** Returns a logic value determined by evaluating the given logic expression according to the operators' truth tables. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Missing variables are considered unknown, which might lead to the whole expression to evaluate to unknown. In this case the function returns `undefined`.
 * **Usage Examples:**  
-`logicEvaluate("P ∧ TRUE", {P: 'FALSE'})` => `false`  
-`logicEvaluate("P ∧ TRUE", {P: 'TRUE'})` => `true`  
+`logicEvaluate("P ∧ TRUE", {P: "FALSE"})` => `false`  
+`logicEvaluate("P ∧ TRUE", {P: "TRUE"})` => `true`  
 `logicEvaluate("P ∧ TRUE")` => `undefined`   
 `logicEvaluate("P ∨ TRUE")` => `true` no matter what the value of variable `P` is
 
@@ -444,7 +444,7 @@ If *paths* is set to `true`, the result will include location information in the
 `logicFindOperator("¬(¬P ∨ ¬Q)", "NOT")` => `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
 `logicFindOperator("P → Q → R ↔ P ∧ Q → R", "IF")` => `["P → Q → R", "Q → R", "P ∧ Q → R"]`  
 `logicFindOperator("P ∧ Q ∧ R", "AND")` => `["P ∧ Q", "P ∧ Q ∧ R"]`  
-`logicFindOperator("P ∧ Q ∧ R", "AND", {paths: true})` => `[[String: 'P ∧ Q'] {path: [[0, 2]]}, [String: 'P ∧ Q ∧ R'] {path: []}]`
+`logicFindOperator("P ∧ Q ∧ R", "AND", {paths: true})` => `[[String: "P ∧ Q"] {path: [[0, 2]]}, [String: "P ∧ Q ∧ R"] {path: []}]`
 
 ### logicFindExpression
 
@@ -458,7 +458,7 @@ If *paths* is set to `true`, the result will include location information in the
 If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * **Usage Examples:**  
 `logicFindExpression("P → Q → R ↔ P ∧ Q → R", "Q → R")` => `["Q → R"]`  
-`logicFindExpression("P ∨ Q ∨ R ∨ S", "Q ∨ R", {paths: true})` => `[String: 'Q ∨ R'] {path: [[1, 3]]}`  
+`logicFindExpression("P ∨ Q ∨ R ∨ S", "Q ∨ R", {paths: true})` => `[String: "Q ∨ R"] {path: [[1, 3]]}`  
 
 ### logicFindRule
 
@@ -474,7 +474,7 @@ If *paths* is set to `true`, the result will include location information in the
 `logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan")` => `["¬(¬P ∨ ¬Q)"]`  
 `logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true})` => `["¬P ∨ ¬Q"]`  
 `logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true, paths: true})
-[[String: '¬P ∨ ¬Q'] {path: ['right']}]`  
+[[String: "¬P ∨ ¬Q"] {path: ["right"]}]`  
 `logicFindRule("P → Q → R ↔ P ∧ Q → R", "implication")` => `["P → Q → R", "Q → R", "P ∧ Q → R"]`
 
 ## Expression Transformations
