@@ -285,12 +285,12 @@ These functions perform basic operations on expressions, like parsing, generatin
 
 ### logicSetOptions
 
-**logicSetOptions**(*object*)
+**logicSetOptions**(*object = {}*)
 
 * **Arguments:**
-  * *object* - an object containing settings as key-value pairs
+  * *object* - an option object containing settings as key-value pairs
 * **Result:** the object argument
-* **Description:** Sets the language/parser options to the settings given in the input object. These options are described in section [Language/parser options](#language/parser-options) above. Several options can be set in the same object.
+* **Description:** Sets the language/parser options to the settings given in the input object. These options are described in section [Language/parser options](#language/parser-options) above. Several options can be set in the same object. Returns the current set of options.
 * **Usage Examples:**  
 `logicSetOptions({strictParentheses: true})` sets the language to strict parentheses mode  
 `logicSetOptions({operatorSymbols: {NOT: '~', AND: '&', OR: '|'})` sets the language operator symbols to the ones specified in the given object  
@@ -308,7 +308,7 @@ These functions perform basic operations on expressions, like parsing, generatin
 * **Result:** a parse tree representing the given expression
 * **Description:** Parses the given expression and returns the parse tree. If the expression cannot be parsed, it returns `null` or raises a parse error, depending on the value of the *parseErrors* option. If the expression is already a parse tree it is returned unchanged.
 * **Usage Examples:**  
-`logicParse("¬P ∨ ¬R ∧ Q")` returns a parse tree representing the expression
+`logicParse("¬P ∨ ¬R ∧ Q")` => a parse tree representing the expression
 
 ### logicGetError
 
@@ -319,7 +319,7 @@ These functions perform basic operations on expressions, like parsing, generatin
 * **Result:** an error object describing a parse error generated while parsing the given expression
 * **Description:** Parses the given expression and returns `null` if successful. If the expression cannot be parsed, it returns the error object generated during the parse. The error object contains two properties: a `message` string and a `hash` of additional information. If the expression is already a parse tree it also returns `null`.
 * **Usage Examples:**  
-`logicGetError("¬P ∨ ¬R ∧ Q")` returns an error in strict mode
+`logicGetError("¬P ∨ ¬R ∧ Q")` => an error in *strictParentheses* mode
 
 ### logicStringify
 
@@ -330,8 +330,8 @@ These functions perform basic operations on expressions, like parsing, generatin
 * **Result:** a logic expression string representing the given expression
 * **Description:** Generates a logic expression string representing the same expression as the input parse tree. When *strictParentheses* language option is `false`, the generated expression will only have the minimum number of parentheses necessary to keep the original expression structure. If *strictParentheses* is `true`, each binary operator will have its subexpression enclosed in parentheses. If the input expression is a string it is returned unchanged.
 * **Usage Examples:**  
-`logicStringify(t)` returns `¬P ∨ ¬R ∧ Q` if `t` is the tree generated from the same expression by `logicParse`  
-`logicStringify(t)` returns `¬P ∨ (¬R ∧ Q)` for the same tree with *strictParentheses* set to `true`
+`logicStringify(t)` => `¬P ∨ ¬R ∧ Q` if `t` is the tree generated from the same expression by `logicParse`  
+`logicStringify(t)` => `¬P ∨ (¬R ∧ Q)` for the same tree with *strictParentheses* set to `true`
 
 ### logicEvaluate
 
@@ -342,10 +342,10 @@ These functions perform basic operations on expressions, like parsing, generatin
 * **Result:** a logic value (`true` or `false`) representing the expression value, or `undefined` if unknown
 * **Description:** Returns a logic value determined by evaluating the given logic expression according to the operators' truth tables. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Missing variables are considered unknown, which might lead to the whole expression to evaluate to unknown. In this case the function returns `undefined`.
 * **Usage Examples:**  
-`logicEvaluate("P ∧ TRUE", {P: 'FALSE'})` returns `false`  
-`logicEvaluate("P ∧ TRUE", {P: 'TRUE'})` returns `true`  
-`logicEvaluate("P ∧ TRUE")` returns `undefined`   
-`logicEvaluate("P ∨ TRUE")` returns `true` no matter what the value of variable `P` is
+`logicEvaluate("P ∧ TRUE", {P: 'FALSE'})` => `false`  
+`logicEvaluate("P ∧ TRUE", {P: 'TRUE'})` => `true`  
+`logicEvaluate("P ∧ TRUE")` => `undefined`   
+`logicEvaluate("P ∨ TRUE")` => `true` no matter what the value of variable `P` is
 
 ### logicSort
 
@@ -355,7 +355,7 @@ These functions perform basic operations on expressions, like parsing, generatin
 * **Result:** a logic expression as a string or a tree, representing the sorted expression
 * **Description:** Returns the expression sorted structurally. The sorting moves more complex subexpressions towards the end of the expression.
 * **Usage Examples:**  
-`logicSort("¬R ∧ Q ∨ ¬P")` returns `"¬P ∨ Q ∧ ¬R"`
+`logicSort("¬R ∧ Q ∨ ¬P")` => `"¬P ∨ Q ∧ ¬R"`
 
 ## Expression Inspection
 
@@ -370,9 +370,9 @@ This group of functions search a given expression for generic types of elements 
 * **Result:** an operator string representing the main operator in the expression
 * **Description:** Returns the main operator of the given expression. If *symbol* is true, it will return the actual symbol used in the expression, otherwise it will return the operator name in the operator list above.
 * **Usage Examples:**  
-`logicGetOperator("¬R ∧ Q ∨ ¬P")` returns `"OR"`  
-`logicGetOperator("¬(¬P ∨ ¬Q)", {symbol: true})` returns `"¬"`  
-`logicGetOperator("P → Q → R ↔ P ∧ Q → R")` returns `"IFF"`
+`logicGetOperator("¬R ∧ Q ∨ ¬P")` => `"OR"`  
+`logicGetOperator("¬(¬P ∨ ¬Q)", {symbol: true})` => `"¬"`  
+`logicGetOperator("P → Q → R ↔ P ∧ Q → R")` => `"IFF"`
 
 ### logicGetOperators
 
@@ -383,9 +383,9 @@ This group of functions search a given expression for generic types of elements 
 * **Result:** an array of operator strings representing all operators in the expression
 * **Description:** Returns the list (as a Javascript array) of operators in the given expression. If *symbols* is true, it will return the actual symbols used in the expression, otherwise it will return the operator names in the operator list above. The list is sorted by the order of the operators in the expression (inorder tree traversal) and can contain duplicates.
 * **Usage Examples:**  
-`logicGetOperators("¬R ∧ Q ∨ ¬P")` returns `["NOT", "AND", "OR", "NOT"]`  
-`logicGetOperators("¬(¬P ∨ ¬Q)", {symbols: true})` returns `["¬", "¬", "∨", "¬"]`  
-`logicGetOperators("P → Q → R ↔ P ∧ Q → R")` returns `["IF", "IF", "IFF", "AND", "IF"]`
+`logicGetOperators("¬R ∧ Q ∨ ¬P")` => `["NOT", "AND", "OR", "NOT"]`  
+`logicGetOperators("¬(¬P ∨ ¬Q)", {symbols: true})` => `["¬", "¬", "∨", "¬"]`  
+`logicGetOperators("P → Q → R ↔ P ∧ Q → R")` => `["IF", "IF", "IFF", "AND", "IF"]`
 
 ### logicGetVariables
 
@@ -395,9 +395,9 @@ This group of functions search a given expression for generic types of elements 
 * **Result:** an array of strings representing all variables in the expression
 * **Description:** Returns the list (as a Javascript array) of variables names in the given expression. The list is sorted by the order of the variables in the expression (inorder tree traversal) and can contain duplicates.
 * **Usage Examples:**  
-`logicGetVariables("¬R ∧ Q ∨ ¬P")` returns `["R", "Q", "P"]`  
-`logicGetVariables("¬(¬P ∨ ¬Q)")` returns `["P", "Q"]`  
-`logicGetVariables("P → Q → R ↔ P ∧ Q → R")` returns `["P", "Q", "P", "Q", "R"]`
+`logicGetVariables("¬R ∧ Q ∨ ¬P")` => `["R", "Q", "P"]`  
+`logicGetVariables("¬(¬P ∨ ¬Q)")` => `["P", "Q"]`  
+`logicGetVariables("P → Q → R ↔ P ∧ Q → R")` => `["P", "Q", "P", "Q", "R"]`
 
 ### logicGetOperands
 
@@ -407,9 +407,9 @@ This group of functions search a given expression for generic types of elements 
 * **Result:** an array of subexpressions as strings or trees, representing the operands for the main expression operator
 * **Description:** Returns the list (as a Javascript array) of operands for the main operator in the given expression. The components of the list are either strings or parse trees, depending on the type of the given expression. The list is sorted in the order the operands occur in the expression.
 * **Usage Examples:**  
-`logicGetOperands("¬R ∧ Q ∨ ¬P")` returns `["¬R ∧ Q", "¬P"]`  
-`logicGetOperands("¬(¬P ∨ ¬Q)")` returns `["¬P ∨ ¬Q"]`  
-`logicGetOperands("P → Q → R ↔ P ∧ Q → R")` returns `["P → Q → R", "P ∧ Q → R"]`
+`logicGetOperands("¬R ∧ Q ∨ ¬P")` => `["¬R ∧ Q", "¬P"]`  
+`logicGetOperands("¬(¬P ∨ ¬Q)")` => `["¬P ∨ ¬Q"]`  
+`logicGetOperands("P → Q → R ↔ P ∧ Q → R")` => `["P → Q → R", "P ∧ Q → R"]`
 
 ### logicGetExpression
 
@@ -421,10 +421,10 @@ This group of functions search a given expression for generic types of elements 
 * **Result:** a subexpression as string or tree, representing the given expression's main operator with a selected range of operands
 * **Description:** Returns a subexpression with the same operator as the main operator in the given *expression*, and the operands a subrange of the operands of the given *expression*'s main operator, between indices *start* and *end* - 1. If the range includes only 1 operand (*start* + 1 = *end*), the respective operand is returned as is. If *start* < 0 or *end* > *last* + 1, 0 or *last* + 1 are used instead. If *start* ≥ *end* the result is *undefined*. Operands can be subexpressions.
 * **Usage Examples:**  
-`logicGetExpression("¬R ∧ Q ∧ ¬P", {start: 0, end: 2})` returns `"¬R ∧ Q"`  
-`logicGetExpression("¬P ∨ ¬Q ∨ R ∧ S", {start: 1})` returns `"¬Q ∨ R ∧ S"`  
-`logicGetExpression("¬P ∧ Q ∨ ¬Q ∧ R")` returns `"¬P ∧ Q ∨ ¬Q ∧ R"`  
-`logicGetExpression("¬P ∧ Q ∨ ¬Q ∧ R", {start: 1, end: 2})` returns `"¬Q ∧ R"`
+`logicGetExpression("¬R ∧ Q ∧ ¬P", {start: 0, end: 2})` => `"¬R ∧ Q"`  
+`logicGetExpression("¬P ∨ ¬Q ∨ R ∧ S", {start: 1})` => `"¬Q ∨ R ∧ S"`  
+`logicGetExpression("¬P ∧ Q ∨ ¬Q ∧ R")` => `"¬P ∧ Q ∨ ¬Q ∧ R"`  
+`logicGetExpression("¬P ∧ Q ∨ ¬Q ∧ R", {start: 1, end: 2})` => `"¬Q ∧ R"`
 
 ## Expression Search
 
@@ -441,10 +441,10 @@ This group of functions search a given expression for occurrences of specific el
 * **Description:** Returns a list of subexpressions of the given *expression* (including possibly the whole expression) that have the given *operator* as its main operator. The *operator* is one of the string names in the list of operators above. The list is sorted by the order of the subexpression operators in the *expression* (inorder tree traversal).  
 If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * **Usage Examples:**  
-`logicFindOperator("¬(¬P ∨ ¬Q)", "NOT")` returns `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
-`logicFindOperator("P → Q → R ↔ P ∧ Q → R", "IF")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`  
-`logicFindOperator("P ∧ Q ∧ R", "AND")` returns `["P ∧ Q", "P ∧ Q ∧ R"]`  
-`logicFindOperator("P ∧ Q ∧ R", "AND", {paths: true})` returns `[[String: 'P ∧ Q'] {path: [[0, 2]]}, [String: 'P ∧ Q ∧ R'] {path: []}]`
+`logicFindOperator("¬(¬P ∨ ¬Q)", "NOT")` => `["¬(¬P ∨ ¬Q)", "¬P", "¬Q"]`  
+`logicFindOperator("P → Q → R ↔ P ∧ Q → R", "IF")` => `["P → Q → R", "Q → R", "P ∧ Q → R"]`  
+`logicFindOperator("P ∧ Q ∧ R", "AND")` => `["P ∧ Q", "P ∧ Q ∧ R"]`  
+`logicFindOperator("P ∧ Q ∧ R", "AND", {paths: true})` => `[[String: 'P ∧ Q'] {path: [[0, 2]]}, [String: 'P ∧ Q ∧ R'] {path: []}]`
 
 ### logicFindExpression
 
@@ -457,8 +457,8 @@ If *paths* is set to `true`, the result will include location information in the
 * **Description:** Returns a list of subexpressions of the given expression (including possibly the whole expression) that are equal to the given subexpression. The test is done at the parse tree level, not at the string level. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
 If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * **Usage Examples:**  
-`logicFindExpression("P → Q → R ↔ P ∧ Q → R", "Q → R")` returns `["Q → R"]`  
-`logicFindExpression("P ∨ Q ∨ R ∨ S", "Q ∨ R", {paths: true})` returns `[String: 'Q ∨ R'] {path: [[1, 3]]}`  
+`logicFindExpression("P → Q → R ↔ P ∧ Q → R", "Q → R")` => `["Q → R"]`  
+`logicFindExpression("P ∨ Q ∨ R ∨ S", "Q ∨ R", {paths: true})` => `[String: 'Q ∨ R'] {path: [[1, 3]]}`  
 
 ### logicFindRule
 
@@ -471,11 +471,11 @@ If *paths* is set to `true`, the result will include location information in the
 * **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules above. *reverse* specifies whether the rule should be applied in 'reverse' direction, see the list of rules. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
 If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * **Usage Examples:**  
-`logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan")` returns `["¬(¬P ∨ ¬Q)"]`  
-`logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true})` returns `["¬P ∨ ¬Q"]`  
+`logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan")` => `["¬(¬P ∨ ¬Q)"]`  
+`logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true})` => `["¬P ∨ ¬Q"]`  
 `logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true, paths: true})
 [[String: '¬P ∨ ¬Q'] {path: ['right']}]`  
-`logicFindRule("P → Q → R ↔ P ∧ Q → R", "implication")` returns `["P → Q → R", "Q → R", "P ∧ Q → R"]`
+`logicFindRule("P → Q → R ↔ P ∧ Q → R", "implication")` => `["P → Q → R", "Q → R", "P ∧ Q → R"]`
 
 ## Expression Transformations
 
