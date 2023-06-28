@@ -359,7 +359,7 @@ These functions perform basic operations on expressions, like parsing, generatin
 
 ## Expression Inspection
 
-This group of functions search a given expression for generic types of elements and return the ones found.
+These functions search a given expression for generic types of elements and return the elements found.
 
 ### logicGetMainOperator
 
@@ -428,7 +428,7 @@ This group of functions search a given expression for generic types of elements 
 
 ## Expression Search
 
-This group of functions search a given expression for occurrences of specific elements and return a list of subexpressions that contains those elements. The result contains location information that can be used in subsequent transformation operations.
+These functions search a given expression for occurrences of specific elements and return a list of subexpressions that contains those elements. Depending on an option, the result might contain location information that can be used in subsequent transformation operations.
 
 ### logicFindOperator
 
@@ -480,59 +480,61 @@ If *paths* is set to `true`, the result will include location information in the
 
 ## Expression Transformations
 
+These functions perform specific transformations on given expressions.
+
 ### logicApplyRules
 
-**logicApplyRules**(*expression*, *rules*, *reverse = false*, *global = false*)
+**logicApplyRules**(*expression*, *rules*, *{reverse = false, global = false}*)
 * **Arguments:**
   * *expression* - a logic expression to transform, as a string or a tree
   * *rules* - a rule name string or an array of rule name strings to apply
-  * *reverse* - an optional boolean indicating direction
-  * *global* - an optional boolean indicating transformation scope
+  * *reverse* - an option boolean indicating direction
+  * *global* - an option boolean indicating transformation scope
 * **Result:** an expression as a string or tree, representing the result of applying the given rules to the given expression
 * **Description:** Returns an expression that is the result of applying the rule or rules in the given second argument to the expression in the first argument. *reverse* indicates whether the rules are applied in the 'reverse' direction. *global* indicates whether the rules are applied to the whole expression rather than only to the main operator in the expression.
 * **Usage Examples:**  
 `logicApplyRules("¬(¬P ∨ ¬Q)", "deMorgan")` => `"¬¬P ∧ ¬¬Q"`  
-`logicApplyRules("¬(¬P ∨ ¬Q)", "deMorgan", true, true)` => `"¬¬(P ∧ Q)"`  
-`logicApplyRules("P → Q → R ↔ P ∧ Q → R", "implication", false, true)` => `"¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R"`
+`logicApplyRules("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true, global: true})` => `"¬¬(P ∧ Q)"`  
+`logicApplyRules("P → Q → R ↔ P ∧ Q → R", "implication", {global: true})` => `"¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R"`
 
 ### logicCreateExpression
 
-**logicCreateExpression**(*operator*, *expression...*)
+**logicCreateExpression**(*operator*, *expressions...*)
 * **Arguments:**
   * *operator* - an operator string to use in new expression
-  * *expression...* - a sequence of one or more logic expressions, each specified as a string or a tree
+  * *expressions...* - a sequence of one or more logic expressions, each specified as a string or a tree
 * **Result:** a new expression as a string or tree, representing the result of creating a new expression with the given operator and operands
-* **Description:** Returns a new expression created by using the given *operator* as the main operator and the given *expression...* as its operands. Returns null if not enough operands are provided. Ignores any extra operands (but 'AND' and 'OR' operators can take any number of operands higher or equal than 2). The *operator* is one of the string names in the list of operators above.
+* **Description:** Returns a new expression created by using the given *operator* as the main operator and the given *expressions...* as its operands. Returns `null` if not enough operands are provided. Ignores any extra operands (but 'AND' and 'OR' operators can take any number of operands higher or equal than 2). The *operator* is one of the string names in the list of operators above.
 * **Usage Examples:**  
-`logicCreateExpression("OR", "P", "Q ∨ P ∧ S")` => `"P ∨ Q ∨ P ∧ S"`  
+`logicCreateExpression("OR", "P", "Q ∨ P ∧ S")` => `"P ∨ (Q ∨ P ∧ S)"`  
 `logicCreateExpression("AND", "P ∨ Q ∨ P ∧ S", "Q")` => `"(P ∨ Q ∨ P ∧ S) ∧ Q"`
 
 ### logicReplaceExpression
 
-**logicReplaceExpression**(*expression*, *oldsubexpression*, *newsubexpression*, *index = 0*)
+**logicReplaceExpression**(*expression*, *oldsubexpression*, *newsubexpression*, *{index = 0}*)
 * **Arguments:**
   * *expression* - a logic expression to change, as a string or a tree
   * *oldsubexpression* - a logic subexpression to replace, as a string or a tree
   * *newsubexpression* - a logic subexpression to replace with, as a string or a tree
-  * *index* - an optional integer representing the old subexpression index
+  * *index* - an option integer representing the old subexpression index
 * **Result:** an expression as a string or tree, representing the result of the replacement
-* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *oldsubexpression*. If the *index* parameter is missing and *oldsubexpression* is a parse tree obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *subexpression* does not include location information, *index* defaults to 0.
+* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in the given *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *oldsubexpression*. If the *index* parameter is missing and *oldsubexpression* is obtained through a previous *logicFind...* call with a *paths* option of `true`, it already contains location information allowing for its efficient retrieval within *expression*. If *subexpression* does not include location information, *index* defaults to 0.
 * **Usage Examples:**  
-`logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 0)` => `"V ∧ W ∨ Q ∨ P ∧ S"`  
-`logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", 1)` => `"P ∨ Q ∨ (V ∧ W) ∧ S"`
+`logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", {index: 0})` => `"V ∧ W ∨ Q ∨ P ∧ S"`  
+`logicReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", {index: 1})` => `"P ∨ Q ∨ (V ∧ W) ∧ S"`
 
 ### logicDeleteExpression
 
-**logicDeleteExpression**(*expression*, *subexpression*, *index = 0*)
+**logicDeleteExpression**(*expression*, *subexpression*, *{index = 0}*)
 * **Arguments:**
   * *expression* - a logic expression to change, as a string or a tree
   * *subexpression* - a logic subexpression to delete, as a string or a tree
-  * *index* - an optional integer representing the subexpression index
+  * *index* - an option integer representing the subexpression index
 * **Result:** an expression as a string or tree, representing the result of the deletion
-* **Description:** Returns a new expression that is the result of deleting the *subexpression*, together with its corresponding operators, from *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *subexpression*. If the *index* parameter is missing and *subexpression* is a parse tree obtained through a previous *logicFind...* call, it already contains location information allowing for its efficient retrieval in *expression*. If *subexpression* does not include location information, *index* defaults to 0.
+* **Description:** Returns a new expression that is the result of deleting the *subexpression*, together with its corresponding operators, from the given *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *subexpression*. If the *index* parameter is missing and *subexpression* is a parse tree obtained through a previous *logicFind...* call with a *paths* option of `true`, it already contains location information allowing for its efficient retrieval within *expression*. If *subexpression* does not include location information, *index* defaults to 0.
 * **Usage Examples:**  
-`logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", 0)` => `"Q ∨ P ∧ S"`  
-`logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", 1)` => `"P ∨ Q ∨ S"`
+`logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", {index: 0})` => `"Q ∨ P ∧ S"`  
+`logicDeleteExpression("P ∨ Q ∨ P ∧ S", "P", {index: 1})` => `"P ∨ Q ∨ S"`
 
 ## Expression Simplifications
 
