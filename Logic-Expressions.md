@@ -6,7 +6,7 @@ All functions that take expressions as arguments can work with either strings or
 
 All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for [logicParse](#logicparse) and [logicStringify](#logicstringify), which are meant to convert between the two types. When a function takes two or more expressions as arguments, the result type follows the type of the first expression.
 
-Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](#logicfindexpression), [logicFindRule](#logicfindrule)) return parse tree results that contain location information. This information is useful to guide or improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
+Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](#logicfindexpression), [logicFindRuleApplication](#logicfindruleapplication)) return parse tree results that contain location information. This information is useful to guide or improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
 
 Some functions can take a few option parameters that affect how the function is working or what kind of results it is returning. These options are accepted as an optional javascript object where the keys are the parameter names and the values select the various options (most often `true` or `false`).
 
@@ -256,7 +256,7 @@ Some of the functions below take one or a list of transformation rules, and they
 * [logicGetExpression](#logicgetexpression)
 * [logicFindOperator](#logicfindoperator)
 * [logicFindExpression](#logicfindexpression)
-* [logicFindRule](#logicfindrule)
+* [logicFindRuleApplication](#logicfindruleapplication)
 * [logicApplyRules](#logicapplyrules)
 * [logicCreateExpression](#logiccreateexpression)
 * [logicReplaceExpression](#logicreplaceexpression)
@@ -460,9 +460,9 @@ If *paths* is set to `true`, the result will include location information in the
 `logicFindExpression("P → Q → R ↔ P ∧ Q → R", "Q → R")` => `["Q → R"]`  
 `logicFindExpression("P ∨ Q ∨ R ∨ S", "Q ∨ R", {paths: true})` => `[String: "Q ∨ R"] {path: [[1, 3]]}`  
 
-### logicFindRule
+### logicFindRuleApplication
 
-**logicFindRule**(*expression*, *rule*, *{reverse = false, paths = false}*)
+**logicFindRuleApplication**(*expression*, *rule*, *{reverse = false, paths = false}*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *rule* - a rule name string to search for
@@ -472,11 +472,11 @@ If *paths* is set to `true`, the result will include location information in the
 * **Description:** Returns a list of subexpressions of the given expression, where each subexpression is a possible target for applying the rule specified in the second argument. The *rule* name is one of the names in the list of rules in section [Transformation Rules](#transformation-rules). *reverse* specifies whether the rule should be applied in 'reverse' direction, see the rule descriptions. The list is sorted in the order of the subexpression operators in the expression (inorder tree traversal).
 If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * **Usage Examples:**  
-`logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan")` => `["¬(¬P ∨ ¬Q)"]`  
-`logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true})` => `["¬P ∨ ¬Q"]`  
-`logicFindRule("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true, paths: true})
+`logicFindRuleApplication("¬(¬P ∨ ¬Q)", "deMorgan")` => `["¬(¬P ∨ ¬Q)"]`  
+`logicFindRuleApplication("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true})` => `["¬P ∨ ¬Q"]`  
+`logicFindRuleApplication("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true, paths: true})
 [[String: "¬P ∨ ¬Q"] {path: ["right"]}]`  
-`logicFindRule("P → Q → R ↔ P ∧ Q → R", "implication")` => `["P → Q → R", "Q → R", "P ∧ Q → R"]`
+`logicFindRuleApplication("P → Q → R ↔ P ∧ Q → R", "implication")` => `["P → Q → R", "Q → R", "P ∧ Q → R"]`
 
 ## Expression Transformations
 
