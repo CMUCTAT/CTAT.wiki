@@ -538,6 +538,8 @@ These functions perform specific transformations on given expressions.
 
 ## Expression Simplifications
 
+These functions perform normalization of the given expressions to one of the three normal forms (negative, disjunctive, conjunctive) and also perform additional simplifications validated by propositional logic axioms with the aim of achieving the simplest normalized expressions. The resulting expressions are also ordered alphabetically.
+
 ### logicSimplifyNNF
 
 **logicSimplifyNNF**(*expression*, *{steps = false}*)
