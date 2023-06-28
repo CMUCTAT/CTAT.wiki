@@ -540,39 +540,39 @@ These functions perform specific transformations on given expressions.
 
 ### logicSimplifyNNF
 
-**logicSimplifyNNF**(*expression*, *steps = false*)
+**logicSimplifyNNF**(*expression*, *{steps = false}*)
 * **Arguments:**
   * *expression* - a logic expression to simplify as a string or a tree
-  * *steps* - an optional boolean indicating whether the result should include the number of steps
+  * *steps* - an option boolean indicating whether the result should include the number of steps
 * **Result:** a negative normal form expression equivalent to the given expression, as a string or tree
-* **Description:** Returns an expression that represents the given expression reduced to negative normal form and simplified. If *steps* is `true`, then the parse tree result will add a `steps` field that counts the number of steps in the simplification process.
+* **Description:** Returns an expression that represents the given expression reduced to negative normal form and simplified. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
 `logicSimplifyNNF("¬(¬P ∨ ¬Q)")` => `"P ∧ Q"`  
-`logicSimplifyNNF("¬((P ∨ Q) ∧ ¬R)")` => `"R ∨ ¬P ∧ ¬Q"`
+`logicSimplifyNNF("¬((P ∨ Q) ∧ ¬R)", {steps: true})` => `[String: "R ∨ ¬P ∧ ¬Q"] {steps: 5}`
 
 ### logicSimplifyCNF
 
-**logicSimplifyCNF**(*expression*, *steps = false*)
+**logicSimplifyCNF**(*expression*, *{steps = false}*)
 * **Arguments:**
   * *expression* - a logic expression to simplify as a string or a tree
-  * *steps* - an optional boolean indicating whether the result should include the number of steps
+  * *steps* - an option boolean indicating whether the result should include the number of steps
 * **Result:** a conjunctive normal form expression equivalent to the given expression, as a string or tree
-* **Description:** Returns an expression that represents the given expression reduced to conjunctive normal form and simplified. If *steps* is `true`, then the parse tree result will add a `steps` field that counts the number of steps in the simplification process.
+* **Description:** Returns an expression that represents the given expression reduced to conjunctive normal form and simplified. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
 `logicSimplifyCNF("¬(¬P ∨ ¬Q)")` => `"P ∧ Q"`  
-`logicSimplifyCNF("¬((P ∨ Q) ∧ ¬R)")` => `"(¬P ∨ R) ∧ (¬Q ∨ R)"`
+`logicSimplifyCNF("¬((P ∨ Q) ∧ ¬R)", {steps: true})` => `[String: "(¬P ∨ R) ∧ (¬Q ∨ R)"] {steps: 6}`
 
 ### logicSimplifyDNF
 
-**logicSimplifyDNF**(*expression*, *steps = false*)
+**logicSimplifyDNF**(*expression*, *{steps = false}*)
 * **Arguments:**
   * *expression* - a logic expression to simplify as a string or a tree
-  * *steps* - an optional boolean indicating whether the result should include the number of steps
+  * *steps* - an option boolean indicating whether the result should include the number of steps
 * **Result:** a disjunctive normal form expression equivalent to the given expression, as a string or tree
-* **Description:** Returns an expression that represents the given expression reduced to disjunctive normal form and simplified. If *steps* is `true`, then the parse tree result will add a `steps` field that counts the number of steps in the simplification process.
+* **Description:** Returns an expression that represents the given expression reduced to disjunctive normal form and simplified. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * **Usage Examples:**  
 `logicSimplifyDNF("¬(¬P ∨ ¬Q)")` => `"P ∧ Q"`  
-`logicSimplifyDNF("¬((P ∨ Q) ∧ ¬R)")` => `"R ∨ ¬P ∧ ¬Q"`
+`logicSimplifyDNF("¬((P ∨ Q) ∧ ¬R)", {steps: true})` => `[String: "R ∨ ¬P ∧ ¬Q"] {steps: 15}`
 
 ## Basic Expression Tests
 
