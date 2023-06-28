@@ -578,13 +578,15 @@ These functions perform normalization of the given expressions to one of the thr
 
 ## Basic Expression Tests
 
+These functions are tests corresponding to functions in section [Basic Functions](#basic-functions), that is they test whether the given expression would return a valid result or the same result when one of the basic functions is called on it.
+
 ### logicValid
 
 **logicValid**(*expression*)
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
 * **Result:** a boolean value indication whether the given expression is valid or not
-* **Description:** Returns a boolean value that indicates whether the given expression is valid or not. Expression validity is checked by attempting to parse it.
+* **Description:** Returns a boolean value that indicates whether the given expression is valid or not. Expression validity is checked by attempting to parse it. It corresponds to function [logicParse](#logicparse).
 * **Usage Examples:**  
 `logicValid("¬(¬P ∨ ¬Q)")` => `true`  
 `logicValid("¬(¬P ∨ ¬Q")` => `false`
@@ -596,10 +598,10 @@ These functions perform normalization of the given expressions to one of the thr
   * *expression* - a logic expression to test as a string or a tree
   * *bindings* - an optional object representing a list of variable bindings
 * **Result:** a boolean value indicating whether the given expression has a value or is unknown
-* **Description:** Returns a boolean value that indicates whether the given expression can be evaluated to a logic value or not (because some variables might be unknown). The test is performed by attempting to evaluate the expression using function `logicEvaluate`. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument.
+* **Description:** Returns a boolean value that indicates whether the given expression can be evaluated to a logic value or not (because some variables might be unknown). The test is performed by attempting to evaluate the expression using function `logicEvaluate`. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Missing variables are considered unknown, in which case the function returns `false`. It corresponds to function [logicEvaluate](#logicevaluate).
 * **Usage Examples:**  
-`logicValid("¬(¬P ∨ ¬Q)")` => `true` if variables `P` and `Q` are defined in the variable table, otherwise `undefined`  
-`logicValid("¬(¬P ∨ ¬Q")` => `null`
+`logicValued("¬(¬P ∨ ¬Q)")` => `false`  
+`logicValued("¬(¬P ∨ ¬Q)", {P: true, Q: false})` => `true`  
 
 ### logicSorted
 
@@ -607,7 +609,7 @@ These functions perform normalization of the given expressions to one of the thr
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
 * **Result:** a boolean value indicating whether the given expression is sorted
-* **Description:** Returns a boolean value that indicates whether the given expression is sorted. The testing is done by sorting the expression and comparing the result against the original parsed expression.
+* **Description:** Returns a boolean value that indicates whether the given expression is sorted. The testing is done by sorting the expression and comparing the result against the original parsed expression. It corresponds to function [logicSort](#logicsort).
 * **Usage Examples:**  
 `logicSorted("¬((P ∨ Q) ∧ ¬R)")` => `false`  
 `logicSorted("¬(¬R ∧ (P ∨ Q))")` => `true`
