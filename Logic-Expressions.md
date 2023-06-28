@@ -616,7 +616,7 @@ These functions perform basic tests corresponding to some of the functions in se
 
 ## Expression Normal Form Tests
 
-These functions test whether the given expression satisfies the criteria for one of the three normal forms (negation, disjunction, conjunction). They don't correspond directly to the *logicSimplify...* functions, as they don't check if the expressions are also further simplified and sorted.
+These functions test whether the given expression satisfies the criteria for one of the three normal forms (negation, disjunction, conjunction). They don't correspond directly to the *logicSimplify...* functions in section [Expression Simplifications](#expression-simplifications), as they don't check if the expressions are also further simplified and sorted.
 
 ### logicCheckNNF
 
@@ -653,7 +653,7 @@ These functions test whether the given expression satisfies the criteria for one
 
 ## Expression Simplification Tests
 
-These functions test whether the given expression is simplified to one of the three normal forms (negation, disjunction, conjunction). They correspond directly to the *logicSimplify...* functions in section [Expression Simplifications](#expression-simplifications), tests being done by simplifying the expression to the corresponding normal form, and comparing the result against the original expression.
+These functions test whether the given expression is simplified to one of the three normal forms (negation, disjunction, conjunction). They correspond to the *logicSimplify...* functions in section [Expression Simplifications](#expression-simplifications), tests being done by simplifying the expression to the corresponding normal form, and comparing the result against the original expression.
 
 ### logicSimplifiedNNF
 
@@ -661,7 +661,7 @@ These functions test whether the given expression is simplified to one of the th
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
 * **Result:** a boolean value indicating if the given expression is simplified NNF
-* **Description:** Returns a boolean value that indicates whether the given expression is in simplified negative normal form. The test is done by reducing the expression to negative normal form, simplifying it, and comparing the result against the original parsed expression.
+* **Description:** Returns a boolean value that indicates whether the given expression is in simplified negative normal form. The test is done by reducing the expression to negative normal form, simplifying it, and comparing the result against the original parsed expression. It corresponds to function [logicSimplifyNNF](#logicsimplifynnf).
 * **Usage Examples:**  
 `logicSimplifiedNNF("¬(¬P ∨ ¬Q)")` => `false`  
 `logicSimplifiedNNF("¬P ∨ ¬Q")` => `true`
@@ -672,7 +672,7 @@ These functions test whether the given expression is simplified to one of the th
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
 * **Result:** a boolean value indicating if the given expression is simplified CNF
-* **Description:** Returns a boolean value that indicates whether the given expression is in simplified conjunctive normal form. The test is done by reducing the expression to conjunctive normal form, simplifying it, and comparing the result against the original parsed expression.
+* **Description:** Returns a boolean value that indicates whether the given expression is in simplified conjunctive normal form. The test is done by reducing the expression to conjunctive normal form, simplifying it, and comparing the result against the original parsed expression. It corresponds to function [logicSimplifyCNF](#logicsimplifycnf).
 * **Usage Examples:**  
 `logicSimplifiedCNF("¬((P ∨ Q) ∧ ¬R)")` => `false`  
 `logicSimplifiedCNF("(P ∨ Q) ∧ ¬R")` => `true`
@@ -683,7 +683,7 @@ These functions test whether the given expression is simplified to one of the th
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
 * **Result:** a boolean value indicating if the given expression is simplified DNF
-* **Description:** Returns a boolean value that indicates whether the given expression is in simplified disjunctive normal form. The test is done by reducing the expression to disjunctive normal form, simplifying it, and comparing the result against the original parsed expression.
+* **Description:** Returns a boolean value that indicates whether the given expression is in simplified disjunctive normal form. The test is done by reducing the expression to disjunctive normal form, simplifying it, and comparing the result against the original parsed expression. It corresponds to function [logicSimplifyDNF](#logicsimplifydnf).
 * **Usage Examples:**  
 `logicSimplifiedDNF("(P ∨ Q) ∧ ¬R")` => `false`  
 `logicSimplifiedDNF("P ∧ ¬R ∨ Q ∧ ¬R")` => `true`
