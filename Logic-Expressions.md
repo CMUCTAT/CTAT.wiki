@@ -286,7 +286,7 @@ Some of the functions below take one or a list of transformation rules, and they
   * [logicEqual](#logicequal)
   * [logicEquivalent](#logicequivalent)
   * [logicAlwaysEqual](#logicalwaysequal)
-  * [logicFindCounterexampleValues](#logicfindcounterexamplevalues)
+  * [logicFindAlwaysEqualCounterexample](#logicfindalwaysequalcounterexample)
 
 ## Basic Functions
 
@@ -753,7 +753,7 @@ If *counterexample* is `true` and the expressions are not always equal, the resu
 `logicAlwaysEqual('(P ∨ Q) ∧ ¬R', 'P ∧ ¬R ∨ Q ∧ ¬R')` => `true`  
 `logicAlwaysEqual('¬(¬P ∨ ¬Q)', 'P ∨ Q')` => `[Boolean false] {counterexample: {P: true, Q: false}}`
 
-### logicFindCounterexampleValues
+### logicFindAlwaysEqualCounterexample
 
 **logicFindCounterexampleValues**(*expression1*, *expression2*)
 * **Arguments:**
@@ -762,5 +762,5 @@ If *counterexample* is `true` and the expressions are not always equal, the resu
 * **Result:** a variable truth value binding set showing a case where the values of the given expressions are different
 * **Description:** Returns an object containing a list of variable bindings for which the two expressions have different values. The test is performed by checking whether their values are the same for all combinations of truth values assigned to their variables, and stopping when one is found where the values are different. If no difference is found for any truth values set, it returns `undefined`.
 * **Usage Examples:**  
-`logicFindCounterexampleValues('(P ∨ Q) ∧ ¬R', 'P ∧ ¬R ∨ Q ∧ ¬R')` => `undefined`  
-`logicFindCounterexampleValues('¬(¬P ∨ ¬Q)', 'P ∨ Q')` => `{P: true, Q: false}`
+`logicFindAlwaysEqualCounterexample('(P ∨ Q) ∧ ¬R', 'P ∧ ¬R ∨ Q ∧ ¬R')` => `undefined`  
+`logicFindAlwaysEqualCounterexample('¬(¬P ∨ ¬Q)', 'P ∨ Q')` => `{P: true, Q: false}`
