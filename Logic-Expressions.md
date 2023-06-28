@@ -578,7 +578,7 @@ These functions perform normalization of the given expressions to one of the thr
 
 ## Basic Expression Tests
 
-These functions are tests corresponding to functions in section [Basic Functions](#basic-functions), that is they test whether the given expression would return a valid result or the same result when one of the basic functions is called on it.
+These functions perform basic tests corresponding to some of the functions in section [Basic Functions](#basic-functions), that is they test whether the given expression would return a valid result or the same result when one of the basic functions is called on it.
 
 ### logicValid
 
@@ -616,6 +616,8 @@ These functions are tests corresponding to functions in section [Basic Functions
 
 ## Expression Normal Form Tests
 
+These functions test whether the given expression satisfies the criteria for one of the three normal forms (negation, disjunction, conjunction). They don't correspond directly to the *logicSimplify...* functions, as they don't check if the expressions are also further simplified and sorted.
+
 ### logicCheckNNF
 
 **logicCheckNNF**(*expression*)
@@ -650,6 +652,8 @@ These functions are tests corresponding to functions in section [Basic Functions
 `logicCheckDNF("P ∧ ¬R ∨ Q ∧ ¬R")` => `true`
 
 ## Expression Simplification Tests
+
+These functions test whether the given expression is simplified to one of the three normal forms (negation, disjunction, conjunction). They correspond directly to the *logicSimplify...* functions in section [Expression Simplifications](#expression-simplifications), tests being done by simplifying the expression to the corresponding normal form, and comparing the result against the original expression.
 
 ### logicSimplifiedNNF
 
