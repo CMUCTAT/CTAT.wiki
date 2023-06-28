@@ -6,11 +6,13 @@ All functions that take expressions as arguments can work with either strings or
 
 All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for [logicParse](#logicparse) and [logicStringify](#logicstringify), which are meant to convert between the two types. When a function takes two or more expressions as arguments, the result type follows the type of the first expression.
 
-Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](#logicfindexpression), [logicFindRuleApplication](#logicfindruleapplication)) return parse tree results that contain location information. This information is useful to guide or improve efficiency of later replacement operations. Authors should not rely on the particular structure of this location information, as it could change without notice.
+Some functions can take a few option parameters that affect how the function is working or what kind of results it is returning. These options are specified as an optional javascript object where the keys are the parameter names and the values select the various options (most often `true` or `false`).
 
-Some functions can take a few option parameters that affect how the function is working or what kind of results it is returning. These options are accepted as an optional javascript object where the keys are the parameter names and the values select the various options (most often `true` or `false`).
+On demand through an option parameter, some functions can return extra information, like the number of steps applied in case of simplification functions. When such functions are used with parse trees, the extra information is attached as a property of the parse tree result. When the result is a string or boolean, it is boxed in a corresponding class (String or Boolean) object, so the property can be attached to it.
 
-On demand through an option parameter, some functions can return extra information, like the number of steps applied in case of simplification functions. When such functions are used with parse trees, the extra information is attached as a property of the parse tree result. When they are used with strings, the resulting strings are boxed in a corresponding class object, so the property can be attached to it.
+Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](#logicfindexpression), [logicFindRuleApplication](#logicfindruleapplication)) return results that might contain location information, depending on a `paths` option. This information is useful to guide or improve efficiency of later replacement operations. Authors should not rely on a particular structure of this location information, as it could change without notice.
+
+Simplification functions might return the number of steps taken to do the simplification as additional information, depending on a `steps` option. This number of steps can be used to compare how close two expressions are to a given simplified form. Authors should not rely on particular values for the number of steps, as they could change without notice.
 
 By default functions return `null` if they run into an error (like a parse error for instance). This behavior can be changed using the *parseErrors* parser option below. Occasionally a function might return `undefined`, such cases are documented explicitly below.
 
@@ -379,9 +381,9 @@ These functions search a given expression for generic types of elements and retu
 * **Result:** an operator string representing the main operator in the expression
 * **Description:** Returns the main operator of the given expression. If *symbol* is true, it will return the actual symbol used in the expression, otherwise it will return the operator name in the operator list above.
 * **Usage Examples:**  
-`logicGetOperator('¬R ∧ Q ∨ ¬P')` => `'OR'`  
-`logicGetOperator('¬(¬P ∨ ¬Q)', {symbol: true})` => `'¬'`  
-`logicGetOperator('P → Q → R ↔ P ∧ Q → R')` => `'IFF'`
+`logicGetMainOperator('¬R ∧ Q ∨ ¬P')` => `'OR'`  
+`logicGetMainOperator('¬(¬P ∨ ¬Q)', {symbol: true})` => `'¬'`  
+`logicGetMainOperator('P → Q → R ↔ P ∧ Q → R')` => `'IFF'`
 
 ### logicGetOperators
 
@@ -430,10 +432,11 @@ These functions search a given expression for generic types of elements and retu
 * **Result:** a subexpression as string or tree, representing the given expression's main operator with a selected range of operands
 * **Description:** Returns a subexpression with the same operator as the main operator in the given *expression*, and the operands a subrange of the operands of the given *expression*'s main operator, between indices *start* and *end* - 1. If the range includes only 1 operand (*start* + 1 = *end*), the respective operand is returned as is. If *start* < 0 or *end* > *last* + 1, 0 or *last* + 1 are used instead. If *start* ≥ *end* the result is *undefined*. Operands can be subexpressions.
 * **Usage Examples:**  
-`logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 0, end: 2})` => `'¬R ∧ Q'`  
-`logicGetExpression('¬P ∨ ¬Q ∨ R ∧ S', {start: 1})` => `'¬Q ∨ R ∧ S'`  
 `logicGetExpression('¬P ∧ Q ∨ ¬Q ∧ R')` => `'¬P ∧ Q ∨ ¬Q ∧ R'`  
-`logicGetExpression('¬P ∧ Q ∨ ¬Q ∧ R', {start: 1, end: 2})` => `'¬Q ∧ R'`
+`logicGetExpression('¬P ∨ ¬Q ∨ (R ∧ S)', {start: 1})` => `'¬Q ∨ R ∧ S'`  
+`logicGetExpression('(¬P ∧ Q) ∨ (¬Q ∧ R)', {start: 1, end: 2})` => `'¬Q ∧ R'`  
+`logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 0, end: 2})` => `'¬R ∧ Q'`  
+`logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 1, end: 2})` => `'Q'`
 
 ## Expression Search
 
