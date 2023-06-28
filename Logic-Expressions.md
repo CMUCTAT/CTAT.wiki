@@ -276,8 +276,8 @@ Some of the functions below take one or a list of transformation rules, and they
 * [logicIdentical](#logicidentical)
 * [logicEqual](#logicequal)
 * [logicEquivalent](#logicequivalent)
-* [logicSemanticEquivalent](#logicsemanticequivalent)
-* [logicFindCounterExample](#logicfindcounterexample)
+* [logicAlwaysEqual](#logicalwaysequal)
+* [logicFindCounterexampleValues](#logicfindcounterexamplevalues)
 
 ## Basic Functions
 
@@ -690,6 +690,8 @@ These functions test whether the given expression is simplified to one of the th
 
 ## Expression Comparison Tests
 
+These functions perform comparison tests on two given expressions to determine if they are 'equivalent' from a specific point of view. They mostly work by applying one of the previous functions on the two expressions and comparing the results.
+
 ### logicIdentical
 
 **logicIdentical**(*expression1*, *expression2*)
@@ -697,7 +699,7 @@ These functions test whether the given expression is simplified to one of the th
   * *expression1* - a logic expression to compare as a string or a tree
   * *expression2* - a logic expression to compare as a string or a tree
 * **Result:** a boolean value indicating whether the given expressions are identical
-* **Description:** Returns a boolean value that indicates whether the two given expressions are identical. Identity is tested by parsing and sorting the two expressions and comparing the results, so two expressions ordered differently are still considered identical.
+* **Description:** Returns a boolean value that indicates whether the two given expressions are identical. Identity is tested by parsing and sorting the two expressions and comparing the results, so two expressions ordered differently are still considered identical. It uses the function [logicSort](#logicsort).
 * **Usage Examples:**  
 `logicIdentical("(P ∨ Q) ∧ ¬R", "¬R ∧ (P ∨ Q)")` => `true`  
 `logicIdentical("(P ∨ Q) ∧ ¬R", "P ∨ Q ∧ ¬R")` => `false`
@@ -712,8 +714,9 @@ These functions test whether the given expression is simplified to one of the th
 * **Result:** a boolean value indicating whether the given expressions have the same value
 * **Description:** Returns a boolean value that indicates whether the two given expressions evaluate to the same logic value. The test is performed by evaluating the two expressions using function `logicEvaluate`, and comparing the results. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. If one of the two expressions evaluates to `undefined`, the comparison result is also `undefined`.
 * **Usage Examples:**  
-`logicEqual("P", "Q")` => `true` if variables `P` and `Q` have the same value in the variable table  
-`logicEqual("P", "Q")` => `undefined` if at least one of the two variables is missing from the variable table
+`logicEqual("P", "Q", {P: true, Q: true})` => `true`  
+`logicEqual("P", "Q", {P: true, Q: false})` => `false`  
+`logicEqual("P", "Q")` => `undefined`
 
 ### logicEquivalent
 
@@ -722,31 +725,33 @@ These functions test whether the given expression is simplified to one of the th
   * *expression1* - a logic expression to compare as a string or a tree
   * *expression2* - a logic expression to compare as a string or a tree
 * **Result:** a boolean value indicating whether the given expressions are equivalent
-* **Description:** Returns a boolean value that indicates whether the two given expressions are equivalent. The test is performed by reducing the two expressions to simplified disjunctive normal form and comparing the results.
+* **Description:** Returns a boolean value that indicates whether the two given expressions are equivalent. The test is performed by reducing the two expressions to one of the simplified normal forms and comparing the results. It uses functions [logicSimplifyCNF](#logicsimplifycnf) and [logicSimplifyDNF](#logicsimplifydnf).
 * **Usage Examples:**  
 `logicEquivalent("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` => `true`  
 `logicEquivalent("¬(¬P ∨ ¬Q)", "P ∨ Q")` => `false`
 
-### logicSemanticEquivalent
+### logicAlwaysEqual
 
-**logicSemanticEquivalent**(*expression1*, *expression2*)
+**logicAlwaysEqual**(*expression1*, *expression2*, *{counterexample = false}*)
 * **Arguments:**
   * *expression1* - a logic expression to compare as a string or a tree
   * *expression2* - a logic expression to compare as a string or a tree
-* **Result:** a boolean value indicating whether the given expressions are semantically equivalent
-* **Description:** Returns a boolean value that indicates whether the two given expressions are semantically equivalent. The test is performed by computing all truth table values for the two expressions and checking whether their values are the same for all combinations of input variables.
+  * *counterexample* - an option boolean indicating whether the result should include a counterexample
+* **Result:** a boolean value indicating whether the given expressions have always the same values (are semantically equivalent)
+* **Description:** Returns a boolean value that indicates whether the two given expressions are semantically equivalent. The test is performed by checking whether their values are the same for all combinations of truth values assigned to their variables.
+If *counterexample* is `true` and the expressions are not always equal, the result will be a boxed Boolean with an attached `counterexample` field that lists one set of variable bindings under which the expressions have different truth values. 
 * **Usage Examples:**  
-`logicSemanticEquivalent("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` => `true`  
-`logicSemanticEquivalent("¬(¬P ∨ ¬Q)", "P ∨ Q")` => `false`
+`logicAlwaysEqual("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` => `true`  
+`logicAlwaysEqual("¬(¬P ∨ ¬Q)", "P ∨ Q")` => `[Boolean false] {counterexample: {P: true, Q: false}}`
 
-### logicFindCounterExample
+### logicFindCounterexampleValues
 
-**logicFindCounterExample**(*expression1*, *expression2*)
+**logicFindCounterexampleValues**(*expression1*, *expression2*)
 * **Arguments:**
   * *expression1* - a logic expression to compare as a string or a tree
   * *expression2* - a logic expression to compare as a string or a tree
-* **Result:** a variable binding object showing a case where the values of the given expressions are different, or `undefined`
-* **Description:** Returns an object containing a list of variable bindings for which the two expressions have different values. The test is performed by computing all truth table values for the two expressions and checking whether their values are the same for all combinations of input variables. If no difference is found for any binding set, it returns `undefined`.
+* **Result:** a variable truth value binding set showing a case where the values of the given expressions are different
+* **Description:** Returns an object containing a list of variable bindings for which the two expressions have different values. The test is performed by checking whether their values are the same for all combinations of truth values assigned to their variables, and stopping when one is found where the values are different. If no difference is found for any truth values set, it returns `undefined`.
 * **Usage Examples:**  
-`logicFindCounterExample("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` => `undefined`  
-`logicFindCounterExample("¬(¬P ∨ ¬Q)", "P ∨ Q")` => `{ P: true, Q: false }`
+`logicFindCounterexampleValues("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")` => `undefined`  
+`logicFindCounterexampleValues("¬(¬P ∨ ¬Q)", "P ∨ Q")` => `{ P: true, Q: false }`
