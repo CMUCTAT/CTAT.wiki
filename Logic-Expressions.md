@@ -368,8 +368,8 @@ These functions perform basic operations on expressions, like parsing, generatin
 * **Result:** a logic value (`true` or `false`) representing the expression value, or `undefined` if unknown
 * **Description:** Returns a logic value determined by evaluating the given logic expression according to the operators' truth tables. Variables in the expression are evaluated against their values in the *bindings* object, if present, otherwise in the tutor's variable table. The *bindings* object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Missing variables are considered unknown, which might lead to the whole expression to evaluate to unknown. In this case the function returns `undefined`.
 * **Usage Examples:**  
-`logicEvaluate('P ∧ TRUE', {P: 'FALSE'})` => `false`  
-`logicEvaluate('P ∧ TRUE', {P: 'TRUE'})` => `true`  
+`logicEvaluate('P ∧ TRUE', {P: false})` => `false`  
+`logicEvaluate('P ∧ TRUE', {P: true})` => `true`  
 `logicEvaluate('P ∧ TRUE')` => `undefined`   
 `logicEvaluate('P ∨ TRUE')` => `true` no matter what the value of variable `P` is
 
