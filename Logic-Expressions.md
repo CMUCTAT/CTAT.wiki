@@ -44,6 +44,21 @@ P → Q → R ↔ P ∧ Q → R
 ¬((P ∨ Q) ∧ ¬R)
 ```
 
+### Operator precedence and associativity
+
+The grammar applies the following precedence and associativity to the accepted operators, where lower numbers mean greater precedence.
+
+| Operator | Precedence | Associativity |
+| -------- | ---------- | ------------- |
+| NOT | 1 | right |
+| NAND | 2 | none |
+| AND | 3 | left |
+| NOR | 4 | none |
+| OR | 5 | left |
+| IF | 6 | right |
+| XOR | 7 | right |
+| IFF | 8 | right |
+
 ### Language/parser options
 
 The accepted language can be customized through a number of options set with the help of the [logicSetOptions](#logicsetoptions) function. These options are:
