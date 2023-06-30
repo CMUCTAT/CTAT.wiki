@@ -538,17 +538,18 @@ These functions perform specific transformations on given expressions.
 
 ### logicReplaceExpression
 
-**logicReplaceExpression**(*expression*, *oldsubexpression*, *newsubexpression*, *{index = 0}*)
+**logicReplaceExpression**(*expression*, *oldsubexpression*, *newsubexpression*, *{index = undefined}*)
 * **Arguments:**
   * *expression* - a logic expression to change, as a string or a tree
   * *oldsubexpression* - a logic subexpression to replace, as a string or a tree
   * *newsubexpression* - a logic subexpression to replace with, as a string or a tree
   * *index* - an option integer representing the old subexpression index
 * **Result:** an expression as a string or tree, representing the result of the replacement
-* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in the given *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *oldsubexpression*. If the *index* parameter is missing and *oldsubexpression* is obtained through a previous *logicFind...* call with a *paths* option of `true`, it already contains location information allowing for its efficient retrieval within *expression*. If *subexpression* does not include location information, *index* defaults to 0.
+* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in the given *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *oldsubexpression*. If the *index* parameter is missing and *oldsubexpression* is obtained through a previous *logicFind...* call with a *paths* option of `true`, it already contains location information allowing for its efficient retrieval within *expression*. If *subexpression* does not include location information and *index* is undefined, the function will replace all occurrences of the *oldsubexpression* with *newsubexpression*.
 * **Usage Examples:**  
 `logicReplaceExpression('P ∨ Q ∨ P ∧ S', 'P', 'V ∧ W', {index: 0})` => `'V ∧ W ∨ Q ∨ P ∧ S'`  
-`logicReplaceExpression('P ∨ Q ∨ P ∧ S', 'P', 'V ∧ W', {index: 1})` => `'P ∨ Q ∨ (V ∧ W) ∧ S'`
+`logicReplaceExpression('P ∨ Q ∨ P ∧ S', 'P', 'V ∧ W', {index: 1})` => `'P ∨ Q ∨ (V ∧ W) ∧ S'`  
+`logicReplaceExpression('P ∨ Q ∨ P ∧ S', 'P', 'V ∧ W')` => `'V ∧ W ∨ Q ∨ (V ∧ W) ∧ S'`
 
 ### logicDeleteExpression
 
@@ -558,10 +559,11 @@ These functions perform specific transformations on given expressions.
   * *subexpression* - a logic subexpression to delete, as a string or a tree
   * *index* - an option integer representing the subexpression index
 * **Result:** an expression as a string or tree, representing the result of the deletion
-* **Description:** Returns a new expression that is the result of deleting the *subexpression*, together with its corresponding operators, from the given *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *subexpression*. If the *index* parameter is missing and *subexpression* is a parse tree obtained through a previous *logicFind...* call with a *paths* option of `true`, it already contains location information allowing for its efficient retrieval within *expression*. If *subexpression* does not include location information, *index* defaults to 0.
+* **Description:** Returns a new expression that is the result of deleting the *subexpression*, together with its corresponding operators, from the given *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *subexpression*. If the *index* parameter is missing and *subexpression* is obtained through a previous *logicFind...* call with a *paths* option of `true`, it already contains location information allowing for its efficient retrieval within *expression*.  If *subexpression* does not include location information and *index* is undefined, the function will delete all occurrences of the *subexpression*.
 * **Usage Examples:**  
 `logicDeleteExpression('P ∨ Q ∨ P ∧ S', 'P', {index: 0})` => `'Q ∨ P ∧ S'`  
-`logicDeleteExpression('P ∨ Q ∨ P ∧ S', 'P', {index: 1})` => `'P ∨ Q ∨ S'`
+`logicDeleteExpression('P ∨ Q ∨ P ∧ S', 'P', {index: 1})` => `'P ∨ Q ∨ S'`  
+`logicDeleteExpression('P ∨ Q ∨ P ∧ S', 'P')` => `'Q ∨ S'`
 
 ## Expression Simplifications
 
