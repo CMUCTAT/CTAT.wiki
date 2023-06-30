@@ -733,8 +733,8 @@ These functions test whether the given expression satisfies some given tests or 
   * *tests* - an array of tests to apply on the expression
 * **Result:** a boolean value indicating if the given expression has passed all the given tests.
 * **Description:** Returns a boolean value that indicates whether the given expression passes all the tests in the *tests* parameter. The list of currently implemented tests is described in section [Tests](#tests).
-* **Usage Examples:**. 
-`logicCheckTests('¬(¬P ∨ ¬Q)', [disjunctionOperator, atomicNegation])` => `false`. 
+* **Usage Examples:**  
+`logicCheckTests('¬(¬P ∨ ¬Q)', [disjunctionOperator, atomicNegation])` => `false`  
 `logicCheckTests('¬P ∨ ¬Q', [disjunctionOperator, atomicNegation])` => `true`
 
 ### logicCheckNNF
