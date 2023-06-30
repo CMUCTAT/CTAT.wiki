@@ -2,20 +2,6 @@
 
 CTAT comes with a module that allows manipulation of propositional logic expressions. The module consists of a grammar and functions for parsing, generating, evaluating, searching, testing, comparing, and performing various transformations on logic expressions. 
 
-All functions that take expressions as arguments can work with either strings or parse trees generated in previous function calls. Authors should not rely on a particular structure of these parse trees, as that could change without notice in the future. All tree manipulation should be done through the functions below.
-
-All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for [logicParse](#logicparse) and [logicStringify](#logicstringify), which are meant to convert between the two types. When a function takes two or more expressions as arguments, the result type follows the type of the first expression.
-
-Some functions can take a few option parameters that affect how the function is working or what kind of results it is returning. These options are specified as an optional javascript object where the keys are the parameter names and the values select the various options (most often `true` or `false`).
-
-On demand through an option parameter, some functions can return extra information, like the number of steps applied in case of simplification functions. When such functions are used with parse trees, the extra information is attached as a property of the parse tree result. When the result is a string or boolean, it is boxed in a corresponding class (String or Boolean) object, so the property can be attached to it.
-
-Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](#logicfindexpression), [logicFindRuleApplication](#logicfindruleapplication)) return results that might contain location information, depending on a `paths` option. This information is useful to guide or improve efficiency of later replacement operations. Authors should not rely on a particular structure of this location information, as it could change without notice.
-
-Simplification functions might return the number of steps taken to do the simplification as additional information, depending on a `steps` option. This number of steps can be used to compare how close two expressions are to a given simplified form. Authors should not rely on particular values for the number of steps, as they could change without notice.
-
-By default functions return `null` if they run into an error (like a parse error for instance). This behavior can be changed using the *parseErrors* parser option below. Occasionally a function might return `undefined`, such cases are documented explicitly below.
-
 ## Logic Language
 
 The logic expressions accepted by the logic grammar consist of a set of operands connected with operators specific to propositional logic. Parentheses can also be used to group subexpressions inside larger expressions (or even around the whole expression, although it won't have any effect in this case).
@@ -93,7 +79,7 @@ The accepted language can be customized through a number of options set with the
 
 Some of the functions below take one or a list of transformation rules, and they apply those rules to expressions given as arguments. These rules correspond to propositional logic axioms or theorems. Most rules can be applied in two different directions, as indicated below. The forward direction is taken to be the direction that is useful in the process of reducing an expression to one of the normal forms, even if it results in a more complex expression. Here's a list of the rules that can be applied to expressions. The transformation formulas below are considered formula schemas, in that the variables can be consistently substituted with any other expressions.
 
-### Index
+### Transformation Rules Index
 * [truthValues](#truthValues)
 * [domination](#domination)
 * [negation](#negation)
@@ -258,7 +244,98 @@ Some of the functions below take one or a list of transformation rules, and they
   * *reverse:*  
   `(P → ¬Q) ∧ (¬Q → P)` => `P ⊕ Q`
 
-## Function Index
+## Tests
+
+Function [logicApplyTests](#logicapplytests) below can take a list of tests to apply to a given expression. The section lists the tests currently implemented. The last four tests are used in specific normal form tests.
+
+### Test Index
+
+[atomic](#atomic)
+[constant](#constant)
+[negationOperator](#negationoperator)
+[conjunctionOperator](#conjunctionoperator)
+[disjunctionOperator](#disjunctionoperator)
+[negativeConjunctionOperator](#negativeconjunctionoperator)
+[negativeDisjunctionOperator](#negativedisjunctionoperator)
+[junctionOperator](#junctionoperator)
+[negativeJunctionOperator](#negativejunctionoperator)
+[implicationOperator](#implicationoperator)
+[biimplicationOperator](#biimplicationoperator)
+[exclusiveDisjunctionOperator](#exclusivedisjunctionoperator)
+[binaryOperator](#binaryoperator)
+[normalFormOperators](#normalformoperators)
+[atomicNegation](#atomicnegation)
+[atomicConjunction](#atomicconjunction)
+[atomicDisjunction](#atomicdisjunction)
+
+### atomic
+* **Description:** Checks whether the expression is atomic, that is a variable or constant, negated or not.
+
+### constant
+* **Description:** Checks whether the expression is a constant.
+
+### negationOperator
+* **Description:** Checks whether the expression's main operator is 'NOT'.
+
+### conjunctionOperator
+* **Description:** Checks whether the expression's main operator is 'AND'.
+
+### disjunctionOperator
+* **Description:** Checks whether the expression's main operator is 'OR'.
+
+### negativeConjunctionOperator
+* **Description:** Checks whether the expression's main operator is 'NAND'.
+
+### negativeDisjunctionOperator
+* **Description:** Checks whether the expression's main operator is 'NOR'.
+
+### junctionOperator
+* **Description:** Checks whether the expression's main operator is 'AND' or 'OR'.
+
+### negativeJunctionOperator
+* **Description:** Checks whether the expression's main operator is 'NAND' or 'NOR'.
+
+### implicationOperator
+* **Description:** Checks whether the expression's main operator is 'IF'.
+
+### biimplicationOperator
+* **Description:** Checks whether the expression's main operator is 'IFF'.
+
+### exclusiveDisjunctionOperator
+* **Description:** Checks whether the expression's main operator is 'XOR'.
+
+### binaryOperator
+* **Description:** Checks whether the expression's main operator is any except 'NOT'.
+
+### normalFormOperators
+* **Description:** Checks whether all operators in the expression are 'NOT', 'AND', or 'OR'.
+
+### atomicNegation
+* **Description:** Verifies whether all negations are at the atomic level, as it would result from repeated application of the [deMorgan](#demorgan) transformation rule.
+
+### atomicConjunction
+* **Description:** Verifies whether all conjunctions are at the atomic level, as it would result from repeated application of the [distributivity](#distributivity) transformation rule of conjunction over disjunction.
+
+### atomicDisjunction
+* **Description:** Verifies whether all disjunctions are at the atomic level, as it would result from repeated application of the [distributivity](#distributivity)  transformation rule of disjunction over conjunction.
+
+## Functions
+
+All functions that take expressions as arguments can work with either strings or parse trees generated in previous function calls. Authors should not rely on a particular structure of these parse trees, as that could change without notice in the future. All tree manipulation should be done through the functions below.
+
+All functions that return expressions can generate them either as strings or parse trees. The result type is the same as the argument type, except for [logicParse](#logicparse) and [logicStringify](#logicstringify), which are meant to convert between the two types. When a function takes two or more expressions as arguments, the result type follows the type of the first expression.
+
+Some functions can take a few option parameters that affect how the function is working or what kind of results it is returning. These options are specified as an optional javascript object where the keys are the parameter names and the values select the various options (most often `true` or `false`).
+
+On demand through an option parameter, some functions can return extra information, like the number of steps applied in case of simplification functions. When such functions are used with parse trees, the extra information is attached as a property of the parse tree result. When the result is a string or boolean, it is boxed in a corresponding class (String or Boolean) object, so the property can be attached to it.
+
+Search functions ([logicFindOperator](#logicfindoperator), [logicFindExpresion](#logicfindexpression), [logicFindRuleApplication](#logicfindruleapplication)) return results that might contain location information, depending on a `paths` option. This information is useful to guide or improve efficiency of later replacement operations. Authors should not rely on a particular structure of this location information, as it could change without notice.
+
+Simplification functions might return the number of steps taken to do the simplification as additional information, depending on a `steps` option. This number of steps can be used to compare how close two expressions are to a given simplified form. Authors should not rely on particular values for the number of steps, as they could change without notice.
+
+By default functions return `null` if they run into an error (like a parse error for instance). This behavior can be changed using the *parseErrors* parser option below. Occasionally a function might return `undefined`, such cases are documented explicitly below.
+
+### Function Index
 
 * [Basic Functions](#basic-functions)
   * [logicSetOptions](#logicsetoptions)
@@ -291,6 +368,7 @@ Some of the functions below take one or a list of transformation rules, and they
   * [logicValued](#logicvalued)
   * [logicSorted](#logicsorted)
 * [Expression Normal Form Tests](#expression-normal-form-tests)
+  * [logicApplyTests](#logicapplytests)
   * [logicCheckNNF](#logicchecknnf)
   * [logicCheckCNF](#logiccheckcnf)
   * [logicCheckDNF](#logiccheckdnf)
@@ -645,7 +723,18 @@ These functions perform basic tests corresponding to some of the functions in se
 
 ## Expression Normal Form Tests
 
-These functions test whether the given expression satisfies the criteria for one of the three normal forms (negation, disjunction, conjunction). They don't correspond directly to the *logicSimplify...* functions in section [Expression Simplifications](#expression-simplifications), as they don't check if the expressions are also further simplified and sorted.
+These functions test whether the given expression satisfies some given tests or the criteria for one of the three normal forms (negation, disjunction, conjunction). They don't correspond directly to the *logicSimplify...* functions in section [Expression Simplifications](#expression-simplifications), as they don't check if the expressions are also further simplified and sorted.
+
+### logicApplyTests
+
+**logicApplyTests**(*expression*, *tests = []*)
+* **Arguments:**
+  * *expression* - a logic expression to test as a string or a tree
+  * *tests* - a list of tests to apply on the expression
+* **Result:** a boolean value indicating if the given expression has passed all the given tests. The list of currently implemented tests is described in section [Tests](#tests).
+* **Usage Examples:**
+`logicApplyTests('¬(¬P ∨ ¬Q)', [disjunctionOperator, atomicNegation])` => `false`
+`logicApplyTests('¬P ∨ ¬Q', [disjunctionOperator, atomicNegation])` => `true`
 
 ### logicCheckNNF
 
