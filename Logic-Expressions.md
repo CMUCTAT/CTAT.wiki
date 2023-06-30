@@ -589,14 +589,14 @@ These functions perform specific transformations on given expressions.
 
 ### logicApplyRules
 
-**logicApplyRules**(*expression*, *rules*, *{reverse = false, global = false}*)
+**logicApplyRules**(*expression*, *rules = []*, *{reverse = false, global = false}*)
 * **Arguments:**
   * *expression* - a logic expression to transform, as a string or a tree
-  * *rules* - a rule name string or an array of rule name strings to apply
+  * *rules* - a rule name string or an array of rule names to apply
   * *reverse* - an option boolean indicating direction
   * *global* - an option boolean indicating transformation scope
 * **Result:** an expression as a string or tree, representing the result of applying the given rules to the given expression
-* **Description:** Returns an expression that is the result of applying the rule or rules in the given second argument to the expression in the first argument. *reverse* indicates whether the rules are applied in the 'reverse' direction. *global* indicates whether the rules are applied to the whole expression rather than only to the main operator in the expression.
+* **Description:** Returns an expression that is the result of applying the rule or rules in the given second argument to the expression in the first argument. *reverse* indicates whether the rules are applied in the 'reverse' direction. *global* indicates whether the rules are applied to the whole expression rather than only to the main operator in the expression. If *rules* are missing or empty, it returns the expression unchanged.
 * **Usage Examples:**  
 `logicApplyRules('¬(¬P ∨ ¬Q)', 'deMorgan')` => `'¬¬P ∧ ¬¬Q'`  
 `logicApplyRules('¬(¬P ∨ ¬Q)', 'deMorgan', {reverse: true, global: true})` => `'¬¬(P ∧ Q)'`  
