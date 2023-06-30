@@ -471,7 +471,7 @@ If *paths* is set to `true`, the result will include location information in the
 `logicFindOperator('¬(¬P ∨ ¬Q)', 'NOT')` => `['¬(¬P ∨ ¬Q)', '¬P', '¬Q']`  
 `logicFindOperator('P → Q → R ↔ P ∧ Q → R', 'IF')` => `['P → Q → R', 'Q → R', 'P ∧ Q → R']`  
 `logicFindOperator('P ∧ Q ∧ R', 'AND')` => `['P ∧ Q', 'P ∧ Q ∧ R']`  
-`logicFindOperator('P ∧ Q ∧ R', 'AND', {paths: true})` => `[[String: 'P ∧ Q'] {path: [[0, 2]]}, [String: 'P ∧ Q ∧ R'] {path: []}]`
+`logicFindOperator('P ∧ Q ∧ R', 'AND', {paths: true})` => `[[String: 'P ∧ Q'] {path: ...}, [String: 'P ∧ Q ∧ R'] {path: ...}]`
 
 ### logicFindExpression
 
@@ -485,7 +485,7 @@ If *paths* is set to `true`, the result will include location information in the
 If *paths* is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * **Usage Examples:**  
 `logicFindExpression('P → Q → R ↔ P ∧ Q → R', 'Q → R')` => `['Q → R']`  
-`logicFindExpression('P ∨ Q ∨ R ∨ S', 'Q ∨ R', {paths: true})` => `[String: 'Q ∨ R'] {path: [[1, 3]]}`  
+`logicFindExpression('P ∨ Q ∨ R ∨ S', 'Q ∨ R', {paths: true})` => `[String: 'Q ∨ R'] {path: ...}`  
 
 ### logicFindRuleApplication
 
@@ -502,7 +502,7 @@ If *paths* is set to `true`, the result will include location information in the
 `logicFindRuleApplication('¬(¬P ∨ ¬Q)', 'deMorgan')` => `['¬(¬P ∨ ¬Q)']`  
 `logicFindRuleApplication('¬(¬P ∨ ¬Q)', 'deMorgan', {reverse: true})` => `['¬P ∨ ¬Q']`  
 `logicFindRuleApplication('¬(¬P ∨ ¬Q)', 'deMorgan', {reverse: true, paths: true})
-[[String: '¬P ∨ ¬Q'] {path: ['right']}]`  
+[[String: '¬P ∨ ¬Q'] {path: ...}]`  
 `logicFindRuleApplication('P → Q → R ↔ P ∧ Q → R', 'implication')` => `['P → Q → R', 'Q → R', 'P ∧ Q → R']`
 
 ## Expression Transformations
@@ -553,7 +553,7 @@ These functions perform specific transformations on given expressions.
 
 ### logicDeleteExpression
 
-**logicDeleteExpression**(*expression*, *subexpression*, *{index = 0}*)
+**logicDeleteExpression**(*expression*, *subexpression*, *{index = undefined}*)
 * **Arguments:**
   * *expression* - a logic expression to change, as a string or a tree
   * *subexpression* - a logic subexpression to delete, as a string or a tree
