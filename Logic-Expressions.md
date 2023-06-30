@@ -246,7 +246,7 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ## Tests
 
-Function [logicApplyTests](#logicapplytests) below can take a list of tests to apply to a given expression. The section lists the tests currently implemented. The last four tests are used in specific normal form tests.
+Function [logicCheckTests](#logicchecktests) below can take a list of tests to apply to a given expression. The section lists the tests currently implemented. The last four tests are used in specific normal form tests.
 
 ### Test Index
 
@@ -368,7 +368,7 @@ By default functions return `null` if they run into an error (like a parse error
   * [logicValued](#logicvalued)
   * [logicSorted](#logicsorted)
 * [Expression Normal Form Tests](#expression-normal-form-tests)
-  * [logicApplyTests](#logicapplytests)
+  * [logicCheckTests](#logicchecktests)
   * [logicCheckNNF](#logicchecknnf)
   * [logicCheckCNF](#logiccheckcnf)
   * [logicCheckDNF](#logiccheckdnf)
@@ -725,16 +725,17 @@ These functions perform basic tests corresponding to some of the functions in se
 
 These functions test whether the given expression satisfies some given tests or the criteria for one of the three normal forms (negation, disjunction, conjunction). They don't correspond directly to the *logicSimplify...* functions in section [Expression Simplifications](#expression-simplifications), as they don't check if the expressions are also further simplified and sorted.
 
-### logicApplyTests
+### logicCheckTests
 
-**logicApplyTests**(*expression*, *tests = []*)
+**logiCheckTests**(*expression*, *tests = []*)
 * **Arguments:**
   * *expression* - a logic expression to test as a string or a tree
-  * *tests* - a list of tests to apply on the expression
-* **Result:** a boolean value indicating if the given expression has passed all the given tests. The list of currently implemented tests is described in section [Tests](#tests).
+  * *tests* - an array of tests to apply on the expression
+* **Result:** a boolean value indicating if the given expression has passed all the given tests.
+* **Description:** Returns a boolean value that indicates whether the given expression passes all the tests in the *tests* parameter. The list of currently implemented tests is described in section [Tests](#tests).
 * **Usage Examples:**
-`logicApplyTests('¬(¬P ∨ ¬Q)', [disjunctionOperator, atomicNegation])` => `false`
-`logicApplyTests('¬P ∨ ¬Q', [disjunctionOperator, atomicNegation])` => `true`
+`logicCheckTests('¬(¬P ∨ ¬Q)', [disjunctionOperator, atomicNegation])` => `false`
+`logicCheckTests('¬P ∨ ¬Q', [disjunctionOperator, atomicNegation])` => `true`
 
 ### logicCheckNNF
 
