@@ -865,7 +865,7 @@ If *counterexample* is `true` and the expressions are not always equal, the resu
 
 ### logicFindAlwaysEqualCounterexample
 
-**logicFindCounterexampleValues**(*expression1*, *expression2*)
+**logicFindAlwaysEqualCounterexample**(*expression1*, *expression2*)
 * **Arguments:**
   * *expression1* - a logic expression to compare as a string or a tree
   * *expression2* - a logic expression to compare as a string or a tree
