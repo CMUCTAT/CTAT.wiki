@@ -355,6 +355,7 @@ By default functions return `null` if they run into an error (like a parse error
   * [logicFindExpression](#logicfindexpression)
   * [logicFindRuleApplications](#logicfindruleapplications)
 * [Expression Transformations](#expression-transformations)
+  * [logicApplyRule](#logicapplyrule)
   * [logicApplyRules](#logicapplyrules)
   * [logicCreateExpression](#logiccreateexpression)
   * [logicReplaceExpression](#logicreplaceexpression)
@@ -587,6 +588,22 @@ If *paths* is set to `true`, the result will include location information in the
 
 These functions perform specific transformations on given expressions.
 
+### logicApplyRule
+
+**logicApplyRule**(*expression*, *rules = []*, *{reverse = false, index = null}*)
+* **Arguments:**
+  * *expression* - a logic expression to transform, as a string or a tree
+  * *rule* - a rule name string to apply
+  * *reverse* - an option boolean indicating direction
+  * *index* - an option integer representing the rule occurrence index
+* **Result:** an expression as a string or tree, representing the result of applying the given rule to one or more subexpressions in the given expression
+* **Description:** Returns an expression that is the result of applying the rule in the given second argument to the expression in the first argument. *reverse* indicates whether the rule is applied in the 'reverse' direction. *index* indicates which occurrence of the rule in the given *expression* should be replaced. If *index* is missing, all occurrences of the rule are replaced. If *rule* is missing or the rule cannot be found, it returns the given expression unchanged.
+* **Usage Examples:**  
+`logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication')` => `'¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R'`  
+`logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 0})` => `'¬P ∨ (Q → R) ↔ P ∧ Q → R'`  
+`logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 1})` => `'P → ¬Q ∨ R ↔ P ∧ Q → R'`  
+`logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 2})` => `'P → Q → R ↔ ¬(P ∧ Q) ∨ R'`
+
 ### logicApplyRules
 
 **logicApplyRules**(*expression*, *rules = []*, *{reverse = false, global = false}*)
@@ -599,7 +616,9 @@ These functions perform specific transformations on given expressions.
 * **Description:** Returns an expression that is the result of applying the rule or rules in the given second argument to the expression in the first argument. *reverse* indicates whether the rules are applied in the 'reverse' direction. *global* indicates whether the rules are applied to the whole expression rather than only to the main operator in the expression. If *rules* are missing or empty, it returns the expression unchanged.
 * **Usage Examples:**  
 `logicApplyRules('¬(¬P ∨ ¬Q)', 'deMorgan')` => `'¬¬P ∧ ¬¬Q'`  
+`logicApplyRules('¬(¬P ∨ ¬Q)', ['deMorgan', 'doubleNegation'], {global: true})` => `'P ∧ Q'`  
 `logicApplyRules('¬(¬P ∨ ¬Q)', 'deMorgan', {reverse: true, global: true})` => `'¬¬(P ∧ Q)'`  
+`logicApplyRules('¬(¬P ∨ ¬Q)', ['deMorgan', 'doubleNegation'], {reverse: true, global: true})` => `'P ∧ Q'`  
 `logicApplyRules('P → Q → R ↔ P ∧ Q → R', 'implication', {global: true})` => `'¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R'`
 
 ### logicCreateExpression
@@ -623,7 +642,7 @@ These functions perform specific transformations on given expressions.
   * *newsubexpression* - a logic subexpression to replace with, as a string or a tree
   * *index* - an option integer representing the old subexpression index
 * **Result:** an expression as a string or tree, representing the result of the replacement
-* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in the given *expression*. The *index* parameter can be a 0-based index used to select among multiple occurrences of the given *oldsubexpression*. If the *index* parameter is missing and *oldsubexpression* is obtained through a previous *logicFind...* call with a *paths* option of `true`, it already contains location information allowing for its efficient retrieval within *expression*. If *subexpression* does not include location information and *index* is undefined, the function will replace all occurrences of the *oldsubexpression* with *newsubexpression*.
+* **Description:** Returns a new expression that is the result of replacing the *oldsubexpression* with the *newsubexpression* in the given *expression*. The *index* parameter can be an index used to select among multiple occurrences of the given *oldsubexpression*. If the *index* parameter is missing and *oldsubexpression* is obtained through a previous *logicFind...* call with a *paths* option of `true`, it already contains location information allowing for its efficient retrieval within *expression*. If *subexpression* does not include location information and *index* is undefined, the function will replace all occurrences of the *oldsubexpression* with *newsubexpression*.
 * **Usage Examples:**  
 `logicReplaceExpression('P ∨ Q ∨ P ∧ S', 'P', 'V ∧ W', {index: 0})` => `'V ∧ W ∨ Q ∨ P ∧ S'`  
 `logicReplaceExpression('P ∨ Q ∨ P ∧ S', 'P', 'V ∧ W', {index: 1})` => `'P ∨ Q ∨ (V ∧ W) ∧ S'`  
