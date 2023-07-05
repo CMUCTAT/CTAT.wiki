@@ -116,7 +116,7 @@ Some of the functions below take one or a list of transformation rules, and they
   `P ∨ TRUE` => `TRUE`
   * *reverse:* N/A
 
-### negation
+### complement
 * **Description:** Reduces conjunction/disjunction expressions with opposite terms to constants. Can only be applied in forward direction.
 * **Formulas:**
   * *forward:*  
