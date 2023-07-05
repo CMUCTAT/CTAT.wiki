@@ -590,7 +590,7 @@ These functions perform specific transformations on given expressions.
 
 ### logicApplyRule
 
-**logicApplyRule**(*expression*, *rule*, *subexpression = null, *{reverse = false, index = null}*)
+**logicApplyRule**(*expression*, *rule*, *subexpression = null*, *{reverse = false, index = null}*)
 * **Arguments:**
   * *expression* - a logic expression to transform, as a string or a tree
   * *rule* - a rule name string to apply
