@@ -604,8 +604,8 @@ These functions perform specific transformations on given expressions.
 `logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 0})` => `'¬P ∨ (Q → R) ↔ P ∧ Q → R'`  
 `logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 1})` => `'P → ¬Q ∨ R ↔ P ∧ Q → R'`  
 `logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 2})` => `'P → Q → R ↔ ¬(P ∧ Q) ∨ R'`  
-`logicParser.logicApplyRule('P → Q → R ↔ Q → R', 'implication', 'Q → R')` => `'P → ¬Q ∨ R ↔ ¬Q ∨ R'`  
-`logicParser.logicApplyRule('P → Q → R ↔ Q → R', 'implication', [String: 'Q → R'] { path: ...)` => `'P → ¬Q ∨ R ↔ Q → R'`
+`logicApplyRule('P → Q → R ↔ Q → R', 'implication', 'Q → R')` => `'P → ¬Q ∨ R ↔ ¬Q ∨ R'`  
+`logicApplyRule('P → Q → R ↔ Q → R', 'implication', [String: 'Q → R'] { path: ...)` => `'P → ¬Q ∨ R ↔ Q → R'`
 
 ### logicApplyRules
 
