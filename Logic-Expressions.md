@@ -11,13 +11,14 @@ The logic expressions accepted by the logic grammar consist of a set of operands
   * Logic constants are represented by the symbols `⊤`, `TRUE`, `true`, `T`, `1` for *true*, and `⊥`, `FALSE`, `false`, `F`, `0` for *false*.
 * Operators are any of the following list, in precedence order (with the associated accepted representations):
   * *NOT*: negation, unary operator represented by one of: `¬`, `~`, `!`, `-`
-  * *AND*: conjunction, binary operator represented by one of: `∧`, `/\`, `&`, `&&`, `*`, `.`
   * *NAND*: negated conjunction, binary operator represented by one of: `⊼`, `↑`, `~/\`, `~&`, `~&&`, `!/\`, `!&`, `!&&`, `-/\`, `-&`, `-&&`
-  * *OR*: disjunction, binary operator represented by one of: `∨`, `\/`, `|`, `||`, `+`
+  * *AND*: conjunction, binary operator represented by one of: `∧`, `/\`, `&`, `&&`, `*`, `.`
   * *NOR*: negated disjunction, binary operator represented by one of: `⊽`, `↓`, `~\/`, `~|`, `~||`, `!\/`, `!|`, `!||`, `-\/`, `-|`, `-||`
+  * *OR*: disjunction, binary operator represented by one of: `∨`, `\/`, `|`, `||`, `+`
+  * *NIF*: negated implication, binary operator represented by one of: `↛`, `⇏`, `⊅`, `≠>`, `~>`
   * *IF*: implication, binary operator represented by one of: `→`, `⇒`, `⊃`, `=>`, `->`
-  * *IFF*: bi-implication, binary operator represented by one of: `↔`, `⇔`, `≡`, `⊙`, `<=>`, `<->`, `=`
   * *XOR*: exclusive disjunction, binary operator represented by one of: `⊕`, `≠`, `≢`, `⊻`, `^`, `<~>`
+  * *IFF*: bi-implication, binary operator represented by one of: `↔`, `⇔`, `≡`, `⊙`, `<=>`, `<->`, `=`
 
 For generated expressions, the grammar will use the first symbol in each group by default. This can be changed through the use of language options, see below.
 
@@ -41,9 +42,10 @@ The grammar applies the following precedence and associativity to the accepted o
 | AND | 3 | left |
 | NOR | 4 | none |
 | OR | 5 | left |
-| IF | 6 | right |
-| XOR | 7 | right |
-| IFF | 8 | right |
+| NIF | 6 | none |
+| IF | 7 | right |
+| XOR | 8 | right |
+| IFF | 9 | right |
 
 ### Language/parser options
 
@@ -92,7 +94,11 @@ Some of the functions below take one or a list of transformation rules, and they
 * [distributivity](#distributivity)
 * [deMorgan](#demorgan)
 * [doubleNegation](#doublenegation)
+* [negativeConjunction](#negativeconjunction)
+* [negativeDisjunction](#negativedisjunction)
 * [implication](#implication)
+* [negativeImplication](#negativeimplication)
+* [negativeImplicationToImplication](#negativeimplicationtoimplication)
 * [biimplication](#biimplication)
 * [biimplicationToImplication](#biimplicationtoimplication)
 * [exclusiveDisjunction](#exclusivedisjunction)
@@ -204,6 +210,22 @@ Some of the functions below take one or a list of transformation rules, and they
   * *reverse:*  
   `P` => `¬¬P`
 
+### negativeConjunction
+* **Description:** Eliminates or introduces a negative conjunction operator based on its definition.
+* **Formulas:**
+  * *forward:*  
+  `P ⊼ Q` => `¬(P ∧ Q)`
+  * *reverse:*  
+  `¬(P ∧ Q)` => `P ⊼ Q`
+
+### negativeDisjunction
+* **Description:** Eliminates or introduces a negative disjunction operator based on its definition.
+* **Formulas:**
+  * *forward:*  
+  `P ⊽ Q` => `¬(P ∨ Q)`
+  * *reverse:*  
+  `¬(P ∨ Q)` => `P ⊽ Q`
+
 ### implication
 * **Description:** Eliminates or introduces an implication operator based on its definition.
 * **Formulas:**
@@ -211,6 +233,22 @@ Some of the functions below take one or a list of transformation rules, and they
   `P → Q` => `¬P ∨ Q`
   * *reverse:*  
   `¬P ∨ Q` => `P → Q`
+
+### negativeImplication
+* **Description:** Eliminates or introduces a negative implication operator based on its definition.
+* **Formulas:**
+  * *forward:*  
+  `P ↛ Q` => `P ∧ ¬Q`
+  * *reverse:*  
+  `P ∧ ¬Q` => `P ↛ Q`
+
+### negativeImplicationToImplication
+* **Description:** Eliminates or introduces a negative implication operator based on a definition involving implication operators.
+* **Formulas:**
+  * *forward:*  
+  `P ↛ Q` => `¬(P → Q)`
+  * *reverse:*  
+  `¬(P → Q)` => `P ↛ Q`
 
 ### biimplication
 * **Description:** Eliminates or introduces an bi-implication operator based on its definition.
@@ -260,6 +298,7 @@ Function [logicCheckTests](#logicchecktests) below can take a list of tests to a
 * [junctionOperator](#junctionoperator)
 * [negativeJunctionOperator](#negativejunctionoperator)
 * [implicationOperator](#implicationoperator)
+* [negativeImplicationOperator](#negativeimplicationoperator)
 * [biimplicationOperator](#biimplicationoperator)
 * [exclusiveDisjunctionOperator](#exclusivedisjunctionoperator)
 * [binaryOperator](#binaryoperator)
@@ -297,6 +336,9 @@ Function [logicCheckTests](#logicchecktests) below can take a list of tests to a
 
 ### implicationOperator
 * **Description:** Checks whether the expression's main operator is 'IF'.
+
+### negativeImplicationOperator
+* **Description:** Checks whether the expression's main operator is 'NIF'.
 
 ### biimplicationOperator
 * **Description:** Checks whether the expression's main operator is 'IFF'.
