@@ -406,6 +406,7 @@ By default functions return `null` if they run into an error (like a parse error
   * [logicSimplifyNNF](#logicsimplifynnf)
   * [logicSimplifyCNF](#logicsimplifycnf)
   * [logicSimplifyDNF](#logicsimplifydnf)
+  * [logicSimplify](#logicsimplify)
 * [Basic Expression Tests](#basic-expression-tests)
   * [logicValid](#logicvalid)
   * [logicValued](#logicvalued)
@@ -419,6 +420,7 @@ By default functions return `null` if they run into an error (like a parse error
   * [logicSimplifiedNNF](#logicsimplifiednnf)
   * [logicSimplifiedCNF](#logicsimplifiedcnf)
   * [logicSimplifiedDNF](#logicsimplifieddnf)
+  * [logicSimplified](#logicsimplified)
 * [Expression Comparison Tests](#expression-comparison-tests)
   * [logicIdentical](#logicidentical)
   * [logicEqual](#logicequal)
@@ -747,6 +749,20 @@ These functions perform normalization of the given expressions to one of the thr
 `logicSimplifyDNF('¬(¬P ∨ ¬Q)')` => `'P ∧ Q'`  
 `logicSimplifyDNF('¬((P ∨ Q) ∧ ¬R)', {steps: true})` => `[String: 'R ∨ ¬P ∧ ¬Q'] {steps: 15}`
 
+### logicSimplify
+
+**logicSimplify**(*expression*, *{steps = false, flat = false}*)
+* **Arguments:**
+  * *expression* - a logic expression to simplify as a string or a tree
+  * *steps* - an option boolean indicating whether the result should include the number of steps
+  * *flat* - an option boolean indicating whether flat expressions should be preferred over shorter ones
+* **Result:** a normal form expression equivalent to the given expression, as a string or tree
+* **Description:** Returns an expression that represents the given expression reduced to one of the normal forms and simplified. The chosen normal form is the 'simplest' one, where 'simplest' is defined as having the lowest number of binary operators. However if *flat* is `true` a flatter DNF or CNF expression will be preferred over a deeper NNF expression. If *steps* is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
+* **Usage Examples:**  
+`logicSimplify('¬((P ∨ Q) ∧ ¬R) ∧ S')` => `S ∧ (R ∨ ¬P ∧ ¬Q)`  
+`logicSimplify('¬((P ∨ Q) ∧ ¬R) ∧ S', {flat: true})` => `R ∧ S ∨ S ∧ ¬P ∧ ¬Q`  
+`logicSimplify('¬((P ∨ Q) ∧ ¬R) ∧ S', {steps: true, flat: true})` => `[String: 'R ∧ S ∨ S ∧ ¬P ∧ ¬Q'] {steps: 16}`
+
 ## Basic Expression Tests
 
 These functions perform basic tests corresponding to some of the functions in section [Basic Functions](#basic-functions), that is they test whether the given expression would return a valid result or the same result when one of the basic functions is called on it.
@@ -870,6 +886,19 @@ These functions test whether the given expression is simplified to one of the th
 * **Usage Examples:**  
 `logicSimplifiedDNF('(P ∨ Q) ∧ ¬R')` => `false`  
 `logicSimplifiedDNF('P ∧ ¬R ∨ Q ∧ ¬R')` => `true`
+
+### logicSimplified
+
+**logicSimplified**(*expression*, *{flat = false}*)
+* **Arguments:**
+  * *expression* - a logic expression to test as a string or a tree
+  * *flat* - an option boolean indicating whether flat expressions should be preferred over shorter ones
+* **Result:** a boolean value indicating if the given expression is simplified
+* **Description:** Returns a boolean value that indicates whether the given expression is in one of the simplified normal forms. The test is done by reducing the expression to one of the normal forms, simplifying it, and comparing the result against the original parsed expression. It corresponds to function [logicSimplify](#logicsimplify).
+* **Usage Examples:**  
+`logicSimplified('S ∧ (R ∨ ¬P ∧ ¬Q)')` => `true`  
+`logicSimplified('S ∧ (R ∨ ¬P ∧ ¬Q)', {flat: true})` => `false`  
+`logicSimplified('R ∧ S ∨ S ∧ ¬P ∧ ¬Q', {flat: true})` => `true`
 
 ## Expression Comparison Tests
 
