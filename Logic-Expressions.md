@@ -634,21 +634,23 @@ These functions perform specific transformations on given expressions.
 
 ### logicApplyRule
 
-**logicApplyRule**(*expression*, *rule*, *subexpression = null*, *{reverse = false, index = null}*)
+**logicApplyRule**(*expression*, *rule*, *subexpression = null*, *{reverse = false, index = undefined}*)
 * **Arguments:**
   * *expression* - a logic expression to transform, as a string or a tree
   * *rule* - a rule name string to apply
   * *subexpression* - a subexpression occurrence as a string or tree
   * *reverse* - an option boolean indicating direction
-  * *index* - an option integer representing the rule occurrence index
+  * *index* - an option integer representing the rule occurrence or subexpression index
 * **Result:** an expression as a string or tree, representing the result of applying the given rule to one or more subexpressions in the given expression
-* **Description:** Returns an expression that is the result of applying the rule in the given second argument to the expression in the first argument. *reverse* indicates whether the rule is applied in the 'reverse' direction. *index* indicates which occurrence of the rule in the given *expression* should be replaced. If *index* is missing but *subexpression* is present, the rule will be applied on it as long as it is a proper subexpression of the given *expression*. *subexpression* can contain *path* information to select which occurrence to target. If *index* and *subexpression* are both missing, all occurrences of the rule are replaced. If *rule* is missing or the rule cannot be found, it returns the given expression unchanged.
+* **Description:** Returns an expression that is the result of applying the rule in the given second argument to the expression in the first argument. *reverse* indicates whether the rule is applied in the 'reverse' direction. If *subexpression* is present, the rule will be applied on occurrences of it as long as it is a proper subexpression of the given *expression*. If *index* is also present, it selects the occurrence of *subexpression* to apply the rule to. If *index* is missing, the *subexpression* can contain *path* information to select which occurrence to target. If neither *index* or a *path* are present, all occurrences of the *subexpression* in the given *expression* will have the rule applied to them. If *subexpression* is missing, *index* indicates which occurrence of the rule in the given *expression* should be replaced. If *index* and *subexpression* are both missing, all occurrences of the rule are replaced. If *rule* is missing or the rule cannot be found, or the *subexpression* cannot be found, it returns the given expression unchanged.
 * **Usage Examples:**  
 `logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication')` => `'¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R'`  
 `logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 0})` => `'¬P ∨ (Q → R) ↔ P ∧ Q → R'`  
 `logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 1})` => `'P → ¬Q ∨ R ↔ P ∧ Q → R'`  
 `logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 2})` => `'P → Q → R ↔ ¬(P ∧ Q) ∨ R'`  
-`logicApplyRule('P → Q → R ↔ Q → R', 'implication', 'Q → R')` => `'P → ¬Q ∨ R ↔ ¬Q ∨ R'`  
+`logicApplyRule('P → Q → R ↔ Q → R', 'implication', 'Q → R')` => `'P → ¬Q ∨ R ↔ ¬Q ∨ R'`
+`logicApplyRule('P → Q → R ↔ Q → R', 'implication', 'Q → R', {index: 0})` => `'P → ¬Q ∨ R ↔ Q → R'`  
+`logicApplyRule('P → Q → R ↔ Q → R', 'implication', 'Q → R', {index: 1})` => `'P → Q → R ↔ ¬Q ∨ R'`  
 `logicApplyRule('P → Q → R ↔ Q → R', 'implication', [String: 'Q → R'] {path: ...})` => `'P → ¬Q ∨ R ↔ Q → R'`
 
 ### logicApplyRules
