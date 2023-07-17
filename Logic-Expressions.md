@@ -387,7 +387,6 @@ By default functions return `null` if they run into an error (like a parse error
   * [logicEvaluate](#logicevaluate)
   * [logicSort](#logicsort)
 * [Expression Inspection](#expression-inspection)
-  * [logicGetMainOperator](#logicgetmainoperator)
   * [logicGetOperators](#logicgetoperators)
   * [logicGetVariables](#logicgetvariables)
   * [logicGetOperands](#logicgetoperands)
@@ -511,31 +510,22 @@ These functions perform basic operations on expressions, like parsing, generatin
 
 These functions search a given expression for generic types of elements and return the elements found.
 
-### logicGetMainOperator
-
-**logicGetMainOperator**(*expression*, *{symbol = false}*)
-* **Arguments:**
-  * *expression* - a logic expression to search, as a string or a tree
-  * *symbol* - an option boolean indicating whether the result should be the actual symbol used, or rather the operator name
-* **Result:** an operator string representing the main operator in the expression
-* **Description:** Returns the main operator of the given expression. If *symbol* is true, it will return the actual symbol used in the expression, otherwise it will return the operator name in the operator list above.
-* **Usage Examples:**  
-`logicGetMainOperator('¬R ∧ Q ∨ ¬P')` => `'OR'`  
-`logicGetMainOperator('¬(¬P ∨ ¬Q)', {symbol: true})` => `'¬'`  
-`logicGetMainOperator('P → Q → R ↔ P ∧ Q → R')` => `'IFF'`
-
 ### logicGetOperators
 
-**logicGetOperators**(*expression*, *{symbols = false}*)
+**logicGetOperators**(*expression*, *{symbols = false, local = false}*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
   * *symbols* - an option boolean indicating whether the results should be the actual symbols used, or rather operator names
+  * *local* - an option boolean indicating search scope
 * **Result:** an array of operator strings representing all operators in the expression
-* **Description:** Returns the list (as a Javascript array) of operators in the given expression. If *symbols* is true, it will return the actual symbols used in the expression, otherwise it will return the operator names in the operator list above. The list is sorted by the order of the operators in the expression (inorder tree traversal) and can contain duplicates.
+* **Description:** If *local* is `false`, it returns the array of operators in the given expression. If *symbols* is true, it will return the actual symbols used in the expression, otherwise it will return the operator names in the operator list above. The list is sorted by the order of the operators in the expression (inorder tree traversal) and can contain duplicates. If *local* is `true`, it returns only the main operator of the given expression, again in a form according to the *symbols* option.
 * **Usage Examples:**  
 `logicGetOperators('¬R ∧ Q ∨ ¬P')` => `['NOT', 'AND', 'OR', 'NOT']`  
 `logicGetOperators('¬(¬P ∨ ¬Q)', {symbols: true})` => `['¬', '¬', '∨', '¬']`  
-`logicGetOperators('P → Q → R ↔ P ∧ Q → R')` => `['IF', 'IF', 'IFF', 'AND', 'IF']`
+`logicGetOperators('P → Q → R ↔ P ∧ Q → R')` => `['IF', 'IF', 'IFF', 'AND', 'IF']`  
+`logicGetOperators('¬R ∧ Q ∨ ¬P', {local: true})` => `'OR'`  
+`logicGetOperators('¬(¬P ∨ ¬Q)', {symbol: true, local: true})` => `'¬'`  
+`logicGetOperators('P → Q → R ↔ P ∧ Q → R', {local: true})` => `'IFF'`
 
 ### logicGetVariables
 
