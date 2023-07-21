@@ -553,19 +553,20 @@ These functions search a given expression for generic types of elements and retu
 
 ### logicGetExpression
 
-**logicGetExpression**(*expression*, *{start = 0, end = last + 1}*)
+**logicGetExpression**(*expression*, *{start = 0, end = length + 1}*)
 * **Arguments:**
   * *expression* - a logic expression to search, as a string or a tree
-  * *start* - an option integer representing the start operand index (defaulting to 0)
-  * *end* - an option integer representing the index past the end operand (defaulting to the end of the expression)
-* **Result:** a subexpression as string or tree, representing the given expression's main operator with a selected range of operands
-* **Description:** Returns a subexpression with the same operator as the main operator in the given *expression*, and the operands a subrange of the operands of the given *expression*'s main operator, between indices *start* and *end* - 1. If the range includes only 1 operand (*start* + 1 = *end*), the respective operand is returned as is. If *start* < 0 or *end* > *last* + 1, 0 or *last* + 1 are used instead. If *start* ≥ *end* the result is *undefined*. Operands can be subexpressions.
+  * *start* - an option integer representing the start index in the expression string (defaulting to 0)
+  * *end* - an option integer representing the end index in the expression string (defaulting to the end of the expression)
+* **Result:** a subexpression as string or tree, representing the expression between the given indices
+* **Description:** Returns a subexpression that represents the expression between the given indices of the whole expression string. It only works on expressions that result from parsing a string, without any other manipulations. The indices need to spread a proper subexpression, otherwise the result is `null` (but extra spaces around the subexpression are acceptable).
 * **Usage Examples:**  
 `logicGetExpression('¬P ∧ Q ∨ ¬Q ∧ R')` => `'¬P ∧ Q ∨ ¬Q ∧ R'`  
-`logicGetExpression('¬P ∨ ¬Q ∨ (R ∧ S)', {start: 1})` => `'¬Q ∨ (R ∧ S)'`  
-`logicGetExpression('(¬P ∧ Q) ∨ (¬Q ∧ R)', {start: 1, end: 2})` => `'¬Q ∧ R'`  
-`logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 0, end: 2})` => `'¬R ∧ Q'`  
-`logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 1, end: 2})` => `'Q'`
+`logicGetExpression('¬P ∨ ¬Q ∨ (R ∧ S)', {start: 5})` => `'¬Q ∨ (R ∧ S)'`  
+`logicGetExpression('(¬P ∧ Q) ∨ (¬Q ∧ R)', {start: 10, end: 19})` => `'¬Q ∧ R'`  
+`logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 0, end: 6})` => `'¬R ∧ Q'`  
+`logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 5, end: 7})` => `'Q'`  
+`logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 5, end: 9})` => `null`
 
 ## Expression Search
 
