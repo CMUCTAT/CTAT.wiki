@@ -49,3 +49,32 @@ The precedence and associativity rules are the usual for algebra expressions, as
 | TIMES, DIVIDE, ITIMES, IDIVIDE, REM | 3 | left |
 | PLUS, MINUS | 4 | left |
 | LESS, GREATER, LESSEQUAL, GREATEREQUAL, EQUAL, NOTEQUAL | 5 | none |
+
+## Functions
+
+The collection of algebra functions are meant to perform a variety of operations on algebra expressions given either as strings or as parse trees (resulted from previous function calls). The structure of parse tree nodes is considered proprietary and subject to change without notice, so authors should not rely on a specific configuration.
+
+Functions that generate expressions can generate them as either strings or as parse trees. Usually the type of the result is the same as the type of the arguments, except for functions that are specifically designed to convert between the two formats.
+
+### Function Index
+
+* [Basic Functions](#basic-functions)
+  * [algParse](#algparse)
+  * [algGetError](#alggeterror)
+  * [algStringify](#algstringify)
+  * [algEvaluate](#algevaluate)
+  * [algSort](#algsort)
+
+## Basic Functions
+
+These are functions that perform basic operations on algebra expressions.
+
+### algParse
+
+**algParse**(*expression*)
+
+* **Arguments:**
+  * *expression* - an algebra expression to parse, as a string or a tree
+* **Result:** a parse tree representing the given expression
+* **Description:** Parses the given expression and returns the parse tree. If the expression cannot be parsed, it returns `null` or raises a parse error, depending on the value of the *parseErrors* option. If the expression is already a parse tree it is returned unchanged.
+* **Usage Examples:**  
