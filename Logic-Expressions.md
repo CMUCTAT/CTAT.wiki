@@ -454,7 +454,7 @@ These functions perform basic operations on expressions, like parsing, generatin
 * **Arguments:**
   * *expression* - a logic expression to parse, as a string or a tree
 * **Result:** a parse tree representing the given expression
-* **Description:** Parses the given expression and returns the parse tree. If the expression cannot be parsed, it returns `null` or raises a parse error, depending on the value of the *parseErrors* option. If the expression is already a parse tree it is returned unchanged.
+* **Description:** Parses the given expression and returns the parse tree. If the expression cannot be parsed, it returns `null` or raises a parse error, depending on the value of the *parseErrors* option. If the expression is already a parse tree  a deep copy of it is returned.
 * **Usage Examples:**  
 `logicParse('¬P ∨ ¬R ∧ Q')` => a parse tree representing the expression
 
