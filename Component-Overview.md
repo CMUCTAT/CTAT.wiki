@@ -138,10 +138,10 @@ A button that displays images based on the state of the button: a default image,
 Quick Example:
 ```html
 <div id="instructions" class="CTATImageButton" 
-     data-ctat-image-default="/Assets/Instructions-Default.png" 
-     data-ctat-image-clicked="/Assets/Instructions-Click.png" 
-     data-ctat-image-hover="/Assets/Instructions-Hover.png" 
-     data-ctat-image-disabled="/Assets/Instructions-Disabled.png" >
+     data-ctat-image-default="Assets/Instructions-Default.png" 
+     data-ctat-image-clicked="Assets/Instructions-Click.png" 
+     data-ctat-image-hover="Assets/Instructions-Hover.png" 
+     data-ctat-image-disabled="Assets/Instructions-Disabled.png" >
 </div>
 ```
 
