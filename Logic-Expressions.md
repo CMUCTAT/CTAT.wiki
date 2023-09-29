@@ -437,8 +437,8 @@ These functions perform basic operations on expressions, like parsing, generatin
 
 * **Arguments:**
   * *object* - an option object containing settings as key-value pairs
-* **Result:** the object argument
-* **Description:** Sets the language/parser options to the settings given in the input object. These options are described in section [Language/parser options](#language/parser-options) above. Several options can be set in the same object. Returns the current set of options.
+* **Result:** an object containing the current set of options
+* **Description:** Sets the language/parser options to the settings given in the input object. These options are described in section [Language/parser options](#language/parser-options) above. Several options can be set in the same object. Returns the current set of options, including its original defaults.
 * **Usage Examples:**  
 `logicSetOptions({strictParentheses: true})` sets the language to strict parentheses mode  
 `logicSetOptions({operatorSymbols: {NOT: '~', AND: '&', OR: '|'})` sets the language operator symbols to the ones specified in the given object  
