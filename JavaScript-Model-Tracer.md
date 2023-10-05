@@ -451,10 +451,10 @@ The following table lists a set of functions and their uses that are callable at
       </ul>
 Activation nodes in the conflict tree may be suffixed by a special character indicating the state or result of the activation, as follows:
       <ul>
-        <li>"" [no suffix]="new", the activation has not been fired</li>
-        <li>"<b>*</b>"="fired", the activation was fired</li>
-        <li>"<b>&lt;</b>"="backtrack", the tracer backtracked after firing the activation</li>
-        <li>"<b>!</b>"="halt", the tracer halted after firing the activation</li>
+        <li>"<b>A</b>" or "" [no suffix] == "new", the activation has not been fired</li>
+        <li>"<b>*</b>" == "fired", the activation was fired</li>
+        <li>"<b>&lt;</b>" == "backtrack", the tracer backtracked after firing the activation</li>
+        <li>"<b>!</b>" == "halt", the tracer halted after firing the activation</li>
       </ul>
     </td>
   </tr>
