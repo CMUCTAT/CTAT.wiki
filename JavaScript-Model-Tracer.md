@@ -192,13 +192,16 @@ rule DetermineDecimalSum {
     sum: Sum sum.value === null;
   }
   then {
-    var ans = a1.value + a2.value;
-    var predictedSAI = {selection: sum.inputComponentName, action: "UpdateTextField", input: ans};
+    var s_sum = null;                                      // to capture student's input
+    var predictedSAI = {selection: sum.inputComponentName, action: "UpdateTextField", input: a1.value + a2.value};
     if (checkSAI(predictedSAI, function(s, t) {
+        s_sum = s.input;                                   // save for call to modify(), below
         return s.selection == t.selection && parseFloat(s.input).toFixed(2) == parseFloat(t.input).toFixed(2);
     })) {
-      modify(sum, "value", ans);
+      modify(sum, "value", s_sum);
       halt();
+    } else {
+      backtrack();
     }
   }
 }
