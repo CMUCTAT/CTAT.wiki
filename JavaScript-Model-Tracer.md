@@ -165,7 +165,7 @@ Any time a model predicts a potential student step, its prediction can be checke
 
 Authors can have the `checkSAI` function ignore any of the selection, action, and input properties by setting those they want ignored to the string: `"not_specified"`.  This is useful for pruning the search space the tutor explores while deferring actual evaluation until further down the chain. A predicted SAI with any field set to `"not_specified"` will not be considered a correct step.  To match any value for a given field **and** have that prediction be considered correct, i.e. wildcard matching, set that field to `"don't_care"` instead. 
 
-Here's an example of how this function might be used in a model for adding integers:
+Here's an example of how `checkSAI()` might be used in a model for adding integers:
 ````
 rule DetermineIntegerSum {
   when {
@@ -199,6 +199,24 @@ rule DetermineDecimalSum {
         return s.selection == t.selection && parseFloat(s.input).toFixed(2) == parseFloat(t.input).toFixed(2);
     })) {
       modify(sum, "value", s_sum);
+      halt();
+    } else {
+      backtrack();
+    }
+  }
+}
+````
+Below, `checkSAI()` validates only the student's selection and action; it accepts any input. This rule uses the `StudentValues` fact to capture the student's input.
+````
+rule enterAnything {
+  when {
+    p : Problem p.initialString == null {ieInitialString: sel};
+    sv : StudentValues;
+  }
+  then {
+    assert(new Hint("Type anything."));
+    if(checkSAI({selection: sel, action: "UpdateTextField", input: "don't_care"})) {
+      modify(p, "initialString", sv.input.trim());  // remove surrounding whitespace
       halt();
     } else {
       backtrack();
