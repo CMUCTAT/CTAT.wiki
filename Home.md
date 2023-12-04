@@ -9,6 +9,9 @@ The documentation on this site will help you understand what a tutor is, how tut
 
 ## Project News
 
+### Web-based Reimplementation Available
+_December 4, 2023_ - We are completing a reimplementation of CTAT as a web application, and we recommend that both novice and experienced CTAT authors switch to using the new tools. Please contact us at [tutorshop-support](mailto:tutorshop-support@lists.andrew.cmu.edu) to request access.
+
 ### CTAT 4.4.0 Released
 _July 16, 2020_ - This release supports cognitive tutors whose production rule engines run client-side, in the student's browser, instead of on a remote server. As a result, use of rule-based tutors is no longer constrained by server capacity.
 - The new production rule system is described on this page: [JavaScript Model Tracer](https://github.com/CMUCTAT/CTAT/wiki/JavaScript-Model-Tracer).
