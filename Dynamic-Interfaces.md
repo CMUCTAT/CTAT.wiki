@@ -50,7 +50,7 @@ In addition to component-specific actions, all components support a common set o
 ### Defining your own TPAs
 
 You can use the TPA methodology to call your own JavaScript functions directly from the graph. In order to do so, create a new empty link in the graph and open the **Edit Student Input Matching** dialog for that link. 
-- For the Selection enter "root". 
+- For the Selection enter "_root". 
 - The Action can be any function name you define in JavaScript. Your function can take no more than one argument; the argument value is passed as a String.
 - The Input field can hold any string you want to pass to your function, or you can leave it blank if your JavaScript function does not require an argument. 
 
