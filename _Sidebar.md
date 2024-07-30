@@ -17,7 +17,6 @@
 + [[CTAT Tutorials]]
   + [[Creating an HTML Tutor Interface]]
   + [[Creating an Example-Tracing tutor]] 
-    + [[Recording Problem‐Solving Behavior]]
   + [[Creating a Cognitive Tutor]]
   + [[Creating a Quiz]]
 + [[CTAT Users Guide]]
