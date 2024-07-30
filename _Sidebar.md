@@ -15,7 +15,7 @@
   <summary><b>Using CTAT</b></summary>
 
 + [[CTAT Tutorials]]
-  + [[Building an HTML student interface]]
+  + [[Creating an HTML Tutor Interface]]
   + [[Creating an Example-Tracing tutor]] 
   + [[Creating a Cognitive Tutor]]
   + [[Creating a Quiz]]
