@@ -1,9 +1,11 @@
 There are two types of tutors that can be built with CTAT: Example-tracing tutors and Model-tracing tutors. Example-tracing tutors are much easier to build than Model-tracing tutors. What sets CTAT apart from other example-tracing tutor authoring tools is CTAT’s predefined sets of HTML Components. An author has many more options for creating a user interface that “makes thinking visible.” They can be built entirely without programming, namely, through drag-and-drop and programming-by-demonstration.[](https://drive.google.com/file/d/1em_Y6CC_jCIpLWXTxJHHfsCWKd3VIa7-/view?usp=sharing)
 
-The CTAT Authoring Environment for example-tracing consists of 2 parts:
+This page describing the CTAT Authoring Environment for example-tracing has 4 parts:
 
-1. HTML Interface Editor
-2. Behavior Recorder
+1. [Access to the CTAT-Tutorshop server](#access-to-the-ctat-tutorshop-server)
+2. [CTAT Authoring Workflow overview](#ctat-authoring-workflow)
+3. [HTML Interface Editor](#html-interface-editor)
+4. [Behavior Recorder](#behavior-recorder)
 
 ![ 
 ](https://d2xvti2irp4c7t.cloudfront.net/media/21/215601152c28d3677d2e697159c6f561/C%3A%5CUsers%5Cgregb%5CDocuments%5COLI%5Cdev%5Cmigration_digest%5Cpackages%5Cpol_2-4%5Ccontent%5Cwebcontent%5Cctat-overview.png)
@@ -14,6 +16,8 @@ You need 2 authoring tools because a tutor has 2 parts:
   - Use the online HTML Editor available through TutorShop ([http://school.tutorshop.web.cmu.edu/](http://school.tutorshop.web.cmu.edu/))
   - Writing your own HTML with a text editor ([Sublime](https://www.sublimetext.com/) is popular and free). For student interactions, you use instances of the [CTAT HTML Components](https://github.com/CMUCTAT/CTAT/wiki/Component-Overview).
 3. A problem-specific .brd file, which contains the tutor's intelligence--the knowledge needed to coach the student through the activity (which is mostly knowledge about how to solve the problem, with some tutoring knowledge sprinkled in).
+
+# Access to the CTAT-Tutorshop server
 
 In order to start creating tutors on TutorShop, you will need a "content developer" account. If you do not have an account, you can request one (_If you are taking this as part of the CMU course, you will be provided with an account on the first day of lecture_):
 
@@ -50,12 +54,16 @@ _Consider slowing playback for clarity_
   - To test your tutor so far, change the authoring mode to **Test Tutor**, double-click on node 1 in the graph, and try your different solutions
 
 ![ 
-](https://d2xvti2irp4c7t.cloudfront.net/media/ca/cae30b0d99f6ba2cfdd0e924cb9989bb/C%3A%5CUsers%5Cgregb%5CDocuments%5COLI%5Cdev%5Cmigration_digest%5Cpackages%5Cpol_2-4%5Ccontent%5Cwebcontent%5CWorkflow.png)# HTML Interface Editor
+](https://d2xvti2irp4c7t.cloudfront.net/media/ca/cae30b0d99f6ba2cfdd0e924cb9989bb/C%3A%5CUsers%5Cgregb%5CDocuments%5COLI%5Cdev%5Cmigration_digest%5Cpackages%5Cpol_2-4%5Ccontent%5Cwebcontent%5CWorkflow.png)
+
+# HTML Interface Editor
 
 A student user interface (a `.html` file) can be created using drag-and-drop actions.
 
 ![ 
-](https://d2xvti2irp4c7t.cloudfront.net/media/55/5530eae80c4fdf23726afb1296c16f03/C%3A%5CUsers%5Cgregb%5CDocuments%5COLI%5Cdev%5Cmigration_digest%5Cpackages%5Cpol_2-4%5Ccontent%5Cwebcontent%5CCTAT_HTML_Editor.png)# Behavior Recorder
+](https://d2xvti2irp4c7t.cloudfront.net/media/55/5530eae80c4fdf23726afb1296c16f03/C%3A%5CUsers%5Cgregb%5CDocuments%5COLI%5Cdev%5Cmigration_digest%5Cpackages%5Cpol_2-4%5Ccontent%5Cwebcontent%5CCTAT_HTML_Editor.png)
+
+# Behavior Recorder
 
 A behavior graph (`.brd`) file can be built by demonstrating tutor behavior in the user interface connected with CTAT.
 
