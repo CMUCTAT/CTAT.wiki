@@ -35,7 +35,7 @@ Let’s see an example, Go to **Link Editor > SAI Match** for link 4 and change 
 
 Another benefit of formulas is when you need to specify a test (against a student action) that can only be determined at the time the student uses the tutor, a formula allows you to do so. For example, in the domain of fraction addition, you may have a set of common denominators that are valid for the current problem; but once the student uses one of those denominators in a converted fraction, he or she should use that same denominator in the other converted fractions and the unsimplified sum fraction. With a formula, you can check that the student chose a common denominator; then you can require the student to use that denominator in the other fractions.
 
-You can call any JavaScript function that is available in the global scope in your formulas. For documentation on the additional functions implemented in CTAT, see [Formula-Functions].
+You can call any JavaScript function that is available in the global scope in your formulas. For documentation on the additional functions implemented in CTAT, see [[Formula Functions|formula-functions]].
 
 To use the value of a variable in a hint or feedback message, use the following syntax in the hint message: **<%=variableName%>**
 
