@@ -5,7 +5,7 @@ To build HTML tutors with CTAT you need the installed authoring tools and an HTM
 Once you are set up, you can work through the following tutorials:
 
 * [[Creating an HTML Tutor Interface for a simple math problem|Creating-an-HTML-Tutor-Interface]] using the CTAT HTML Editor; there is also a **[[step-by-step animated tutorial |http://cmuctat.github.io/CTAT/tutorial-html-interface.html]]**
-* [[Creating an Example-Tracing tutor for fraction addition|Creating-an-example-tracing-tutor]]; here again, there is also a **[[step-by-step animated tutorial|http://cmuctat.github.io/CTAT/tutorial-example-tracing.html]]**
+* [[Recording Problem‐Solving Behavior for a simple math problem|Recording-Problem‐Solving-Behavior]]; here again, there is also a **[[step-by-step animated tutorial|http://cmuctat.github.io/CTAT/tutorial-example-tracing.html]]**
 * [[Creating a Quiz]]
 * [[Creating a Cognitive Tutor for fraction addition|Creating a Cognitive Tutor]]
 
