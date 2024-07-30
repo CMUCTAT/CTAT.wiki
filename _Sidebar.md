@@ -16,7 +16,8 @@
 
 + [[CTAT Tutorials]]
   + [[Creating an HTML Tutor Interface]]
-  + [[Recording Problem‐Solving Behavior]] 
+  + [[Recording Problem‐Solving Behavior]]
+  + [[Annotating a Behavior Graph]] 
   + [[Creating a Cognitive Tutor]]
   + [[Creating a Quiz]]
 + [[CTAT Users Guide]]
