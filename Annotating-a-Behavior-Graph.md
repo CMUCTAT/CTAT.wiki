@@ -1,6 +1,14 @@
+This page continues a tutorial for building a very simple math tutor. 
+
+Table of Contents
+-----------------
+
+1. [Hints](#hints)
+2. [Skills](#skills)
+
 # Hints
 
-This page continues a tutorial for building a very simple math tutor. You can take a look at how to add hints here: [How to add hints.mp4](https://drive.google.com/file/d/1kyP42UxS2sv8RrrQvWxXDwuOVMlt-7uY/view?usp=sharing)
+You can take a look at how to add hints here: [How to add hints.mp4](https://drive.google.com/file/d/1kyP42UxS2sv8RrrQvWxXDwuOVMlt-7uY/view?usp=sharing)
 
 When a student requests a hint, the first (top-level) hint from the relevant link is displayed. A link can have multiple levels of hints, where each successive hint request by the student displays the next level of hint.
 
