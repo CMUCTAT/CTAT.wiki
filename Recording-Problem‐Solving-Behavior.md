@@ -1,4 +1,4 @@
-This page continues the tutorial for building a very simple math tutor by introducing the Behavior Graph. The Behavior Graph is used to define the inner loop (step loop). That is, it provides step-level guidance within each problem, including step-level correctness feedback, on-demand hints, error-specific feedback messages, and assessment of knowledge based on Bayesian Knowledge tracing.
+This page continues the tutorial for building a very simple math tutor by introducing the Behavior Graph.
 
 Table of Contents
 -----------------
@@ -10,6 +10,8 @@ Table of Contents
 5. [Tutor-performed actions (for dynamic interfaces)](#tutor-performed-actions--for-dynamic-interfaces)
 
 # Behavior Graph Overview
+
+The Behavior Graph is used to define the inner loop (step loop). That is, it provides step-level guidance within each problem, including step-level correctness feedback, on-demand hints, error-specific feedback messages, and assessment of knowledge based on Bayesian Knowledge tracing.
 
 ![Screenshot of Math Challenge Problem behavior graph
 ](https://d2xvti2irp4c7t.cloudfront.net/media/ed/eda97b8d5c847d6c23855225c35d4f94/C%3A%5CUsers%5Cgregb%5CDocuments%5COLI%5Cdev%5Cmigration_digest%5Cpackages%5Cpol_2-4%5Ccontent%5Cwebcontent%5CBehavior_Graph.png)
