@@ -106,6 +106,10 @@ Please make sure this is added before the link tag that loads the ctat.min.js li
 <script src="http://yourwebsite.com/german.language.js"></script>
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/ctat.min.js"></script>
 ```
+If you developed your tutor in a package in the web-based CTAT authoring tool, you may have included your translation file in your package. For instance, the Assets/ subfolder of the package's HTML/ folder is a conventional place for custom JavaScript. In that case, your script reference is relative to the HTML file:
+```
+<script src="Assets/german.language.js"></script>
+```
 
 ## Problem to Problem Navigation
 
@@ -124,7 +128,6 @@ function myDoneFunction (aSummary)
 
 CTATCommShell.commShell.assignDoneProcessor ("myDoneFunction");
 ```
-
 Normally the tutor will be configured by the ctatloader.js file to work directly with the API of the LMS it runs in. In those cases you do not have to worry about how to go to the next problem or how to finish a sequence of problems. Use the code above only for those cases where you want to have full control as to what the tutor does when the student finished.
 
 Your function will be called with a String argument called aSummary, which contains a block of XML the LMS or any other system needs to know the full state of the student within the context of the problem he or she just finished. It might also contain information of previously finished problems.
