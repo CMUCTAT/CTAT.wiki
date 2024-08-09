@@ -56,6 +56,50 @@ var CTATLanguagePack =
 };
 
 ```
+For example, here is a German translation for these messages:
+```
+var CTATLanguagePack = {
+    "HORIZONTAL": "horizontal",
+    "VERTICAL": "vertikal",
+    "LOADING": "Einen Moment bitte, der Tutor wird geladen",
+    "NEXTPROBLEM": "Das nächste Problem wird geladen...",
+    "CONGRATULATIONS_YOU_ARE_DONE": "Herzlichen Glückwunsch, Sie sind fertig.",
+    "DONE_WITH_PROBLEM_SET": "Sie sind noch nicht fertig.",
+    "SURE_YOU_ARE_DONE": "Sind Sie sicher, dass Sie fertig sind?",
+    "TUTORDISCONNECTED": "Der Tutor hat die Verbindung verloren, bitte laden Sie die Seite neu.",
+    "OUTOFORDER": "Sie müssen erst andere Schritte bearbeiten, ehe Sie diesen angehen können. Sie können einen Tipp für mehr Hilfe anfordern.",
+    "DONE": "Erledigt",
+    "HINT": "Tipp",
+    "NEXT": "Nächster",
+    "REPLAY": "Abspielen",
+    "PREVIOUS": "Vorangehender",
+    "HIGHLIGHTEDSTEP": "Bitte bearbeiten Sie zuerst den markierten Schritt.",
+    "NO_HINT_AVAILABLE": "Es hat keinen Tipp zu diesem Schritt.",
+    "DEFAULT_HINT_PREFIX_TEXT": "Bitte geben Sie  ",
+    "DEFAULT_HINT_SUFFIX_TEXT": " in das markierte Feld ein.",
+    "DEFAULT_HINT_PREFIX_SELECT": "Bitte wählen Sie ",
+    "DEFAULT_HINT_SUFFIX_SELECT": " vom markierten Feld aus.",
+    "DEFAULT_HINT_BUTTON": "Bitte klicken Sie den markierten Knopf.",
+    "DEFAULT_HINT_PREFIX": "Bitte antworten Sie ",
+    "DEFAULT_HINT_SUFFIX": " im markierten Element.",
+    "NOTDONE": "Entschuldigung, aber Sie sind noch nicht fertig.",
+    "UNABLE_TO_LOAD": "Kann nicht laden: ",
+    "FILE_IS_MISSING": " - Entweder ist eine Date nicht vorhanden, oder Sie verwenden das the file:// Protokoll, es gibt eine Netzwerkstörung, oder die URL ist auf einer andere Domain und Sie haben nicht die Berechtigung auf diese zuzugreifen.",
+    "AUTHORPLEASECLOSE": "CTAT hat die Verbindung verloren. Bitte schlisesen Sie diese Seite.",
+    "ERROR_502": "Die Verbdinung zum Server konnte nicht hergestellt werden, bitte laden Sie die Seite neu (HTTP status 502: gateway response).",
+    "ERROR_CONN_TS": "Die Verbindung zum Tutorserver war nicht möglich, bitte überprüfen Sie Ihre Verbindung oder kontakieren Sie eine Administrator:in.",
+    "ERROR_CONN_LS": "Die Verbindung zum Logserver war nicht möglich, bitte überprüfen Sie Ihre Verbindung oder kontakieren Sie eine Administrator:in",
+    "AWAITING_OTHER_COLLABORATORS": "Warte auf andere Teammitglieder...",
+    "YOUR_COLLABORATOR": "Ihr Teammitglied ",
+    "COLLABORATOR_QUIT_CLICK_OK": "hat die Seite verlassen. Bitte klicken Sie auf OK um die Seite zu verlassen, und starten Sie das Problem anschliessend neu.",
+    "COLLABORATOR_QUIT_CLICK_X": "hat die Seite verlassen. Bitte klicken Sie das rote X oben rechts an um den Tutor zu verlassen und öffnen Sie das Problem danach neu.",
+    "TYPING": "Tippt...",
+    "YOUR_STUDENT": "Ihr:e Student:in/Schüler:in",
+    "EXIT_BECAUSE_COACHED_STUDENT_JOINED_OK": "hat die Arbeit wiederaufgenommen. Bitte klicken sie auf OK, um die Seite zu verlassen. Anschliessend können Sie das Problem neu Starten um an dieser Sitzung teilzunehmen.",
+    "EXIT_BECAUSE_COACHED_STUDENT_JOINED_X": "hat die Arbeit wiederaufgenommen. Bitte klicken sie auf das rote X, um die Seite zu verlassen. Anschliessend können Sie das Problem neu Starten um an dieser Sitzung teilzunehmen.",
+    "LINK_NOT_TRAVERSABLE": "Der Schritt kann nicht durchlaufen werden, weil sein Typ dies verbietet, oder weil die maximale Anzahl Durchläufe überschritten wurde.",
+};
+```
 Please make sure this is added before the link tag that loads the ctat.min.js library. For example, this would be a proper way to include such a language pack file:
 ```
 <script src="https://cdn.ctat.cs.cmu.edu/releases/latest/jquery.min.js"></script>
