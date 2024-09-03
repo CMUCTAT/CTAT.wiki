@@ -117,13 +117,13 @@ Our API allows you to assign what we call a 'done processor'. It's a function th
 
 Assign a done processing function like this:
 ```
-function myDoneFunction (aSummary)
-{ 
-   // Inspect the problem summary 'aSummary' xml in case
+function myDoneFunction (aSummary, nextProblem) { 
+   // Inspect the problem summary aSummary xml in case
    // you need to get more information about how well the student
    // did
-
-     document.location.href = "nextPage.html";
+   
+   nextProblem();  // Use the provided callback to advance to the next problem or specify your own, e.g.
+                   //  document.location.href = "myNextPage.html";  
 }
 
 CTATCommShell.commShell.assignDoneProcessor ("myDoneFunction");
