@@ -17,7 +17,7 @@ CTAT provides the capability for 'mass production' of problems for Example-Traci
 
 Mass production generally follows the process outlined below:
 
-![mass production image](http://ctat.pact.cs.cmu.edu/images/massprodworkflow-sm.png "mass production workflow")
+![mass production image](https://drive.google.com/file/d/1AgCV2MZltANM4QAsjoq151Lzh_qsoV-g/view?usp=drive_link "mass production workflow")
 
 _Figure 1. Mass production workflow_
 
