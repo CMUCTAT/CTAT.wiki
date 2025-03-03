@@ -1,7 +1,7 @@
 # CTATNLPInput
 This component was created to permit a student's text input string to be evaluated by an external server process. The server must accept an HTTP request whose content is determined by component attributes and typically includes the student's text. The return text from the server, which typically includes an evaluation or other characterization of the student's text, will become the `input` element of the `selection-action-input` tuple submitted to the CTAT tutor (example-tracing or rule-based) for evaluation. That is, the component sends the request to the external processor and waits for the response _before_ submitting the response for CTAT evaluation. However, an untutored action is recorded at the time of the student's entry, before submitting to the server.
 
-In order to use CTATNLPInput instances, one has to have a server to process the components' HTTP requests and return responses as described above. See [[Nodejs echo server|nodejs-echo-server]] below for the code for a server that runs under Nodejs and simply echoes the request.
+In order to use CTATNLPInput instances, one has to have a server to process the components' HTTP requests and return responses as described above. See [Nodejs echo server](#nodejs-echo-server) below for the code for a server that runs under Nodejs and simply echoes the request.
 
 ## Code
 ````html
