@@ -164,6 +164,16 @@ Quick Example:
 </div>
 ```
 
+### [[CTATNLPInput]]
+A component that submits a student's text input string for evaluation by an external server process. The server must accept an HTTP request whose data typically includes the student's text. The return text from the server, which typically includes an evaluation or other characterization of the student's text, becomes the `input` element of the `selection-action-input` tuple submitted to the CTAT tutor (example-tracing or rule-based) for evaluation.
+
+![Image of CTATTextInput](http://ctat.pact.cs.cmu.edu/images/commtextinput-as3.png)
+
+Quick Example:
+```html
+<div id="NLPResponse" class="CTATNLPInput" data-ctat-nlp-url="http://localhost:3001/echo"></div>
+```
+
 ### [[CTATNumberLine]]
 A component for visualizing and manipulating a number line. _Tutorable_
 
