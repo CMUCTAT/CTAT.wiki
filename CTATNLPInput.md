@@ -17,10 +17,10 @@ In order to use CTATNLPInput instances, one has to have a server to process the 
 ### Attributes and settings specific to this component
 + `data-ctat-nlp-url`: *Required.* The web address (a URL) of the server that will process the request and return the result. Any occurrences of `${input}` in the URL's search parameters will be replaced by the student's input into the component.
 + `data-ctat-nlp-method`: `GET` or `POST`. Default is `GET`. The HTTP request method.
-+ `data-ctat-post-body`: *Required if method is POST*. The data to be submitted with the request. Any occurrences of `${input}` will be replaced by the student's input into the component.
++ `data-ctat-post-body`: *Required if method is* `POST` *unless* `data-ctat-preprocess` *is used.* The data to be submitted with the request to the remote processor. Any occurrences of `${input}` will be replaced by the student's entry in this component.
 + `data-ctat-nlp-action`: A nonempty string. Default `NLPclassification`. The action element of the selection-action-input to be evaluated by the CTAT tutor.
 + `data-ctat-nlp-headers`: Optional HTTP request headers, as a JSON-encoded object. E.g. `data-ctat-nlp-headers="{&quot;Accept&quot;: &quot;text/json&quot;}"`
-+ `data-ctat-preprocess`: Optional, used with method `POST`. The name of a function in global scope that will be called with a single argument, the student's input string, and should return the contents of the POST body sent with the request. 
++ `data-ctat-preprocess`: Optional, used with method `POST`. The name of a function in global scope that will be called with a single argument, the student's input string, and should return the contents of the POST body to be sent with the request to the remote processor.
 ### Attributes and settings common to other components
 + `id`: *Required.* The name of the component, must be a valid html id name.
 + `class`: *Required.*  The class list, must include `CTATNLPInput` and no other CTAT\<component\> classes.
