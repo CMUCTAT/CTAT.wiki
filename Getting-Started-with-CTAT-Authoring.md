@@ -15,7 +15,7 @@ You need 2 authoring tools because a tutor has 2 parts:
 1. The .html file, which is the web page that the student will see. You can create the .html file by either of these methods:
   - Use the online HTML Editor available through TutorShop ([http://school.tutorshop.web.cmu.edu/](http://school.tutorshop.web.cmu.edu/))
   - Writing your own HTML with a text editor ([Sublime](https://www.sublimetext.com/) is popular and free). For student interactions, you use instances of the [CTAT HTML Components](https://github.com/CMUCTAT/CTAT/wiki/Component-Overview).
-3. A problem-specific .brd file, which contains the tutor's intelligence--the knowledge needed to coach the student through the activity (which is mostly knowledge about how to solve the problem, with some tutoring knowledge sprinkled in).
+2. A problem-specific .brd file, which contains the tutor's intelligence--the knowledge needed to coach the student through the activity (which is mostly knowledge about how to solve the problem, with some tutoring knowledge sprinkled in).
 
 # Access to the CTAT-Tutorshop server
 
