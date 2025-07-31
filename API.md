@@ -385,6 +385,10 @@ Events as the result of an incoming tutoring message:
    * String: InterfaceAction
    * Description: The message transmits the selection-action-input tuple for a student- or tutor-performed action. Student-performed actions are sent to the tutor engine; tutor-performed actions are received from the tutor engine.
 
+* **Interface sent or received an UntutoredAction message**
+   * String: UntutoredAction
+   * Description: The message transmits the selection-action-input tuple for a student- or tutor-performed action. Student-performed actions are sent to the tutor engine, where they are recorded but not evaluated for correctness; tutor-performed actions are received from the tutor engine.
+
 * **Interface received a ShowHintsMessage message**
    * String: ShowHintsMessage
    * Description: The message supplies the tutor engine's full list of hint texts for a hint request. By default, the Hint Window shows these one at a time, in the given sequence. The Window's Previous and Next buttons let the student page back and forth through the individual hint texts.
