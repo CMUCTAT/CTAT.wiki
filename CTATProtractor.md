@@ -20,7 +20,9 @@ User can move ray A around the protractor:
 ```jsx
 <div id="protractor" class="CTATProtractor"></div>
 ```
- 
+
+## Running Example
+[CTATProtractor Example](https://cdn.ctat.cs.cmu.edu/CMUCTAT/CTAT/docs/CTATProtractor%20Example/CTATProtractor.html)
 ## Running Example
 
 [CTATProtractor Example](https://raw.githack.com/CMUCTAT/CTAT/master/docs/CTATProtractor%20Example/CTATProtractor.html)
