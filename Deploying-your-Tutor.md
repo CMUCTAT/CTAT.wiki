@@ -5,8 +5,8 @@
       1. [Create a package .zip file](#create-a-package-zip-file)
       1. [Deploy to TutorShop](#deploy-to-tutorshop)
    1. [Deploying to other Learner Management Systems](#deploying-to-other-learner-management-systems)
+      1. [LTI (Canvas, Blackboard, Moodle, OpenEdX et al.)](#lti)
       1. [SCORM (Moodle, Blackboard)](#scorm-moodle-blackboard))
-      1. [LTI](#lti)
       1. [OLI](#oli)
    1. [Web Server Deployment (Apache or other web server)](#web-server-deployment-apache-or-other-web-server)
 
@@ -114,23 +114,6 @@ Tutors can be deployed to any LMS that supports the SCORM 1.2 or Learning Tools 
 
 Please consult the platform specific notes below for any information that will help you once you've produced an LMS package with the wizard.
 
-### SCORM (Moodle, Blackboard)
-
-CTAT currently supports SCORM 1.2, which is compatible with most platforms that support SCORM packages. We have tested our code against Moodle and Blackboard, and we expect any other system that supports SCORM to behave similarly.
-
-To create a single-tutor package for a SCORM-compliant LMS such as Moodle:
-1. In CTAT, choose **File > Export** from the menu, and click **Next** in the **LMS Package Wizard** dialog.
-2. On page 2 of the dialog, choose Tutor Type “HTML5 Tutor,” specify your problem’s BRD file and HTML file (_the **.html** file, not the **.ed.html** file_), choose "Built-in Javascript Tracer" as the **Tutor Engine**. _Optional:_ Enable logging if desired and specify a **DataShop URL** (`https://pslc-qa.andrew.cmu.edu/log/server` is okay for testing, not for production) and set a **Dataset Name** that is descriptive of your tutor or research study; do **not** leave the default name. Click **Next**.
-3. On page 3 of the dialog, list any files other than the BRD and HTML that are part of your tutor. These are typically CSS, JS and image files which, by convention, are in the HTML/Assets/ subdirectory of your tutor; you can simply add the whole directory. Click **Next**.
-4. On page 4 of the dialog, choose the "SCORM" option and click **Next**.
-5. On page 5 of the dialog, enter a description and a name for the output ZIP file.
-	
-Import the .ZIP file into your LMS. For example, if you are deploying to Moodle, navigate to the proper course and topic. Choose **Administration > SCORM package administration > Edit settings** from the menu. Drag the ZIP into the Package panel shown, then click one of the Save buttons at the bottom.
-
--   For more information on Blackboard, please see [this page](https://help.blackboard.com/Learn/Instructor) for details.
--   For Moodle, please consult the following [documentation](https://docs.moodle.org/30/en/SCORM_FAQ).
-
-
 ### LTI
 CTAT supports the Learning Tools Interoperability (LTI) standard, allowing tutors hosted on TutorShop to be used in an LMS that also supports LTI. TutorShop is an _LTI Tool Provider_ and OpenEdX (for example) is an _LTI Consumer_. See [Learning Tools Interoperability](https://en.wikipedia.org/wiki/Learning_Tools_Interoperability) for more information on the LTI standard. See section [TutorShop, a Custom LMS for CTAT tutors](#tutorshop-a-custom-lms-for-ctat-tutors) for instructions on how to deploy CTAT tutors to TutorShop.
 
@@ -138,7 +121,7 @@ CTAT supports the Learning Tools Interoperability (LTI) standard, allowing tutor
 >
 > The names of the available options might vary slightly depending on the version of edX you are using. 
 
-1. In TutorShop, add or generate a consumer key/consumer secret pair on a TutorShop school's **Settings** page. You will need this pair of values when you set up your course in Open edX. If you don't have access to the Schools page in TutorShop, you will need to ask an administrator to do this for you.
+1. In TutorShop, add or generate an LTI Tool Provider key and secret pair on a TutorShop school's **Settings** page. You will need this pair of values when you set up your course in Open edX. If you don't have access to the Schools page in TutorShop, you will need to ask an administrator to do this for you.
 2. In the Open edX studio site
    1. Click on a course, then go to the **Settings** menu to see the **Advanced Options**.
    2. In **Advanced Options** first you need to add "lti" to the Advanced Module List. (In newer versions "lti" has been replaced with "lti_consumer".)
@@ -161,6 +144,23 @@ Note that the LTI passport is stored in the course settings. The LTI ID acts as 
 Open edX has several useful settings for the LTI unit that might be of interest for running CTAT tutors. For example:
 - The **Open in New Page** option determines if the tutor opens in a new page.
 - The **Scored** option determines if the LTI tool (e.g., TutorShop) sends scores back to the LMS.
+
+### SCORM (Moodle, Blackboard)
+_N.B.: These instructions are for the obsolete Java version of CTAT; if you need to create a SCORM package, please contact us_ 
+
+CTAT currently supports SCORM 1.2, which is compatible with most platforms that support SCORM packages. We have tested our code against Moodle and Blackboard, and we expect any other system that supports SCORM to behave similarly.
+
+To create a single-tutor package for a SCORM-compliant LMS such as Moodle:
+1. In CTAT, choose **File > Export** from the menu, and click **Next** in the **LMS Package Wizard** dialog.
+2. On page 2 of the dialog, choose Tutor Type “HTML5 Tutor,” specify your problem’s BRD file and HTML file (_the **.html** file, not the **.ed.html** file_), choose "Built-in Javascript Tracer" as the **Tutor Engine**. _Optional:_ Enable logging if desired and specify a **DataShop URL** (`https://pslc-qa.andrew.cmu.edu/log/server` is okay for testing, not for production) and set a **Dataset Name** that is descriptive of your tutor or research study; do **not** leave the default name. Click **Next**.
+3. On page 3 of the dialog, list any files other than the BRD and HTML that are part of your tutor. These are typically CSS, JS and image files which, by convention, are in the HTML/Assets/ subdirectory of your tutor; you can simply add the whole directory. Click **Next**.
+4. On page 4 of the dialog, choose the "SCORM" option and click **Next**.
+5. On page 5 of the dialog, enter a description and a name for the output ZIP file.
+	
+Import the .ZIP file into your LMS. For example, if you are deploying to Moodle, navigate to the proper course and topic. Choose **Administration > SCORM package administration > Edit settings** from the menu. Drag the ZIP into the Package panel shown, then click one of the Save buttons at the bottom.
+
+-   For more information on Blackboard, please see [this page](https://help.blackboard.com/Learn/Instructor) for details.
+-   For Moodle, please consult the following [documentation](https://docs.moodle.org/30/en/SCORM_FAQ).
 
 ### OLI
 
