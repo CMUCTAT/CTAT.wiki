@@ -114,7 +114,7 @@ Tutors can be deployed to any LMS that supports the SCORM 1.2 or Learning Tools 
 
 Please consult the platform specific notes below for any information that will help you once you've produced an LMS package with the wizard.
 
-### LTI
+### LTI (Canvas, Blackboard, Moodle, OpenEdX et al.)
 CTAT supports the Learning Tools Interoperability (LTI) standard, allowing tutors hosted on TutorShop to be used in an LMS that also supports LTI. TutorShop is an _LTI Tool Provider_ and OpenEdX (for example) is an _LTI Consumer_. See [Learning Tools Interoperability](https://en.wikipedia.org/wiki/Learning_Tools_Interoperability) for more information on the LTI standard. See section [TutorShop, a Custom LMS for CTAT tutors](#tutorshop-a-custom-lms-for-ctat-tutors) for instructions on how to deploy CTAT tutors to TutorShop.
 
 > **Note**
