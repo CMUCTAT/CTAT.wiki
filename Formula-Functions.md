@@ -334,7 +334,7 @@ returns true if the student input is "addition".
 expressionMatches
 -----------------
 
-Same as **algEquivalent**(_expression1_, _expression2_, true); see [algEquiv](#algEquiv)
+Same as **algEquivalent**(_expression1_, _expression2_, true); see [algEquivalent](#algequiv)
 
 eval
 ----
