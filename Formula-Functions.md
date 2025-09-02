@@ -7,7 +7,7 @@ CTAT defines functions can be used in formulas to match student input and custom
 
 For more information on how to use functions, see [[Generalizing an example-tracing tutor with formulas|using-formulas]]. Below are the functions provided by CTAT:
 
-_Jump to_ **[A](#algequiv), [C](#chooserandomly), [D](#deliverdelayedfeedback), [E](#equals), [F](#firstnonnull), [G](#gcf), [H](#hasvalue), [I](#ifthen), [L](#last), [M](#matchwithoutprecision), [N](#not), [O](#or), [P](#plural), [Q](#quote), [R](#regexmatch), [S](#sum), [Math and String functions](#math-and-string-functions)**
+_Jump to_ **[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdelayedfeedback), [E](#equals), [F](#firstnonnull), [G](#gcf), [H](#hasvalue), [I](#ifthen), [L](#last), [M](#matchwithoutprecision), [N](#not), [O](#or), [P](#plural), [Q](#quote), [R](#regexmatch), [S](#sum), [Math and String functions](#math-and-string-functions)**
 
 -   [algEquiv, algEquivalent](#algequiv-algEquivalent)
 -   [algEquivTerms](#algequivterms)
@@ -334,7 +334,7 @@ returns true if the student input is "addition".
 expressionMatches
 -----------------
 
-Same as **algEquivalent**(_expression1_, _expression2_, true); see [algequiv, algEquivalent](#algequiv-algEquivalent)
+Same as **algEquivalent**(_expression1_, _expression2_, true); see [algequiv, algEquivalent](#algequiv-algequivalent)
 
 eval
 ----
