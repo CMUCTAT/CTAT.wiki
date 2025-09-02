@@ -9,7 +9,7 @@ For more information on how to use functions, see [[Generalizing an example-trac
 
 _Jump to_ **[A](#algequiv), [C](#chooserandomly), [D](#deliverdelayedfeedback), [E](#equals), [F](#firstnonnull), [G](#gcf), [H](#hasvalue), [I](#ifthen), [L](#last), [M](#matchwithoutprecision), [N](#not), [O](#or), [P](#plural), [Q](#quote), [R](#regexmatch), [S](#sum), [Math and String functions](#math-and-string-functions)**
 
--   [algEquiv](#algequiv)
+-   [algEquiv, algEquivalent](#algequiv)
 -   [algEquivTerms](#algequivterms)
 -   [algEquivTermsSameOrder](#algequivtermssameorder)
 -   [algEval](#algeval)
@@ -22,6 +22,7 @@ _Jump to_ **[A](#algequiv), [C](#chooserandomly), [D](#deliverdelayedfeedback), 
 -   [deliverDelayedFeedback](#deliverdelayedfeedback)
 -   [equals](#equals)
 -   [eval](#eval)
+-   [expressionMatches](#expressionMatches)
 -   [firstNonNull](#firstnonnull)
 -   [fmtDecimal](#fmtdecimal)
 -   [fmtDollar](#fmtdollar)
@@ -56,13 +57,14 @@ _Jump to_ **[A](#algequiv), [C](#chooserandomly), [D](#deliverdelayedfeedback), 
 -   [sum](#sum)
 -   [Math and String functions](#math-and-string-functions)
 
-algEquiv
---------
+algEquiv, algEquivalent
+-----------------------
 
-**algEquiv**(_expression1_, _expression2_)
+**algEquiv**(_expression1_, _expression2_[, _sameOrder_]) or **algEquivalent**(_expression1_, _expression2_[, _sameOrder_])
   * **Arguments**:
     * _expression1_ - `<String>` An algebraic expression
     * _expression2_ - `<String>` An algebraic expression
+    * _sameOrder_ - `<Boolean>` Whether to require terms to be in the same order [optional, default is false]
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Determine whether 2 algebraic expressions are equivalent when fully simplified. 
 
@@ -328,6 +330,11 @@ equals("addition", input)
 ```
 
 returns true if the student input is "addition".
+
+expressionMatches
+-----------------
+
+Same as **algEquivalent**(_expression1_, _expression2_, true); see [algEquiv](#algEquiv)
 
 eval
 ----
