@@ -9,7 +9,7 @@ For more information on how to use functions, see [[Generalizing an example-trac
 
 _Jump to_ **[A](#algequiv), [C](#chooserandomly), [D](#deliverdelayedfeedback), [E](#equals), [F](#firstnonnull), [G](#gcf), [H](#hasvalue), [I](#ifthen), [L](#last), [M](#matchwithoutprecision), [N](#not), [O](#or), [P](#plural), [Q](#quote), [R](#regexmatch), [S](#sum), [Math and String functions](#math-and-string-functions)**
 
--   [algEquiv, algEquivalent](#algequiv)
+-   [algEquiv, algEquivalent](#algequiv-algEquivalent)
 -   [algEquivTerms](#algequivterms)
 -   [algEquivTermsSameOrder](#algequivtermssameorder)
 -   [algEval](#algeval)
@@ -334,7 +334,7 @@ returns true if the student input is "addition".
 expressionMatches
 -----------------
 
-Same as **algEquivalent**(_expression1_, _expression2_, true); see [algEquivalent](#algequiv)
+Same as **algEquivalent**(_expression1_, _expression2_, true); see [algequiv, algEquivalent](#algequiv-algEquivalent)
 
 eval
 ----
