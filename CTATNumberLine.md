@@ -49,7 +49,8 @@ In addition to the common Actions listed in [Often Used TPAs](https://github.com
 | Points | a list of numbers or fractions | separated by ;'s |
 | set_minimum | a number or fraction | Change the minimum to the given value. |
 | set_maximum | a number or fraction | Change the maximum to the given value. |
-| set_max_user_entries | an integer | Change the value of `data-ctat-max-points` to the given value. Useful for manipulating the enable state of number line while no locking the controller components. |
+| set_max_user_entries | an integer | Change the value of `data-ctat-max-points` to the given value. Useful for manipulating the enable state of number line while not locking the controller components. |
+| setMaxPoints | an integer | Equivalent to `set_max_user_entries` |
 | set_large_step | a number or fraction | Change the value of `data-ctat-large-tick-step` |
 | set_small_step | a number or fraction | Change the value of `data-ctat-small-tick-step` |
 | set_denominator | a number | Change the value of `data-ctat-denominator` |
