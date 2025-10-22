@@ -97,10 +97,12 @@ Once you have an account on TutorShop and a package .zip file, you can deploy it
 3. Find and click on your package in the list; note the search box at the upper right.
 4. On your Package's detail screen (e.g., titled "Package: MyTutor") first choose the **Problems** tab and define the problems in your package. For TutorShop, a _problem_ is defined by pairing a student interface (.html file) with a problem-specific behavior graph (.brd file) or model file (.nools). Within a package, any pairing is possible; often many .brd files are paired with a single student interface. All problems in a package can share any additional files, such as images and others found in the HTML/Assets subfolder. 
    > **Note**: When selecting a student interface, be sure to select the **.html** file, not the **.ed.html** file.
-5. On the **Problem Sets** tab, define a _problem set_, which is a group of problems sequenced by an outer loop mechanism (could be random, a fixed order, adaptive or custom). All problems in a problem set must be in a single package.
+5. On the **Problem Sets** tab, define a _problem set_, which is a group of problems sequenced by an outer loop mechanism (could be random, a fixed order, adaptive or custom). All problems in a problem set must be in the same package as the problem set itself. See the image below.
    > **Note**: Some or all of the problems defined in the preceding step need to be added to the **Problems** tab in the problem set.
 
 Test your problem set by clicking on the green "play" button (triangular icon) under **Actions** on the Problem Sets tab.
+
+![Adding Problems To Problem sets](https://cdn.ctat.cs.cmu.edu/CMUCTAT/CTAT/docs/images/AddingProblemsToProblemSets.png)
 
 ## Deploying to other Learner Management Systems
 
