@@ -17,7 +17,7 @@ This uses a `<input type="text">` to add text input fields to a tutor. This is m
 + `data-ctat-show-feedback`: `true` or `false`. Default is `true` unless `data-ctat-tutor="false"`. Determines if grading feedback is shown on the component.
 + `data-ctat-show-hint-highlight`: `true` or `false`. Default is `true`. Determines if hint highlighting is shown on the component.
 + `data-ctat-disable-on-correct`: `true` or `false`. Default is `true`. Determines if the component becomes locked when it is graded as correct.
-+ `data-ctat-submit-on-tab`: `true` or `false`. Default is `true`. _CTATv4.5 and later_ If false the component will not submit the content for grading when the user presses the Tab key.
++ `data-ctat-submit-on-blur`: `true` or `false`. Default is `true`. _CTATv4.5 and later_ If `false` the component will not submit the content for grading when the user presses the Tab key or clicks on another CTAT component.
 + `data-ctat-submit-on-enter`: `true` or `false`. Default is `true`. _CTATv4.5 and later_ If false the component will not submit the content for grading when the user presses the Enter key.
 + `data-ctat-track-selection`: _(experimental, in versions after 2023-09-01)_ `true` or `false`. Default is `false`. If true, the component will generate `selectText` actions when the user selects part of the text.
 + `autofocus`: component will start focused (only one should have this set)
