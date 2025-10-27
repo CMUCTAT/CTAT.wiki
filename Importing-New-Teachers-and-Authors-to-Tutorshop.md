@@ -1,0 +1,1 @@
+If you have `school administrator` or other author access to Tutorshop, you may want to add other authors or teachers. If you have a list of the new users on a spreadsheet, here's how to import all of them at once.
