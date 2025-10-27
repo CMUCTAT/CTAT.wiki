@@ -62,7 +62,7 @@ http://localhost:3000/content
 ## TutorShop, a Custom LMS for CTAT tutors
 TutorShop was designed to support deployment of CTAT tutors. You can upload a .zip file containing your interface, graphs, and other assets needed for your tutor, set some configuration parameters in TutorShop, and test your tutors.
 
-In order to deploy to a TutorShop site, you will need a "content developer" account. If you do not have an account, you can request one:
+In order to deploy to a TutorShop site, you will need a "content developer" account. If you do not have an account, you can request one as follows. If you already have privileges to add teachers or content developers and want to add several, see [Importing New Teachers and Authors to Tutorshop](../Importing-New-Teachers-and-Authors-to-Tutorshop).
 1. Open the [TutorShop](https://tutorshop.web.cmu.edu) web site.
 2. Click on the **Contact Us** button.
 3. In the contact form, choose "I'd like a developer account" for the **Message Type**.
