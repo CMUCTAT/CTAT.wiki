@@ -27,7 +27,7 @@ Tutorable video player, will be graded based on a student clicking play/pause:
 + `class`: *Required.*  The class list, must include `CTATVideo` and no other CTAT\<component\> classes.
 + `src`: *URL* A relative or fully qualified URL on a server that has appropriate CORS headers configured.
 + `data-ctat-tutor`: `true` or `false`. Default is `false`. Controls if direct actions on the component trigger grading.
-+ `data-ctat-autoplay`: `true` or `false`. If `true`, the video automatically begins to play back as soon as it can do so without stopping to finish loading the data.
++ `data-ctat-autoplay`: `true` or `false`. Default is `true`. If `true`, the video automatically begins to play back as soon as it can do so without stopping to finish loading the data.
 + `data-ctat-controls`: `true` or `false`. Show a control panel at the bottom of the div in which the video plays
 
 ## TPA Accessible Methods
