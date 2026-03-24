@@ -33,12 +33,13 @@ A single .html file can serve many isomorphic problem instances, each of which h
 Before we start reading about various CTAT functionality, let's take a look at the overview of the authoring process here: [](https://drive.google.com/file/d/1em_Y6CC_jCIpLWXTxJHHfsCWKd3VIa7-/view?usp=sharing)[](https://drive.google.com/file/d/1em_Y6CC_jCIpLWXTxJHHfsCWKd3VIa7-/view?usp=sharing)
 
 1. Login to TutorShop
-2. Select **Packages > New Package** (or use existing package)
-3. Enter the package name, click **Create** 
+2. Select **Packages > New Package** (or use an existing package)
+3. To run an existing tutor in the CTAT authoring tools, see [Running a Tutor in CTAT](Running-a-Tutor-in-CTAT)
+4. Enter the package name, click **Create** 
 _Note: Name becomes folder name_
-4. On the package's **Assets** page, click **Edit Assets**
+5. On the package's **Assets** page, click **Edit Assets**
 _Opens in the new browser tab_
-5. For a demonstration, see [Overview.mp4](https://drive.google.com/file/d/1em_Y6CC_jCIpLWXTxJHHfsCWKd3VIa7-/view?usp=sharing)[](https://drive.google.com/file/d/1em_Y6CC_jCIpLWXTxJHHfsCWKd3VIa7-/view?usp=sharing)
+6. For a demonstration, see [Overview.mp4](https://drive.google.com/file/d/1em_Y6CC_jCIpLWXTxJHHfsCWKd3VIa7-/view?usp=sharing)[](https://drive.google.com/file/d/1em_Y6CC_jCIpLWXTxJHHfsCWKd3VIa7-/view?usp=sharing)
 _Consider slowing playback for clarity_
   - To create a student interface, the web page that the student will see, right-click your package name in the file list and choose **Create New Interface**
   - Name the new **'.html'** file and press **OK** to create it, then find it in the file tree and double-click on its name to invoke the **HTML Editor**
