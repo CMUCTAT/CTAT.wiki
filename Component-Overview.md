@@ -166,7 +166,7 @@ Quick Example:
 
 ### [[CTATLLMInput]]
 
-### [[CTATLLMTextArea]]
+### [CTATLLMTextArea](https://github.com/CMUCTAT/CTAT/wiki/CTATLLMInput)
 
 ### [[CTATNLPInput]]
 A component that submits a student's text input string for evaluation by an external server process. The server must accept an HTTP request whose data typically includes the student's text. The return text from the server, which typically includes an evaluation or other characterization of the student's text, becomes the `input` element of the `selection-action-input` tuple submitted to the CTAT tutor (example-tracing or rule-based) for evaluation.
