@@ -4,7 +4,6 @@
 
 1. [Mass production workflow](#mass-production-workflow)
 1. [Enter variables to create a BRD (behavior graph) template in CTAT](#enter-variables-to-create-a-brd-behavior-graph-template-in-ctat)
-   1. [Define variables in the HTML student interface file](#define-variables-in-the-html-student-interface-file)
    1. [Demonstrate variables in the completed student interface](#demonstrate-variables-in-the-completed-student-interface)
 1. [Create a problems table in CTAT](#create-a-problems-table-in-ctat)
 1. [Input problems into the problems table](#input-problems-into-the-problems-table)
@@ -24,8 +23,7 @@ _Figure 1. Mass production workflow_
 
 In this workflow, you will:
 1.  Enter variables to create a BRD (behavior graph) template in CTAT
-    1. (_Optional_) Define variables in the HTML student interface file
-    2. Demonstrate variables in the completed student interface
+    1. Demonstrate variables in the completed student interface
 2.  Create a problems table in the Authoring Tools
 3.  Input problems into the problems table via Excel or a plain text editor
 4.  Merge the problems table and BRD template into mass-produced BRDs in CTAT
@@ -36,38 +34,15 @@ In this workflow, you will:
 > If you are using a prefabricated spreadsheet (problems table) for authoring, skip to [step 3 - Input problems into the problems table](#input-problems-into-the-problems-table).
 
 ## Enter variables to create a BRD (behavior graph) template in CTAT
-CTAT allows you to define variables for mass production in the behavior graph and the student interface. A mass-production variable in CTAT is defined as a string beginning with `%(` (percent sign, left parenthesis) and ending in `)%` (right parenthesis, percent sign). For example, you might define `%(given_denom1)%` as a variable for fraction addition. 
+CTAT allows you to define variables for mass production in the behavior graph. A mass-production variable in CTAT is defined as a string beginning with `%(` (percent sign, left parenthesis) and ending in `)%` (right parenthesis, percent sign). For example, you might define `%(given_denom1)%` as a variable for the first given denominator in a fraction addition problem. 
 
 You can use variables to 
-* configure components to have problem-specific settings in the start state (before the start-state node is created in your graph), and 
-* demonstrate problem solving steps in the student interface (after the start-state node is created in your graph). 
+* configure components to have problem-specific settings in your problem's start state, and 
+* demonstrate problem solving steps in the student interface. 
 
-When you want to use a variable to configure the initial settings of a component, how you do so depends on the component. For components that accept text input, such as [[CTATTextArea]], [[CTATTextInput]], and [[CTATTable]], you can launch the interface from the authoring tools and enter a variable name (rather than actual student input) as the value in the text component while in **Set Start State** mode. But for components that do not accept text input, such as [[CTATComboBox]] or [[CTATTextField]], you can configure their initial settings by using variables in the component attributes or by adding tutor-performed steps to the beginning of the graph.
+When you want to use a variable to configure the _initial_ settings of a component, how you do so depends on the component. For components that accept text input, such as [[CTATTextArea]], [[CTATTextInput]], and [[CTATTable]], you can launch the interface from the authoring tools and enter a variable (rather than actual student input) as the value in the text component while in **Set Initial Values** mode. As a special case, while in **Set Initial Values** mode you can enter text (including mass production variable references) into [[CTATTextField]] instances even though these are not writable by students at runtime.
 
-### Define variables in the HTML student interface file
-
-Entering variables in the student interface is useful for configuring components that cannot have their initial values set by demonstration when connected to the authoring tools. With HTML interfaces you can specify variables in your interface. For example, if you used a CTATTextField component in your interface and the text needs to be different for each problem, you can replace the text for the component with a mass-production variable.
-
-Using the CTAT HTML Editor:
-
-![](http://ctat.pact.cs.cmu.edu/images/wiki/mass-variable-html.png)
-
-_Figure 2. Specifying mass production variables in your interface_
-
-Using a text editor:
-
-```html
- <div id="statement" class="CTATTextField">%(problem_statement)%</div>
-```
-
-When you create a start state for your mass-production template graph with your interface connected to the authoring tools (in section [Demonstrate variables in the completed student interface](#demonstrate-variables-in-the-completed-student-interface)), the variables in the interface are stored in the graph. Merging your template graph and problems table to generate your final .brd files replaces the variables stored in the graph with values from the problems table. The variables in your interface are over-ridden by the values in the final .brd when you connect the interface and graph, so that the values in the graph display instead of the variables.
-
-Setting a mass production variable for the items in a combo box in a text editor.
-```html
- <div id="myComboBox" class="CTATComboBox" data-ctat-labels="%(list-of-values)%"></div>
-```
-
-An alternative to entering variables directly in the student interface is to use tutor-performed steps to configure components with problem-specific settings. Tutor-performed steps that immediately follow the start-state node are executed when the interface is opened in a browser. For example, given a CTATComboBox with ID set to "myComboBox" you might need to set the items (and number of items) to vary based on the problem. To configure the items you could add a link after the start state with the Selection set to "myComboBox", the Action set to "setLabels", and the Input set to a variable such as `%(list-of-values)%`; during mass production, the variable can be replaced with a comma-separated string of values (e.g., `"-------,positive,negative"`), which generates a list of three values in the component. 
+For components that do not accept text input from students, such as [[CTATComboBox]] (to configure the options) or [[CTATAudioButton]] (to specify the audio file), you can configure their initial settings by adding tutor-performed steps using mass production variables. Tutor-performed steps that immediately follow the start-state node are executed when the interface is opened in a browser. For example, in a CTATComboBox with ID set to "myComboBox" you might need the set of choices (and number of choices) to vary problem-to-problem. To configure the items you could add a link after the start state with the Selection set to "myComboBox", the Action set to "setLabels", and the Input set to a variable such as `%(list-of-values)%`; during mass production, the variable can be replaced with a comma-separated string of values (e.g., `"-------,positive,negative"`), which generates a list of three values in the component. 
 
 ![](http://ctat.pact.cs.cmu.edu/images/wiki/combo-set-labels-tpa.png)
 
@@ -77,19 +52,18 @@ Refer to the documentation for individual HTML components for details on using m
 
 ###  Demonstrate variables in the completed student interface
 
-In this phase of mass production, you will demonstrate behavior for your Example-Tracing tutor using a completed interface. Instead of authoring the content of hint and error messages, skills, and correct and incorrect student input, you will enter variables for these values. For the following steps, focus on making a behavior graph that can apply to multiple similar problems.
+In this phase of mass production, you will demonstrate initial values behavior for your Example-Tracing tutor using a completed interface. Instead of authoring the content of hint and error messages, skills, and correct and incorrect student input, you will enter variables for these values. For the following steps, focus on making a behavior graph that can apply to multiple similar problems.
 
 > **Note**
 >
 > The following steps describe authoring a new behavior graph template from scratch. To modify an existing behavior graph, see [To modify an existing behavior graph for use with mass production](#to-modify-an-existing-behavior-graph-for-use-with-mass-production) below.
 
 #### To create a new behavior graph template:
-1. With a Graph window open and in Demonstrate Mode, open the student interface for which you'd like to create multiple problems.
-2. For each value in your interface that varies by problem, enter a descriptive variable name. A variable is defined as a string beginning with `%(` (percent sign, left parenthesis) and ending in `)%` (right parenthesis, percent sign). 
+1. Launch the .brd with the proper .html file and enter **Set Initial Values** mode.
+2. For each initial text value in your interface that varies by problem, enter a variable reference using a descriptive name. A variable reference is defined as a string beginning with `%(` (percent sign, left parenthesis) and ending in `)%` (right parenthesis, percent sign). As a special case, while in **Set Initial Values** mode you can enter text (including mass production variable references) into [[CTATTextField]] instances even though these are not writable by students at runtime. 
    > **Tip:** Always use descriptive variable names. They will be helpful in the next phase when you enter your problem data into a spreadsheet.
-3. When your start state is complete, select **Create Start State** from the **Graph** menu.
-4. (_Optional_) Create links for "unevaluated" tutor-performed actions to configure any components that can't be configured by demonstration. 
-5. Demonstrate correct student actions for the problem, entering variables instead of correct text. For actions that don't allow the entering of a variable into the interface—selecting a combo box item, for example—select any item to create a state in the behavior recorder; then right-click the label on the link to that state and select **Edit Student Input Matching** (see figure 3). In the input field, enter the variable(s) that will be filled in later in the problems table.
+3. (_If needed_) Create links for "unevaluated" tutor-performed actions to configure any components that can't be configured by demonstration: right-click on the proper state in the graph, choose _Add Blank Step_, then configure the new link's selection-action-input (SAI) using the Link Editor. Set the link's **Actor** to _Tutor (unevaluated)_.
+5. In the graph panel, change to enter **Demonstrate** mode. Now demonstrate correct student actions for the problem, entering variables instead of correct text. For actions that don't allow the entering of a variable into the interface—selecting a combo box item, for example—select any item to create a state in the behavior recorder; then right-click the label on the link to that state and select **Edit Student Input Matching** (see figure 3). In the input field, enter the variable(s) that will be filled in later in the problems table.
    > **Tip:** When demonstrating, focus on making a behavior graph that can apply to multiple similar problems.
     
    ![](http://ctat.pact.cs.cmu.edu/images/mp_edit_student_input.png)
@@ -104,8 +78,8 @@ In this phase of mass production, you will demonstrate behavior for your Example
     _Figure 4. Using mass production variables in hints_
 
 #### To modify an existing behavior graph for use with mass production:
-1. If there are values in the initial state of your tutor that vary by problem, modify the start state of the problem to use variables.
-2. Edit links in the graph using the Edit Student Input Matching dialog. In the selection, action, or input fields, enter variables as desired.
+1. If there are values in the initial state of your tutor that vary by problem, enter **Set Initial Values** mode to modify the start state of the problem to use variables.
+2. Edit links in the graph using the Links editor. In the selection, action, or input fields, enter variables as desired.
 3. Edit hint, error, and success messages, and skills, using variable names where desired.
 
 ## Create a problems table in CTAT
