@@ -2,6 +2,9 @@
 -   [algEquivTerms](#algequivterms)
 -   [algEquivTermsSameOrder](#algequivtermssameorder)
 -   [algEval](#algeval)
+-   [eval](#eval)
+-   [expressionMatches](#expressionMatches)
+-   [isAlgValid](#isalgvalid)
 
 algEquiv, algEquivalent
 -----------------------
@@ -118,3 +121,40 @@ algEval("4x+9")
 ```
 
 returns 41 if x=8 in the variable table.
+
+eval
+----
+
+Simplify an expression. 
+
+> In most cases, it is unnecessary to use the eval function explicitly in formulas. Instead, you can use the expression itself as the formula, e.g., "input/2".
+
+**Example Usage**
+
+``` wiki
+eval(input/2)
+```
+
+returns 5 if the student input is 10.
+
+expressionMatches
+-----------------
+
+Same as **algEquivalent**(_expression1_, _expression2_, true); see [algequiv, algEquivalent](#algequiv-algequivalent)
+
+isAlgValid
+----------
+
+**isAlgValid**(_expression_)
+  * **Arguments**:
+    * _expression_ - `<String>` An algebraic expression
+  * **Returns**: `<Boolean>` - TRUE or FALSE
+  * **Description**: Determine whether the argument is a valid algebraic expression.
+
+**Example Usage**
+
+``` wiki
+isAlgValid(input) 
+```
+
+returns true if the student input is "3y+2x+4"; returns false if the student input is "3y\*+2x+4".
