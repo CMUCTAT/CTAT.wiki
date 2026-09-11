@@ -29,6 +29,7 @@
   + [[Mass Production]]
   + [[Generalizing an example-tracing tutor with formulas|Using Formulas]]
   + [[Formula Functions]]
+  + [[Arithmetic Expressions]]
   + [[Logic Expressions]]
   + [[Glossary]]
 + [[CTAT HTML Editor]]
