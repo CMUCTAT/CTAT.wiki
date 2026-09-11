@@ -442,7 +442,7 @@ These functions perform basic operations on expressions, like parsing, generatin
 * **Usage Examples:**  
   ```js
   logicSetOptions({strictParentheses: true})
-  ``` 
+  ```
   sets the language to strict parentheses mode
 
   ```js
