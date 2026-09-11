@@ -666,7 +666,7 @@ __logicGetOperands__(_expression_)
 
 ### logicGetExpression
 
-__logicGetExpression__(_expression_, _{start = 0, end = length + 1}_)
+__logicGetExpression__(_expression_, _{start = 0, end = Infinity}_)
 * __Arguments:__
   * _expression_ - a logic expression to search, as a string or a tree
   * _start_ - an option integer representing the start index in the expression string (defaulting to 0)
