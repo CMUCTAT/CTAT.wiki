@@ -9,6 +9,9 @@ For more information on how to use functions, see [[Generalizing an example-trac
 
 _Jump to_ **[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdelayedfeedback), [E](#equals), [F](#firstnonnull), [G](#gcf), [H](#hasvalue), [I](#ifthen), [L](#last), [M](#matchwithoutprecision), [N](#not), [O](#or), [P](#plural), [Q](#quote), [R](#regexmatch), [S](#sum), [Math and String functions](#math-and-string-functions)**
 
+* [Numbers](#numbers)
+  * [sum](#sum)
+
 -   [chooseRandomly](#chooserandomly)
 -   [concat](#concat)
 -   [constantsConform](#constantsconform)
@@ -37,8 +40,30 @@ _Jump to_ **[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdela
 -   [quote](#quote)
 -   [regExMatch](#regexmatch)
 -   [round](#round)
--   [sum](#sum)
 -   [Math and String functions](#math-and-string-functions)
+
+## Numbers
+
+These functions perform additional usual operations or tests on numbers
+
+### sum
+
+**sum**(_arg1_, ..., _argN_)
+  * **Arguments**:
+    * _arg1_ ... _argN_ - `<Number>` Numbers to add. At least one argument is required; additional arguments are optional.
+  * **Returns**: `<Number>` - the sum of all arguments
+  * **Description**: Add two or more values and return the result.
+
+**Example Usage**
+``` wiki
+sum(input, value1) 
+```
+
+returns 10 if the student input is "4" and value1 is 6.
+
+
+
+
 
 chooseRandomly
 --------------
@@ -596,22 +621,6 @@ round(input)
 ```
 
 returns 3 if the student input is 2.59.
-
-sum
----
-
-**sum**(_arg1_, ..., _argN_)
-  * **Arguments**:
-    * _arg1_ ... _argN_ - `<Number>` Numbers to add. At least one argument is required; additional arguments are optional.
-  * **Returns**: `<Number>` - the sum of all arguments
-  * **Description**: Add two or more values and return the result.
-
-**Example Usage**
-``` wiki
-sum(input, value1) 
-```
-
-returns 10 if the student input is "4" and value1 is 6.
 
 Math and String functions
 -----------------------
