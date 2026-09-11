@@ -15,10 +15,7 @@ _Jump to_ **[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdela
 -   [concat](#concat)
 -   [constantsConform](#constantsconform)
 -   [constantsDollar](#constantsdollar)
--   [deliverDelayedFeedback](#deliverdelayedfeedback)
 -   [equals](#equals)
--   [eval](#eval)
--   [expressionMatches](#expressionMatches)
 -   [firstNonNull](#firstnonnull)
 -   [fmtDecimal](#fmtdecimal)
 -   [fmtDollar](#fmtdollar)
@@ -30,7 +27,6 @@ _Jump to_ **[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdela
 -   [hasValue](#hasvalue)
 -   [ifThen](#ifthen)
 -   [integerInRange](#integerinrange)
--   [isAlgValid](#isalgvalid)
 -   [isInteger](#isinteger)
 -   [isNumber](#isnumber)
 -   [last](#last)
@@ -48,7 +44,6 @@ _Jump to_ **[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdela
 -   [quote](#quote)
 -   [regExMatch](#regexmatch)
 -   [round](#round)
--   [runProcess](#runprocess)
 -   [sum](#sum)
 -   [Math and String functions](#math-and-string-functions)
 
@@ -182,11 +177,6 @@ constantsDollar("1.5 + 8")
 
 returns false.
 
-deliverDelayedFeedback
-----------------------
-
-Send any delayed feedback messages.
-
 equals
 ------
 
@@ -210,25 +200,6 @@ equals("addition", input)
 
 returns true if the student input is "addition".
 
-expressionMatches
------------------
-
-Same as **algEquivalent**(_expression1_, _expression2_, true); see [algequiv, algEquivalent](#algequiv-algequivalent)
-
-eval
-----
-
-Simplify an expression. 
-
-> In most cases, it is unnecessary to use the eval function explicitly in formulas. Instead, you can use the expression itself as the formula, e.g., "input/2".
-
-**Example Usage**
-
-``` wiki
-eval(input/2)
-```
-
-returns 5 if the student input is 10.
 
 firstNonNull
 ------------
@@ -448,23 +419,6 @@ integerInRange(input, 0, 9.99)
 ```
 
 returns true if the student input is 0, 9.99, or any number in between.
-
-isAlgValid
-----------
-
-**isAlgValid**(_expression_)
-  * **Arguments**:
-    * _expression_ - `<String>` An algebraic expression
-  * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Determine whether the argument is a valid algebraic expression.
-
-**Example Usage**
-
-``` wiki
-isAlgValid(input) 
-```
-
-returns true if the student input is "3y+2x+4"; returns false if the student input is "3y\*+2x+4".
 
 isInteger
 ---------
@@ -782,11 +736,6 @@ round(input)
 ```
 
 returns 3 if the student input is 2.59.
-
-runProcess
-----------
-
-Experimental class for running an external process.
 
 sum
 ---
