@@ -433,13 +433,13 @@ These functions perform basic operations on expressions, like parsing, generatin
 
 ### logicSetOptions
 
-**logicSetOptions**(*object = {}*)
+__logicSetOptions__(_object = {}_)
 
-* **Arguments:**
-  * *object* - an option object containing settings as key-value pairs
-* **Result:** an object containing the current set of options
-* **Description:** Sets the language/parser options to the settings given in the input object. These options are described in section [Language/parser options](#language/parser-options) above. Several options can be set in the same object. Returns the current set of options, including its original defaults.
-* **Usage Examples:**
+* __Arguments:__
+  * _object_ - an option object containing settings as key-value pairs
+* __Result:__ an object containing the current set of options
+* __Description:__ Sets the language/parser options to the settings given in the input object. These options are described in section [Language/parser options](#language/parser-options) above. Several options can be set in the same object. Returns the current set of options, including its original defaults.
+* __Usage Examples:__
 
   ```js
   logicSetOptions({strictParentheses: true})
