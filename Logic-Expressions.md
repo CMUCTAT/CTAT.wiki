@@ -440,7 +440,10 @@ These functions perform basic operations on expressions, like parsing, generatin
 * **Result:** an object containing the current set of options
 * **Description:** Sets the language/parser options to the settings given in the input object. These options are described in section [Language/parser options](#language/parser-options) above. Several options can be set in the same object. Returns the current set of options, including its original defaults.
 * **Usage Examples:**  
-`logicSetOptions({strictParentheses: true})` sets the language to strict parentheses mode  
+```
+logicSetOptions({strictParentheses: true})
+``` 
+sets the language to strict parentheses mode  
 `logicSetOptions({operatorSymbols: {NOT: '~', AND: '&', OR: '|'})` sets the language operator symbols to the ones specified in the given object  
 `logicSetOptions({strictOperators: true})` sets the language to strict operators mode  
 `logicSetOptions({constantSymbols: {true: 'TRUE', false: 'FALSE'})` sets the language constant symbols to the ones specified in the given object  
