@@ -563,7 +563,7 @@ These functions search a given expression for generic types of elements and retu
 
 ### logicGetOperators
 
-__logicGetOperators__(_expression_, _{symbols = false, local = false}*)
+__logicGetOperators__(_expression_, _{symbols = false, local = false}_)
 * __Arguments:__
   * _expression_ - a logic expression to search, as a string or a tree
   * _symbols_ - an option boolean indicating whether the results should be the actual symbols used, or rather operator names
@@ -604,7 +604,7 @@ __logicGetOperands__(_expression_)
 
 ### logicGetExpression
 
-__logicGetExpression__(_expression_, _{start = 0, end = length + 1}*)
+__logicGetExpression__(_expression_, _{start = 0, end = length + 1}_)
 * __Arguments:__
   * _expression_ - a logic expression to search, as a string or a tree
   * _start_ - an option integer representing the start index in the expression string (defaulting to 0)
@@ -625,7 +625,7 @@ These functions search a given expression for occurrences of specific elements a
 
 ### logicFindOperator
 
-__logicFindOperator__(_expression_, _operator_, _{paths = false}*)
+__logicFindOperator__(_expression_, _operator_, _{paths = false}_)
 * __Arguments:__
   * _expression_ - a logic expression to search, as a string or a tree
   * _operator_ - an operator string representing the name of the operator to search for
@@ -641,7 +641,7 @@ If _paths_ is set to `true`, the result will include location information in the
 
 ### logicFindExpression
 
-__logicFindExpression__(_expression_, _subexpression_, _{paths = false}*))
+__logicFindExpression__(_expression_, _subexpression_, _{paths = false}_)
 * __Arguments:__
   * _expression_ - a logic expression to search, as a string or a tree
   * _subexpression_ - a logic subexpression to search for, as a string or a tree
@@ -655,7 +655,7 @@ If _paths_ is set to `true`, the result will include location information in the
 
 ### logicFindRuleApplications
 
-__logicFindRuleApplications__(_expression_, _rule_, _{reverse = false, paths = false}*)
+__logicFindRuleApplications__(_expression_, _rule_, _{reverse = false, paths = false}_)
 * __Arguments:__
   * _expression_ - a logic expression to search, as a string or a tree
   * _rule_ - a rule name string to search for
@@ -676,7 +676,7 @@ These functions perform specific transformations on given expressions.
 
 ### logicApplyRule
 
-__logicApplyRule__(_expression_, _rule_, _subexpression = null_, _{reverse = false, index = undefined}*)
+__logicApplyRule__(_expression_, _rule_, _subexpression = null_, _{reverse = false, index = undefined}_)
 * __Arguments:__
   * _expression_ - a logic expression to transform, as a string or a tree
   * _rule_ - a rule name string to apply
@@ -697,7 +697,7 @@ __logicApplyRule__(_expression_, _rule_, _subexpression = null_, _{reverse = fal
 
 ### logicApplyRules
 
-__logicApplyRules__(_expression_, _rules = []_, _{reverse = false, local = false}*)
+__logicApplyRules__(_expression_, _rules = []_, _{reverse = false, local = false}_)
 * __Arguments:__
   * _expression_ - a logic expression to transform, as a string or a tree
   * _rules_ - a rule name string or an array of rule names to apply
@@ -725,7 +725,7 @@ __logicCreateExpression__(_operator_, _expressions..._)
 
 ### logicReplaceExpression
 
-__logicReplaceExpression__(_expression_, _oldsubexpression_, _newsubexpression_, _{index = undefined}*)
+__logicReplaceExpression__(_expression_, _oldsubexpression_, _newsubexpression_, _{index = undefined}_)
 * __Arguments:__
   * _expression_ - a logic expression to change, as a string or a tree
   * _oldsubexpression_ - a logic subexpression to replace, as a string or a tree
@@ -740,7 +740,7 @@ __logicReplaceExpression__(_expression_, _oldsubexpression_, _newsubexpression_,
 
 ### logicDeleteExpression
 
-__logicDeleteExpression__(_expression_, _subexpression_, _{index = undefined}*)
+__logicDeleteExpression__(_expression_, _subexpression_, _{index = undefined}_)
 * __Arguments:__
   * _expression_ - a logic expression to change, as a string or a tree
   * _subexpression_ - a logic subexpression to delete, as a string or a tree
@@ -758,7 +758,7 @@ These functions perform normalization of the given expressions to one of the thr
 
 ### logicSimplifyNNF
 
-__logicSimplifyNNF__(_expression_, _{steps = false}*)
+__logicSimplifyNNF__(_expression_, _{steps = false}_)
 * __Arguments:__
   * _expression_ - a logic expression to simplify as a string or a tree
   * _steps_ - an option boolean indicating whether the result should include the number of steps
@@ -770,7 +770,7 @@ __logicSimplifyNNF__(_expression_, _{steps = false}*)
 
 ### logicSimplifyCNF
 
-__logicSimplifyCNF__(_expression_, _{steps = false}*)
+__logicSimplifyCNF__(_expression_, _{steps = false}_)
 * __Arguments:__
   * _expression_ - a logic expression to simplify as a string or a tree
   * _steps_ - an option boolean indicating whether the result should include the number of steps
@@ -782,7 +782,7 @@ __logicSimplifyCNF__(_expression_, _{steps = false}*)
 
 ### logicSimplifyDNF
 
-__logicSimplifyDNF__(_expression_, _{steps = false}*)
+__logicSimplifyDNF__(_expression_, _{steps = false}_)
 * __Arguments:__
   * _expression_ - a logic expression to simplify as a string or a tree
   * _steps_ - an option boolean indicating whether the result should include the number of steps
@@ -794,7 +794,7 @@ __logicSimplifyDNF__(_expression_, _{steps = false}*)
 
 ### logicSimplify
 
-__logicSimplify__(_expression_, _{steps = false, flat = false}*)
+__logicSimplify__(_expression_, _{steps = false, flat = false}_)
 * __Arguments:__
   * _expression_ - a logic expression to simplify as a string or a tree
   * _steps_ - an option boolean indicating whether the result should include the number of steps
@@ -932,7 +932,7 @@ __logicSimplifiedDNF__(_expression_)
 
 ### logicSimplified
 
-__logicSimplified__(_expression_, _{flat = false}*)
+__logicSimplified__(_expression_, _{flat = false}_)
 * __Arguments:__
   * _expression_ - a logic expression to test as a string or a tree
   * _flat_ - an option boolean indicating whether flat expressions should be preferred over shorter ones
@@ -987,7 +987,7 @@ __logicEquivalent__(_expression1*, _expression2*)
 
 ### logicAlwaysEqual
 
-__logicAlwaysEqual__(_expression1*, _expression2*, _{counterexample = false}*)
+__logicAlwaysEqual__(_expression1*, _expression2*, _{counterexample = false}_)
 * __Arguments:__
   * _expression1* - a logic expression to compare as a string or a tree
   * _expression2* - a logic expression to compare as a string or a tree
