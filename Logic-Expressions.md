@@ -1283,10 +1283,10 @@ These functions perform comparison tests on two given expressions to determine i
 
 ### logicIdentical
 
-__logicIdentical__(_expression1*, _expression2*)
+__logicIdentical__(_expression1_, _expression2_)
 * __Arguments:__
-  * _expression1* - a logic expression to compare as a string or a tree
-  * _expression2* - a logic expression to compare as a string or a tree
+  * _expression1_ - a logic expression to compare as a string or a tree
+  * _expression2_ - a logic expression to compare as a string or a tree
 * __Result:__ a boolean value indicating whether the given expressions are identical
 * __Description:__ Returns a boolean value that indicates whether the two given expressions are identical. Identity is tested by parsing and sorting the two expressions and comparing the results, so two expressions ordered differently are still considered identical. It uses the function [logicSort](#logicsort).
 * __Usage Examples:__
@@ -1303,10 +1303,10 @@ __logicIdentical__(_expression1*, _expression2*)
 
 ### logicEqual
 
-__logicEqual__(_expression1*, _expression2*, _bindings = null_)
+__logicEqual__(_expression1_, _expression2_, _bindings = null_)
 * __Arguments:__
-  * _expression1* - a logic expression to compare as a string or a tree
-  * _expression2* - a logic expression to compare as a string or a tree
+  * _expression1_ - a logic expression to compare as a string or a tree
+  * _expression2_ - a logic expression to compare as a string or a tree
   * _bindings_ - an optional object representing a list of variable bindings
 * __Result:__ a boolean value indicating whether the given expressions have the same value
 * __Description:__ Returns a boolean value that indicates whether the two given expressions evaluate to the same logic value. The test is performed by evaluating the two expressions using function `logicEvaluate`, and comparing the results. Variables in the expression are evaluated against their values in the _bindings_ object, if present, otherwise in the tutor's variable table. The _bindings_ object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. If one of the two expressions evaluates to `undefined`, the comparison result is also `undefined`.
@@ -1329,10 +1329,10 @@ __logicEqual__(_expression1*, _expression2*, _bindings = null_)
 
 ### logicEquivalent
 
-__logicEquivalent__(_expression1*, _expression2*)
+__logicEquivalent__(_expression1_, _expression2_)
 * __Arguments:__
-  * _expression1* - a logic expression to compare as a string or a tree
-  * _expression2* - a logic expression to compare as a string or a tree
+  * _expression1_ - a logic expression to compare as a string or a tree
+  * _expression2_ - a logic expression to compare as a string or a tree
 * __Result:__ a boolean value indicating whether the given expressions are equivalent
 * __Description:__ Returns a boolean value that indicates whether the two given expressions are equivalent. The test is performed by reducing the two expressions to one of the simplified normal forms and comparing the results. It uses functions [logicSimplifyCNF](#logicsimplifycnf) and [logicSimplifyDNF](#logicsimplifydnf).
 * __Usage Examples:__
@@ -1349,10 +1349,10 @@ __logicEquivalent__(_expression1*, _expression2*)
 
 ### logicAlwaysEqual
 
-__logicAlwaysEqual__(_expression1*, _expression2*, _{counterexample = false}_)
+__logicAlwaysEqual__(_expression1_, _expression2_, _{counterexample = false}_)
 * __Arguments:__
-  * _expression1* - a logic expression to compare as a string or a tree
-  * _expression2* - a logic expression to compare as a string or a tree
+  * _expression1_ - a logic expression to compare as a string or a tree
+  * _expression2_ - a logic expression to compare as a string or a tree
   * _counterexample_ - an option boolean indicating whether the result should include a counterexample
 * __Result:__ a boolean value indicating whether the given expressions have always the same values (are semantically equivalent)
 * __Description:__ Returns a boolean value that indicates whether the two given expressions are semantically equivalent. The test is performed by checking whether their values are the same for all combinations of truth values assigned to their variables.
@@ -1371,10 +1371,10 @@ If _counterexample_ is `true` and the expressions are not always equal, the resu
 
 ### logicFindAlwaysEqualCounterexample
 
-__logicFindAlwaysEqualCounterexample__(_expression1*, _expression2*)
+__logicFindAlwaysEqualCounterexample__(_expression1_, _expression2_)
 * __Arguments:__
-  * _expression1* - a logic expression to compare as a string or a tree
-  * _expression2* - a logic expression to compare as a string or a tree
+  * _expression1_ - a logic expression to compare as a string or a tree
+  * _expression2_ - a logic expression to compare as a string or a tree
 * __Result:__ a variable truth value binding set showing a case where the values of the given expressions are different
 * __Description:__ Returns an object containing a list of variable bindings for which the two expressions have different values. The test is performed by checking whether their values are the same for all combinations of truth values assigned to their variables, and stopping when one is found where the values are different. If no difference is found for any truth values set, it returns `undefined`.
 * __Usage Examples:__
