@@ -108,7 +108,9 @@ Some of the functions below take one or a list of transformation rules, and they
 * **Description:** Transforms negated logic constants into the opposite values.
 * **Formulas:**
   * *forward:*  
-  ```¬TRUE``` => `FALSE`  
+  ```
+  ¬TRUE
+  ``` => `FALSE`  
   `¬FALSE` => `TRUE`
   * *reverse:*  
   `TRUE` => `¬FALSE`  
