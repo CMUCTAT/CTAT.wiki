@@ -488,13 +488,14 @@ __logicParse__(_expression_)
 
 ### logicGetError
 
-**logicGetError**(*expression*)
+__logicGetError__(_expression_)
 
-* **Arguments:**
-  * *expression* - a logic expression to parse, as a string or a tree
-* **Result:** an error object describing a parse error generated while parsing the given expression
-* **Description:** Parses the given expression and returns `null` if successful. If the expression cannot be parsed, it returns the error object generated during the parse. The error object contains two properties: a `message` string and a `hash` of additional information. If the expression is already a parse tree it also returns `null`.
-* **Usage Examples:**  
+* __Arguments:__
+  * _expression_ - a logic expression to parse, as a string or a tree
+* __Result:__ an error object describing a parse error generated while parsing the given expression
+* __Description:__ Parses the given expression and returns `null` if successful. If the expression cannot be parsed, it returns the error object generated during the parse. The error object contains two properties: a `message` string and a `hash` of additional information. If the expression is already a parse tree it also returns `null`.
+* __Usage Examples:__
+
   ```js
   logicGetError('¬P ∨ ¬R ∧ Q')
   ```
