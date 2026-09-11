@@ -110,7 +110,8 @@ Some of the functions below take one or a list of transformation rules, and they
   * *forward:*  
   ```
   ¬TRUE
-  ``` => `FALSE`  
+  ``` 
+  => `FALSE`  
   `¬FALSE` => `TRUE`
   * *reverse:*  
   `TRUE` => `¬FALSE`  
