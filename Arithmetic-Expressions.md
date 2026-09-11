@@ -17,8 +17,6 @@ algEquiv, algEquivalent
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Determine whether 2 algebraic expressions are equivalent when fully simplified. 
 
-> Also callable from Jess code: `(algEquiv "expression1" "expression2")`.
-
 **Example Usage**
 
 ``` wiki
@@ -48,8 +46,6 @@ algEquivTerms
     * _expression2_ - `<String>` An algebraic expression
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative operands, redundant parentheses and notational variants (2\*x and 2x). 
-
-> Also callable from Jess code: `(algEquivTerms "expression1" "expression2")` returns TRUE or FALSE.
 
 **Example Usage**
 
@@ -81,8 +77,6 @@ algEquivTermsSameOrder
   * **Returns**: `<Boolean>` - TRUE or FALSE
   * **Description**: Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative factor, redundant parentheses and notational variants (2\*x and 2x). Unlike algEquivTerms, it will require that addends be in the same order. 
 
-> Also callable from Jess code: `(algEquivTermsSameOrder "expression1" "expression2")` returns TRUE or FALSE.
-
 **Example Usage**
 
 ``` wiki
@@ -111,8 +105,6 @@ algEval
     * _expression1_ - `<String>` An algebraic expression
   * **Returns**: `<Number>` - Result of evaluating the expression
   * **Description**: Attempt to evaluate an expression given the variable table and BRD-specific settings. 
-
-> Also callable from Jess code: `(algEval "expression1")` returns a number.
 
 **Example Usage**
 
