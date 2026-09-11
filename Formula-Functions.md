@@ -9,8 +9,6 @@ For more information on how to use functions, see [[Generalizing an example-trac
 
 _Jump to_ **[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdelayedfeedback), [E](#equals), [F](#firstnonnull), [G](#gcf), [H](#hasvalue), [I](#ifthen), [L](#last), [M](#matchwithoutprecision), [N](#not), [O](#or), [P](#plural), [Q](#quote), [R](#regexmatch), [S](#sum), [Math and String functions](#math-and-string-functions)**
 
--   [and](#and)
--   [assign](#assign)
 -   [chooseRandomly](#chooserandomly)
 -   [concat](#concat)
 -   [constantsConform](#constantsconform)
@@ -23,22 +21,17 @@ _Jump to_ **[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdela
 -   [gcf](#gcf)
 -   [getDenominator](#getdenominator)
 -   [getNumerator](#getnumerator)
--   [greaterThan](#greaterthan)
 -   [hasValue](#hasvalue)
--   [ifThen](#ifthen)
 -   [integerInRange](#integerinrange)
 -   [isInteger](#isinteger)
 -   [isNumber](#isnumber)
 -   [last](#last)
 -   [lcm](#lcm)
--   [lessThan](#lessthan)
 -   [matchWithoutPrecision](#matchwithoutprecision)
 -   [matchWithPrecision](#matchwithprecision)
 -   [memberOf](#memberof)
 -   [mod](#mod)
 -   [modf](#modf)
--   [not](#not)
--   [or](#or)
 -   [plural](#plural)
 -   [printf](#printf)
 -   [quote](#quote)
@@ -46,53 +39,6 @@ _Jump to_ **[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdela
 -   [round](#round)
 -   [sum](#sum)
 -   [Math and String functions](#math-and-string-functions)
-
-and
----
-
-**and**(_condition1_, _condition2_, _..._, _conditionN_)
-  * **Arguments**:
-    * _condition1_ ... _conditionN_ - `<Boolean>` Expressions that return TRUE or FALSE; all arguments are optional
-  * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Check if two or more conditions are true. Returns FALSE if any condition is not true. As a special case, if no argument is given, returns TRUE.
-
-**Example Usage**
-
-``` wiki
-and(greaterThan(input,0),lessThan(input,100))
-```
-
-returns true if the student input is between 0 and 100.
-
-assign
-------
-
-**assign**(_name_, _value_)
-  * **Arguments**:
-    * _name_ - `<String>` A variable name
-    * _value_ - A value to assign to the variable (**Optional**)
-  * **Returns**: The value of the variable if one is assigned; otherwise the result is undefined
-  * **Description**: Mechanism for saving values in the current variable table, specific to the interpretation in whose context this function is called.
-
-**Example Usage**
-
-``` wiki
-assign("myvar", "blue")
-```
-
-creates a variable (if none exists) with the name "myvar" and assigns the string value "blue".
-
-``` wiki
-assign("mynum", 50)
-```
-
-creates a variable (if none exists) with the name "mynum" and assigns the numeric value 50.
-
-``` wiki
-assign("myvar")
-```
-
-removes a variable (if any exists) by the given name "myvar".
 
 chooseRandomly
 --------------
@@ -348,23 +294,6 @@ getNumerator("3 4/5")
 
 returns "4".
 
-greaterThan
------------
-
-**greaterThan**(_value1_, _value2_)
-  * **Arguments**:
-    * _value1_ - `<String>` or `<Number>` A value to compare
-    * _value2_ - `<String>` or `<Number>` A value to compare
-  * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Check if _value1_ is greater than _value2_. Returns true if the first value is greater than the second, false otherwise. If the values cannot both be converted to numbers, then compares lexicographically, ignoring case.
-
-``` wiki
-greaterThan(input, 9)
-```
-
-returns true if the student input is "10".
-
-
 hasValue
 --------
 
@@ -381,25 +310,6 @@ hasValue(link1.input,link3.input)
 ```
 
 returns true if the student has entered input for both link1 and link3.
-
-ifThen
-------
-
-**ifThen**(_condition_, _thenValue_, _elseValue_)
-  * **Arguments**:
-    * _condition_ - `<Boolean>` A statement that returns TRUE or FALSE
-    * _thenValue_ - Value to return if _condition_ evaluates to true
-    * _elseValue_ - Value to return if _condition_ evaluates to false
-  * **Returns**: Returns _thenValue_ if test is true, _elseValue_ otherwise.
-  * **Description**: Simulate an if-then-else statement. 
-
-**Example Usage**
-
-``` wiki
-ifThen(greaterThan(input,9), input - 10, 0) 
-```
-
-returns 2 if the student input is 12 (i.e., greater than 9), and returns 0 if the student input is 5 (i.e., not greater than 9).
 
 integerInRange
 --------------
@@ -501,22 +411,6 @@ lcm(6, input)
 ```
 returns 12 if the student input is 4.
 
-lessThan
---------
-
-**lessThan**(_value1_, _value2_)
-  * **Arguments**:
-    * _value1_ - `<String>` or `<Number>` A value to compare
-    * _value2_ - `<String>` or `<Number>` A value to compare
-  * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Check if _value1_ is less than _value2_. Returns true if the first value is less than the second, false otherwise. If the values cannot both be converted to numbers, then compares lexicographically, ignoring case.
-
-``` wiki
-lessThan(input, 10)
-```
-
-returns false if the student input is "10".
-
 matchWithoutPrecision
 ---------------------
 
@@ -604,40 +498,6 @@ modf(input, 5)
 ```
 
 returns 0.3 if the student input is 10.3.
-
-not
----
-
-**not**(_condition_)
-  * **Arguments**:
-    * _condition_ - `<Boolean>` A statement that returns TRUE or FALSE
-  * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Function to simulate a negation operator. Returns true if _condition_ is false, false if _condition_ is true.
-
-**Example Usage**
-
-``` wiki
-not(equals(input, 10)) 
-```
-
-returns true if the student input is not 10 (i.e., the **equals** function returns false).
-
-or
---
-
-**or**(_condition1_, ..., _conditionN_)
-  * **Arguments**:
-    * _condition1_ ... _conditionN_ - `<Boolean>` Statements that return TRUE or FALSE. At least one condition is required; additional conditions are optional.
-  * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Returns true if any condition is true, false otherwise.
-
-**Example Usage**
-
-``` wiki
-or(equals(input, 10),equals(input, 5)) 
-```
-
-returns true if the student input is 10 or 5.
 
 plural
 ------
