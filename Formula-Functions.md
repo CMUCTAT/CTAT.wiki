@@ -26,7 +26,6 @@ _Jump to_ **[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdela
 -   [gcf](#gcf)
 -   [getDenominator](#getdenominator)
 -   [getNumerator](#getnumerator)
--   [goToStartState](#gotostartstate)
 -   [greaterThan](#greaterthan)
 -   [hasValue](#hasvalue)
 -   [ifThen](#ifthen)
@@ -377,11 +376,6 @@ getNumerator("3 4/5")
 ```
 
 returns "4".
-
-goToStartState
---------------
-
-Return the graph to the start state.
 
 greaterThan
 -----------
