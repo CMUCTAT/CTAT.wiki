@@ -561,15 +561,15 @@ __logicSort__(_expression_)
 * __Description:__ Returns the expression sorted structurally. The sorting moves more complex subexpressions towards the end of the expression. The negation operator is not considered to contribute to expression complexity, although a negated expression is sorted after the same unnegated expression.
 * __Usage Examples:__
 
-```js
-logicSort('¬R ∧ Q ∨ ¬P')
-```
-=> `'¬P ∨ Q ∧ ¬R'`
+  ```js
+  logicSort('¬R ∧ Q ∨ ¬P')
+  ```
+  => `'¬P ∨ Q ∧ ¬R'`
 
-```js
-logicSort('¬((P ∨ Q) ∧ ¬R) ∧ S')
-```
-=> `S ∧ ¬(¬R ∧ (P ∨ Q))`
+  ```js
+  logicSort('¬((P ∨ Q) ∧ ¬R) ∧ S')
+  ```
+  => `S ∧ ¬(¬R ∧ (P ∨ Q))`
 
 ## Expression Inspection
 
@@ -586,35 +586,35 @@ __logicGetOperators__(_expression_, _{symbols = false, local = false}_)
 * __Description:__ If _local_ is `false`, it returns the array of operators in the given expression. If _symbols_ is true, it will return the actual symbols used in the expression, otherwise it will return the operator names in the operator list above. The list is sorted by the order of the operators in the expression (inorder tree traversal) and can contain duplicates. If _local_ is `true`, it returns only the main operator of the given expression, again in a form according to the _symbols_ option.
 * __Usage Examples:__
 
-```js
-logicGetOperators('¬R ∧ Q ∨ ¬P')
-```
-=> `['NOT', 'AND', 'OR', 'NOT']`
+  ```js
+  logicGetOperators('¬R ∧ Q ∨ ¬P')
+  ```
+  => `['NOT', 'AND', 'OR', 'NOT']`
 
-```js
-logicGetOperators('¬(¬P ∨ ¬Q)', {symbols: true})
-```
-=> `['¬', '¬', '∨', '¬']`
+  ```js
+  logicGetOperators('¬(¬P ∨ ¬Q)', {symbols: true})
+  ```
+  => `['¬', '¬', '∨', '¬']`
 
-```js
-logicGetOperators('P → Q → R ↔ P ∧ Q → R')
-```
-=> `['IF', 'IF', 'IFF', 'AND', 'IF']`
+  ```js
+  logicGetOperators('P → Q → R ↔ P ∧ Q → R')
+  ```
+  => `['IF', 'IF', 'IFF', 'AND', 'IF']`
 
-```js
-logicGetOperators('¬R ∧ Q ∨ ¬P', {local: true})
-```
-=> `'OR'`
+  ```js
+  logicGetOperators('¬R ∧ Q ∨ ¬P', {local: true})
+  ```
+  => `'OR'`
 
-```js
-logicGetOperators('¬(¬P ∨ ¬Q)', {symbol: true, local: true})
-```
-=> `'¬'`
+  ```js
+  logicGetOperators('¬(¬P ∨ ¬Q)', {symbol: true, local: true})
+  ```
+  => `'¬'`
 
-```js
-logicGetOperators('P → Q → R ↔ P ∧ Q → R', {local: true})
-```
-=> `'IFF'`
+  ```js
+  logicGetOperators('P → Q → R ↔ P ∧ Q → R', {local: true})
+  ```
+  => `'IFF'`
 
 ### logicGetVariables
 
@@ -625,20 +625,20 @@ __logicGetVariables__(_expression_)
 * __Description:__ Returns the list (as a Javascript array) of variables names in the given expression. The list is sorted by the order of the variables in the expression (inorder tree traversal) and can contain duplicates.
 * __Usage Examples:__
 
-```js
-logicGetVariables('¬R ∧ Q ∨ ¬P')
-```
-=> `['R', 'Q', 'P']`
+  ```js
+  logicGetVariables('¬R ∧ Q ∨ ¬P')
+  ```
+  => `['R', 'Q', 'P']`
 
-```js
-logicGetVariables('¬(¬P ∨ ¬Q)')
-```
-=> `['P', 'Q']`
+  ```js
+  logicGetVariables('¬(¬P ∨ ¬Q)')
+  ```
+  => `['P', 'Q']`
 
-```js
-logicGetVariables('P → Q → R ↔ P ∧ Q → R')
-```
-=> `['P', 'Q', 'R', 'P', 'Q', 'R']`
+  ```js
+  logicGetVariables('P → Q → R ↔ P ∧ Q → R')
+  ```
+  => `['P', 'Q', 'R', 'P', 'Q', 'R']`
 
 ### logicGetOperands
 
@@ -649,20 +649,20 @@ __logicGetOperands__(_expression_)
 * __Description:__ Returns the list (as a Javascript array) of operands for the main operator in the given expression. The components of the list are either strings or parse trees, depending on the type of the given expression. The list is sorted in the order the operands occur in the expression.
 * __Usage Examples:__
 
-```js
-logicGetOperands('¬R ∧ Q ∨ ¬P')
-```
-=> `['¬R ∧ Q', '¬P']`
+  ```js
+  logicGetOperands('¬R ∧ Q ∨ ¬P')
+  ```
+  => `['¬R ∧ Q', '¬P']`
 
-```js
-logicGetOperands('¬(¬P ∨ ¬Q)')
-```
-=> `['¬P ∨ ¬Q']`
+  ```js
+  logicGetOperands('¬(¬P ∨ ¬Q)')
+  ```
+  => `['¬P ∨ ¬Q']`
 
-```js
-logicGetOperands('P → Q → R ↔ P ∧ Q → R')
-```
-=> `['P → Q → R', 'P ∧ Q → R']`
+  ```js
+  logicGetOperands('P → Q → R ↔ P ∧ Q → R')
+  ```
+  => `['P → Q → R', 'P ∧ Q → R']`
 
 ### logicGetExpression
 
@@ -675,35 +675,35 @@ __logicGetExpression__(_expression_, _{start = 0, end = length + 1}_)
 * __Description:__ Returns a subexpression that represents the expression between the given indices of the whole expression string. It only works on expressions that result from parsing a string, without any other manipulations. The indices need to spread a proper subexpression, otherwise the result is `null` (but extra spaces around the subexpression are acceptable).
 * __Usage Examples:__
 
-```js
-logicGetExpression('¬P ∧ Q ∨ ¬Q ∧ R')
-```
-=> `'¬P ∧ Q ∨ ¬Q ∧ R'`
+  ```js
+  logicGetExpression('¬P ∧ Q ∨ ¬Q ∧ R')
+  ```
+  => `'¬P ∧ Q ∨ ¬Q ∧ R'`
 
-```js
-logicGetExpression('¬P ∨ ¬Q ∨ (R ∧ S)', {start: 5})
-```
-=> `'¬Q ∨ (R ∧ S)'`
+  ```js
+  logicGetExpression('¬P ∨ ¬Q ∨ (R ∧ S)', {start: 5})
+  ```
+  => `'¬Q ∨ (R ∧ S)'`
 
-```js
-logicGetExpression('(¬P ∧ Q) ∨ (¬Q ∧ R)', {start: 10, end: 19})
-```
-=> `'¬Q ∧ R'`
+  ```js
+  logicGetExpression('(¬P ∧ Q) ∨ (¬Q ∧ R)', {start: 10, end: 19})
+  ```
+  => `'¬Q ∧ R'`
 
-```js
-logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 0, end: 6})
-```
-=> `'¬R ∧ Q'`
+  ```js
+  logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 0, end: 6})
+  ```
+  => `'¬R ∧ Q'`
 
-```js
-logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 5, end: 7})
-```
-=> `'Q'`
+  ```js
+  logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 5, end: 7})
+  ```
+  => `'Q'`
 
-```js
-logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 5, end: 9})
-```
-=> `null`
+  ```js
+  logicGetExpression('¬R ∧ Q ∧ ¬P', {start: 5, end: 9})
+  ```
+  => `null`
 
 ## Expression Search
 
@@ -721,25 +721,25 @@ __logicFindOperator__(_expression_, _operator_, _{paths = false}_)
 If _paths_ is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * __Usage Examples:__
 
-```js
-logicFindOperator('¬(¬P ∨ ¬Q)', 'NOT')
-```
-=> `['¬(¬P ∨ ¬Q)', '¬P', '¬Q']`
+  ```js
+  logicFindOperator('¬(¬P ∨ ¬Q)', 'NOT')
+  ```
+  => `['¬(¬P ∨ ¬Q)', '¬P', '¬Q']`
 
-```js
-logicFindOperator('P → Q → R ↔ P ∧ Q → R', 'IF')
-```
-=> `['P → Q → R', 'Q → R', 'P ∧ Q → R']`
+  ```js
+  logicFindOperator('P → Q → R ↔ P ∧ Q → R', 'IF')
+  ```
+  => `['P → Q → R', 'Q → R', 'P ∧ Q → R']`
 
-```js
-logicFindOperator('P ∧ Q ∧ R', 'AND')
-```
-=> `['P ∧ Q', 'P ∧ Q ∧ R']`
+  ```js
+  logicFindOperator('P ∧ Q ∧ R', 'AND')
+  ```
+  => `['P ∧ Q', 'P ∧ Q ∧ R']`
 
-```js
-logicFindOperator('P ∧ Q ∧ R', 'AND', {paths: true})
-```
-=> `[[String: 'P ∧ Q'] {path: ...}, [String: 'P ∧ Q ∧ R'] {path: ...}]`
+  ```js
+  logicFindOperator('P ∧ Q ∧ R', 'AND', {paths: true})
+  ```
+  => `[[String: 'P ∧ Q'] {path: ...}, [String: 'P ∧ Q ∧ R'] {path: ...}]`
 
 ### logicFindExpression
 
@@ -753,15 +753,15 @@ __logicFindExpression__(_expression_, _subexpression_, _{paths = false}_)
 If _paths_ is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * __Usage Examples:__
 
-```js
-logicFindExpression('P → Q → R ↔ P ∧ Q → R', 'Q → R')
-```
-=> `['Q → R']`
+  ```js
+  logicFindExpression('P → Q → R ↔ P ∧ Q → R', 'Q → R')
+  ```
+  => `['Q → R']`
 
-```js
-logicFindExpression('P ∨ Q ∨ R ∨ S', 'Q ∨ R', {paths: true})
-```
-=> `[String: 'Q ∨ R'] {path: ...}`
+  ```js
+  logicFindExpression('P ∨ Q ∨ R ∨ S', 'Q ∨ R', {paths: true})
+  ```
+  => `[String: 'Q ∨ R'] {path: ...}`
 
 ### logicFindRuleApplications
 
@@ -776,25 +776,25 @@ __logicFindRuleApplications__(_expression_, _rule_, _{reverse = false, paths = f
 If _paths_ is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 * __Usage Examples:__
 
-```js
-logicFindRuleApplications('¬(¬P ∨ ¬Q)', 'deMorgan')
-```
-=> `['¬(¬P ∨ ¬Q)']`
+  ```js
+  logicFindRuleApplications('¬(¬P ∨ ¬Q)', 'deMorgan')
+  ```
+  => `['¬(¬P ∨ ¬Q)']`
 
-```js
-logicFindRuleApplications('¬(¬P ∨ ¬Q)', 'deMorgan', {reverse: true})
-```
-=> `['¬P ∨ ¬Q']`
+  ```js
+  logicFindRuleApplications('¬(¬P ∨ ¬Q)', 'deMorgan', {reverse: true})
+  ```
+  => `['¬P ∨ ¬Q']`
 
-```js
-logicFindRuleApplications('¬(¬P ∨ ¬Q)', 'deMorgan', {reverse: true, paths: true})
-```
-=> `[[String: '¬P ∨ ¬Q'] {path: ...}]`
+  ```js
+  logicFindRuleApplications('¬(¬P ∨ ¬Q)', 'deMorgan', {reverse: true, paths: true})
+  ```
+  => `[[String: '¬P ∨ ¬Q'] {path: ...}]`
 
-```js
-logicFindRuleApplications('P → Q → R ↔ P ∧ Q → R', 'implication')
-```
-=> `['P → Q → R', 'Q → R', 'P ∧ Q → R']`
+  ```js
+  logicFindRuleApplications('P → Q → R ↔ P ∧ Q → R', 'implication')
+  ```
+  => `['P → Q → R', 'Q → R', 'P ∧ Q → R']`
 
 ## Expression Transformations
 
@@ -813,45 +813,45 @@ __logicApplyRule__(_expression_, _rule_, _subexpression = null_, _{reverse = fal
 * __Description:__ Returns an expression that is the result of applying the rule in the given second argument to the expression in the first argument. _reverse_ indicates whether the rule is applied in the 'reverse' direction. If _subexpression_ is present, the rule will be applied on occurrences of it as long as it is a proper subexpression of the given _expression_. If _index_ is also present, it selects the occurrence of _subexpression_ to apply the rule to. If _index_ is missing, the _subexpression_ can contain _path_ information to select which occurrence to target. If neither _index_ or a _path_ are present, all occurrences of the _subexpression_ in the given _expression_ will have the rule applied to them. If _subexpression_ is missing, _index_ indicates which occurrence of the rule in the given _expression_ should be replaced. If _index_ and _subexpression_ are both missing, all occurrences of the rule are replaced. If _rule_ is missing or the rule cannot be found, or the _subexpression_ cannot be found, it returns the given expression unchanged.
 * __Usage Examples:__
 
-```js
-logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication')
-```
-=> `'¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R'`
+  ```js
+  logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication')
+  ```
+  => `'¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R'`
 
-```js
-logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 0})
-```
-=> `'¬P ∨ (Q → R) ↔ P ∧ Q → R'`
+  ```js
+  logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 0})
+  ```
+  => `'¬P ∨ (Q → R) ↔ P ∧ Q → R'`
 
-```js
-logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 1})
-```
-=> `'P → ¬Q ∨ R ↔ P ∧ Q → R'`
+  ```js
+  logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 1})
+  ```
+  => `'P → ¬Q ∨ R ↔ P ∧ Q → R'`
 
-```js
-logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 2})
-```
-=> `'P → Q → R ↔ ¬(P ∧ Q) ∨ R'`
+  ```js
+  logicApplyRule('P → Q → R ↔ P ∧ Q → R', 'implication', {index: 2})
+  ```
+  => `'P → Q → R ↔ ¬(P ∧ Q) ∨ R'`
 
-```js
-logicApplyRule('P → Q → R ↔ Q → R', 'implication', 'Q → R')
-```
-=> `'P → ¬Q ∨ R ↔ ¬Q ∨ R'`
+  ```js
+  logicApplyRule('P → Q → R ↔ Q → R', 'implication', 'Q → R')
+  ```
+  => `'P → ¬Q ∨ R ↔ ¬Q ∨ R'`
 
-```js
-logicApplyRule('P → Q → R ↔ Q → R', 'implication', 'Q → R', {index: 0})
-```
-=> `'P → ¬Q ∨ R ↔ Q → R'`
+  ```js
+  logicApplyRule('P → Q → R ↔ Q → R', 'implication', 'Q → R', {index: 0})
+  ```
+  => `'P → ¬Q ∨ R ↔ Q → R'`
 
-```js
-logicApplyRule('P → Q → R ↔ Q → R', 'implication', 'Q → R', {index: 1})
-```
-=> `'P → Q → R ↔ ¬Q ∨ R'`
+  ```js
+  logicApplyRule('P → Q → R ↔ Q → R', 'implication', 'Q → R', {index: 1})
+  ```
+  => `'P → Q → R ↔ ¬Q ∨ R'`
 
-```js
-logicApplyRule('P → Q → R ↔ Q → R', 'implication', [String: 'Q → R'] {path: ...})
-```
-=> `'P → ¬Q ∨ R ↔ Q → R'`
+  ```js
+  logicApplyRule('P → Q → R ↔ Q → R', 'implication', [String: 'Q → R'] {path: ...})
+  ```
+  => `'P → ¬Q ∨ R ↔ Q → R'`
 
 ### logicApplyRules
 
@@ -865,25 +865,25 @@ __logicApplyRules__(_expression_, _rules = []_, _{reverse = false, local = false
 * __Description:__ Returns an expression that is the result of applying the rule or rules in the given second argument to the expression in the first argument. _reverse_ indicates whether the rules are applied in the 'reverse' direction. _local_ indicates whether the rules are applied only to the main operator in the expression rather than to the whole expression. So if it is missing, the rules are applied to the whole expression. If _rules_ is missing or empty, it returns the expression unchanged.
 * __Usage Examples:__
 
-```js
-logicApplyRules('¬(¬P ∨ ¬Q)', 'deMorgan')
-```
-=> `'¬¬P ∧ ¬¬Q'`
+  ```js
+  logicApplyRules('¬(¬P ∨ ¬Q)', 'deMorgan')
+  ```
+  => `'¬¬P ∧ ¬¬Q'`
 
-```js
-logicApplyRules('¬(¬P ∨ ¬Q)', 'deMorgan', {reverse: true, global: true})
-```
-=> `'¬¬(P ∧ Q)'`
+  ```js
+  logicApplyRules('¬(¬P ∨ ¬Q)', 'deMorgan', {reverse: true, global: true})
+  ```
+  => `'¬¬(P ∧ Q)'`
 
-```js
-logicApplyRules('¬(¬P ∨ ¬Q)', ['deMorgan', 'doubleNegation'], {global: true})
-```
-=> `'P ∧ Q'`
+  ```js
+  logicApplyRules('¬(¬P ∨ ¬Q)', ['deMorgan', 'doubleNegation'], {global: true})
+  ```
+  => `'P ∧ Q'`
 
-```js
-logicApplyRules('P → Q → R ↔ P ∧ Q → R', 'implication', {global: true})
-```
-=> `'¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R'`
+  ```js
+  logicApplyRules('P → Q → R ↔ P ∧ Q → R', 'implication', {global: true})
+  ```
+  => `'¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R'`
 
 ### logicCreateExpression
 
@@ -895,15 +895,15 @@ __logicCreateExpression__(_operator_, _expressions..._)
 * __Description:__ Returns a new expression created by using the given _operator_ as the main operator and the given _expressions..._ as its operands. Returns `null` if not enough operands are provided. Ignores any extra operands (but 'AND' and 'OR' operators can take any number of operands higher or equal than 2). The _operator_ is one of the string names in the list of operators above.
 * __Usage Examples:__
 
-```js
-logicCreateExpression('OR', 'P', 'Q ∨ P ∧ S')
-```
-=> `'P ∨ (Q ∨ P ∧ S)'`
+  ```js
+  logicCreateExpression('OR', 'P', 'Q ∨ P ∧ S')
+  ```
+  => `'P ∨ (Q ∨ P ∧ S)'`
 
-```js
-logicCreateExpression('AND', 'P ∨ Q ∨ P ∧ S', 'Q')
-```
-=> `'(P ∨ Q ∨ P ∧ S) ∧ Q'`
+  ```js
+  logicCreateExpression('AND', 'P ∨ Q ∨ P ∧ S', 'Q')
+  ```
+  => `'(P ∨ Q ∨ P ∧ S) ∧ Q'`
 
 ### logicReplaceExpression
 
@@ -917,20 +917,20 @@ __logicReplaceExpression__(_expression_, _oldsubexpression_, _newsubexpression_,
 * __Description:__ Returns a new expression that is the result of replacing the _oldsubexpression_ with the _newsubexpression_ in the given _expression_. The _index_ parameter can be an index used to select among multiple occurrences of the given _oldsubexpression_. If the _index_ parameter is missing and _oldsubexpression_ is obtained through a previous _logicFind..._ call with a _paths_ option of `true`, it already contains location information allowing for its efficient retrieval within _expression_. If _subexpression_ does not include location information and _index_ is undefined, the function will replace all occurrences of the _oldsubexpression_ with _newsubexpression_.
 * __Usage Examples:__
 
-```js
-logicReplaceExpression('P ∨ Q ∨ P ∧ S', 'P', 'V ∧ W', {index: 0})
-```
-=> `'V ∧ W ∨ Q ∨ P ∧ S'`
+  ```js
+  logicReplaceExpression('P ∨ Q ∨ P ∧ S', 'P', 'V ∧ W', {index: 0})
+  ```
+  => `'V ∧ W ∨ Q ∨ P ∧ S'`
 
-```js
-logicReplaceExpression('P ∨ Q ∨ P ∧ S', 'P', 'V ∧ W', {index: 1})
-```
-=> `'P ∨ Q ∨ (V ∧ W) ∧ S'`
+  ```js
+  logicReplaceExpression('P ∨ Q ∨ P ∧ S', 'P', 'V ∧ W', {index: 1})
+  ```
+  => `'P ∨ Q ∨ (V ∧ W) ∧ S'`
 
-```js
-logicReplaceExpression('P ∨ Q ∨ P ∧ S', 'P', 'V ∧ W')
-```
-=> `'V ∧ W ∨ Q ∨ (V ∧ W) ∧ S'`
+  ```js
+  logicReplaceExpression('P ∨ Q ∨ P ∧ S', 'P', 'V ∧ W')
+  ```
+  => `'V ∧ W ∨ Q ∨ (V ∧ W) ∧ S'`
 
 ### logicDeleteExpression
 
@@ -943,20 +943,20 @@ __logicDeleteExpression__(_expression_, _subexpression_, _{index = undefined}_)
 * __Description:__ Returns a new expression that is the result of deleting the _subexpression_, together with its corresponding operators, from the given _expression_. The _index_ parameter can be a 0-based index used to select among multiple occurrences of the given _subexpression_. If the _index_ parameter is missing and _subexpression_ is obtained through a previous _logicFind..._ call with a _paths_ option of `true`, it already contains location information allowing for its efficient retrieval within _expression_.  If _subexpression_ does not include location information and _index_ is undefined, the function will delete all occurrences of the _subexpression_.
 * __Usage Examples:__
 
-```js
-logicDeleteExpression('P ∨ Q ∨ P ∧ S', 'P', {index: 0})
-```
-=> `'Q ∨ P ∧ S'`
+  ```js
+  logicDeleteExpression('P ∨ Q ∨ P ∧ S', 'P', {index: 0})
+  ```
+  => `'Q ∨ P ∧ S'`
 
-```js
-logicDeleteExpression('P ∨ Q ∨ P ∧ S', 'P', {index: 1})
-```
-=> `'P ∨ Q ∨ S'`
+  ```js
+  logicDeleteExpression('P ∨ Q ∨ P ∧ S', 'P', {index: 1})
+  ```
+  => `'P ∨ Q ∨ S'`
 
-```js
-logicDeleteExpression('P ∨ Q ∨ P ∧ S', 'P')
-```
-=> `'Q ∨ S'`
+  ```js
+  logicDeleteExpression('P ∨ Q ∨ P ∧ S', 'P')
+  ```
+  => `'Q ∨ S'`
 
 ## Expression Simplifications
 
@@ -972,15 +972,15 @@ __logicSimplifyNNF__(_expression_, _{steps = false}_)
 * __Description:__ Returns an expression that represents the given expression reduced to negative normal form and simplified. If _steps_ is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * __Usage Examples:__
 
-```js
-logicSimplifyNNF('¬(¬P ∨ ¬Q)')
-```
-=> `'P ∧ Q'`
+  ```js
+  logicSimplifyNNF('¬(¬P ∨ ¬Q)')
+  ```
+  => `'P ∧ Q'`
 
-```js
-logicSimplifyNNF('¬((P ∨ Q) ∧ ¬R)', {steps: true})
-```
-=> `[String: 'R ∨ (¬P ∧ ¬Q)'] {steps: 5}`
+  ```js
+  logicSimplifyNNF('¬((P ∨ Q) ∧ ¬R)', {steps: true})
+  ```
+  => `[String: 'R ∨ (¬P ∧ ¬Q)'] {steps: 5}`
 
 ### logicSimplifyCNF
 
@@ -992,15 +992,15 @@ __logicSimplifyCNF__(_expression_, _{steps = false}_)
 * __Description:__ Returns an expression that represents the given expression reduced to conjunctive normal form and simplified. If _steps_ is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * __Usage Examples:__
 
-```js
-logicSimplifyCNF('¬(¬P ∨ ¬Q)')
-```
-=> `'P ∧ Q'`
+  ```js
+  logicSimplifyCNF('¬(¬P ∨ ¬Q)')
+  ```
+  => `'P ∧ Q'`
 
-```js
-logicSimplifyCNF('¬((P ∨ Q) ∧ ¬R)', {steps: true})
-```
-=> `[String: '(¬P ∨ R) ∧ (¬Q ∨ R)'] {steps: 6}`
+  ```js
+  logicSimplifyCNF('¬((P ∨ Q) ∧ ¬R)', {steps: true})
+  ```
+  => `[String: '(¬P ∨ R) ∧ (¬Q ∨ R)'] {steps: 6}`
 
 ### logicSimplifyDNF
 
@@ -1012,15 +1012,15 @@ __logicSimplifyDNF__(_expression_, _{steps = false}_)
 * __Description:__ Returns an expression that represents the given expression reduced to disjunctive normal form and simplified. If _steps_ is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * __Usage Examples:__
 
-```js
-logicSimplifyDNF('¬(¬P ∨ ¬Q)')
-```
-=> `'P ∧ Q'`
+  ```js
+  logicSimplifyDNF('¬(¬P ∨ ¬Q)')
+  ```
+  => `'P ∧ Q'`
 
-```js
-logicSimplifyDNF('¬((P ∨ Q) ∧ ¬R)', {steps: true})
-```
-=> `[String: 'R ∨ ¬P ∧ ¬Q'] {steps: 15}`
+  ```js
+  logicSimplifyDNF('¬((P ∨ Q) ∧ ¬R)', {steps: true})
+  ```
+  => `[String: 'R ∨ ¬P ∧ ¬Q'] {steps: 15}`
 
 ### logicSimplify
 
@@ -1033,22 +1033,22 @@ __logicSimplify__(_expression_, _{steps = false, flat = false}_)
 * __Description:__ Returns an expression that represents the given expression reduced to one of the normal forms and simplified. The chosen normal form is the 'simplest' one, where 'simplest' is defined as having the lowest number of binary operators. However if _flat_ is `true` a flatter DNF or CNF expression will be preferred over a deeper NNF expression. If _steps_ is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
 * __Usage Examples:__
 
-```js
-logicSimplify('¬((P ∨ Q) ∧ ¬R) ∧ S')
-```
-=> `S ∧ (R ∨ ¬P ∧ ¬Q)
-```
- 
+  ```js
+  logicSimplify('¬((P ∨ Q) ∧ ¬R) ∧ S')
+  ```
+  => `S ∧ (R ∨ ¬P ∧ ¬Q)
+  ```
+   
 
-```js
-logicSimplify('¬((P ∨ Q) ∧ ¬R) ∧ S', {flat: true})
-```
-=> `R ∧ S ∨ ¬P ∧ ¬Q ∧ S`
+  ```js
+  logicSimplify('¬((P ∨ Q) ∧ ¬R) ∧ S', {flat: true})
+  ```
+  => `R ∧ S ∨ ¬P ∧ ¬Q ∧ S`
 
-```js
-logicSimplify('¬((P ∨ Q) ∧ ¬R) ∧ S', {steps: true, flat: true})
-```
-=> `[String: 'R ∧ S ∨ ¬P ∧ ¬Q ∧ S'] {steps: 16}`
+  ```js
+  logicSimplify('¬((P ∨ Q) ∧ ¬R) ∧ S', {steps: true, flat: true})
+  ```
+  => `[String: 'R ∧ S ∨ ¬P ∧ ¬Q ∧ S'] {steps: 16}`
 
 ## Basic Expression Tests
 
@@ -1063,15 +1063,15 @@ __logicValid__(_expression_)
 * __Description:__ Returns a boolean value that indicates whether the given expression is valid or not. Expression validity is checked by attempting to parse it. It corresponds to function [logicParse](#logicparse).
 * __Usage Examples:__
 
-```js
-logicValid('¬(¬P ∨ ¬Q)')
-```
-=> `true`
+  ```js
+  logicValid('¬(¬P ∨ ¬Q)')
+  ```
+  => `true`
 
-```js
-logicValid('¬(¬P ∨ ¬Q')
-```
-=> `false`
+  ```js
+  logicValid('¬(¬P ∨ ¬Q')
+  ```
+  => `false`
 
 ### logicValued
 
@@ -1083,15 +1083,15 @@ __logicValued__(_expression_, _bindings = null_)
 * __Description:__ Returns a boolean value that indicates whether the given expression can be evaluated to a logic value or not (because some variables might be unknown). The test is performed by attempting to evaluate the expression using function `logicEvaluate`. Variables in the expression are evaluated against their values in the _bindings_ object, if present, otherwise in the tutor's variable table. The _bindings_ object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Missing variables are considered unknown, in which case the function returns `false`. It corresponds to function [logicEvaluate](#logicevaluate).
 * __Usage Examples:__
 
-```js
-logicValued('¬(¬P ∨ ¬Q)')
-```
-=> `false`
+  ```js
+  logicValued('¬(¬P ∨ ¬Q)')
+  ```
+  => `false`
 
-```js
-logicValued('¬(¬P ∨ ¬Q)', {P: true, Q: false})
-```
-=> `true`
+  ```js
+  logicValued('¬(¬P ∨ ¬Q)', {P: true, Q: false})
+  ```
+  => `true`
 
 ### logicSorted
 
@@ -1102,15 +1102,15 @@ __logicSorted__(_expression_)
 * __Description:__ Returns a boolean value that indicates whether the given expression is sorted. The testing is done by sorting the expression and comparing the result against the original parsed expression. It corresponds to function [logicSort](#logicsort).
 * __Usage Examples:__
 
-```js
-logicSorted('¬((P ∨ Q) ∧ ¬R)')
-```
-=> `false`
+  ```js
+  logicSorted('¬((P ∨ Q) ∧ ¬R)')
+  ```
+  => `false`
 
-```js
-logicSorted('¬(¬R ∧ (P ∨ Q))')
-```
-=> `true`
+  ```js
+  logicSorted('¬(¬R ∧ (P ∨ Q))')
+  ```
+  => `true`
 
 ## Expression Normal Form Tests
 
@@ -1126,15 +1126,15 @@ __logiCheckTests__(_expression_, _tests = []_)
 * __Description:__ Returns a boolean value that indicates whether the given expression passes all the tests in the _tests_ parameter. The list of currently implemented tests is described in section [Tests](#tests).
 * __Usage Examples:__
 
-```js
-logicCheckTests('¬(¬P ∨ ¬Q)', ['disjunctionOperator', 'atomicNegation'])
-```
-=> `false`
+  ```js
+  logicCheckTests('¬(¬P ∨ ¬Q)', ['disjunctionOperator', 'atomicNegation'])
+  ```
+  => `false`
 
-```js
-logicCheckTests('¬P ∨ ¬Q', ['disjunctionOperator', 'atomicNegation'])
-```
-=> `true`
+  ```js
+  logicCheckTests('¬P ∨ ¬Q', ['disjunctionOperator', 'atomicNegation'])
+  ```
+  => `true`
 
 ### logicCheckNNF
 
@@ -1145,15 +1145,15 @@ __logicCheckNNF__(_expression_)
 * __Description:__ Returns a boolean value that indicates whether the given expression is in negative normal form. The test is done by checking the conditions for the negative normal form.
 * __Usage Examples:__
 
-```js
-logicCheckNNF('¬(¬P ∨ ¬Q)')
-```
-=> `false`
+  ```js
+  logicCheckNNF('¬(¬P ∨ ¬Q)')
+  ```
+  => `false`
 
-```js
-logicCheckNNF('¬P ∨ ¬Q')
-```
-=> `true`
+  ```js
+  logicCheckNNF('¬P ∨ ¬Q')
+  ```
+  => `true`
 
 ### logicCheckCNF
 
@@ -1164,15 +1164,15 @@ __logicCheckCNF__(_expression_)
 * __Description:__ Returns a boolean value that indicates whether the given expression is in conjunctive normal form. The test is done by checking the conditions for the conjunctive normal form.
 * __Usage Examples:__
 
-```js
-logicCheckCNF('¬((P ∨ Q) ∧ ¬R)')
-```
-=> `false`
+  ```js
+  logicCheckCNF('¬((P ∨ Q) ∧ ¬R)')
+  ```
+  => `false`
 
-```js
-logicCheckCNF('(P ∨ Q) ∧ ¬R')
-```
-=> `true`
+  ```js
+  logicCheckCNF('(P ∨ Q) ∧ ¬R')
+  ```
+  => `true`
 
 ### logicCheckDNF
 
@@ -1183,15 +1183,15 @@ __logicCheckDNF__(_expression_)
 * __Description:__ Returns a boolean value that indicates whether the given expression is in disjunctive normal form. The test is done by checking the conditions for the disjunctive normal form.
 * __Usage Examples:__
 
-```js
-logicCheckDNF('(P ∨ Q) ∧ ¬R')
-```
-=> `false`
+  ```js
+  logicCheckDNF('(P ∨ Q) ∧ ¬R')
+  ```
+  => `false`
 
-```js
-logicCheckDNF('P ∧ ¬R ∨ Q ∧ ¬R')
-```
-=> `true`
+  ```js
+  logicCheckDNF('P ∧ ¬R ∨ Q ∧ ¬R')
+  ```
+  => `true`
 
 ## Expression Simplification Tests
 
@@ -1206,15 +1206,15 @@ __logicSimplifiedNNF__(_expression_)
 * __Description:__ Returns a boolean value that indicates whether the given expression is in simplified negative normal form. The test is done by reducing the expression to negative normal form, simplifying it, and comparing the result against the original parsed expression. It corresponds to function [logicSimplifyNNF](#logicsimplifynnf).
 * __Usage Examples:__
 
-```js
-logicSimplifiedNNF('¬(¬P ∨ ¬Q)')
-```
-=> `false`
+  ```js
+  logicSimplifiedNNF('¬(¬P ∨ ¬Q)')
+  ```
+  => `false`
 
-```js
-logicSimplifiedNNF('¬P ∨ ¬Q')
-```
-=> `true`
+  ```js
+  logicSimplifiedNNF('¬P ∨ ¬Q')
+  ```
+  => `true`
 
 ### logicSimplifiedCNF
 
@@ -1225,15 +1225,15 @@ __logicSimplifiedCNF__(_expression_)
 * __Description:__ Returns a boolean value that indicates whether the given expression is in simplified conjunctive normal form. The test is done by reducing the expression to conjunctive normal form, simplifying it, and comparing the result against the original parsed expression. It corresponds to function [logicSimplifyCNF](#logicsimplifycnf).
 * __Usage Examples:__
 
-```js
-logicSimplifiedCNF('¬((P ∨ Q) ∧ ¬R)')
-```
-=> `false`
+  ```js
+  logicSimplifiedCNF('¬((P ∨ Q) ∧ ¬R)')
+  ```
+  => `false`
 
-```js
-logicSimplifiedCNF('(P ∨ Q) ∧ ¬R')
-```
-=> `true`
+  ```js
+  logicSimplifiedCNF('(P ∨ Q) ∧ ¬R')
+  ```
+  => `true`
 
 ### logicSimplifiedDNF
 
@@ -1244,15 +1244,15 @@ __logicSimplifiedDNF__(_expression_)
 * __Description:__ Returns a boolean value that indicates whether the given expression is in simplified disjunctive normal form. The test is done by reducing the expression to disjunctive normal form, simplifying it, and comparing the result against the original parsed expression. It corresponds to function [logicSimplifyDNF](#logicsimplifydnf).
 * __Usage Examples:__
 
-```js
-logicSimplifiedDNF('(P ∨ Q) ∧ ¬R')
-```
-=> `false`
+  ```js
+  logicSimplifiedDNF('(P ∨ Q) ∧ ¬R')
+  ```
+  => `false`
 
-```js
-logicSimplifiedDNF('P ∧ ¬R ∨ Q ∧ ¬R')
-```
-=> `true`
+  ```js
+  logicSimplifiedDNF('P ∧ ¬R ∨ Q ∧ ¬R')
+  ```
+  => `true`
 
 ### logicSimplified
 
@@ -1264,20 +1264,20 @@ __logicSimplified__(_expression_, _{flat = false}_)
 * __Description:__ Returns a boolean value that indicates whether the given expression is in one of the simplified normal forms. The test is done by reducing the expression to one of the normal forms, simplifying it, and comparing the result against the original parsed expression. It corresponds to function [logicSimplify](#logicsimplify).
 * __Usage Examples:__
 
-```js
-logicSimplified('S ∧ (R ∨ ¬P ∧ ¬Q)')
-```
-=> `true`
+  ```js
+  logicSimplified('S ∧ (R ∨ ¬P ∧ ¬Q)')
+  ```
+  => `true`
 
-```js
-logicSimplified('S ∧ (R ∨ ¬P ∧ ¬Q)', {flat: true})
-```
-=> `false`
+  ```js
+  logicSimplified('S ∧ (R ∨ ¬P ∧ ¬Q)', {flat: true})
+  ```
+  => `false`
 
-```js
-logicSimplified('R ∧ S ∨ ¬P ∧ ¬Q ∧ S', {flat: true})
-```
-=> `true`
+  ```js
+  logicSimplified('R ∧ S ∨ ¬P ∧ ¬Q ∧ S', {flat: true})
+  ```
+  => `true`
 
 ## Expression Comparison Tests
 
@@ -1293,15 +1293,15 @@ __logicIdentical__(_expression1*, _expression2*)
 * __Description:__ Returns a boolean value that indicates whether the two given expressions are identical. Identity is tested by parsing and sorting the two expressions and comparing the results, so two expressions ordered differently are still considered identical. It uses the function [logicSort](#logicsort).
 * __Usage Examples:__
 
-```js
-logicIdentical('(P ∨ Q) ∧ ¬R', '¬R ∧ (P ∨ Q)')
-```
-=> `true`
+  ```js
+  logicIdentical('(P ∨ Q) ∧ ¬R', '¬R ∧ (P ∨ Q)')
+  ```
+  => `true`
 
-```js
-logicIdentical('(P ∨ Q) ∧ ¬R', 'P ∨ Q ∧ ¬R')
-```
-=> `false`
+  ```js
+  logicIdentical('(P ∨ Q) ∧ ¬R', 'P ∨ Q ∧ ¬R')
+  ```
+  => `false`
 
 ### logicEqual
 
@@ -1314,20 +1314,20 @@ __logicEqual__(_expression1*, _expression2*, _bindings = null_)
 * __Description:__ Returns a boolean value that indicates whether the two given expressions evaluate to the same logic value. The test is performed by evaluating the two expressions using function `logicEvaluate`, and comparing the results. Variables in the expression are evaluated against their values in the _bindings_ object, if present, otherwise in the tutor's variable table. The _bindings_ object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. If one of the two expressions evaluates to `undefined`, the comparison result is also `undefined`.
 * __Usage Examples:__
 
-```js
-logicEqual('P', 'Q', {P: true, Q: true})
-```
-=> `true`
+  ```js
+  logicEqual('P', 'Q', {P: true, Q: true})
+  ```
+  => `true`
 
-```js
-logicEqual('P', 'Q', {P: true, Q: false})
-```
-=> `false`
+  ```js
+  logicEqual('P', 'Q', {P: true, Q: false})
+  ```
+  => `false`
 
-```js
-logicEqual('P', 'Q')
-```
-=> `undefined`
+  ```js
+  logicEqual('P', 'Q')
+  ```
+  => `undefined`
 
 ### logicEquivalent
 
@@ -1339,15 +1339,15 @@ __logicEquivalent__(_expression1*, _expression2*)
 * __Description:__ Returns a boolean value that indicates whether the two given expressions are equivalent. The test is performed by reducing the two expressions to one of the simplified normal forms and comparing the results. It uses functions [logicSimplifyCNF](#logicsimplifycnf) and [logicSimplifyDNF](#logicsimplifydnf).
 * __Usage Examples:__
 
-```js
-logicEquivalent('(P ∨ Q) ∧ ¬R', 'P ∧ ¬R ∨ Q ∧ ¬R')
-```
-=> `true`
+  ```js
+  logicEquivalent('(P ∨ Q) ∧ ¬R', 'P ∧ ¬R ∨ Q ∧ ¬R')
+  ```
+  => `true`
 
-```js
-logicEquivalent('¬(¬P ∨ ¬Q)', 'P ∨ Q')
-```
-=> `false`
+  ```js
+  logicEquivalent('¬(¬P ∨ ¬Q)', 'P ∨ Q')
+  ```
+  => `false`
 
 ### logicAlwaysEqual
 
@@ -1361,15 +1361,15 @@ __logicAlwaysEqual__(_expression1*, _expression2*, _{counterexample = false}_)
 If _counterexample_ is `true` and the expressions are not always equal, the result will be a boxed Boolean with an attached `counterexample` field that lists one set of variable bindings under which the expressions have different truth values. 
 * __Usage Examples:__
 
-```js
-logicAlwaysEqual('(P ∨ Q) ∧ ¬R', 'P ∧ ¬R ∨ Q ∧ ¬R')
-```
-=> `true`
+  ```js
+  logicAlwaysEqual('(P ∨ Q) ∧ ¬R', 'P ∧ ¬R ∨ Q ∧ ¬R')
+  ```
+  => `true`
 
-```js
-logicAlwaysEqual('¬(¬P ∨ ¬Q)', 'P ∨ Q', {counterexample: true})
-```
-=> `[Boolean false] {counterexample: {P: true, Q: false}}`
+  ```js
+  logicAlwaysEqual('¬(¬P ∨ ¬Q)', 'P ∨ Q', {counterexample: true})
+  ```
+  => `[Boolean false] {counterexample: {P: true, Q: false}}`
 
 ### logicFindAlwaysEqualCounterexample
 
@@ -1381,12 +1381,12 @@ __logicFindAlwaysEqualCounterexample__(_expression1*, _expression2*)
 * __Description:__ Returns an object containing a list of variable bindings for which the two expressions have different values. The test is performed by checking whether their values are the same for all combinations of truth values assigned to their variables, and stopping when one is found where the values are different. If no difference is found for any truth values set, it returns `undefined`.
 * __Usage Examples:__
 
-```js
-logicFindAlwaysEqualCounterexample('(P ∨ Q) ∧ ¬R', 'P ∧ ¬R ∨ Q ∧ ¬R')
-```
-=> `undefined`
+  ```js
+  logicFindAlwaysEqualCounterexample('(P ∨ Q) ∧ ¬R', 'P ∧ ¬R ∨ Q ∧ ¬R')
+  ```
+  => `undefined`
 
-```js
-logicFindAlwaysEqualCounterexample('¬(¬P ∨ ¬Q)', 'P ∨ Q')
-```
-=> `{P: true, Q: false}`
+  ```js
+  logicFindAlwaysEqualCounterexample('¬(¬P ∨ ¬Q)', 'P ∨ Q')
+  ```
+  => `{P: true, Q: false}`
