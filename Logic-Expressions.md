@@ -440,7 +440,7 @@ These functions perform basic operations on expressions, like parsing, generatin
 * **Result:** an object containing the current set of options
 * **Description:** Sets the language/parser options to the settings given in the input object. These options are described in section [Language/parser options](#language/parser-options) above. Several options can be set in the same object. Returns the current set of options, including its original defaults.
 * **Usage Examples:**  
-```
+```js
 logicSetOptions({strictParentheses: true})
 ``` 
 sets the language to strict parentheses mode  
