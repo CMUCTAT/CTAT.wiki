@@ -29,6 +29,7 @@
   + [[Mass Production]]
   + [[Generalizing an example-tracing tutor with formulas|Using Formulas]]
   + [[Formula Functions]]
+  + [[Formula Actions]]
   + [[Arithmetic Expressions]]
   + [[Logic Expressions]]
   + [[Glossary]]
