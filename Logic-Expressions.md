@@ -510,7 +510,8 @@ These functions perform basic operations on expressions, like parsing, generatin
   ```js
   logicStringify(tree)
   ```
-  => `¬P ∨ ¬R ∧ Q` if `tree` is the tree generated from the same expression by `logicParse`  
+  => `¬P ∨ ¬R ∧ Q` if `tree` is the tree generated from the same expression by `logicParse`
+
   ```js
   logicStringify(tree)
   ```
@@ -528,11 +529,11 @@ These functions perform basic operations on expressions, like parsing, generatin
   ```js
   logicEvaluate('P ∧ TRUE', {P: false})
   ```
-  => `false`  
+  => `false`
   ```js
   logicEvaluate('P ∧ TRUE', {P: true})
   ```
-  => `true`  
+  => `true`
   ```js
   logicEvaluate('P ∧ TRUE')
   ```
