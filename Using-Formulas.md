@@ -86,6 +86,7 @@ These variables are given their values whenever a student performs a step which 
 -   `selection`: the selection of the component the student has just used (ie, the current selection)
 -   `action`: the action the student has just performed (ie, the current action)
 -   `input`: the input the student has just entered (ie, the current input)
+-   _selection_ : the _input_ from a previously-completed step (can be a tutor-performed step) whose selection was _selection_; e.g., if the student previously answered correctly a step whose selection was `firstDenConv` and whose input was `12`, then the example tracer will have a variable named `firstDenConv` with value `12`
 -   `linkN.selection`: the selection the student interacted with that was traced in link N.
 -   `linkN.action`: the action the student performed that was traced in link N.
 -   `linkN.input`: the input the student entered that was matched by link N.
