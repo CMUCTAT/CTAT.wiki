@@ -1036,9 +1036,7 @@ __logicSimplify__(_expression_, _{steps = false, flat = false}_)
   ```js
   logicSimplify('¬((P ∨ Q) ∧ ¬R) ∧ S')
   ```
-  => `S ∧ (R ∨ ¬P ∧ ¬Q)
-  ```
-   
+  => `S ∧ (R ∨ ¬P ∧ ¬Q)'
 
   ```js
   logicSimplify('¬((P ∨ Q) ∧ ¬R) ∧ S', {flat: true})
