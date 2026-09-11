@@ -437,11 +437,8 @@ __logicSetOptions__(_object = {}_)
 
 * __Arguments:__
   * _object_ - an option object containing settings as key-value pairs
-
 * __Result:__ an object containing the current set of options
-
 * __Description:__ Sets the language/parser options to the settings given in the input object. These options are described in section [Language/parser options](#language/parser-options) above. Several options can be set in the same object. Returns the current set of options, including its original defaults.
-
 * __Usage Examples:__
 
   ```js
@@ -476,13 +473,13 @@ __logicSetOptions__(_object = {}_)
 
 ### logicParse
 
-**logicParse**(*expression*)
+__logicParse__(_expression_)
 
-* **Arguments:**
-  * *expression* - a logic expression to parse, as a string or a tree
-* **Result:** a parse tree representing the given expression
-* **Description:** Parses the given expression and returns the parse tree. If the expression cannot be parsed, it returns `null` or raises a parse error, depending on the value of the *parseErrors* option. If the expression is already a parse tree  a deep copy of it is returned.
-* **Usage Examples:**
+* __Arguments:__
+  * _expression_ - a logic expression to parse, as a string or a tree
+* __Result:__ a parse tree representing the given expression
+* __Description:__ Parses the given expression and returns the parse tree. If the expression cannot be parsed, it returns `null` or raises a parse error, depending on the value of the *parseErrors* option. If the expression is already a parse tree  a deep copy of it is returned.
+* __Usage Examples:__
 
   ```js
   logicParse('¬P ∨ ¬R ∧ Q')
