@@ -1,0 +1,4 @@
+-   [algEquiv, algEquivalent](#algequiv-algEquivalent)
+-   [algEquivTerms](#algequivterms)
+-   [algEquivTermsSameOrder](#algequivtermssameorder)
+-   [algEval](#algeval)
