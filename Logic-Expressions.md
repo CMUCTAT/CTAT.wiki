@@ -443,7 +443,7 @@ These functions perform basic operations on expressions, like parsing, generatin
 ```js
 logicSetOptions({strictParentheses: true})
 ``` 
-** sets the language to strict parentheses mode  
+    sets the language to strict parentheses mode  
 `logicSetOptions({operatorSymbols: {NOT: '~', AND: '&', OR: '|'})` sets the language operator symbols to the ones specified in the given object  
 `logicSetOptions({strictOperators: true})` sets the language to strict operators mode  
 `logicSetOptions({constantSymbols: {true: 'TRUE', false: 'FALSE'})` sets the language constant symbols to the ones specified in the given object  
