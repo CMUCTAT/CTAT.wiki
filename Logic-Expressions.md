@@ -449,7 +449,8 @@ logicSetOptions({operatorSymbols: {NOT: '~', AND: '&', OR: '|'})
 ```
 sets the language operator symbols to the ones specified in the given object  
 ```js
-logicSetOptions({strictOperators: true})```
+logicSetOptions({strictOperators: true})
+```
 sets the language to strict operators mode  
 ```js
 logicSetOptions({constantSymbols: {true: 'TRUE', false: 'FALSE'})
