@@ -476,7 +476,8 @@ sets the parser to the mode where it will raise exceptions in case of errors
 * **Usage Examples:**  
 ```js
 logicParse('¬P ∨ ¬R ∧ Q')
-``` => a parse tree representing the expression
+```
+=> a parse tree representing the expression
 
 ### logicGetError
 
