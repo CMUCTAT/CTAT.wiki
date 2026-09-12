@@ -236,7 +236,7 @@ __gcf__(_number1_, _number2_)
 * __Arguments:__
   * _number1_ - `<Number>` A number
   * _number2_ - `<Number>` A number
-* __Result:__ `<Number>` - => the largest number that divides evenly into both numbers.
+* __Result:__ `<Number>` - Returns the largest number that divides evenly into both numbers.
 * __Description:__ Get the greatest common factor of 2 numbers. 
 
   ```js
@@ -249,7 +249,7 @@ __gcf__(_number1_, _number2_)
 __getDenominator__(_fraction_)
 * __Arguments:__
   * _fraction_ - `<String>` A fraction string formatted as "nnn/ddd"
-* __Result:__ `<String>` - => the denominator in a fraction string.
+* __Result:__ `<String>` - Returns the denominator in a fraction string.
 * __Description:__ Get the denominator from a fraction string.
 
   ```js
@@ -267,7 +267,7 @@ __getDenominator__(_fraction_)
 __getNumerator__(_fraction_)
 * __Arguments:__
   * _fraction_ - `<String>` A fraction string formatted as "nnn/ddd"
-* __Result:__ `<String>` - => the numerator in a fraction string.
+* __Result:__ `<String>` - Returns the numerator in a fraction string.
 * __Description:__ Get the numerator from a fraction string.
 
   ```js
@@ -370,7 +370,7 @@ __lcm__(_number1_, _number2_)
 * __Arguments:__
   * _number1_ - `<Number>` A number
   * _number2_ - `<Number>` A number
-* __Result:__ `<Number>` - => the smallest number that is a multiple of both numbers.
+* __Result:__ `<Number>` - Returns the smallest number that is a multiple of both numbers.
 * __Description:__ Get the least common multiple of 2 numbers. 
 * __Usage Exaples:__
 
@@ -491,7 +491,7 @@ Format a string with optional arguments inserted, using C-style "%" format speci
 __quote__(_text_)
 * __Arguments:__
   * _text_ - `<String>` A string to quote
-* __Result:__ `<String>` - => string, quoted. 
+* __Result:__ `<String>` - Returns string, quoted. 
 * __Description:__ Quote a given string. Embedded double-quotes are escaped by backslashes.
 * __Usage Exaples:__
 
