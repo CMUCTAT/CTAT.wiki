@@ -11,6 +11,7 @@ _Jump to_ __[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdela
 
 * [Numbers](#numbers)
   * [sum](#sum)
+  * [mod](#mod)
 
 -   [chooseRandomly](#chooserandomly)
 -   [concat](#concat)
@@ -33,8 +34,6 @@ _Jump to_ __[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdela
 -   [matchWithoutPrecision](#matchwithoutprecision)
 -   [matchWithPrecision](#matchwithprecision)
 -   [memberOf](#memberof)
--   [mod](#mod)
--   [modf](#modf)
 -   [plural](#plural)
 -   [printf](#printf)
 -   [quote](#quote)
@@ -50,16 +49,30 @@ These functions perform additional usual operations or tests on numbers.
 
 __sum__(_arg1_, ..., _argN_)
 * __Arguments:__
-  * _arg1_ ... _argN_ - `<Number>` Numbers to add. At least one argument is required; additional arguments are optional.
+  * _arg1_ ... _argN_ - `<Number>` or `<String>` values to add, either as numbers or as strings; at least one argument is required; additional arguments are optional
 * __Result:__ `<Number>` - the sum of all arguments
-* __Description:__ Add two or more values and return the result.
+* __Description:__ Adds two or more values and returns the result.
 * __Usage Exaples:__
 
   ```js
-  sum(input, value1) 
+  sum("4", 6) 
   ```
-  => 10 if the student input is "4" and value1 is 6.
+  => 10
 
+### mod
+
+__mod__(_n_, _m_)
+* __Arguments:__
+  * _n_ - `<Number>` or `<String>` dividend; if not an integer, will convert to integer by rounding
+  * _m_ - `<Number>` or `<String>` divisor (i.e. modulus); if not an integer, will convert to integer by rounding
+* __Result:__ `<Number>` - the remainder of _n_ divided by _m_
+* __Description:__ Remainder function.
+* __Usage Exaples:__
+
+  ```js
+  mod("9.99", 4) 
+  ```
+  => 2
 
 
 
@@ -423,36 +436,6 @@ __memberOf__(_value_, _arg1_, ..., _argN_)
   memberOf(input, x, y, z) 
   ```
   => true if the student input is "x", "y", or "z".
-
-### mod
-
-__mod__(_n_, _m_)
-* __Arguments:__
-  * _n_ - `<Number>` Dividend; if not an integer, will convert to integer by rounding.
-  * _m_ - `<Number>` Divisor (i.e., modulus); if not an integer, will convert to integer by rounding.
-* __Result:__ `<Number>` - The remainder of _n_ divided by _m_
-* __Description:__ Remainder function.
-* __Usage Exaples:__
-
-  ```js
-  mod(input, 4) 
-  ```
-  => 2 as the remainder if the student input is 9.99.
-
-### modf
-
-__modf__(_n_, _m_)
-* __Arguments:__
-  * _n_ - `<Number>` Dividend; if not an integer, will convert to integer by rounding.
-  * _m_ - `<Number>` Divisor (i.e., modulus); if not an integer, will convert to integer by rounding.
-* __Result:__ `<Number>` - The floating-point remainder of _n_ divided by _m_
-* __Description:__ Remainder function.
-* __Usage Exaples:__
-
-  ```js
-  modf(input, 5) 
-  ```
-  => 0.3 if the student input is 10.3.
 
 ### plural
 
