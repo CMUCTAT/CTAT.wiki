@@ -9,6 +9,8 @@ For more information on how to use functions, see [[Generalizing an example-trac
   * [mod](#mod)
   * [isFactor](#isFactor)
   * [isMultiple](#isMultiple)
+  * [isUnit](#isUnit)
+  * [isAny](#isAny)
 
 -   [chooseRandomly](#chooserandomly)
 -   [concat](#concat)
@@ -78,7 +80,7 @@ __isFactor__(_number1_, _number2_)
   * _number1_: `<Number>` or `<String>` - factor
   * _number2_: `<Number>` or `<String>` - whole
 * __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a factor of _number2_
-* __Description:__ Returns a boolean value that tests whether _number1_ is a factor of _number2_, that is whether _number2_ % _number1_ is 0.
+* __Description:__ Returns a boolean value that tests whether _number1_ is a factor of _number2_, that is whether `_number2_ % _number1_ == 0`.
 * __Usage Exaples:__
 
   ```js
@@ -93,11 +95,50 @@ __isMultiple__(_number1_, _number2_)
   * _number1_: `<Number>` or `<String>` - whole
   * _number2_: `<Number>` or `<String>` - factor
 * __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a multiple of _number2_
-* __Description:__ Returns a boolean value that tests whether _number1_ is a multiple of _number2_, that is whether _number1_ % _number2_ is 0.
+* __Description:__ Returns a boolean value that tests whether _number1_ is a multiple of _number2_, that is whether `_number1_ % _number2_ == 0`.
 * __Usage Exaples:__
 
   ```js
-  isMUltiple("10.2", 5.1)
+  isMultiple("10.2", 5.1)
+  ```
+  => true
+
+### isUnit
+
+__isUnit__(_number_)
+* __Arguments:__
+  * _number_: `<Number>` or `<String>` - number to test
+* __Result:__ `<Boolean>` - a boolean value indicating whether _number_ is equal to 1
+* __Description:__ Returns a boolean value that tests whether _number_ is equal to 1.
+* __Usage Exaples:__
+
+  ```js
+  isUnit("1.0")
+  ```
+  => true
+
+### isAny
+
+__isAny__(_number1_, _number2_)
+* __Arguments:__
+  * _number1_: `<Number>` or `<String>` - first number
+  * _number2_: `<Number>` or `<String>` - second number
+* __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is either a factor or a multiple of _number2_, or is a unit
+* __Description:__ Returns a boolean value that tests whether _number1_ is either a factor or a multiple of _number2_, or is a unit. So it performs `__isFactor__(_number1_, _number2_) || __isMultiple__(_number1_, _number2_) || __isUnit__(_number1_)`
+* __Usage Exaples:__
+
+  ```js
+  isAny("10.2", 5.1)
+  ```
+  => true
+
+  ```js
+  isAny("5.1", 10.2)
+  ```
+  => true
+
+  ```js
+  isAny("1.0")
   ```
   => true
 
