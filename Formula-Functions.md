@@ -11,6 +11,10 @@ For more information on how to use functions, see [[Generalizing an example-trac
   * [isMultiple](#isMultiple)
   * [isUnit](#isUnit)
   * [isAny](#isAny)
+  * [gcf](#gcf)
+  * [lcm](#lcm)
+  * [inRange](#inRange)
+  * [integerInRange](#integerInRange)
 
 -   [chooseRandomly](#chooserandomly)
 -   [concat](#concat)
@@ -21,15 +25,12 @@ For more information on how to use functions, see [[Generalizing an example-trac
 -   [fmtDecimal](#fmtdecimal)
 -   [fmtDollar](#fmtdollar)
 -   [fmtNormal](#fmtnormal)
--   [gcf](#gcf)
 -   [getDenominator](#getdenominator)
 -   [getNumerator](#getnumerator)
 -   [hasValue](#hasvalue)
--   [integerInRange](#integerinrange)
 -   [isInteger](#isinteger)
 -   [isNumber](#isnumber)
 -   [last](#last)
--   [lcm](#lcm)
 -   [matchWithoutPrecision](#matchwithoutprecision)
 -   [matchWithPrecision](#matchwithprecision)
 -   [memberOf](#memberof)
@@ -56,7 +57,7 @@ __sum__(_numbers_...)
   ```js
   sum("4", 6)
   ```
-  => 10
+  => `10`
 
 ### mod
 
@@ -71,7 +72,7 @@ __mod__(_number1_, _number2_)
   ```js
   mod("9.99", 4)
   ```
-  => 2
+  => `2`
 
 ### isFactor
 
@@ -86,7 +87,7 @@ __isFactor__(_number1_, _number2_)
   ```js
   isFactor("5.1", 10.2)
   ```
-  => true
+  => `true`
 
 ### isMultiple
 
@@ -101,7 +102,7 @@ __isMultiple__(_number1_, _number2_)
   ```js
   isMultiple("10.2", 5.1)
   ```
-  => true
+  => `true`
 
 ### isUnit
 
@@ -115,7 +116,7 @@ __isUnit__(_number_)
   ```js
   isUnit("1.0")
   ```
-  => true
+  => `true`
 
 ### isAny
 
@@ -140,7 +141,72 @@ __isAny__(_number1_, _number2_)
   ```js
   isAny("1.0")
   ```
-  => true
+  => `true`
+
+### gcf
+
+__gcf__(_number1_, _number2_)
+* __Arguments:__
+  * _number1_: `<Number>` or `<String>` - first number
+  * _number2_: `<Number>` or `<String>` - second number
+* __Result:__ `<Number>` - the the greatest common factor of _number1_ and _number2_
+* __Description:__ Returns the largest number that divides evenly into both _number1_ and _number2_. 
+
+  ```js
+  gcf(12, 8)
+  ```
+  => `4`
+
+### lcm
+
+__lcm__(_number1_, _number2_)
+* __Arguments:__
+  * _number1_: `<Number>` - first number
+  * _number2_: `<Number>` - second number
+* __Result:__ `<Number>` - the least common multiple of _number1_ and _number2_
+* __Description:__ Returns the smallest number that is a multiple of both _number1_ and _number2_. 
+* __Usage Exaples:__
+
+  ```js
+  lcm(6, 4)
+  ```
+  => `12`
+
+### inRange
+
+__inRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
+* __Arguments:__
+  * _number_: `<Number>` - number to test
+  * _floor_: `<Number>` - low end of the range
+  * _ceiling_: `<Number>` - high end of the range
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Checks whether a number is within the range specified by the arguments, inclusive. Returns `false` if _number_ is null. Returns `true` if _number_ is greater than or equal to _floor_ and _number_ is less than or equal to _ceiling_.
+* __Usage Exaples:__
+
+  ```js
+  inRange(10, 0, 9.5) 
+  ```
+  => `false`
+
+### integerInRange
+
+__integerInRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
+* __Arguments:__
+  * _number_: `<Number>` - number to test; will be rounded to integer
+  * _floor_: `<Number>` - low end of the range; will be rounded to integer
+  * _ceiling_: `<Number>` - high end of the range; will be rounded to integer
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Checks whether an integer is within the range specified by the arguments, inclusive. Returns `false` if _number_ is null. Returns `true` if _number_ is greater than or equal to _floor_ and _number_ is less than or equal to _ceiling_, after rounding all arguments to integers.
+* __Usage Exaples:__
+
+  ```js
+  integerInRange(10, 0, 9.5) 
+  ```
+  => `true`
+
+
+
+
 
 
 ### chooseRandomly
@@ -309,20 +375,6 @@ __fmtNormal__(_number_, _precision_)
   ```
   => 9.46 if the student input is 09.4559
 
-### gcf
-
-__gcf__(_number1_, _number2_)
-* __Arguments:__
-  * _number1_ - `<Number>` A number
-  * _number2_ - `<Number>` A number
-* __Result:__ `<Number>` - Returns the largest number that divides evenly into both numbers.
-* __Description:__ Get the greatest common factor of 2 numbers. 
-
-  ```js
-  gcf(input, 8)
-  ```
-  => 4 if the student input is 12.
-
 ### getDenominator
 
 __getDenominator__(_fraction_)
@@ -372,22 +424,6 @@ __hasValue__(_arg1_, ..., _argN_)
   hasValue(link1.input, link3.input) 
   ```
   => true if the student has entered input for both link1 and link3.
-
-### integerInRange
-
-__integerInRange__(_number_, _floor_, _ceiling_)
-* __Arguments:__
-  * _number_ - `<Number>` Number to test; will convert to integer
-  * _floor_ - `<Number>` Low end of the range; will convert to integer
-  * _ceiling_ - `<Number>` High end of the range; will convert to integer
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Check whether an integer is within the range specified by the arguments, inclusive. => false if _number_ is null. => true if _number_ is greater than or equal to _floor_ __and__ _number_ is less than or equal to _ceiling_.
-* __Usage Exaples:__
-
-  ```js
-  integerInRange(input, 0, 9.99) 
-  ```
-  => true if the student input is 0, 9.99, or any number in between.
 
 ### isInteger
 
@@ -442,21 +478,6 @@ __last__(_arg1_, ..., _argN_)
   last(assign("firstName", "fred"), input)
   ```
   assign the String value "fred" to variable firstName and return the student's input.
-
-### lcm
-
-__lcm__(_number1_, _number2_)
-* __Arguments:__
-  * _number1_ - `<Number>` A number
-  * _number2_ - `<Number>` A number
-* __Result:__ `<Number>` - Returns the smallest number that is a multiple of both numbers.
-* __Description:__ Get the least common multiple of 2 numbers. 
-* __Usage Exaples:__
-
-  ```js
-  lcm(6, input)
-  ```
-  => 12 if the student input is 4.
 
 ### matchWithoutPrecision
 
