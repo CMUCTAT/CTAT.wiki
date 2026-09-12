@@ -1,17 +1,13 @@
-Formula Functions
-=================
-
-CTAT defines functions can be used in formulas to match student input and customize hint and error messages in example-tracing tutors. These formulas can be used in the __Edit Student Input Matching__ dialog as shown in the example below:
-
-![](http://ctat.pact.cs.cmu.edu/images/wiki/edit_sai-formula-last-eval.png)
+CTAT defines functions can be used in formulas to match student input and customize hint and error messages in example-tracing tutors. These formulas can be used in the CTAT link editor.
 
 For more information on how to use functions, see [[Generalizing an example-tracing tutor with formulas|using-formulas]]. Below are the functions provided by CTAT:
 
-_Jump to_ __[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdelayedfeedback), [E](#equals), [F](#firstnonnull), [G](#gcf), [H](#hasvalue), [I](#ifthen), [L](#last), [M](#matchwithoutprecision), [N](#not), [O](#or), [P](#plural), [Q](#quote), [R](#regexmatch), [S](#sum), [Math and String functions](#math-and-string-functions)__
+## Index
 
 * [Numbers](#numbers)
   * [sum](#sum)
   * [mod](#mod)
+  * [isFactor](#isFactor)
 
 -   [chooseRandomly](#chooserandomly)
 -   [concat](#concat)
@@ -47,9 +43,9 @@ These functions perform additional usual operations or tests on numbers.
 
 ### sum
 
-__sum__(_arg1_, ..., _argN_)
+__sum__(_numbers_...)
 * __Arguments:__
-  * _arg1_ ... _argN_ - `<Number>` or `<String>` values to add, either as numbers or as strings; at least one argument is required; additional arguments are optional
+  * _numbers_...: `<Number>` or `<String>` - values to add, either as numbers or as strings; at least one argument is required; additional arguments are optional
 * __Result:__ `<Number>` - the sum of all arguments
 * __Description:__ Adds two or more values and returns the result.
 * __Usage Exaples:__
@@ -61,12 +57,12 @@ __sum__(_arg1_, ..., _argN_)
 
 ### mod
 
-__mod__(_n_, _m_)
+__mod__(_number1_, _number2_)
 * __Arguments:__
-  * _n_ - `<Number>` or `<String>` dividend; if not an integer, will convert to integer by rounding
-  * _m_ - `<Number>` or `<String>` divisor (i.e. modulus); if not an integer, will convert to integer by rounding
-* __Result:__ `<Number>` - the remainder of _n_ divided by _m_
-* __Description:__ Remainder function.
+  * _number1_: `<Number>` or `<String>` - dividend; if not an integer, will be converted to integer by rounding
+  * _number2_: `<Number>` or `<String>` - divisor (i.e. modulus); if not an integer, will be converted to integer by rounding
+* __Result:__ `<Number>` - the remainder of _number1_ divided by _number2_
+* __Description:__ Returns the remainder of _number1_ divided by _number2_, after rounding them to integers. Similar to remainder function.
 * __Usage Exaples:__
 
   ```js
@@ -74,7 +70,14 @@ __mod__(_n_, _m_)
   ```
   => 2
 
+### isFactor
 
+__isFactor__(_number1_, _number2_)
+* __Arguments:__
+  * _number1_: `<Number>` or `<String>` - factor
+  * _number2_: `<Number>` or `<String>` - whole
+* __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a factor of _number2_
+* __Description:__ Returns a boolean value that tests whether _number1_ is a factor of _number2_, that is whether _number2_ % _number1_ is 0.
 
 
 ### chooseRandomly
