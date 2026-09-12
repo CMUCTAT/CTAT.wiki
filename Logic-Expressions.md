@@ -887,12 +887,13 @@ __logicApplyRules__(_expression_, _rules = []_, _{reverse = false, local = false
 
 ### logicCreateExpression
 
-__logicCreateExpression__(_operator_, _expressions..._)
+__logicCreateExpression__(_operator_, _expression_, _expressions..._)
 * __Arguments:__
   * _operator_ - an operator string to use in new expression
+  * _expression_: - an expression specified as a string or a tree
   * _expressions..._ - a sequence of one or more logic expressions, each specified as a string or a tree
 * __Result:__ a new expression as a string or tree, representing the result of creating a new expression with the given operator and operands
-* __Description:__ Returns a new expression created by using the given _operator_ as the main operator and the given _expressions..._ as its operands. Returns `null` if not enough operands are provided. Ignores any extra operands (but 'AND' and 'OR' operators can take any number of operands higher or equal than 2). The _operator_ is one of the string names in the list of operators above.
+* __Description:__ Returns a new expression created by using the given _operator_ as the main operator, the given _expression_ as the first or only operand, and the other given _expressions..._ as the rest of the operands. Returns `null` if not enough operands are provided. Ignores any extra operands (but 'AND' and 'OR' operators can take any number of operands higher or equal than 2). The _operator_ is one of the string names in the list of operators above.
 * __Usage Examples:__
 
   ```js
