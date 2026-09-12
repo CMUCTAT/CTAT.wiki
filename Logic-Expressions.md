@@ -1,11 +1,12 @@
-<!-- TOC start (generated with https://github.com/derlin/bitdowntoc) -->
+CTAT also comes with a module that allows manipulation of propositional logic expressions. The module consists of a grammar and a library of functions for parsing, generating, evaluating, searching, testing, comparing, and performing various transformations on logic expressions. 
 
-- [Logic Expressions](#logic-expressions)
-  * [Logic Language](#logic-language)
-  * [Transformation Rules](#transformation-rules)
-  * [Tests](#tests)
-  * [Functions](#functions)
-  * [Basic Functions](#basic-functions)
+## Index
+
+* [Logic Language](#logic-language)
+* [Transformation Rules](#transformation-rules)
+* [Tests](#tests)
+* [Functions](#functions)
+* [Basic Functions](#basic-functions)
   * [Expression Inspection](#expression-inspection)
   * [Expression Search](#expression-search)
   * [Expression Transformations](#expression-transformations)
@@ -14,12 +15,6 @@
   * [Expression Normal Form Tests](#expression-normal-form-tests)
   * [Expression Simplification Tests](#expression-simplification-tests)
   * [Expression Comparison Tests](#expression-comparison-tests)
-
-<!-- TOC end -->
-
-# Logic Expressions
-
-CTAT also comes with a module that allows manipulation of propositional logic expressions. The module consists of a grammar and a library of functions for parsing, generating, evaluating, searching, testing, comparing, and performing various transformations on logic expressions. 
 
 ## Logic Language
 
