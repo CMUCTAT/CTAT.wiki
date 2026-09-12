@@ -394,12 +394,6 @@ By default functions return `null` if they run into an error (like a parse error
 ### Function Index
 
 * [Basic Functions](#basic-functions)
-  * [logicSetOptions](#logicsetoptions)
-  * [logicParse](#logicparse)
-  * [logicGetError](#logicgeterror)
-  * [logicStringify](#logicstringify)
-  * [logicEvaluate](#logicevaluate)
-  * [logicSort](#logicsort)
 * [Expression Inspection](#expression-inspection)
   * [logicGetOperators](#logicgetoperators)
   * [logicGetVariables](#logicgetvariables)
@@ -442,6 +436,13 @@ By default functions return `null` if they run into an error (like a parse error
   * [logicFindAlwaysEqualCounterexample](#logicfindalwaysequalcounterexample)
 
 ## Basic Functions
+
+* [logicSetOptions](#logicsetoptions)
+* [logicParse](#logicparse)
+* [logicGetError](#logicgeterror)
+* [logicStringify](#logicstringify)
+* [logicEvaluate](#logicevaluate)
+* [logicSort](#logicsort)
 
 These functions perform basic operations on expressions, like parsing, generating strings, sorting, evaluating, etc.
 
