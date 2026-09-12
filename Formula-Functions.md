@@ -74,7 +74,7 @@ __chooseRandomly__(_arg1_, _arg2_, ..., _argN_)
 * __Usage Exaples:__
 
   ```js
-  chooseRandomly("x","y","z")
+  chooseRandomly("x", "y", "z")
   ```
   => "x", "y", or "z".
 
@@ -88,7 +88,7 @@ __concat__(_arg1_, _arg2_, ..., _argN_)
 * __Usage Exaples:__
 
   ```js
-  concat("You entered ",input," pizzas.")
+  concat("You entered ", input, " pizzas.")
   ```
   => "You entered 3 pizzas" if the student input is 3.
 
@@ -103,11 +103,11 @@ __constantsConform__(_expr_, _pattern1_, ..., _patternN_)
 * __Usage Exaples:__
 
   ```js
-  constantsConform("15 + 8 = x","\d+")
+  constantsConform("15 + 8 = x", "\d+")
   ```
 
   ```js
-  constantsConform("24-x = 7.50","[0-9]+","[0-9][.][0-9][0-9]")
+  constantsConform("24-x = 7.50", "[0-9]+", "[0-9][.][0-9][0-9]")
   ```
   => true if the numeric constants in the expression conform to at least one of the patterns.
 
@@ -186,7 +186,7 @@ __fmtDecimal__(_number_, _precision_)
   => 5.56 if the student input is 5.559.
 
   ```js
-  equals(fmtDecimal(input, 3),"3.101") 
+  equals(fmtDecimal(input, 3), "3.101") 
   ```
   => true if the student input, when formatted to 3 decimal points, is equal to 3.101.
 
@@ -201,12 +201,12 @@ __fmtDollar__(_number_, _flags_)
 * __Usage Exaples:__
 
   ```js
-  concat("You entered",fmtDollar(input),".") 
+  concat("You entered", fmtDollar(input), ".") 
   ```
   => "You entered 11.02." if the student input is "11.015".
 
   ```js
-  concat("You entered",fmtDollar(input,"D"),".") 
+  concat("You entered", fmtDollar(input, "D"), ".") 
   ```
   => "You entered $3.00." if the student input is "3".
 
@@ -240,7 +240,7 @@ __gcf__(_number1_, _number2_)
 * __Description:__ Get the greatest common factor of 2 numbers. 
 
   ```js
-  gcf(input,8)
+  gcf(input, 8)
   ```
   => 4 if the student input is 12.
 
@@ -290,7 +290,7 @@ __hasValue__(_arg1_, ..., _argN_)
 * __Usage Exaples:__
 
   ```js
-  hasValue(link1.input,link3.input) 
+  hasValue(link1.input, link3.input) 
   ```
   => true if the student has entered input for both link1 and link3.
 
@@ -326,7 +326,7 @@ __isInteger__(_value_, _toStringOk_)
   => true if the student input is 3.0; => false if the student input is 3.5.
 
   ```js
-  isInteger(x,false) 
+  isInteger(x, false) 
   ```
   => true if x is 10; => false if x is "10".
 
@@ -346,7 +346,7 @@ __isNumber__(_value_, _toStringOk_)
   => true if x is an integer or decimal value; => false otherwise.
 
   ```js
-  isNumber(input,true) 
+  isNumber(input, true) 
   ```
   => true if the student input is, for example, "6" or 6.5; => false if the student input is 12x.
 
@@ -496,7 +496,7 @@ __quote__(_text_)
 * __Usage Exaples:__
 
   ```js
-  concat("How many ",quote(input), " dogs?") 
+  concat("How many ", quote(input), " dogs?") 
   ```
   => "How many "big" dogs?" when the student input is "big".
 
