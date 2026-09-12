@@ -6,7 +6,7 @@ CTAT also comes with a module that allows manipulation of propositional logic ex
 * [Transformation Rules](#transformation-rules)
 * [Tests](#tests)
 * [Functions](#functions)
-* [Basic Functions](#basic-functions)
+  * [Basic Functions](#basic-functions)
   * [Expression Inspection](#expression-inspection)
   * [Expression Search](#expression-search)
   * [Expression Transformations](#expression-transformations)
