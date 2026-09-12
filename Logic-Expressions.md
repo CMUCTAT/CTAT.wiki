@@ -1,20 +1,11 @@
 CTAT also comes with a module that allows manipulation of propositional logic expressions. The module consists of a grammar and a library of functions for parsing, generating, evaluating, searching, testing, comparing, and performing various transformations on logic expressions. 
 
-## Index
+## Top Index
 
 * [Logic Language](#logic-language)
 * [Transformation Rules](#transformation-rules)
 * [Tests](#tests)
 * [Functions](#functions)
-  * [Basic Functions](#basic-functions)
-  * [Expression Inspection](#expression-inspection)
-  * [Expression Search](#expression-search)
-  * [Expression Transformations](#expression-transformations)
-  * [Expression Simplifications](#expression-simplifications)
-  * [Basic Expression Tests](#basic-expression-tests)
-  * [Expression Normal Form Tests](#expression-normal-form-tests)
-  * [Expression Simplification Tests](#expression-simplification-tests)
-  * [Expression Comparison Tests](#expression-comparison-tests)
 
 ## Logic Language
 
@@ -395,47 +386,17 @@ By default functions return `null` if they run into an error (like a parse error
 
 * [Basic Functions](#basic-functions)
 * [Expression Inspection](#expression-inspection)
-  * [logicGetOperators](#logicgetoperators)
-  * [logicGetVariables](#logicgetvariables)
-  * [logicGetOperands](#logicgetoperands)
-  * [logicGetExpression](#logicgetexpression)
 * [Expression Search](#expression-search)
-  * [logicFindOperator](#logicfindoperator)
-  * [logicFindExpression](#logicfindexpression)
-  * [logicFindRuleApplications](#logicfindruleapplications)
 * [Expression Transformations](#expression-transformations)
-  * [logicApplyRule](#logicapplyrule)
-  * [logicApplyRules](#logicapplyrules)
-  * [logicCreateExpression](#logiccreateexpression)
-  * [logicReplaceExpression](#logicreplaceexpression)
-  * [logicDeleteExpression](#logicdeleteexpression)
 * [Expression Simplifications](#expression-simplifications)
-  * [logicSimplifyNNF](#logicsimplifynnf)
-  * [logicSimplifyCNF](#logicsimplifycnf)
-  * [logicSimplifyDNF](#logicsimplifydnf)
-  * [logicSimplify](#logicsimplify)
 * [Basic Expression Tests](#basic-expression-tests)
-  * [logicValid](#logicvalid)
-  * [logicValued](#logicvalued)
-  * [logicSorted](#logicsorted)
 * [Expression Normal Form Tests](#expression-normal-form-tests)
-  * [logicCheckTests](#logicchecktests)
-  * [logicCheckNNF](#logicchecknnf)
-  * [logicCheckCNF](#logiccheckcnf)
-  * [logicCheckDNF](#logiccheckdnf)
 * [Expression Simplification Tests](#expression-simplification-tests)
-  * [logicSimplifiedNNF](#logicsimplifiednnf)
-  * [logicSimplifiedCNF](#logicsimplifiedcnf)
-  * [logicSimplifiedDNF](#logicsimplifieddnf)
-  * [logicSimplified](#logicsimplified)
 * [Expression Comparison Tests](#expression-comparison-tests)
-  * [logicIdentical](#logicidentical)
-  * [logicEqual](#logicequal)
-  * [logicEquivalent](#logicequivalent)
-  * [logicAlwaysEqual](#logicalwaysequal)
-  * [logicFindAlwaysEqualCounterexample](#logicfindalwaysequalcounterexample)
 
 ## Basic Functions
+
+These functions perform basic operations on expressions, like parsing, generating strings, sorting, evaluating, etc.
 
 * [logicSetOptions](#logicsetoptions)
 * [logicParse](#logicparse)
@@ -443,8 +404,6 @@ By default functions return `null` if they run into an error (like a parse error
 * [logicStringify](#logicstringify)
 * [logicEvaluate](#logicevaluate)
 * [logicSort](#logicsort)
-
-These functions perform basic operations on expressions, like parsing, generating strings, sorting, evaluating, etc.
 
 ### logicSetOptions
 
@@ -590,6 +549,11 @@ __logicSort__(_expression_)
 
 These functions search a given expression for generic types of elements and return the elements found.
 
+* [logicGetOperators](#logicgetoperators)
+* [logicGetVariables](#logicgetvariables)
+* [logicGetOperands](#logicgetoperands)
+* [logicGetExpression](#logicgetexpression)
+
 ### logicGetOperators
 
 __logicGetOperators__(_expression_, _{symbols = false, local = false}_)
@@ -724,6 +688,10 @@ __logicGetExpression__(_expression_, _{start = 0, end = Infinity}_)
 
 These functions search a given expression for occurrences of specific elements and return a list of subexpressions that contains those elements. Depending on an option, the result might contain location information that can be used in subsequent transformation operations.
 
+* [logicFindOperator](#logicfindoperator)
+* [logicFindExpression](#logicfindexpression)
+* [logicFindRuleApplications](#logicfindruleapplications)
+
 ### logicFindOperator
 
 __logicFindOperator__(_expression_, _operator_, _{paths = false}_)
@@ -814,6 +782,12 @@ If _paths_ is set to `true`, the result will include location information in the
 ## Expression Transformations
 
 These functions perform specific transformations on given expressions.
+
+* [logicApplyRule](#logicapplyrule)
+* [logicApplyRules](#logicapplyrules)
+* [logicCreateExpression](#logiccreateexpression)
+* [logicReplaceExpression](#logicreplaceexpression)
+* [logicDeleteExpression](#logicdeleteexpression)
 
 ### logicApplyRule
 
@@ -978,6 +952,11 @@ __logicDeleteExpression__(_expression_, _subexpression_, _{index = undefined}_)
 
 These functions perform normalization of the given expressions to one of the three normal forms (negative, disjunctive, conjunctive) and also perform additional simplifications validated by propositional logic axioms with the aim of achieving the simplest normalized expressions. The resulting expressions are also ordered alphabetically.
 
+* [logicSimplifyNNF](#logicsimplifynnf)
+* [logicSimplifyCNF](#logicsimplifycnf)
+* [logicSimplifyDNF](#logicsimplifydnf)
+* [logicSimplify](#logicsimplify)
+
 ### logicSimplifyNNF
 
 __logicSimplifyNNF__(_expression_, _{steps = false}_)
@@ -1068,6 +1047,10 @@ __logicSimplify__(_expression_, _{steps = false, flat = false}_)
 
 These functions perform basic tests corresponding to some of the functions in section [Basic Functions](#basic-functions), that is they test whether the given expression would return a valid result or the same result when one of the basic functions is called on it.
 
+* [logicValid](#logicvalid)
+* [logicValued](#logicvalued)
+* [logicSorted](#logicsorted)
+
 ### logicValid
 
 __logicValid__(_expression_)
@@ -1129,6 +1112,11 @@ __logicSorted__(_expression_)
 ## Expression Normal Form Tests
 
 These functions test whether the given expression satisfies some given tests or the criteria for one of the three normal forms (negation, disjunction, conjunction). They don't correspond directly to the _logicSimplify..._ functions in section [Expression Simplifications](#expression-simplifications), as they don't check if the expressions are also further simplified and sorted.
+
+* [logicCheckTests](#logicchecktests)
+* [logicCheckNNF](#logicchecknnf)
+* [logicCheckCNF](#logiccheckcnf)
+* [logicCheckDNF](#logiccheckdnf)
 
 ### logicCheckTests
 
@@ -1210,6 +1198,11 @@ __logicCheckDNF__(_expression_)
 ## Expression Simplification Tests
 
 These functions test whether the given expression is simplified to one of the three normal forms (negation, disjunction, conjunction). They correspond to the _logicSimplify..._ functions in section [Expression Simplifications](#expression-simplifications), tests being done by simplifying the expression to the corresponding normal form, and comparing the result against the original expression.
+
+* [logicSimplifiedNNF](#logicsimplifiednnf)
+* [logicSimplifiedCNF](#logicsimplifiedcnf)
+* [logicSimplifiedDNF](#logicsimplifieddnf)
+* [logicSimplified](#logicsimplified)
 
 ### logicSimplifiedNNF
 
@@ -1296,6 +1289,12 @@ __logicSimplified__(_expression_, _{flat = false}_)
 ## Expression Comparison Tests
 
 These functions perform comparison tests on two given expressions to determine if they are 'equivalent' from a specific point of view. They mostly work by applying one of the previous functions on the two expressions and comparing the results.
+
+* [logicIdentical](#logicidentical)
+* [logicEqual](#logicequal)
+* [logicEquivalent](#logicequivalent)
+* [logicAlwaysEqual](#logicalwaysequal)
+* [logicFindAlwaysEqualCounterexample](#logicfindalwaysequalcounterexample)
 
 ### logicIdentical
 
