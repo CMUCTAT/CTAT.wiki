@@ -44,66 +44,63 @@ _Jump to_ __[A](#algequiv-algequivalent), [C](#chooserandomly), [D](#deliverdela
 
 ## Numbers
 
-These functions perform additional usual operations or tests on numbers
+These functions perform additional usual operations or tests on numbers.
 
 ### sum
 
 __sum__(_arg1_, ..., _argN_)
-  * __Arguments:__
-    * _arg1_ ... _argN_ - `<Number>` Numbers to add. At least one argument is required; additional arguments are optional.
-  * __Result:__ `<Number>` - the sum of all arguments
-  * __Description:__ Add two or more values and return the result.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _arg1_ ... _argN_ - `<Number>` Numbers to add. At least one argument is required; additional arguments are optional.
+* __Result:__ `<Number>` - the sum of all arguments
+* __Description:__ Add two or more values and return the result.
+* __Usage Exaples:__
 
   ```js
   sum(input, value1) 
   ```
-  returns 10 if the student input is "4" and value1 is 6.
+  => 10 if the student input is "4" and value1 is 6.
 
 
 
 
 
-chooseRandomly
---------------
+### chooseRandomly
 
 __chooseRandomly__(_arg1_, _arg2_, ..., _argN_)
-  * __Arguments:__
-    * _arg1_ ... _argN_ - Values from which to choose. At least one argument is required; additional arguments are optional.
-  * __Result:__ The randomly chosen value.
-  * __Description:__ Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _arg1_ ... _argN_ - Values from which to choose. At least one argument is required; additional arguments are optional.
+* __Result:__ The randomly chosen value.
+* __Description:__ Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
+* __Usage Exaples:__
 
   ```js
   chooseRandomly("x","y","z")
   ```
-  returns "x", "y", or "z".
+  => "x", "y", or "z".
 
-concat
-------
+### concat
 
 __concat__(_arg1_, _arg2_, ..., _argN_)
-  * __Arguments:__
-    * _arg1_ ... _argN_ - `<String>` Strings to concatenate. At least one argument is required; additional arguments are optional.
-  * __Result:__ `<String>` - The result of concatenating all of the arguments as strings.
-  * __Description:__ Concatenate two or more strings into one string.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _arg1_ ... _argN_ - `<String>` Strings to concatenate. At least one argument is required; additional arguments are optional.
+* __Result:__ `<String>` - The result of concatenating all of the arguments as strings.
+* __Description:__ Concatenate two or more strings into one string.
+* __Usage Exaples:__
 
   ```js
   concat("You entered ",input," pizzas.")
   ```
-  returns "You entered 3 pizzas" if the student input is 3.
+  => "You entered 3 pizzas" if the student input is 3.
 
-constantsConform
-----------------
+### constantsConform
 
 __constantsConform__(_expr_, _pattern1_, ..., _patternN_)
-  * __Arguments:__
-    * _expr_ - `<String>` An arithmetic expression with numbers
-    * _pattern1_ ... _patternN_ - `<String>` Regular expressions; each number should match one or more patterns. At least one pattern is required; additional patterns are optional.
-  * __Result:__ `<Boolean>` - TRUE or FALSE
-  * __Description:__ Check if the constants in an expression conform to one or more patterns. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts (d.dd).
-  * __Usage Exaples:__
+* __Arguments:__
+  * _expr_ - `<String>` An arithmetic expression with numbers
+  * _pattern1_ ... _patternN_ - `<String>` Regular expressions; each number should match one or more patterns. At least one pattern is required; additional patterns are optional.
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Check if the constants in an expression conform to one or more patterns. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts (d.dd).
+* __Usage Exaples:__
 
   ```js
   constantsConform("15 + 8 = x","\d+")
@@ -112,472 +109,446 @@ __constantsConform__(_expr_, _pattern1_, ..., _patternN_)
   ```js
   constantsConform("24-x = 7.50","[0-9]+","[0-9][.][0-9][0-9]")
   ```
-  returns true if the numeric constants in the expression conform to at least one of the patterns.
+  => true if the numeric constants in the expression conform to at least one of the patterns.
 
 
-constantsDollar
----------------
+### constantsDollar
 
 __constantsDollar__(_expr_)
-  * __Arguments:__
-    * _expr_ - `<String>` An arithmetic expression
-  * __Result:__ `<Boolean>` - TRUE or FALSE
-  * __Description:__ Check that each number in an expression is either an integer or a dollars-and-cents (d.dd) value.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _expr_ - `<String>` An arithmetic expression
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Check that each number in an expression is either an integer or a dollars-and-cents (d.dd) value.
+* __Usage Exaples:__
 
   ```js
   constantsDollar("25.00")
   ```
-  returns true.
+  => true.
 
   ```js
   constantsDollar("1.50 + 8")
   ```
-  returns true.
+  => true.
 
   ```js
   constantsDollar("1.5 + 8")
   ```
-  returns false.
+  => false.
 
-equals
-------
+### equals
 
 __equals__(_arg1_, _arg2_, ..., _argN_)
-  * __Arguments:__
-    * _arg1_ ... _argN_ - `<String>` or `<Number>` Values to compare. At least one argument is required; additional arguments are optional.
-  * __Result:__ `<Boolean>` - TRUE or FALSE
-  * __Description:__ Check if two or more values are equal. 
-  * __Usage Exaples:__
+* __Arguments:__
+  * _arg1_ ... _argN_ - `<String>` or `<Number>` Values to compare. At least one argument is required; additional arguments are optional.
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Check if two or more values are equal. 
+* __Usage Exaples:__
 
   ```js
   equals(0, x, input)
   ```
-  returns false if the variable "x" is set to 0 but the student input is 1.
+  => false if the variable "x" is set to 0 but the student input is 1.
 
   ```js
   equals("addition", input)
   ```
-  returns true if the student input is "addition".
+  => true if the student input is "addition".
 
 
-firstNonNull
-------------
+### firstNonNull
 
 __firstNonNull__(_arg1_, ..., _argN_)
-  * __Arguments:__
-    * _arg1_ ... _argN_ - Values to search. At least one argument is required; additional arguments are optional.
-  * __Result:__ The left-most non-null argument value. If all values are null, null is returned.
-  * __Description:__ Search one or more argument values for the first non-null value.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _arg1_ ... _argN_ - Values to search. At least one argument is required; additional arguments are optional.
+* __Result:__ The left-most non-null argument value. If all values are null, null is returned.
+* __Description:__ Search one or more argument values for the first non-null value.
+* __Usage Exaples:__
 
   ```js
   firstNonNull(x, y, 0)
   ```
-  returns 5 if the variable "y" is set to 5 and the variable "x" has no value set.
+  => 5 if the variable "y" is set to 5 and the variable "x" has no value set.
 
-fmtDecimal
-----------
+### fmtDecimal
 
 __fmtDecimal__(_number_, _precision_)
-  * __Arguments:__
-    * _number_ - `<Number>` A number to format
-    * _precision_ - `<Integer>` Number of decimal places (__Optional__)
-  * __Result:__ `<String>` - Formatted number
-  * __Description:__ Format a decimal number to have the given precision. If precision is zero, omits the decimal point (i.e., rounds to integer). If no precision is specified, precision defaults to 2.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _number_ - `<Number>` A number to format
+  * _precision_ - `<Integer>` Number of decimal places (__Optional__)
+* __Result:__ `<String>` - Formatted number
+* __Description:__ Format a decimal number to have the given precision. If precision is zero, omits the decimal point (i.e., rounds to integer). If no precision is specified, precision defaults to 2.
+* __Usage Exaples:__
 
   ```js
   fmtDecimal(input)
   ```
-  returns 5.56 if the student input is 5.559.
+  => 5.56 if the student input is 5.559.
 
   ```js
   equals(fmtDecimal(input, 3),"3.101") 
   ```
-  returns true if the student input, when formatted to 3 decimal points, is equal to 3.101.
+  => true if the student input, when formatted to 3 decimal points, is equal to 3.101.
 
-fmtDollar
----------
+### fmtDollar
 
 __fmtDollar__(_number_, _flags_)
-  * __Arguments:__
-    * _number_ - `<Number>` A number to format
-    * _flags_ - `<String>` "I", "D", or "ID" (__Optional__)
-  * __Result:__ `<String>` - Formatted number
-  * __Description:__ Format a decimal number to have 2 digits to the right of the decimal. If the _flags_ argument contains an "I", then return integer dollar amounts without the trailing ".00". If _flags_ contains a "D", then prefix a dollar sign. If the _flags_ argument contains an "ID", then return integer dollar amounts without the trailing ".00" and prefix a dollar sign. 
-  * __Usage Exaples:__
+* __Arguments:__
+  * _number_ - `<Number>` A number to format
+  * _flags_ - `<String>` "I", "D", or "ID" (__Optional__)
+* __Result:__ `<String>` - Formatted number
+* __Description:__ Format a decimal number to have 2 digits to the right of the decimal. If the _flags_ argument contains an "I", then return integer dollar amounts without the trailing ".00". If _flags_ contains a "D", then prefix a dollar sign. If the _flags_ argument contains an "ID", then return integer dollar amounts without the trailing ".00" and prefix a dollar sign. 
+* __Usage Exaples:__
 
   ```js
   concat("You entered",fmtDollar(input),".") 
   ```
-  returns "You entered 11.02." if the student input is "11.015".
+  => "You entered 11.02." if the student input is "11.015".
 
   ```js
   concat("You entered",fmtDollar(input,"D"),".") 
   ```
-  returns "You entered $3.00." if the student input is "3".
+  => "You entered $3.00." if the student input is "3".
 
-fmtNormal
----------
+### fmtNormal
 
 __fmtNormal__(_number_, _precision_)
-  * __Arguments:__
-    * _number_ - `<Number>` A number to format
-    * _precision_ - `<Integer>` Number of significant digits (__Optional__)
-  * __Result:__ `<String>` - Formatted number
-  * __Description:__ Format a number as a calculator would: as an integer if no fractional part; else with up to 6 digits right of the decimal point, but no trailing zeros.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _number_ - `<Number>` A number to format
+  * _precision_ - `<Integer>` Number of significant digits (__Optional__)
+* __Result:__ `<String>` - Formatted number
+* __Description:__ Format a number as a calculator would: as an integer if no fractional part; else with up to 6 digits right of the decimal point, but no trailing zeros.
+* __Usage Exaples:__
 
   ```js
   fmtNormal(input) 
   ```
-  returns 1.333333 if the student input is 1.33333334.
+  => 1.333333 if the student input is 1.33333334.
 
   ```js
   fmtNormal(input, 2)
   ```
-  returns 9.46 if the student input is 09.4559
+  => 9.46 if the student input is 09.4559
 
-gcf
----
+### gcf
 
 __gcf__(_number1_, _number2_)
-  * __Arguments:__
-    * _number1_ - `<Number>` A number
-    * _number2_ - `<Number>` A number
-  * __Result:__ `<Number>` - Returns the largest number that divides evenly into both numbers.
-  * __Description:__ Get the greatest common factor of 2 numbers. 
+* __Arguments:__
+  * _number1_ - `<Number>` A number
+  * _number2_ - `<Number>` A number
+* __Result:__ `<Number>` - => the largest number that divides evenly into both numbers.
+* __Description:__ Get the greatest common factor of 2 numbers. 
 
   ```js
   gcf(input,8)
   ```
-  returns 4 if the student input is 12.
+  => 4 if the student input is 12.
 
-getDenominator
---------------
+### getDenominator
 
 __getDenominator__(_fraction_)
-  * __Arguments:__
-    * _fraction_ - `<String>` A fraction string formatted as "nnn/ddd"
-  * __Result:__ `<String>` - Returns the denominator in a fraction string.
-  * __Description:__ Get the denominator from a fraction string.
+* __Arguments:__
+  * _fraction_ - `<String>` A fraction string formatted as "nnn/ddd"
+* __Result:__ `<String>` - => the denominator in a fraction string.
+* __Description:__ Get the denominator from a fraction string.
 
   ```js
   getDenominator("13/687")
   ```
-  returns "687".
+  => "687".
 
   ```js
   getDenominator("3 4/5")
   ```
-  returns "5".
+  => "5".
 
-getNumerator
-------------
+### getNumerator
 
 __getNumerator__(_fraction_)
-  * __Arguments:__
-    * _fraction_ - `<String>` A fraction string formatted as "nnn/ddd"
-  * __Result:__ `<String>` - Returns the numerator in a fraction string.
-  * __Description:__ Get the numerator from a fraction string.
+* __Arguments:__
+  * _fraction_ - `<String>` A fraction string formatted as "nnn/ddd"
+* __Result:__ `<String>` - => the numerator in a fraction string.
+* __Description:__ Get the numerator from a fraction string.
 
   ```js
   getNumerator("13/687")
   ```
-  returns "13".
+  => "13".
 
   ```js
   getNumerator("3 4/5")
   ```
-  returns "4".
+  => "4".
 
-hasValue
---------
+### hasValue
 
 __hasValue__(_arg1_, ..., _argN_)
-  * __Arguments:__
-    * _arg1_ ... _argN_ - Variables to check. At least one argument is required; additional arguments are optional.
-  * __Result:__ `<Boolean>` - TRUE or FALSE
-  * __Description:__ Check if all arguments have a value set (are non-null).
-  * __Usage Exaples:__
+* __Arguments:__
+  * _arg1_ ... _argN_ - Variables to check. At least one argument is required; additional arguments are optional.
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Check if all arguments have a value set (are non-null).
+* __Usage Exaples:__
 
   ```js
   hasValue(link1.input,link3.input) 
   ```
-  returns true if the student has entered input for both link1 and link3.
+  => true if the student has entered input for both link1 and link3.
 
-integerInRange
---------------
+### integerInRange
 
 __integerInRange__(_number_, _floor_, _ceiling_)
-  * __Arguments:__
-    * _number_ - `<Number>` Number to test; will convert to integer
-    * _floor_ - `<Number>` Low end of the range; will convert to integer
-    * _ceiling_ - `<Number>` High end of the range; will convert to integer
-  * __Result:__ `<Boolean>` - TRUE or FALSE
-  * __Description:__ Check whether an integer is within the range specified by the arguments, inclusive. Returns false if _number_ is null. Returns true if _number_ is greater than or equal to _floor_ __and__ _number_ is less than or equal to _ceiling_.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _number_ - `<Number>` Number to test; will convert to integer
+  * _floor_ - `<Number>` Low end of the range; will convert to integer
+  * _ceiling_ - `<Number>` High end of the range; will convert to integer
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Check whether an integer is within the range specified by the arguments, inclusive. => false if _number_ is null. => true if _number_ is greater than or equal to _floor_ __and__ _number_ is less than or equal to _ceiling_.
+* __Usage Exaples:__
 
   ```js
   integerInRange(input, 0, 9.99) 
   ```
-  returns true if the student input is 0, 9.99, or any number in between.
+  => true if the student input is 0, 9.99, or any number in between.
 
-isInteger
----------
+### isInteger
 
 __isInteger__(_value_, _toStringOk_)
-  * __Arguments:__
-    * _value_ - `<Number>` Number to test
-    * _toStringOk_ - `<Boolean>` Allow the value to be a string (e.g., "25"); if false, value must be numeric (__Optional__)
-  * __Result:__ `<Boolean>` - TRUE or FALSE
-  * __Description:__ Test if the argument is an integer. If _toStringOk_ is not specified, _toStringOk_ defaults to true. Returns true if the argument can be interpreted as an integer, false otherwise.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _value_ - `<Number>` Number to test
+  * _toStringOk_ - `<Boolean>` Allow the value to be a string (e.g., "25"); if false, value must be numeric (__Optional__)
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Test if the argument is an integer. If _toStringOk_ is not specified, _toStringOk_ defaults to true. => true if the argument can be interpreted as an integer, false otherwise.
+* __Usage Exaples:__
 
   ```js
   isInteger(input) 
   ```
-  returns true if the student input is 3.0; returns false if the student input is 3.5.
+  => true if the student input is 3.0; => false if the student input is 3.5.
 
   ```js
   isInteger(x,false) 
   ```
-  returns true if x is 10; returns false if x is "10".
+  => true if x is 10; => false if x is "10".
 
-isNumber
---------
+### isNumber
 
 __isNumber__(_value_, _toStringOk_)
-  * __Arguments:__
-    * _value_ - `<Number>` Number to test
-    * _toStringOk_ - `<Boolean>` Allow the value to be a string (e.g., "4.20"); if false, value must be numeric (__Optional__)
-  * __Result:__ `<Boolean>` - TRUE or FALSE
-  * __Description:__ Test if the argument is an number. If _toStringOk_ is not specified, _toStringOk_ defaults to true. Returns true if the argument can be interpreted as an number, false otherwise.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _value_ - `<Number>` Number to test
+  * _toStringOk_ - `<Boolean>` Allow the value to be a string (e.g., "4.20"); if false, value must be numeric (__Optional__)
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Test if the argument is an number. If _toStringOk_ is not specified, _toStringOk_ defaults to true. => true if the argument can be interpreted as an number, false otherwise.
+* __Usage Exaples:__
 
   ```js
   isNumber(x) 
   ```
-  returns true if x is an integer or decimal value; returns false otherwise.
+  => true if x is an integer or decimal value; => false otherwise.
 
   ```js
   isNumber(input,true) 
   ```
-  returns true if the student input is, for example, "6" or 6.5; returns false if the student input is 12x.
+  => true if the student input is, for example, "6" or 6.5; => false if the student input is 12x.
 
-last
-----
+### last
 
 __last__(_arg1_, ..., _argN_)
-  * __Arguments:__
-    * _arg1_ ... _argN_ - Arguments to evaluate. At least one argument is required; additional arguments are optional.
-  * __Result:__ The evaluation of argument _argN_
-  * __Description:__ Evaluates arguments sequentially and returns the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
-  * __Usage Exaples:__
+* __Arguments:__
+  * _arg1_ ... _argN_ - Arguments to evaluate. At least one argument is required; additional arguments are optional.
+* __Result:__ The evaluation of argument _argN_
+* __Description:__ Evaluates arguments sequentially and => the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
+* __Usage Exaples:__
 
   ```js
   last(assign("firstName", "fred"), input)
   ```
   assign the String value "fred" to variable firstName and return the student's input.
 
-lcm
----
+### lcm
 
 __lcm__(_number1_, _number2_)
-  * __Arguments:__
-    * _number1_ - `<Number>` A number
-    * _number2_ - `<Number>` A number
-  * __Result:__ `<Number>` - Returns the smallest number that is a multiple of both numbers.
-  * __Description:__ Get the least common multiple of 2 numbers. 
-  * __Usage Exaples:__
+* __Arguments:__
+  * _number1_ - `<Number>` A number
+  * _number2_ - `<Number>` A number
+* __Result:__ `<Number>` - => the smallest number that is a multiple of both numbers.
+* __Description:__ Get the least common multiple of 2 numbers. 
+* __Usage Exaples:__
 
   ```js
   lcm(6, input)
   ```
-  returns 12 if the student input is 4.
+  => 12 if the student input is 4.
 
-matchWithoutPrecision
----------------------
+### matchWithoutPrecision
 
 __matchWithoutPrecision__(_value_, _number_)
-  * __Arguments:__
-    * _value_ - `<Number>` Numeric value to test; if more precise than number, this value will be rounded before it is compared to number.
-    * _number_ - `<Number>` Number to match against
-  * __Result:__ `<Boolean>` - TRUE or FALSE
-  * __Description:__ Check if _value_ matches _number_ exactly or matches after rounding if _value_ is more precise than _number_.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _value_ - `<Number>` Numeric value to test; if more precise than number, this value will be rounded before it is compared to number.
+  * _number_ - `<Number>` Number to match against
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Check if _value_ matches _number_ exactly or matches after rounding if _value_ is more precise than _number_.
+* __Usage Exaples:__
 
   ```js
   matchWithoutPrecision(input, 10) 
   ```
-  returns true if the student input is 9.99.
+  => true if the student input is 9.99.
 
-matchWithPrecision
-------------------
+### matchWithPrecision
 
 __matchWithPrecision__(_value_, _number_)
-  * __Arguments:__
-    * _value_ - `<Number>` Numeric value to test; if more precise than number, this value will be rounded before it is compared to number.
-    * _number_ - `<Number>` Number to match against
-  * __Result:__ `<Boolean>` - TRUE or FALSE
-  * __Description:__ Check if _value_ matches _number_ numerically and also has the same precision.
+* __Arguments:__
+  * _value_ - `<Number>` Numeric value to test; if more precise than number, this value will be rounded before it is compared to number.
+  * _number_ - `<Number>` Number to match against
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Check if _value_ matches _number_ numerically and also has the same precision.
 
 
   ```js
   matchWithPrecision(input, .5) 
   ```
-  returns true if student input is 0.5, and returns false if student input is 0.51.
+  => true if student input is 0.5, and => false if student input is 0.51.
 
-memberOf
---------
+### memberOf
 
 __memberOf__(_value_, _arg1_, ..., _argN_)
-  * __Arguments:__
-    * _value_ - Value to check.
-    * _arg1_ ... _argN_ - Values to compare against the first argument. At least one argument is required; additional arguments are optional.
-  * __Result:__ `<Boolean>` - TRUE or FALSE
-  * __Description:__ Check if the first argument _value_ is equal to any of the other arguments.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _value_ - Value to check.
+  * _arg1_ ... _argN_ - Values to compare against the first argument. At least one argument is required; additional arguments are optional.
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Check if the first argument _value_ is equal to any of the other arguments.
+* __Usage Exaples:__
 
   ```js
   memberOf(input, x, y, z) 
   ```
-  returns true if the student input is "x", "y", or "z".
+  => true if the student input is "x", "y", or "z".
 
-mod
----
+### mod
 
 __mod__(_n_, _m_)
-  * __Arguments:__
-    * _n_ - `<Number>` Dividend; if not an integer, will convert to integer by rounding.
-    * _m_ - `<Number>` Divisor (i.e., modulus); if not an integer, will convert to integer by rounding.
-  * __Result:__ `<Number>` - The remainder of _n_ divided by _m_
-  * __Description:__ Remainder function.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _n_ - `<Number>` Dividend; if not an integer, will convert to integer by rounding.
+  * _m_ - `<Number>` Divisor (i.e., modulus); if not an integer, will convert to integer by rounding.
+* __Result:__ `<Number>` - The remainder of _n_ divided by _m_
+* __Description:__ Remainder function.
+* __Usage Exaples:__
 
   ```js
   mod(input, 4) 
   ```
-  returns 2 as the remainder if the student input is 9.99.
+  => 2 as the remainder if the student input is 9.99.
 
-modf
-----
+### modf
 
 __modf__(_n_, _m_)
-  * __Arguments:__
-    * _n_ - `<Number>` Dividend; if not an integer, will convert to integer by rounding.
-    * _m_ - `<Number>` Divisor (i.e., modulus); if not an integer, will convert to integer by rounding.
-  * __Result:__ `<Number>` - The floating-point remainder of _n_ divided by _m_
-  * __Description:__ Remainder function.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _n_ - `<Number>` Dividend; if not an integer, will convert to integer by rounding.
+  * _m_ - `<Number>` Divisor (i.e., modulus); if not an integer, will convert to integer by rounding.
+* __Result:__ `<Number>` - The floating-point remainder of _n_ divided by _m_
+* __Description:__ Remainder function.
+* __Usage Exaples:__
 
   ```js
   modf(input, 5) 
   ```
-  returns 0.3 if the student input is 10.3.
+  => 0.3 if the student input is 10.3.
 
-plural
-------
+### plural
 
 __plural__(_count_, _word_)
-  * __Arguments:__
-    * _count_ - `<Integer>` A value specifying whether or not to pluralize word. If count &lt; 2, return _word_, otherwise return the plural form of _word_.
-    * _word_ - `<String>` A string 
-    * _suffixToStrip_ - `<String>` Characters to remove from the end of the word (__Optional__)
-    * _suffixToAdd_ - `<String>` Characters to add to the end of the word (__Optional__)
-  * __Result:__ `<String>` - Singular or plural form of a word
-  * __Description:__ Under control of a given count, return the singular or plural form of a word. If the given count is greater than one, make the given word plural by adding an "s". If the given count is greater than one and a suffix to remove and add are specified, make the given word plural by removing a given suffix and appending a different one.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _count_ - `<Integer>` A value specifying whether or not to pluralize word. If count &lt; 2, return _word_, otherwise return the plural form of _word_.
+  * _word_ - `<String>` A string 
+  * _suffixToStrip_ - `<String>` Characters to remove from the end of the word (__Optional__)
+  * _suffixToAdd_ - `<String>` Characters to add to the end of the word (__Optional__)
+* __Result:__ `<String>` - Singular or plural form of a word
+* __Description:__ Under control of a given count, return the singular or plural form of a word. If the given count is greater than one, make the given word plural by adding an "s". If the given count is greater than one and a suffix to remove and add are specified, make the given word plural by removing a given suffix and appending a different one.
+* __Usage Exaples:__
 
   ```js
   plural(2, "apple") 
   ```
-  returns "apples" as the plural form of "apple".
+  => "apples" as the plural form of "apple".
 
   ```js
   plural(2, "datum", "um", "a") 
   ```
-  returns "data" as the plural form of "datum".
+  => "data" as the plural form of "datum".
 
-printf
-------
+### printf
 
 Format a string with optional arguments inserted, using C-style "%" format specifiers.
-  * __Usage Exaples:__
+* __Usage Exaples:__
 
   ```js
   printf("You have %d %s.", value1+value2, "books") 
   ```
-  returns "You have 6 books." when value1 is 2 and value2 is 4.
+  => "You have 6 books." when value1 is 2 and value2 is 4.
 
-quote
------
+### quote
 
 __quote__(_text_)
-  * __Arguments:__
-    * _text_ - `<String>` A string to quote
-  * __Result:__ `<String>` - Returns string, quoted. 
-  * __Description:__ Quote a given string. Embedded double-quotes are escaped by backslashes.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _text_ - `<String>` A string to quote
+* __Result:__ `<String>` - => string, quoted. 
+* __Description:__ Quote a given string. Embedded double-quotes are escaped by backslashes.
+* __Usage Exaples:__
 
   ```js
   concat("How many ",quote(input), " dogs?") 
   ```
-  returns "How many "big" dogs?" when the student input is "big".
+  => "How many "big" dogs?" when the student input is "big".
 
-regExMatch
-----------
+### regExMatch
 
 __regExMatch__(_pattern_, _teststr_, _flags_)
-  * __Arguments:__
-    * _pattern_ - `<String>` A regular expression
-    * _teststr_ - `<String>` A string to test
-    * _flags_ - `<String>` Case-insensitive letters for flags for regular expression patterns (__Optional__)
-  * __Result:__ `<Boolean>` - TRUE or FALSE. 
-  * __Description:__ Test whether a regular expression accepts a test string.
+* __Arguments:__
+  * _pattern_ - `<String>` A regular expression
+  * _teststr_ - `<String>` A string to test
+  * _flags_ - `<String>` Case-insensitive letters for flags for regular expression patterns (__Optional__)
+* __Result:__ `<Boolean>` - TRUE or FALSE. 
+* __Description:__ Test whether a regular expression accepts a test string.
 
 __Flags__
 
 -   'i': CASE\_INSENSITIVE;
 -   'm': MULTILINE;
 -   'u': UNICODE\_CASE;
-  * __Usage Exaples:__
+* __Usage Exaples:__
 
   ```js
   regExMatch("x|y", input, "i") 
   ```
-  returns true if the student input is "x", "X", "y", or "Y".
+  => true if the student input is "x", "X", "y", or "Y".
 
-round
------
+### round
 
 __round__(_n_)
-  * __Arguments:__
-    * _n_ - `<Number>` A number.
-  * __Result:__ `<Integer>` - An integer.
-  * __Description:__ Round a number to the closest integer.
-  * __Usage Exaples:__
+* __Arguments:__
+  * _n_ - `<Number>` A number.
+* __Result:__ `<Integer>` - An integer.
+* __Description:__ Round a number to the closest integer.
+* __Usage Exaples:__
 
   ```js
   round(input) 
   ```
-  returns 3 if the student input is 2.59.
+  => 3 if the student input is 2.59.
 
-Math and String functions
------------------------
+### Math and String functions
 CTAT supports basic Math and String functions commonly defined in Java and JavaScript. Properties and constants, such as `Math.PI`, are not generally supported, though some may work in JavaScript. For convenience, links to the Java documentation are provided below:
 -   <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/Math.html" class="ext-link"><span class="icon"> </span>java.lang.Math</a>
 -   <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/String.html" class="ext-link"><span class="icon"> </span>java.lang.String</a>
-  * __Usage Exaples:__
+* __Usage Exaples:__
   ```js
   equals(input, Math.sqrt(value1)) 
   ```
-  returns true if the student input is "5" and value1 is 25.
+  => true if the student input is "5" and value1 is 25.
 
   ```js
   String.toLowerCase(input) 
   ```
-  returns "e" if the student input is "E".
+  => "e" if the student input is "E".
 
 __[[Back to top|Formula Functions]]__
