@@ -8,6 +8,7 @@ For more information on how to use functions, see [[Generalizing an example-trac
   * [sum](#sum)
   * [mod](#mod)
   * [isFactor](#isFactor)
+  * [isMultiple](#isMultiple)
 
 -   [chooseRandomly](#chooserandomly)
 -   [concat](#concat)
@@ -51,7 +52,7 @@ __sum__(_numbers_...)
 * __Usage Exaples:__
 
   ```js
-  sum("4", 6) 
+  sum("4", 6)
   ```
   => 10
 
@@ -66,7 +67,7 @@ __mod__(_number1_, _number2_)
 * __Usage Exaples:__
 
   ```js
-  mod("9.99", 4) 
+  mod("9.99", 4)
   ```
   => 2
 
@@ -78,6 +79,27 @@ __isFactor__(_number1_, _number2_)
   * _number2_: `<Number>` or `<String>` - whole
 * __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a factor of _number2_
 * __Description:__ Returns a boolean value that tests whether _number1_ is a factor of _number2_, that is whether _number2_ % _number1_ is 0.
+* __Usage Exaples:__
+
+  ```js
+  isFactor("5.1", 10.2)
+  ```
+  => true
+
+### isMultiple
+
+__isMultiple__(_number1_, _number2_)
+* __Arguments:__
+  * _number1_: `<Number>` or `<String>` - whole
+  * _number2_: `<Number>` or `<String>` - factor
+* __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a multiple of _number2_
+* __Description:__ Returns a boolean value that tests whether _number1_ is a multiple of _number2_, that is whether _number1_ % _number2_ is 0.
+* __Usage Exaples:__
+
+  ```js
+  isMUltiple("10.2", 5.1)
+  ```
+  => true
 
 
 ### chooseRandomly
