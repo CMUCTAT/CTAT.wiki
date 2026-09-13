@@ -15,6 +15,7 @@ For more information on how to use functions, see [[Generalizing an example-trac
   * [lcm](#lcm)
   * [inRange](#inRange)
   * [integerInRange](#integerInRange)
+* [Number String Formatting](#Number-string-formatting)
   * [fmtDecimal](#fmtDecimal)
   * [fmtNormal](#fmtNormal)
   * [fmtDollar](#fmtDollar)
