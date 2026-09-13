@@ -4,7 +4,7 @@ For more information on how to use functions, see [[Generalizing an example-trac
 
 ## Index
 
-* [Numbers](#numbers)
+* [Numbers](#Numbers)
   * [sum](#sum)
   * [mod](#mod)
   * [isFactor](#isFactor)
@@ -15,6 +15,9 @@ For more information on how to use functions, see [[Generalizing an example-trac
   * [lcm](#lcm)
   * [inRange](#inRange)
   * [integerInRange](#integerInRange)
+  * [fmtDecimal](#fmtDecimal)
+  * [fmtNormal](#fmtNormal)
+  * [fmtDollar](#fmtDollar)
 
 -   [chooseRandomly](#chooserandomly)
 -   [concat](#concat)
@@ -22,9 +25,6 @@ For more information on how to use functions, see [[Generalizing an example-trac
 -   [constantsDollar](#constantsdollar)
 -   [equals](#equals)
 -   [firstNonNull](#firstnonnull)
--   [fmtDecimal](#fmtdecimal)
--   [fmtDollar](#fmtdollar)
--   [fmtNormal](#fmtnormal)
 -   [getDenominator](#getdenominator)
 -   [getNumerator](#getnumerator)
 -   [hasValue](#hasvalue)
@@ -49,7 +49,7 @@ These functions perform additional usual operations or tests on numbers.
 
 __sum__(_numbers_...)
 * __Arguments:__
-  * _numbers_...: `<Number>` or `<String>` - values to add, either as numbers or as strings; at least one argument is required; additional arguments are optional
+  * _numbers...:_ `<Number>` or `<String>` - values to add, either as numbers or as strings; at least one argument is required; additional arguments are optional
 * __Result:__ `<Number>` - the sum of all arguments
 * __Description:__ Adds two or more values and returns the result.
 * __Usage Exaples:__
@@ -63,8 +63,8 @@ __sum__(_numbers_...)
 
 __mod__(_number1_, _number2_)
 * __Arguments:__
-  * _number1_: `<Number>` or `<String>` - dividend; if not an integer, will be converted to integer by rounding
-  * _number2_: `<Number>` or `<String>` - divisor (i.e. modulus); if not an integer, will be converted to integer by rounding
+  * _number1:_ `<Number>` or `<String>` - dividend; if not an integer, will be converted to integer by rounding
+  * _number2:_ `<Number>` or `<String>` - divisor (i.e. modulus); if not an integer, will be converted to integer by rounding
 * __Result:__ `<Number>` - the remainder of _number1_ divided by _number2_
 * __Description:__ Returns the remainder of _number1_ divided by _number2_, after rounding them to integers. Similar to remainder function.
 * __Usage Exaples:__
@@ -78,8 +78,8 @@ __mod__(_number1_, _number2_)
 
 __isFactor__(_number1_, _number2_)
 * __Arguments:__
-  * _number1_: `<Number>` or `<String>` - factor
-  * _number2_: `<Number>` or `<String>` - whole
+  * _number1:_ `<Number>` or `<String>` - factor
+  * _number2:_ `<Number>` or `<String>` - whole
 * __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a factor of _number2_
 * __Description:__ Returns a boolean value that tests whether _number1_ is a factor of _number2_, that is whether `_number2_ % _number1_ == 0`.
 * __Usage Exaples:__
@@ -93,8 +93,8 @@ __isFactor__(_number1_, _number2_)
 
 __isMultiple__(_number1_, _number2_)
 * __Arguments:__
-  * _number1_: `<Number>` or `<String>` - whole
-  * _number2_: `<Number>` or `<String>` - factor
+  * _number1:_ `<Number>` or `<String>` - whole
+  * _number2:_ `<Number>` or `<String>` - factor
 * __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a multiple of _number2_
 * __Description:__ Returns a boolean value that tests whether _number1_ is a multiple of _number2_, that is whether `_number1_ % _number2_ == 0`.
 * __Usage Exaples:__
@@ -108,7 +108,7 @@ __isMultiple__(_number1_, _number2_)
 
 __isUnit__(_number_)
 * __Arguments:__
-  * _number_: `<Number>` or `<String>` - number to test
+  * _number:_ `<Number>` or `<String>` - number to test
 * __Result:__ `<Boolean>` - a boolean value indicating whether _number_ is equal to 1
 * __Description:__ Returns a boolean value that tests whether _number_ is equal to 1.
 * __Usage Exaples:__
@@ -122,8 +122,8 @@ __isUnit__(_number_)
 
 __isAny__(_number1_, _number2_)
 * __Arguments:__
-  * _number1_: `<Number>` or `<String>` - first number
-  * _number2_: `<Number>` or `<String>` - second number
+  * _number1:_ `<Number>` or `<String>` - first number
+  * _number2:_ `<Number>` or `<String>` - second number
 * __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is either a factor or a multiple of _number2_, or is a unit
 * __Description:__ Returns a boolean value that tests whether _number1_ is either a factor or a multiple of _number2_, or is a unit. So it performs `__isFactor__(_number1_, _number2_) || __isMultiple__(_number1_, _number2_) || __isUnit__(_number1_)`
 * __Usage Exaples:__
@@ -147,8 +147,8 @@ __isAny__(_number1_, _number2_)
 
 __gcf__(_number1_, _number2_)
 * __Arguments:__
-  * _number1_: `<Number>` or `<String>` - first number
-  * _number2_: `<Number>` or `<String>` - second number
+  * _number1:_ `<Number>` or `<String>` - first number
+  * _number2:_ `<Number>` or `<String>` - second number
 * __Result:__ `<Number>` - the the greatest common factor of _number1_ and _number2_
 * __Description:__ Returns the largest number that divides evenly into both _number1_ and _number2_. 
 
@@ -161,8 +161,8 @@ __gcf__(_number1_, _number2_)
 
 __lcm__(_number1_, _number2_)
 * __Arguments:__
-  * _number1_: `<Number>` - first number
-  * _number2_: `<Number>` - second number
+  * _number1:_ `<Number>` or `<String>` - first number
+  * _number2:_ `<Number>` or `<String>` - second number
 * __Result:__ `<Number>` - the least common multiple of _number1_ and _number2_
 * __Description:__ Returns the smallest number that is a multiple of both _number1_ and _number2_. 
 * __Usage Exaples:__
@@ -176,10 +176,10 @@ __lcm__(_number1_, _number2_)
 
 __inRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
 * __Arguments:__
-  * _number_: `<Number>` - number to test
-  * _floor_: `<Number>` - low end of the range
-  * _ceiling_: `<Number>` - high end of the range
-* __Result:__ `<Boolean>` - TRUE or FALSE
+  * _number:_ `<Number>` or `<String>` - number to test
+  * _floor:_ `<Number>` or `<String>` - low end of the range
+  * _ceiling:_ `<Number>` or `<String>` - high end of the range
+* __Result:__ `<Boolean>` - boolean indicating if the _number_ is in the given range
 * __Description:__ Checks whether a number is within the range specified by the arguments, inclusive. Returns `false` if _number_ is null. Returns `true` if _number_ is greater than or equal to _floor_ and _number_ is less than or equal to _ceiling_.
 * __Usage Exaples:__
 
@@ -192,10 +192,10 @@ __inRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
 
 __integerInRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
 * __Arguments:__
-  * _number_: `<Number>` - number to test; will be rounded to integer
-  * _floor_: `<Number>` - low end of the range; will be rounded to integer
-  * _ceiling_: `<Number>` - high end of the range; will be rounded to integer
-* __Result:__ `<Boolean>` - TRUE or FALSE
+  * _number:_ `<Number>` or `<String>` - number to test; will be rounded to integer
+  * _floor:_ `<Number>` or `<String>` - low end of the range; will be rounded to integer
+  * _ceiling:_ `<Number>` or `<String>` - high end of the range; will be rounded to integer
+* __Result:__ `<Boolean>` - boolean indicating if the _number_ is in the given integer range
 * __Description:__ Checks whether an integer is within the range specified by the arguments, inclusive. Returns `false` if _number_ is null. Returns `true` if _number_ is greater than or equal to _floor_ and _number_ is less than or equal to _ceiling_, after rounding all arguments to integers.
 * __Usage Exaples:__
 
@@ -203,6 +203,68 @@ __integerInRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
   integerInRange(10, 0, 9.5) 
   ```
   => `true`
+
+## Number String Formatting
+
+### fmtDecimal
+
+__fmtDecimal__(_number_, _precision = 2_)
+* __Arguments:__
+  * _number:_ `<Number>` or `<String>` - number to format
+  * _precision:_ `<Number>` or `<String>` - number (integer) of decimal places (optional, defaults to 2)
+* __Result:__ `<String>` - formatted number string
+* __Description:__ Returns a string representing a decimal number with the given precision. If precision is zero, omits the decimal point (i.e., rounds to integer). Precision defaults to 2.
+* __Usage Exaples:__
+
+  ```js
+  fmtDecimal(5.559)
+  ```
+  => `"5.56"`
+
+  ```js
+  fmtDecimal(3.10145, 3) == "3.101" 
+  ```
+  => `true`
+
+### fmtNormal
+
+__fmtNormal__(_number_, _precision = 6_)
+* __Arguments:__
+  * _number:_ `<Number>` or `<String>` - number to format
+  * _precision:_ `<Number>` or `<String>` - number (integer) of significant digits (optional, defaults to 6)
+* __Result:__ `<String>` - formatted number string
+* __Description:__ Returns a string representing a number formatted as a calculator would: as an integer if no fractional part; else with up to 6 decimals, but no trailing zeros.
+* __Usage Exaples:__
+
+  ```js
+  fmtNormal(1.33333334) 
+  ```
+  => `"1.333333"`
+
+  ```js
+  fmtNormal("09.4559", 2)
+  ```
+  => `"9.46"`
+
+### fmtDollar
+
+__fmtDollar__(_number_, _flags = ""_)
+* __Arguments:__
+  * _number:_ `<Number>` or `<String>` - number to format
+  * _flags:_ `<String>` - "i" or "d", or both (optional)
+* __Result:__ `<String>` - formatted number string
+* __Description:__ Returns a string representing a decimal number with 2 digits to the right of the decimal. If the _flags_ argument contains an "i", then the string only has the integer dollar amount without the trailing ".00". If _flags_ contains a "d", then the string is prefixed with a dollar sign.
+* __Usage Exaples:__
+
+  ```js
+  concat("You entered ", fmtDollar("11.015"), ".") 
+  ```
+  => `"You entered 11.02."`
+
+  ```js
+  concat("You entered ", fmtDollar("3", "d"), ".") 
+  ```
+  => `"You entered $3.00."`
 
 
 
@@ -314,66 +376,6 @@ __firstNonNull__(_arg1_, ..., _argN_)
   firstNonNull(x, y, 0)
   ```
   => 5 if the variable "y" is set to 5 and the variable "x" has no value set.
-
-### fmtDecimal
-
-__fmtDecimal__(_number_, _precision_)
-* __Arguments:__
-  * _number_ - `<Number>` A number to format
-  * _precision_ - `<Integer>` Number of decimal places (__Optional__)
-* __Result:__ `<String>` - Formatted number
-* __Description:__ Format a decimal number to have the given precision. If precision is zero, omits the decimal point (i.e., rounds to integer). If no precision is specified, precision defaults to 2.
-* __Usage Exaples:__
-
-  ```js
-  fmtDecimal(input)
-  ```
-  => 5.56 if the student input is 5.559.
-
-  ```js
-  equals(fmtDecimal(input, 3), "3.101") 
-  ```
-  => true if the student input, when formatted to 3 decimal points, is equal to 3.101.
-
-### fmtDollar
-
-__fmtDollar__(_number_, _flags_)
-* __Arguments:__
-  * _number_ - `<Number>` A number to format
-  * _flags_ - `<String>` "I", "D", or "ID" (__Optional__)
-* __Result:__ `<String>` - Formatted number
-* __Description:__ Format a decimal number to have 2 digits to the right of the decimal. If the _flags_ argument contains an "I", then return integer dollar amounts without the trailing ".00". If _flags_ contains a "D", then prefix a dollar sign. If the _flags_ argument contains an "ID", then return integer dollar amounts without the trailing ".00" and prefix a dollar sign. 
-* __Usage Exaples:__
-
-  ```js
-  concat("You entered", fmtDollar(input), ".") 
-  ```
-  => "You entered 11.02." if the student input is "11.015".
-
-  ```js
-  concat("You entered", fmtDollar(input, "D"), ".") 
-  ```
-  => "You entered $3.00." if the student input is "3".
-
-### fmtNormal
-
-__fmtNormal__(_number_, _precision_)
-* __Arguments:__
-  * _number_ - `<Number>` A number to format
-  * _precision_ - `<Integer>` Number of significant digits (__Optional__)
-* __Result:__ `<String>` - Formatted number
-* __Description:__ Format a number as a calculator would: as an integer if no fractional part; else with up to 6 digits right of the decimal point, but no trailing zeros.
-* __Usage Exaples:__
-
-  ```js
-  fmtNormal(input) 
-  ```
-  => 1.333333 if the student input is 1.33333334.
-
-  ```js
-  fmtNormal(input, 2)
-  ```
-  => 9.46 if the student input is 09.4559
 
 ### getDenominator
 
