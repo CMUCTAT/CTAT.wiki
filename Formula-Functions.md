@@ -57,9 +57,6 @@ For more information on how to use functions in example-tracing tutors, see [[Ge
    * [quote](#quote)
    * [compact](#compact)
    * [equalsIgnoreCase](#equalsignorecase)
-   * [replaceFirst](#replacefirst)
-   * [replaceAll](#replaceall)
-   * [regExMatch](#regexmatch)
    * [rm1coeff](#rm1coeff)
 - [Sets](#sets)
    * [setMatches](#setmatches)
@@ -69,8 +66,6 @@ For more information on how to use functions in example-tracing tutors, see [[Ge
 - [Words](#words)
    * [plural](#plural)
 - [Value Lists](#value-lists)
-   * [first](#first)
-   * [last](#last)
    * [chooseRandomly](#chooserandomly)
    * [firstNonNull](#firstnonnull)
    * [valueOrZero](#valueorzero)
@@ -991,43 +986,72 @@ __rm1coeff__(_string_)
 
 ### setMatches
 
-__setMatches__(_string1_, _string2_, _delimiter_)
+__setMatches__(_string1_, _string2_, _delimiter = ";"_)
 - __Arguments:__
-- __Result:__ 
-- __Description:__ 
+  * _string1:_ `<String>` - first string set
+  * _string2:_ `<String>` - second string set
+  * _delimiter:_`<String>` - delimiter between items in the string sets (optional, defaults to `";"`)
+- __Result:__ `<Boolean>` - boolean indicating if the two sets are equal
+- __Description:__ If the two strings _string1_ and _string2_ represent set of items separated by _delimiter_, returns a boolean indicating if the two sets contain the same items.
 - __Usage Exaples:__
 
   ```js
+  setMatches("a,b,c", "c,b,a", ",")
   ```
-  =>
+  => `true`
+
+  ```js
+  setMatches("a,b,c", "a,b", ",")
+  ```
+  => `false`
 
 
 ## Point Strings
 
 ### pointInRange
 
-__pointInRange__(_point_, _x_, _y_, _xTolerance_, _yTolerance_)
+__pointInRange__(_point_, _x_, _y_, _xTolerance_, _yTolerance_) or
+__pointInRange__(_point_, _point2_, _xTolerance_, _yTolerance_)
 - __Arguments:__
-- __Result:__ 
-- __Description:__ 
+  * _point:_ `<String>` - string representing a point
+  * _x:_ `<Number>` - target _x_ coordinate
+  * _y:_ `<Number>` - target _y_ coordinate
+  * _point2:_ `<String>` - string representing target point
+  * _xTolerance:_ `<Number>` - target _x_ tolerance
+  * _yTolerance:_ `<Number>` - target _y_ tolerance
+- __Result:__ `<Boolean>` - boolean indicating if _point_ is close to _point2_ or {"x": _x_, "y": _y_} with the given tolerance
+- __Description:__ _point_ is interpreted as a string of the form {"x": _xvalue_, "y": _yvalue_}. The target point can be given either as two separate coordinates _x_ and _y_ or as a second _point2_ in the same format. Returns a boolean indicating whether the distance between the respective coordinates of the two points are withing the limits given by the respective tolerances. 
 - __Usage Exaples:__
 
   ```js
+  pointInRange("{\"x\": 3.5, \"y\": 5.4}", 3, 5, 0.5, 0.5)
   ```
-  =>
+  => `true`
 
+  ```js
+  pointInRange("{\"x\": 3.5, \"y\": 5.4}", "{\"x\": 3, \"y\": 5}", 0.5, 0.5)
+  ```
+  => `true`
 
 ### hasPoint
 
 __hasPoint__(_list_, _point_)
 - __Arguments:__
-- __Result:__ 
-- __Description:__ 
+  * _list:_ `<Array>` - list of points
+  * _point:_ `<Object>` - object representing a point
+- __Result:__ `<Boolean>` - boolean indicating if the given _list_ contains the given _point_
+- __Description:__ _point_ is interpreted as an object with properties 'x' and 'y'. _list_ is an array of points in the same representation. Returns a boolean indicating whether the given _list_ contains any point with the same coordinates as _point_.
 - __Usage Exaples:__
 
   ```js
+  hasPoint([{x: 1, y: 2}, {x: 3, y: 4}], {x: 3, y: 4})
   ```
-  =>
+  => `true`
+
+  ```js
+  hasPoint([{x: 1, y: 2}, {x: 3, y: 4}], {x: 4, y: 5})
+  ```
+  => `false`
 
 
 ## Words
@@ -1047,42 +1071,14 @@ __plural__(_count_, _word_, _strip_, _add_)
   ```js
   plural(2, "apple") 
   ```
-  => "apples" as the plural form of "apple".
+  => `"apples"`
 
   ```js
   plural(2, "datum", "um", "a") 
   ```
-  => "data" as the plural form of "datum".
+  => `"data"`
 
 ## Value Lists
-
-### first
-
-__first__(_values..._)
-- __Arguments:__
-  * _values...:_ Arguments to evaluate. At least one argument is required; additional arguments are optional.
-- __Result:__ evaluation of first argument in _values..._
-- __Description:__ Evaluates arguments sequentially and => the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
-- __Usage Exaples:__
-
-  ```js
-  last(assign("firstName", "fred"), input)
-  ```
-  assign the String value "fred" to variable firstName and return the student's input.
-
-### last
-
-__last__(_values..._)
-- __Arguments:__
-  * _values...:_ Arguments to evaluate. At least one argument is required; additional arguments are optional.
-- __Result:__ evaluation of last argument in _values..._
-- __Description:__ Evaluates arguments sequentially and => the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
-- __Usage Exaples:__
-
-  ```js
-  last(assign("firstName", "fred"), input)
-  ```
-  assign the String value "fred" to variable firstName and return the student's input.
 
 ### chooseRandomly
 
