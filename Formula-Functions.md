@@ -29,20 +29,22 @@ For more information on how to use functions, see [[Generalizing an example-trac
   * [isInteger](#isinteger)
   * [isNumber](#isnumber)
   * [isVar](#isvar)
-* [chooseRandomly](#chooserandomly)
-* [concat](#concat)
-* [equals](#equals)
-* [firstNonNull](#firstnonnull)
-* [getDenominator](#getdenominator)
-* [getNumerator](#getnumerator)
-* [hasValue](#hasvalue)
-* [last](#last)
-* [memberOf](#memberof)
-* [plural](#plural)
-* [printf](#printf)
-* [quote](#quote)
-* [regExMatch](#regexmatch)
-* [round](#round)
+* [Fraction Strings](#fraction-strings)
+  * [getNumerator](#getnumerator)
+  * [getDenominator](#getdenominator)
+* [Others](#others)
+  * [chooseRandomly](#chooserandomly)
+  * [concat](#concat)
+  * [equals](#equals)
+  * [firstNonNull](#firstnonnull)
+  * [hasValue](#hasvalue)
+  * [last](#last)
+  * [memberOf](#memberof)
+  * [plural](#plural)
+  * [printf](#printf)
+  * [quote](#quote)
+  * [regExMatch](#regexmatch)
+  * [round](#round)
 * [Math and String functions](#math-and-string-functions)
 
 ## Numbers
@@ -453,9 +455,9 @@ __isVar__(_string_)
   => `true`
 
   ```js
-  isVar("xy")
+  isVar(" x ")
   ```
-  => `false`
+  => `true`
 
   ```js
   isVar("2")
@@ -467,12 +469,49 @@ __isVar__(_string_)
   ```
   => `false`
 
+## Fraction Strings
+
+### getNumerator
+
+__getNumerator__(_fraction_)
+* __Arguments:__
+  * _fraction:_ `<String>` - fraction string formatted as "nnn/ddd" or "iii nnn/ddd"
+* __Result:__ `<String>` - the numerator string
+* __Description:__ Returns a string representing the numerator of _fraction_, which is expected to represent a fraction in "nnn/ddd" or "iii nnn/ddd" format. Returns `null` if the argument is not a valid fraction representation.
+
+  ```js
+  getNumerator("13/687")
+  ```
+  => `"13"`
+
+  ```js
+  getNumerator("3 4/5")
+  ```
+  => `"4"`
+
+### getDenominator
+
+__getDenominator__(_fraction_)
+* __Arguments:__
+  * _fraction:_ `<String>` - fraction string formatted as "nnn/ddd" or "iii nnn/ddd"
+* __Result:__ `<String>` - the denominator string
+* __Description:__ Returns a string representing the denominator of _fraction_, which is expected to represent a fraction in "nnn/ddd" or "iii nnn/ddd" format. Returns `null` if the argument is not a valid fraction representation.
+
+  ```js
+  getDenominator("13/687")
+  ```
+  => "687".
+
+  ```js
+  getDenominator("3 4/5")
+  ```
+  => "5".
 
 
 
 
 
-
+## Others
 
 ### chooseRandomly
 
@@ -535,42 +574,6 @@ __firstNonNull__(_arg1_, ..., _argN_)
   firstNonNull(x, y, 0)
   ```
   => 5 if the variable "y" is set to 5 and the variable "x" has no value set.
-
-### getDenominator
-
-__getDenominator__(_fraction_)
-* __Arguments:__
-  * _fraction:_ `<String>` A fraction string formatted as "nnn/ddd"
-* __Result:__ `<String>` - Returns the denominator in a fraction string.
-* __Description:__ Get the denominator from a fraction string.
-
-  ```js
-  getDenominator("13/687")
-  ```
-  => "687".
-
-  ```js
-  getDenominator("3 4/5")
-  ```
-  => "5".
-
-### getNumerator
-
-__getNumerator__(_fraction_)
-* __Arguments:__
-  * _fraction:_ `<String>` A fraction string formatted as "nnn/ddd"
-* __Result:__ `<String>` - Returns the numerator in a fraction string.
-* __Description:__ Get the numerator from a fraction string.
-
-  ```js
-  getNumerator("13/687")
-  ```
-  => "13".
-
-  ```js
-  getNumerator("3 4/5")
-  ```
-  => "4".
 
 ### hasValue
 
