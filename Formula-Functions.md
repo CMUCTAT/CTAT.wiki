@@ -88,11 +88,11 @@ These functions perform additional usual operations or tests on numbers.
 ### sum
 
 __sum__(_numbers_...)
-* __Arguments:__
+- __Arguments:__
   * _numbers...:_ `<Number>` or `<String>` - values to add, either as numbers or as strings; at least one argument is required; additional arguments are optional
-* __Result:__ `<Number>` - the sum of all arguments
-* __Description:__ Adds two or more values and returns the result.
-* __Usage Exaples:__
+- __Result:__ `<Number>` - the sum of all arguments
+- __Description:__ Adds two or more values and returns the result.
+- __Usage Exaples:__
 
   ```js
   sum("4", 6)
@@ -102,12 +102,12 @@ __sum__(_numbers_...)
 ### mod
 
 __mod__(_number1_, _number2_)
-* __Arguments:__
+- __Arguments:__
   * _number1:_ `<Number>` or `<String>` - dividend; if not an integer, will be converted to integer by rounding
   * _number2:_ `<Number>` or `<String>` - divisor (i.e. modulus); if not an integer, will be converted to integer by rounding
-* __Result:__ `<Number>` - the remainder of _number1_ divided by _number2_
-* __Description:__ Returns the remainder of _number1_ divided by _number2_, after rounding them to integers. Similar to remainder function.
-* __Usage Exaples:__
+- __Result:__ `<Number>` - the remainder of _number1_ divided by _number2_
+- __Description:__ Returns the remainder of _number1_ divided by _number2_, after rounding them to integers. Similar to remainder function.
+- __Usage Exaples:__
 
   ```js
   mod("9.99", 4)
@@ -117,12 +117,12 @@ __mod__(_number1_, _number2_)
 ### isFactor
 
 __isFactor__(_number1_, _number2_)
-* __Arguments:__
+- __Arguments:__
   * _number1:_ `<Number>` or `<String>` - factor
   * _number2:_ `<Number>` or `<String>` - whole
-* __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a factor of _number2_
-* __Description:__ Returns a boolean value that tests whether _number1_ is a factor of _number2_, that is whether `number2 % number1 == 0`.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a factor of _number2_
+- __Description:__ Returns a boolean value that tests whether _number1_ is a factor of _number2_, that is whether `number2 % number1 == 0`.
+- __Usage Exaples:__
 
   ```js
   isFactor("5.1", 10.2)
@@ -132,12 +132,12 @@ __isFactor__(_number1_, _number2_)
 ### isMultiple
 
 __isMultiple__(_number1_, _number2_)
-* __Arguments:__
+- __Arguments:__
   * _number1:_ `<Number>` or `<String>` - whole
   * _number2:_ `<Number>` or `<String>` - factor
-* __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a multiple of _number2_
-* __Description:__ Returns a boolean value that tests whether _number1_ is a multiple of _number2_, that is whether `number1 % number2 == 0`.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a multiple of _number2_
+- __Description:__ Returns a boolean value that tests whether _number1_ is a multiple of _number2_, that is whether `number1 % number2 == 0`.
+- __Usage Exaples:__
 
   ```js
   isMultiple("10.2", 5.1)
@@ -147,11 +147,11 @@ __isMultiple__(_number1_, _number2_)
 ### isUnit
 
 __isUnit__(_number_)
-* __Arguments:__
+- __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to test
-* __Result:__ `<Boolean>` - a boolean value indicating whether _number_ is equal to 1
-* __Description:__ Returns a boolean value that tests whether _number_ is equal to 1.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - a boolean value indicating whether _number_ is equal to 1
+- __Description:__ Returns a boolean value that tests whether _number_ is equal to 1.
+- __Usage Exaples:__
 
   ```js
   isUnit("1.0")
@@ -161,12 +161,12 @@ __isUnit__(_number_)
 ### isAny
 
 __isAny__(_number1_, _number2_)
-* __Arguments:__
+- __Arguments:__
   * _number1:_ `<Number>` or `<String>` - first number
   * _number2:_ `<Number>` or `<String>` - second number
-* __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is either a factor or a multiple of _number2_, or is a unit
-* __Description:__ Returns a boolean value that tests whether _number1_ is either a factor or a multiple of _number2_, or is a unit. So it performs `isFactor(number1, number2) || isMultiple(number1, number2) || isUnit(number1)`.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is either a factor or a multiple of _number2_, or is a unit
+- __Description:__ Returns a boolean value that tests whether _number1_ is either a factor or a multiple of _number2_, or is a unit. So it performs `isFactor(number1, number2) || isMultiple(number1, number2) || isUnit(number1)`.
+- __Usage Exaples:__
 
   ```js
   isAny("10.2", 5.1)
@@ -186,11 +186,11 @@ __isAny__(_number1_, _number2_)
 ### gcf
 
 __gcf__(_number1_, _number2_)
-* __Arguments:__
+- __Arguments:__
   * _number1:_ `<Number>` or `<String>` - first number
   * _number2:_ `<Number>` or `<String>` - second number
-* __Result:__ `<Number>` - the the greatest common factor of _number1_ and _number2_
-* __Description:__ Returns the largest number that divides evenly into both _number1_ and _number2_. 
+- __Result:__ `<Number>` - the the greatest common factor of _number1_ and _number2_
+- __Description:__ Returns the largest number that divides evenly into both _number1_ and _number2_. 
 
   ```js
   gcf(12, 8)
@@ -200,12 +200,12 @@ __gcf__(_number1_, _number2_)
 ### lcm
 
 __lcm__(_number1_, _number2_)
-* __Arguments:__
+- __Arguments:__
   * _number1:_ `<Number>` or `<String>` - first number
   * _number2:_ `<Number>` or `<String>` - second number
-* __Result:__ `<Number>` - the least common multiple of _number1_ and _number2_
-* __Description:__ Returns the smallest number that is a multiple of both _number1_ and _number2_. 
-* __Usage Exaples:__
+- __Result:__ `<Number>` - the least common multiple of _number1_ and _number2_
+- __Description:__ Returns the smallest number that is a multiple of both _number1_ and _number2_. 
+- __Usage Exaples:__
 
   ```js
   lcm(6, 4)
@@ -215,13 +215,13 @@ __lcm__(_number1_, _number2_)
 ### inRange
 
 __inRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
-* __Arguments:__
+- __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to test
   * _floor:_ `<Number>` or `<String>` - low end of the range
   * _ceiling:_ `<Number>` or `<String>` - high end of the range
-* __Result:__ `<Boolean>` - boolean indicating if the _number_ is in the given range
-* __Description:__ Checks whether a number is within the range specified by the arguments, inclusive. Returns `false` if _number_ is null. Returns `true` if _number_ is greater than or equal to _floor_ and _number_ is less than or equal to _ceiling_.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean indicating if the _number_ is in the given range
+- __Description:__ Checks whether a number is within the range specified by the arguments, inclusive. Returns `false` if _number_ is null. Returns `true` if _number_ is greater than or equal to _floor_ and _number_ is less than or equal to _ceiling_.
+- __Usage Exaples:__
 
   ```js
   inRange(10, 0, 9.5) 
@@ -231,13 +231,13 @@ __inRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
 ### integerInRange
 
 __integerInRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
-* __Arguments:__
+- __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to test; will be rounded to integer
   * _floor:_ `<Number>` or `<String>` - low end of the range; will be rounded to integer
   * _ceiling:_ `<Number>` or `<String>` - high end of the range; will be rounded to integer
-* __Result:__ `<Boolean>` - boolean indicating if the _number_ is in the given integer range
-* __Description:__ Checks whether an integer is within the range specified by the arguments, inclusive. Returns `false` if _number_ is null. Returns `true` if _number_ is greater than or equal to _floor_ and _number_ is less than or equal to _ceiling_, after rounding all arguments to integers.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean indicating if the _number_ is in the given integer range
+- __Description:__ Checks whether an integer is within the range specified by the arguments, inclusive. Returns `false` if _number_ is null. Returns `true` if _number_ is greater than or equal to _floor_ and _number_ is less than or equal to _ceiling_, after rounding all arguments to integers.
+- __Usage Exaples:__
 
   ```js
   integerInRange(10, 0, 9.5) 
@@ -250,12 +250,12 @@ __integerInRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
 ### fmtDecimal
 
 __fmtDecimal__(_number_, _precision = 2_)
-* __Arguments:__
+- __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to format
   * _precision:_ `<Number>` or `<String>` - number (integer) of decimal places (optional, defaults to `2`)
-* __Result:__ `<String>` - formatted number string
-* __Description:__ Returns a string representing a decimal number with the given precision. If precision is zero, omits the decimal point (i.e., rounds to integer). Precision defaults to 2.
-* __Usage Exaples:__
+- __Result:__ `<String>` - formatted number string
+- __Description:__ Returns a string representing a decimal number with the given precision. If precision is zero, omits the decimal point (i.e., rounds to integer). Precision defaults to 2.
+- __Usage Exaples:__
 
   ```js
   fmtDecimal(5.559)
@@ -270,12 +270,12 @@ __fmtDecimal__(_number_, _precision = 2_)
 ### fmtNormal
 
 __fmtNormal__(_number_, _precision = 6_)
-* __Arguments:__
+- __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to format
   * _precision:_ `<Number>` or `<String>` - number (integer) of significant digits (optional, defaults to `6`)
-* __Result:__ `<String>` - formatted number string
-* __Description:__ Returns a string representing a number formatted as a calculator would: as an integer if no fractional part; else with up to 6 decimals, but no trailing zeros.
-* __Usage Exaples:__
+- __Result:__ `<String>` - formatted number string
+- __Description:__ Returns a string representing a number formatted as a calculator would: as an integer if no fractional part; else with up to 6 decimals, but no trailing zeros.
+- __Usage Exaples:__
 
   ```js
   fmtNormal(1.33333334) 
@@ -290,12 +290,12 @@ __fmtNormal__(_number_, _precision = 6_)
 ### fmtDollar
 
 __fmtDollar__(_number_, _flags = ""_)
-* __Arguments:__
+- __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to format
   * _flags:_ `<String>` - "i" or "d", or both (optional, defaults to none)
-* __Result:__ `<String>` - formatted number string
-* __Description:__ Returns a string representing a decimal number with 2 digits to the right of the decimal. If the _flags_ argument contains an "i", then the string only has the integer dollar amount without the trailing ".00". If _flags_ contains a "d", then the string is prefixed with a dollar sign.
-* __Usage Exaples:__
+- __Result:__ `<String>` - formatted number string
+- __Description:__ Returns a string representing a decimal number with 2 digits to the right of the decimal. If the _flags_ argument contains an "i", then the string only has the integer dollar amount without the trailing ".00". If _flags_ contains a "d", then the string is prefixed with a dollar sign.
+- __Usage Exaples:__
 
   ```js
   concat("You entered ", fmtDollar("11.015"), ".") 
@@ -313,12 +313,12 @@ __fmtDollar__(_number_, _flags = ""_)
 ### dollarEquals
 
 __dollarEquals__(_number_, _values..._)
-* __Arguments:__
+- __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to test
   * _values...:_ `<Number>...`  or `<String>...` - numeric values to test against
-* __Result:__ `<Boolean>` - a boolean indicating whether the given _number_ is equal to any of the _values..._
-* __Description:__ Returns a boolean which indicates if the given _number_ formatted as a dollar amount is equal to any of the _values..._ formatted as dollar amounts.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - a boolean indicating whether the given _number_ is equal to any of the _values..._
+- __Description:__ Returns a boolean which indicates if the given _number_ formatted as a dollar amount is equal to any of the _values..._ formatted as dollar amounts.
+- __Usage Exaples:__
 
   ```js
   dollarEquals(9.99, 10)
@@ -333,12 +333,12 @@ __dollarEquals__(_number_, _values..._)
 ### matchWithoutPrecision
 
 __matchWithoutPrecision__(_number_, _value_)
-* __Arguments:__
+- __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to test
   * _value:_ `<Number>` or `<String>` - numeric value to match against
-* __Result:__ `<Boolean>` - boolean indicating if number matches value
-* __Description:__ Returns a boolean indicating if _number_ matches _value_; if _number_ is more precise than _value_, it will be rounded before it is compared to _value_.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean indicating if number matches value
+- __Description:__ Returns a boolean indicating if _number_ matches _value_; if _number_ is more precise than _value_, it will be rounded before it is compared to _value_.
+- __Usage Exaples:__
 
   ```js
   matchWithoutPrecision(9.99, 10) 
@@ -353,12 +353,12 @@ __matchWithoutPrecision__(_number_, _value_)
 ### matchWithPrecision
 
 __matchWithPrecision__(_number_, _value_)
-* __Arguments:__
+- __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to test
   * _value:_ `<Number>` or `<String>` - numeric value to match against
-* __Result:__ `<Boolean>` - boolean indicating if number matches value
-* __Description:__ Returns a boolean indicating if _number_ matches _value_ numerically and also has the same precision.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean indicating if number matches value
+- __Description:__ Returns a boolean indicating if _number_ matches _value_ numerically and also has the same precision.
+- __Usage Exaples:__
 
   ```js
   matchWithPrecision(0.5, .5) 
@@ -373,12 +373,12 @@ __matchWithPrecision__(_number_, _value_)
 ### constantsConform
 
 __constantsConform__(_expression_, _patterns..._)
-* __Arguments:__
+- __Arguments:__
   * _expression:_ `<String>` - arithmetic expression
   * _patterns...:_ `<String>` - regular expressions; At least one pattern is required; additional patterns are optional.
-* __Result:__ `<Boolean>` - boolean indicating if each number in the _expression_ matches at least one of the _patterns..._
-* __Description:__ Returns a boolean indicating if the numbers in the _expression_ conform to one or more of the _patterns..._. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts ("d.dd").
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean indicating if each number in the _expression_ matches at least one of the _patterns..._
+- __Description:__ Returns a boolean indicating if the numbers in the _expression_ conform to one or more of the _patterns..._. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts ("d.dd").
+- __Usage Exaples:__
 
   ```js
   constantsConform("15 + 8 = x", "\\d+")
@@ -393,11 +393,11 @@ __constantsConform__(_expression_, _patterns..._)
 ### constantsDollar
 
 __constantsDollar__(_expression_)
-* __Arguments:__
+- __Arguments:__
   * _expression:_ `<String>`  - arithmetic expression
-* __Result:__ `<Boolean>` - boolean indicating if numbers are either integers or dollar amounts
-* __Description:__ Returns a boolean indicating if each number in _expression_ is either an integer or a dollars-and-cents ("d.dd") value.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean indicating if numbers are either integers or dollar amounts
+- __Description:__ Returns a boolean indicating if each number in _expression_ is either an integer or a dollars-and-cents ("d.dd") value.
+- __Usage Exaples:__
 
   ```js
   constantsDollar("25.00")
@@ -420,12 +420,12 @@ __constantsDollar__(_expression_)
 ### isInteger
 
 __isInteger__(number, _stringOk = true_)
-* __Arguments:__
+- __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to test
   * _stringOk:_ `<Boolean>` - option to accept strings (defaults to `true`)
-* __Result:__ `<Boolean>` - boolean indicating if _number_ is an integer
-* __Description:__ Returns a boolean that indicates if _number_ can be interpreted as an integer. _stringOk_ is an option to accept a numberic string as argument (defaults to `true`).
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean indicating if _number_ is an integer
+- __Description:__ Returns a boolean that indicates if _number_ can be interpreted as an integer. _stringOk_ is an option to accept a numberic string as argument (defaults to `true`).
+- __Usage Exaples:__
 
   ```js
   isInteger(3.0)
@@ -450,12 +450,12 @@ __isInteger__(number, _stringOk = true_)
 ### isNumber
 
 __isNumber__(_number_, _stringOk = true_)
-* __Arguments:__
+- __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to test
   * _stringOk:_ `<Boolean>` - option to accept strings (defaults to `true`)
-* __Result:__ `<Boolean>` - boolean indicating if _number_ is a number
-* __Description:__ Returns a boolean that indicates if _number_ can be interpreted as a number. _stringOk_ is an option to accept a numberic string as argument (defaults to `true`).
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean indicating if _number_ is a number
+- __Description:__ Returns a boolean that indicates if _number_ can be interpreted as a number. _stringOk_ is an option to accept a numberic string as argument (defaults to `true`).
+- __Usage Exaples:__
 
   ```js
   isNumber(34.56)
@@ -480,11 +480,11 @@ __isNumber__(_number_, _stringOk = true_)
 ### isVar
 
 __isVar__(_string_)
-* __Arguments:__
+- __Arguments:__
   * _string:_ `<String>` - string to test
-* __Result:__ `<Boolean>` - boolean indicating if _string_ is a variable
-* __Description:__ Returns a boolean that indicates if _string_ can be interpreted as a single letter variable. The string can be padded with spaces.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean indicating if _string_ is a variable
+- __Description:__ Returns a boolean that indicates if _string_ can be interpreted as a single letter variable. The string can be padded with spaces.
+- __Usage Exaples:__
 
   ```js
   isVar("x") 
@@ -512,13 +512,13 @@ __isVar__(_string_)
 ### makeFraction
 
 __makeFraction__(_sign = ""_, _whole = 0_, _numerator_, _denominator = 1_)
-* __Arguments:__
+- __Arguments:__
   * _sign:_ `<String>` - a sign string (one of `"+"`, `"-"`, `""`)
   * _whole:_ `<Number>` or `<String>` - the whole (integer) part of a mixed fraction
   * _numerator:_ `<Number>` or `<String>` - the numerator
   * _denominator:_ `<Number>` or `<String>` - the denominator
-* __Result:__ `<String>` a string representing a fraction with the given components
-* __Description:__ Returns a string which represents the fraction composed of the given arguments. _sign_, _whole_, and _denominator_ are optional and default to `""`, `0`, and `1` respectively. _denominator_ can be missing only if _whole_ is also missing. So if only two numbers are provided, they are interpreted as numerator and denominator.
+- __Result:__ `<String>` a string representing a fraction with the given components
+- __Description:__ Returns a string which represents the fraction composed of the given arguments. _sign_, _whole_, and _denominator_ are optional and default to `""`, `0`, and `1` respectively. _denominator_ can be missing only if _whole_ is also missing. So if only two numbers are provided, they are interpreted as numerator and denominator.
  __Usage Exaples:__
 
   ```js
@@ -539,11 +539,11 @@ __makeFraction__(_sign = ""_, _whole = 0_, _numerator_, _denominator = 1_)
 ### getSign
 
 __getSign__(_fraction_)
-* __Arguments:__
+- __Arguments:__
   * _fraction:_ `<String>` - fraction string formatted as "nnn/ddd" or "iii nnn/ddd"
-* __Result:__ `<String>` - the sign string
-* __Description:__ Returns a string representing the sign of _fraction_, which is expected to represent a simple fraction ("nnn/ddd") or a mixed fraction ("iii nnn/ddd"). Returns an empty string if the sign is missing, or `null` if the argument is not a valid fraction representation.
-* __Usage Exaples:__
+- __Result:__ `<String>` - the sign string
+- __Description:__ Returns a string representing the sign of _fraction_, which is expected to represent a simple fraction ("nnn/ddd") or a mixed fraction ("iii nnn/ddd"). Returns an empty string if the sign is missing, or `null` if the argument is not a valid fraction representation.
+- __Usage Exaples:__
 
   ```js
   getSign("13/687")
@@ -558,11 +558,11 @@ __getSign__(_fraction_)
 ### getWhole
 
 __getWhole__(_fraction_)
-* __Arguments:__
+- __Arguments:__
   * _fraction:_ `<String>` - fraction string formatted as "nnn/ddd" or "iii nnn/ddd"
-* __Result:__ `<String>` - the whole string
-* __Description:__ Returns a string representing the whole part of _fraction_, which is expected to represent a simple fraction ("nnn/ddd") or a mixed fraction ("iii nnn/ddd"). Returns `"0"` if _fraction_ is a simple fraction, or `null` if the argument is not a valid fraction representation.
-* __Usage Exaples:__
+- __Result:__ `<String>` - the whole string
+- __Description:__ Returns a string representing the whole part of _fraction_, which is expected to represent a simple fraction ("nnn/ddd") or a mixed fraction ("iii nnn/ddd"). Returns `"0"` if _fraction_ is a simple fraction, or `null` if the argument is not a valid fraction representation.
+- __Usage Exaples:__
 
   ```js
   getWhole("13/687")
@@ -577,11 +577,11 @@ __getWhole__(_fraction_)
 ### getNumerator
 
 __getNumerator__(_fraction_)
-* __Arguments:__
+- __Arguments:__
   * _fraction:_ `<String>` - fraction string formatted as "nnn/ddd" or "iii nnn/ddd"
-* __Result:__ `<String>` - the numerator string
-* __Description:__ Returns a string representing the numerator of _fraction_, which is expected to represent a simple fraction ("nnn/ddd") or a mixed fraction ("iii nnn/ddd"). Returns `null` if the argument is not a valid fraction representation.
-* __Usage Exaples:__
+- __Result:__ `<String>` - the numerator string
+- __Description:__ Returns a string representing the numerator of _fraction_, which is expected to represent a simple fraction ("nnn/ddd") or a mixed fraction ("iii nnn/ddd"). Returns `null` if the argument is not a valid fraction representation.
+- __Usage Exaples:__
 
   ```js
   getNumerator("13/687")
@@ -596,11 +596,11 @@ __getNumerator__(_fraction_)
 ### getDenominator
 
 __getDenominator__(_fraction_)
-* __Arguments:__
+- __Arguments:__
   * _fraction:_ `<String>` - fraction string formatted as "nnn/ddd" or "iii nnn/ddd"
-* __Result:__ `<String>` - the denominator string
-* __Description:__ Returns a string representing the denominator of _fraction_, which is expected to represent a simple fraction ("nnn/ddd") or a mixed fraction ("iii nnn/ddd"). Returns `null` if the argument is not a valid fraction representation.
-* __Usage Exaples:__
+- __Result:__ `<String>` - the denominator string
+- __Description:__ Returns a string representing the denominator of _fraction_, which is expected to represent a simple fraction ("nnn/ddd") or a mixed fraction ("iii nnn/ddd"). Returns `null` if the argument is not a valid fraction representation.
+- __Usage Exaples:__
 
   ```js
   getDenominator("13/687")
@@ -615,11 +615,11 @@ __getDenominator__(_fraction_)
 ### convertToMixed
 
 __convertToMixed__(_fraction_)
-* __Arguments:__
+- __Arguments:__
   * _fraction:_ `<String>` - fraction string to convert
-* __Result:__ `<String>` - converted mixed fraction string
-* __Description:__ Returns a string representing the same fraction value as _fraction_, but as a mixed fraction in case its value is larger than 1.
-* __Usage Exaples:__
+- __Result:__ `<String>` - converted mixed fraction string
+- __Description:__ Returns a string representing the same fraction value as _fraction_, but as a mixed fraction in case its value is larger than 1.
+- __Usage Exaples:__
 
   ```js
   convertToMixed("4/33")
@@ -639,11 +639,11 @@ __convertToMixed__(_fraction_)
 ### convertToImproper
 
 __convertToImproper__(_fraction_)
-* __Arguments:__
+- __Arguments:__
   * _fraction:_ `<String>` - fraction string to convert
-* __Result:__ `<String>` - converted improper fraction string
-* __Description:__ Returns a string representing the same fraction value as _fraction_, but as a simple fraction (no whole part) even if its value is larger than 1.
-* __Usage Exaples:__
+- __Result:__ `<String>` - converted improper fraction string
+- __Description:__ Returns a string representing the same fraction value as _fraction_, but as a simple fraction (no whole part) even if its value is larger than 1.
+- __Usage Exaples:__
 
   ```js
   convertToImproper("4/33")
@@ -663,11 +663,11 @@ __convertToImproper__(_fraction_)
 ### evaluateFraction
 
 __evaluateFraction__(_fraction_)
-* __Arguments:__
+- __Arguments:__
   * _fraction:_ `<String>` - fraction string to evaluate
-* __Result:__ `<Number>` - number representing the value of _fraction_
-* __Description:__ Returns a number that represents the value of the given _fraction_ string interpreted as a fraction.
-* __Usage Exaples:__
+- __Result:__ `<Number>` - number representing the value of _fraction_
+- __Description:__ Returns a number that represents the value of the given _fraction_ string interpreted as a fraction.
+- __Usage Exaples:__
 
   ```js
   evaluateFraction("1 1/3")
@@ -682,11 +682,11 @@ __evaluateFraction__(_fraction_)
 ### simplifyFraction
 
 __simplifyFraction__(_fraction_)
-* __Arguments:__
+- __Arguments:__
   * _fraction:_ `<String>` - fraction string to simplify
-* __Result:__ - `<String>` - simplified fraction
-* __Description:__ Returns a string representing the simplified equivalent to the _fraction_ argument. The result will keep the input fraction type, that is proper arguments will return a proper fraction and improper arguments will return an improper fraction. If the numerator is a multiple of the denominator it will return an integer.
-* __Usage Exaples:__
+- __Result:__ - `<String>` - simplified fraction
+- __Description:__ Returns a string representing the simplified equivalent to the _fraction_ argument. The result will keep the input fraction type, that is proper arguments will return a proper fraction and improper arguments will return an improper fraction. If the numerator is a multiple of the denominator it will return an integer.
+- __Usage Exaples:__
 
   ```js
   simplifyFraction("44/33")
@@ -706,11 +706,11 @@ __simplifyFraction__(_fraction_)
 ### simplifiedFraction
 
 __simplifiedFraction__(_fraction_)
-* __Arguments:__
+- __Arguments:__
   * _fraction:_ `<String>` - fraction string to test
-* __Result:__ `<Boolean>` - boolean to indicate whether _fraction_ is simplified
-* __Description:__ Returns a boolean that tests whether _fraction_ represents a simplified fraction. So it performs the same computation as `simplifiedFraction(fraction) === fraction`. Mixed fractions are considered simplified if their fraction part cannot be simplified further.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean to indicate whether _fraction_ is simplified
+- __Description:__ Returns a boolean that tests whether _fraction_ represents a simplified fraction. So it performs the same computation as `simplifiedFraction(fraction) === fraction`. Mixed fractions are considered simplified if their fraction part cannot be simplified further.
+- __Usage Exaples:__
 
   ```js
   simplifiedFraction("1 22/44")
@@ -725,12 +725,12 @@ __simplifiedFraction__(_fraction_)
 ### fractionEquals
 
 __fractionEquals__(_fraction1_, _fraction2_)
-* __Arguments:__
+- __Arguments:__
   * _fraction1:_ `<String>` - first fraction string to test
   * _fraction2:_ `<String>` - second fraction string to test
-* __Result:__ `<Boolean>` - boolean indicating if the two fractions are equal
-* __Description:__ Returns a boolean testing whether _fraction1_ and _fraction2_ represent equal fractions. It works by evauating the two fractions and comparing the results. So it performs the same computation as `evaluateFraction(fraction1) === evaluateFraction(fraction2)`.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean indicating if the two fractions are equal
+- __Description:__ Returns a boolean testing whether _fraction1_ and _fraction2_ represent equal fractions. It works by evauating the two fractions and comparing the results. So it performs the same computation as `evaluateFraction(fraction1) === evaluateFraction(fraction2)`.
+- __Usage Exaples:__
 
   ```js
   fractionEquals("2/4", "1/2")
@@ -747,9 +747,9 @@ __fractionEquals__(_fraction1_, _fraction2_)
 __simplifiedFractionEquals__(_fraction1_, _fraction2_)
   * _fraction1:_ `<String>` - first fraction string to test
   * _fraction2:_ `<String>` - second fraction string to test
-* __Result:__ `<Boolean>` - boolean indicating if the two fractions are equal and simplified
-* __Description:__ Returns a boolean testing whether _fraction1_ and _fraction2_ represent simplified equal fractions. It works by evauating the two fractions and comparing the results. So it performs the same computation as `simplifiedFraction(fraction1) && simplifiedFraction(fraction2) && fractionEquals(fraction1, fraction2)`.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean indicating if the two fractions are equal and simplified
+- __Description:__ Returns a boolean testing whether _fraction1_ and _fraction2_ represent simplified equal fractions. It works by evauating the two fractions and comparing the results. So it performs the same computation as `simplifiedFraction(fraction1) && simplifiedFraction(fraction2) && fractionEquals(fraction1, fraction2)`.
+- __Usage Exaples:__
 
   ```js
   simplifiedFractionEquals("2/4", "1/2")
@@ -769,12 +769,12 @@ __simplifiedFractionEquals__(_fraction1_, _fraction2_)
 ### rationalEquals
 
 __rationalEquals__(_number1_, _number2_)
-* __Arguments:__
+- __Arguments:__
   * _number1:_ `<Number>` or `<String>` - first number to test
   * _number2:_ `<Number>` or `<String>` - second number to test
-* __Result:__ `<Boolean>` - boolean indicating if the two numbers are equal
-* __Description:__ Returns a boolean indicating whether the two numbers represent equal values. The number arguments could represent fraction strings, in which case they are first evaluated and then compared. The comparison is done with function [matchWithoutPrecision](#matchwithoutprecision).
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean indicating if the two numbers are equal
+- __Description:__ Returns a boolean indicating whether the two numbers represent equal values. The number arguments could represent fraction strings, in which case they are first evaluated and then compared. The comparison is done with function [matchWithoutPrecision](#matchwithoutprecision).
+- __Usage Exaples:__
 
   ```js
   rationalEquals("2/4", 1/2)
@@ -792,11 +792,11 @@ __rationalEquals__(_number1_, _number2_)
 ### getDividend
 
 __getDividend__(_expression_)
-* __Arguments:__
+- __Arguments:__
   * _expression:_ `<String>` - expression string representing a division
-* __Result:__ `<String>` - dividend of the expression
-* __Description:__ If the _expression_ is a string representing a division between two numbers, it returns the dividend of that division operation. The difference between this function and [getNumerator](#getnumerator) is that the two numbers can be any valid numbers, not just integers as in a fraction. If the _expression_ does not represent a division of two numbers, it returns `null`.
-* __Usage Exaples:__
+- __Result:__ `<String>` - dividend of the expression
+- __Description:__ If the _expression_ is a string representing a division between two numbers, it returns the dividend of that division operation. The difference between this function and [getNumerator](#getnumerator) is that the two numbers can be any valid numbers, not just integers as in a fraction. If the _expression_ does not represent a division of two numbers, it returns `null`.
+- __Usage Exaples:__
 
   ```js
   getDividend("4/5")
@@ -821,11 +821,11 @@ __getDividend__(_expression_)
 ### getDivisor
 
 __getDivisor__(_expression_)
-* __Arguments:__
+- __Arguments:__
   * _expression:_ `<String>` - expression string representing a division
-* __Result:__ `<String>` - divisor of the expression
-* __Description:__ If the _expression_ is a string representing a division between two numbers, it returns the divisor of that division operation. The difference between this function and [getDenominator](#getdenominator) is that the two numbers can be any valid numbers, not just integers as in a fraction. If the _expression_ does not represent a division of two numbers, it returns `null`.
-* __Usage Exaples:__
+- __Result:__ `<String>` - divisor of the expression
+- __Description:__ If the _expression_ is a string representing a division between two numbers, it returns the divisor of that division operation. The difference between this function and [getDenominator](#getdenominator) is that the two numbers can be any valid numbers, not just integers as in a fraction. If the _expression_ does not represent a division of two numbers, it returns `null`.
+- __Usage Exaples:__
 
   ```js
   getDividend("4/5")
@@ -850,11 +850,11 @@ __getDivisor__(_expression_)
 ### divEvaluate
 
 __divEvaluate__(_expression_)
-* __Arguments:__
+- __Arguments:__
   * _expression:_ `<String>` - expression string representing a division
-* __Result:__ `<Number>` - number representing the result of the division in _expression_
-* __Description:__ If the _expression_ is a string representing a division between two numbers, it returns the result of that division operation. The difference between this function and [evaluateFraction](#evaluatefraction) is that the two numbers can be any valid numbers, not just integers as in a fraction. If the _expression_ does not represent a division of two numbers, it returns `null`.
-* __Usage Exaples:__
+- __Result:__ `<Number>` - number representing the result of the division in _expression_
+- __Description:__ If the _expression_ is a string representing a division between two numbers, it returns the result of that division operation. The difference between this function and [evaluateFraction](#evaluatefraction) is that the two numbers can be any valid numbers, not just integers as in a fraction. If the _expression_ does not represent a division of two numbers, it returns `null`.
+- __Usage Exaples:__
 
   ```js
   divEvaluate("4/5")
@@ -877,13 +877,13 @@ __divEvaluate__(_expression_)
 ### matchQuantNumber
 
 __matchQuantNumber__(_quantity_, _value_, _precision_)
-* __Arguments:__
+- __Arguments:__
   * _quantity:_ `<Number>` or `<String>` - number or string representing a quantity, possibly having a unit
   * _value:_ `<Number>` - target value to match
   * _precision:_ `<Number>` - match precision
-* __Result:__ `<Boolean>` - boolean testing whether the _quantity_ number is in the range _value_ ± _precision_
-* __Description:__ The _quantity_ argument can be a number or a string representing a number alone or followed by a unit. Returns a boolean indicating whether the number prefix in _quantity_ is in the range _value_ ± _precision_.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean testing whether the _quantity_ number is in the range _value_ ± _precision_
+- __Description:__ The _quantity_ argument can be a number or a string representing a number alone or followed by a unit. Returns a boolean indicating whether the number prefix in _quantity_ is in the range _value_ ± _precision_.
+- __Usage Exaples:__
 
   ```js
   matchQuantNumber("3.5l", 3, 0.5)
@@ -898,25 +898,25 @@ __matchQuantNumber__(_quantity_, _value_, _precision_)
 ### matchQuantUnit
 
 __matchQuantUnit__(_quantity_, _units..._)
-* __Arguments:__
+- __Arguments:__
   * _quantity:_ `<Number>` or `<String>` - number or string representing a quantity, possibly having a unit
   * _units...:_ `<String>...` - unit strings to compare against
-* __Result:__ `<Boolean>` - boolean testing whether the unit part of _quantity_ matches any of the given _units..._
-* __Description:__ The _quantity_ argument can be a number or a string representing a number alone or followed by a unit. Returns a boolean indicating whether the unit suffix in _quantity_ matches any of the unit strings given by _units..._. If the unit part is missing it will return `false`.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - boolean testing whether the unit part of _quantity_ matches any of the given _units..._
+- __Description:__ The _quantity_ argument can be a number or a string representing a number alone or followed by a unit. Returns a boolean indicating whether the unit suffix in _quantity_ matches any of the unit strings given by _units..._. If the unit part is missing it will return `false`.
+- __Usage Exaples:__
 
   ```js
-  matchQuantUnit(3.5, 'l', 'm3')
+  matchQuantUnit(3.5, "l", "m3")
   ```
   => `false`
 
   ```js
-  matchQuantUnit("3.5l", 'l', 'm3')
+  matchQuantUnit("3.5l", "l", "m3")
   ```
   => `true`
 
   ```js
-  matchQuantUnit("3.5m3", 'l', 'm3')
+  matchQuantUnit("3.5m3", "l", "m3")
   ```
   => `true`
 
@@ -926,102 +926,65 @@ __matchQuantUnit__(_quantity_, _units..._)
 ### quote
 
 __quote__(_string_)
-* __Arguments:__
-  * _string:_ `<String>` A string to quote
-* __Result:__ `<String>` - Returns string, quoted. 
-* __Description:__ Quote a given string. Embedded double-quotes are escaped by backslashes.
-* __Usage Exaples:__
+- __Arguments:__
+  * _string:_ `<String>` - string to quote
+- __Result:__ `<String>` - quoted _string_ 
+- __Description:__ Returns the given _string_ embedded in double quotes (which show escaped by backslashes).
+- __Usage Exaples:__
 
   ```js
-  concat("How many ", quote(input), " dogs?") 
+  concat("How many ", quote(big), " dogs?") 
   ```
-  => "How many "big" dogs?" when the student input is "big".
+  => `"How many \"big\" dogs?"`
 
 ### compact
 
 __compact__(_string_)
-* __Arguments:__
-* __Result:__ 
-* __Description:__ 
-* __Usage Exaples:__
+- __Arguments:__
+  * _string:_ `<String>` - string to compact
+- __Result:__ `<String>` - compacted _string_
+- __Description:__ Returns a string resulted from the given _string_ with all space characters removed.
+- __Usage Exaples:__
 
   ```js
+  compact("How many \"big\" dogs?")
   ```
-  =>
+  => `"Howmany\"big\"dogs?"`
 
 
 ### equalsIgnoreCase
 
 __equalsIgnoreCase__(_string1_, _string2_)
-* __Arguments:__
-* __Result:__ 
-* __Description:__ 
-* __Usage Exaples:__
+- __Arguments:__
+  * _string1:_ `<String>` - first string to compare
+  * _string2:_ `<String>` - second string to compare
+- __Result:__ `<Boolean>` - boolean indicating whether the two strings are the same
+- __Description:__ Returns a boolean that indicates whether the given strings are equal after being brought to the same case. So the comparison is case-insensitive.
+- __Usage Exaples:__
 
   ```js
+  equalsIgnoreCase("string", "String")
   ```
-  =>
-
-
-### replaceFirst
-
-__replaceFirst__(_string_, _pattern_, _replacement_)
-* __Arguments:__
-* __Result:__ 
-* __Description:__ 
-* __Usage Exaples:__
-
-  ```js
-  ```
-  =>
-
-
-### replaceAll
-
-__replaceAll__(_string_, _pattern_, _replacement_)
-* __Arguments:__
-* __Result:__ 
-* __Description:__ 
-* __Usage Exaples:__
-
-  ```js
-  ```
-  =>
-
-
-### regExMatch
-
-__regExMatch__(_pattern_, _string_, _flags_)
-* __Arguments:__
-  * _pattern:_ `<String>` A regular expression
-  * _string:_ `<String>` A string to test
-  * _flags:_ `<String>` Case-insensitive letters for flags for regular expression patterns (__Optional__)
-* __Result:__ `<Boolean>` - TRUE or FALSE. 
-* __Description:__ Test whether a regular expression accepts a test string.
-
-__Flags__
-
--   'i': CASE\_INSENSITIVE;
--   'm': MULTILINE;
--   'u': UNICODE\_CASE;
-* __Usage Exaples:__
-
-  ```js
-  regExMatch("x|y", input, "i") 
-  ```
-  => true if the student input is "x", "X", "y", or "Y".
+  => `true`
 
 ### rm1coeff
 
 __rm1coeff__(_string_)
-* __Arguments:__
-* __Result:__ 
-* __Description:__ 
-* __Usage Exaples:__
+- __Arguments:__
+  * _string:_ `<String>` - string to change
+- __Result:__ `<String>` - string with coefficients of `1` removed
+- __Description:__ Returns a string that results by removing coefficients of `1` in front of single letter variables in the given _string_.
+- __Usage Exaples:__
 
   ```js
+  rm1coeff("1x + 1y")
   ```
-  =>
+  => `"x + y"`
+
+  ```js
+  rm1coeff("3 + 1x")
+  ```
+  => `"3 + x"`
 
 
 ## Sets
@@ -1029,10 +992,10 @@ __rm1coeff__(_string_)
 ### setMatches
 
 __setMatches__(_string1_, _string2_, _delimiter_)
-* __Arguments:__
-* __Result:__ 
-* __Description:__ 
-* __Usage Exaples:__
+- __Arguments:__
+- __Result:__ 
+- __Description:__ 
+- __Usage Exaples:__
 
   ```js
   ```
@@ -1044,10 +1007,10 @@ __setMatches__(_string1_, _string2_, _delimiter_)
 ### pointInRange
 
 __pointInRange__(_point_, _x_, _y_, _xTolerance_, _yTolerance_)
-* __Arguments:__
-* __Result:__ 
-* __Description:__ 
-* __Usage Exaples:__
+- __Arguments:__
+- __Result:__ 
+- __Description:__ 
+- __Usage Exaples:__
 
   ```js
   ```
@@ -1057,10 +1020,10 @@ __pointInRange__(_point_, _x_, _y_, _xTolerance_, _yTolerance_)
 ### hasPoint
 
 __hasPoint__(_list_, _point_)
-* __Arguments:__
-* __Result:__ 
-* __Description:__ 
-* __Usage Exaples:__
+- __Arguments:__
+- __Result:__ 
+- __Description:__ 
+- __Usage Exaples:__
 
   ```js
   ```
@@ -1072,14 +1035,14 @@ __hasPoint__(_list_, _point_)
 ### plural
 
 __plural__(_count_, _word_, _strip_, _add_)
-* __Arguments:__
+- __Arguments:__
   * _count:_ `<Integer>` A value specifying whether or not to pluralize word. If count &lt; 2, return _word_, otherwise return the plural form of _word_.
   * _word:_ `<String>` A string 
   * _strip:_ `<String>` Characters to remove from the end of the word (__Optional__)
   * _add:_ `<String>` Characters to add to the end of the word (__Optional__)
-* __Result:__ `<String>` - Singular or plural form of a word
-* __Description:__ Under control of a given count, return the singular or plural form of a word. If the given count is greater than one, make the given word plural by adding an "s". If the given count is greater than one and a suffix to remove and add are specified, make the given word plural by removing a given suffix and appending a different one.
-* __Usage Exaples:__
+- __Result:__ `<String>` - Singular or plural form of a word
+- __Description:__ Under control of a given count, return the singular or plural form of a word. If the given count is greater than one, make the given word plural by adding an "s". If the given count is greater than one and a suffix to remove and add are specified, make the given word plural by removing a given suffix and appending a different one.
+- __Usage Exaples:__
 
   ```js
   plural(2, "apple") 
@@ -1096,11 +1059,11 @@ __plural__(_count_, _word_, _strip_, _add_)
 ### first
 
 __first__(_values..._)
-* __Arguments:__
+- __Arguments:__
   * _values...:_ Arguments to evaluate. At least one argument is required; additional arguments are optional.
-* __Result:__ evaluation of first argument in _values..._
-* __Description:__ Evaluates arguments sequentially and => the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
-* __Usage Exaples:__
+- __Result:__ evaluation of first argument in _values..._
+- __Description:__ Evaluates arguments sequentially and => the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
+- __Usage Exaples:__
 
   ```js
   last(assign("firstName", "fred"), input)
@@ -1110,11 +1073,11 @@ __first__(_values..._)
 ### last
 
 __last__(_values..._)
-* __Arguments:__
+- __Arguments:__
   * _values...:_ Arguments to evaluate. At least one argument is required; additional arguments are optional.
-* __Result:__ evaluation of last argument in _values..._
-* __Description:__ Evaluates arguments sequentially and => the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
-* __Usage Exaples:__
+- __Result:__ evaluation of last argument in _values..._
+- __Description:__ Evaluates arguments sequentially and => the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
+- __Usage Exaples:__
 
   ```js
   last(assign("firstName", "fred"), input)
@@ -1124,11 +1087,11 @@ __last__(_values..._)
 ### chooseRandomly
 
 __chooseRandomly__(_values..._)
-* __Arguments:__
+- __Arguments:__
   * _values...:_ Values from which to choose. At least one argument is required; additional arguments are optional.
-* __Result:__ The randomly chosen value.
-* __Description:__ Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
-* __Usage Exaples:__
+- __Result:__ The randomly chosen value.
+- __Description:__ Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
+- __Usage Exaples:__
 
   ```js
   chooseRandomly("x", "y", "z")
@@ -1138,11 +1101,11 @@ __chooseRandomly__(_values..._)
 ### firstNonNull
 
 __firstNonNull__(_values..._)
-* __Arguments:__
+- __Arguments:__
   * _values...:_ Values to search. At least one argument is required; additional arguments are optional.
-* __Result:__ The left-most non-null argument value. If all values are null, null is returned.
-* __Description:__ Search one or more argument values for the first non-null value.
-* __Usage Exaples:__
+- __Result:__ The left-most non-null argument value. If all values are null, null is returned.
+- __Description:__ Search one or more argument values for the first non-null value.
+- __Usage Exaples:__
 
   ```js
   firstNonNull(x, y, 0)
@@ -1152,10 +1115,10 @@ __firstNonNull__(_values..._)
 ### valueOrZero
 
 __valueOrZero__(_values..._)
-* __Arguments:__
-* __Result:__ 
-* __Description:__ 
-* __Usage Exaples:__
+- __Arguments:__
+- __Result:__ 
+- __Description:__ 
+- __Usage Exaples:__
 
   ```js
   ```
@@ -1165,11 +1128,11 @@ __valueOrZero__(_values..._)
 ### hasValue
 
 __hasValue__(_values..._)
-* __Arguments:__
+- __Arguments:__
   * _values...:_ Variables to check. At least one argument is required; additional arguments are optional.
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Check if all arguments have a value set (are non-null).
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - TRUE or FALSE
+- __Description:__ Check if all arguments have a value set (are non-null).
+- __Usage Exaples:__
 
   ```js
   hasValue(link1.input, link3.input) 
@@ -1181,12 +1144,12 @@ __hasValue__(_values..._)
 ### equals
 
 __equals__(_value_, _values..._)
-* __Arguments:__
+- __Arguments:__
   * _value:_ `<String>` or `<Number>`
   * _values...:_ `<String>` or `<Number>` Values to compare. At least one argument is required; additional arguments are optional.
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Check if two or more values are equal. 
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - TRUE or FALSE
+- __Description:__ Check if two or more values are equal. 
+- __Usage Exaples:__
 
   ```js
   equals(0, x, input)
@@ -1201,12 +1164,12 @@ __equals__(_value_, _values..._)
 ### memberOf
 
 __memberOf__(_value_, _values..._)
-* __Arguments:__
+- __Arguments:__
   * _value:_ Value to check.
   * _values...:_ Values to compare against the first argument. At least one argument is required; additional arguments are optional.
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Check if the first argument _value_ is equal to any of the other arguments.
-* __Usage Exaples:__
+- __Result:__ `<Boolean>` - TRUE or FALSE
+- __Description:__ Check if the first argument _value_ is equal to any of the other arguments.
+- __Usage Exaples:__
 
   ```js
   memberOf(input, x, y, z) 
@@ -1219,7 +1182,7 @@ __memberOf__(_value_, _values..._)
 CTAT supports basic Math and String functions commonly defined in Java and JavaScript. Properties and constants, such as `Math.PI`, are not generally supported, though some may work in JavaScript. For convenience, links to the Java documentation are provided below:
 -   <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/Math.html" class="ext-link"><span class="icon"> </span>java.lang.Math</a>
 -   <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/String.html" class="ext-link"><span class="icon"> </span>java.lang.String</a>
-* __Usage Exaples:__
+- __Usage Exaples:__
   ```js
   equals(input, Math.sqrt(value1)) 
   ```
@@ -1232,4 +1195,4 @@ CTAT supports basic Math and String functions commonly defined in Java and JavaS
 
 [[Back to top|Formula Functions]]
 
-**[[Next >> Arithmetic Expressions|Arithmetic Expressions]]**
+-*[[Next >> Arithmetic Expressions|Arithmetic Expressions]]**
