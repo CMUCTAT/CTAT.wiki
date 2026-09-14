@@ -786,41 +786,83 @@ __rationalEquals__(_number1_, _number2_)
 
 __getDividend__(_expression_)
 * __Arguments:__
-  * _expression:_ `<String>` - 
-* __Result:__ 
-* __Description:__ 
+  * _expression:_ `<String>` - expression string representing a division
+* __Result:__ `<String>` - dividend of the expression
+* __Description:__ If the _expression_ is a string representing a division between two numbers, it returns the dividend of that division operation. The difference between this function and [getNumerator](#getnumerator) is that the two numbers can be any valid numbers, not just integers as in a fraction. If the _expression_ does not represent a division of two numbers, it returns `null`.
 * __Usage Exaples:__
 
   ```js
+  getDividend("4/5")
   ```
-  =>
+  => `"4"`
 
+  ```js
+  getDividend("4.5/5")
+  ```
+  => `"4.5"`
+
+  ```js
+  getDividend("4.5/5e+2")
+  ```
+  => `"4.5"`
+
+  ```js
+  getDividend("4.5")
+  ```
+  => `null`
 
 ### getDivisor
 
 __getDivisor__(_expression_)
 * __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _expression:_ `<String>` - expression string representing a division
+* __Result:__ `<String>` - divisor of the expression
+* __Description:__ If the _expression_ is a string representing a division between two numbers, it returns the divisor of that division operation. The difference between this function and [getDenominator](#getdenominator) is that the two numbers can be any valid numbers, not just integers as in a fraction. If the _expression_ does not represent a division of two numbers, it returns `null`.
 * __Usage Exaples:__
 
   ```js
+  getDividend("4/5")
   ```
-  =>
+  => `"5"`
 
+  ```js
+  getDividend("4.5/5")
+  ```
+  => `"5"`
+
+  ```js
+  getDividend("4.5/5e+2")
+  ```
+  => `"5e+2"`
+
+  ```js
+  getDividend("5e+2")
+  ```
+  => `null`
 
 ### divEvaluate
 
 __divEvaluate__(_expression_)
 * __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _expression:_ `<String>` - expression string representing a division
+* __Result:__ `<Number>` - number representing the result of the division in _expression_
+* __Description:__ If the _expression_ is a string representing a division between two numbers, it returns the result of that division operation. The difference between this function and [evaluateFraction](#evaluatefraction) is that the two numbers can be any valid numbers, not just integers as in a fraction. If the _expression_ does not represent a division of two numbers, it returns `null`.
 * __Usage Exaples:__
 
   ```js
+  divEvaluate("4/5")
   ```
-  =>
+  => `0.8`
 
+  ```js
+  divEvaluate("4.5/5e+2")
+  ```
+  => `0.008`
+
+  ```js
+  divEvaluate("5e+2")
+  ```
+  => `null`
 
 ## Quantity Strings
 
