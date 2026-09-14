@@ -1,6 +1,8 @@
 CTAT defines functions can be used in formulas to match student input and customize hint and error messages in example-tracing tutors. These formulas can be used in the CTAT link editor.
 
-For more information on how to use functions, see [[Generalizing an example-tracing tutor with formulas|using-formulas]]. Below are the functions provided by CTAT:
+Many of the functions below return `null` if any of their arguments are not proper values for the function.
+
+For more information on how to use functions in example-tracing tutors, see [[Generalizing an example-tracing tutor with formulas|using-formulas]]. Below are the functions provided by CTAT:
 
 ## Index
 
@@ -75,7 +77,7 @@ For more information on how to use functions, see [[Generalizing an example-trac
 - [Value Tests](#value-tests)
    * [equals](#equals)
    * [memberOf](#memberof)
-   * [Math and String functions](#math-and-string-functions)
+- [Math and String functions](#math-and-string-functions)
 
 ## Numbers
 
@@ -117,7 +119,7 @@ __isFactor__(_number1_, _number2_)
   * _number1:_ `<Number>` or `<String>` - factor
   * _number2:_ `<Number>` or `<String>` - whole
 * __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a factor of _number2_
-* __Description:__ Returns a boolean value that tests whether _number1_ is a factor of _number2_, that is whether `_number2_ % _number1_ == 0`.
+* __Description:__ Returns a boolean value that tests whether _number1_ is a factor of _number2_, that is whether `number2 % number1 == 0`.
 * __Usage Exaples:__
 
   ```js
@@ -132,7 +134,7 @@ __isMultiple__(_number1_, _number2_)
   * _number1:_ `<Number>` or `<String>` - whole
   * _number2:_ `<Number>` or `<String>` - factor
 * __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a multiple of _number2_
-* __Description:__ Returns a boolean value that tests whether _number1_ is a multiple of _number2_, that is whether `_number1_ % _number2_ == 0`.
+* __Description:__ Returns a boolean value that tests whether _number1_ is a multiple of _number2_, that is whether `number1 % number2 == 0`.
 * __Usage Exaples:__
 
   ```js
@@ -161,7 +163,7 @@ __isAny__(_number1_, _number2_)
   * _number1:_ `<Number>` or `<String>` - first number
   * _number2:_ `<Number>` or `<String>` - second number
 * __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is either a factor or a multiple of _number2_, or is a unit
-* __Description:__ Returns a boolean value that tests whether _number1_ is either a factor or a multiple of _number2_, or is a unit. So it performs `__isFactor__(_number1_, _number2_) || __isMultiple__(_number1_, _number2_) || __isUnit__(_number1_)`
+* __Description:__ Returns a boolean value that tests whether _number1_ is either a factor or a multiple of _number2_, or is a unit. So it performs `isFactor(number1, number2) || isMultiple(number1, number2) || isUnit(number1)`.
 * __Usage Exaples:__
 
   ```js
@@ -510,7 +512,7 @@ __makeFraction__(_sign = ""_, _whole = 0_, _numerator_, _denominator = 1_)
   * _numerator:_ `<Number>` or `<String>` - the numerator
   * _denominator:_ `<Number>` or `<String>` - the denominator
 * __Result:__ `<String>` a string representing a fraction with the given components
-* __Description:__ Returns a string which represents the fraction composed of the given arguments. _sign_, _whole_, and _denominator_ are optional and default to `""`, `0`, and `1` respectively. _denominator_ can be missing only if _whole_ is also missing. So if only two numbers are provided, they are interpreted as numerator and denominator. If any of the arguments are not proper components of a fraction, it returns `null`.
+* __Description:__ Returns a string which represents the fraction composed of the given arguments. _sign_, _whole_, and _denominator_ are optional and default to `""`, `0`, and `1` respectively. _denominator_ can be missing only if _whole_ is also missing. So if only two numbers are provided, they are interpreted as numerator and denominator.
  __Usage Exaples:__
 
   ```js
@@ -608,73 +610,173 @@ __getDenominator__(_fraction_)
 
 __convertToMixed__(_fraction_)
 * __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _fraction:_ `<String>` - fraction string to convert
+* __Result:__ `<String>` - converted mixed fraction string
+* __Description:__ Returns a string representing the same fraction value as _fraction_, but as a mixed fraction in case its value is larger than 1.
 * __Usage Exaples:__
 
+  ```js
+  convertToMixed("4/33")
+  ```
+  => `"4/33"`
+
+  ```js
+  convertToMixed("4/3")
+  ```
+  => `"1 1/3"`
+
+  ```js
+  convertToMixed("4")
+  ```
+  => `"4"`
 
 ### convertToImproper
 
 __convertToImproper__(_fraction_)
-* __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _fraction:_ `<String>` - fraction string to convert
+* __Result:__ `<String>` - converted improper fraction string
+* __Description:__ Returns a string representing the same fraction value as _fraction_, but as a simple fraction (no whole part) even if its value is larger than 1.
 * __Usage Exaples:__
 
+  ```js
+  convertToImproper("4/33")
+  ```
+  => `"4/33"`
+
+  ```js
+  convertToImproper("1 1/3")
+  ```
+  => `"4/3" `
+
+  ```js
+  convertToImproper("4")
+  ```
+  => `"4"`
 
 ### evaluateFraction
 
 __evaluateFraction__(_fraction_)
-* __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _fraction:_ `<String>` - fraction string to evaluate
+* __Result:__ `<Number>` - number representing the value of _fraction_
+* __Description:__ Returns a number that represents the value of the given _fraction_ string interpreted as a fraction.
 * __Usage Exaples:__
 
+  ```js
+  evaluateFraction("1 1/3")
+  ```
+  => `1.3333333333333333`
+
+  ```js
+  evaluateFraction("4/33")
+  ```
+  => `0.12121212121212122`
 
 ### simplifyFraction
 
 __simplifyFraction__(_fraction_)
 * __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _fraction:_ `<String>` - fraction string to simplify
+* __Result:__ - `<String>` - simplified fraction
+* __Description:__ Returns a string representing the simplified equivalent to the _fraction_ argument. The result will keep the input fraction type, that is proper arguments will return a proper fraction and improper arguments will return an improper fraction. If the numerator is a multiple of the denominator it will return an integer.
 * __Usage Exaples:__
 
+  ```js
+  simplifyFraction("44/33")
+  ```
+  => `"4/3" `
+
+  ```js
+  simplifyFraction("1 22/44")
+  ```
+  => `"1 1/2" `
+
+  ```js
+  simplifyFraction("1 66/33")
+  ```
+  => `"3" `
 
 ### simplifiedFraction
 
 __simplifiedFraction__(_fraction_)
 * __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _fraction:_ `<String>` - fraction string to test
+* __Result:__ `<Boolean>` - boolean to indicate whether _fraction_ is simplified
+* __Description:__ Returns a boolean that tests whether _fraction_ represents a simplified fraction. So it performs the same computation as `simplifiedFraction(fraction) === fraction`. Mixed fractions are considered simplified if their fraction part cannot be simplified further.
 * __Usage Exaples:__
 
+  ```js
+  simplifiedFraction("1 22/44")
+  ```
+  => `false`
+
+  ```js
+  simplifiedFraction("1 1/2")
+  ```
+  => `true`
 
 ### fractionEquals
 
 __fractionEquals__(_fraction1_, _fraction2_)
 * __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _fraction1:_ `<String>` - first fraction string to test
+  * _fraction2:_ `<String>` - second fraction string to test
+* __Result:__ `<Boolean>` - boolean indicating if the two fractions are equal
+* __Description:__ Returns a boolean testing whether _fraction1_ and _fraction2_ represent equal fractions. It works by evauating the two fractions and comparing the results. So it performs the same computation as `evaluateFraction(fraction1) === evaluateFraction(fraction2)`.
 * __Usage Exaples:__
 
+  ```js
+  fractionEquals("2/4", "1/2")
+  ```
+  => `true`
+
+  ```js
+  fractionEquals("1 2/4", "1 1/2")
+  ```
+  => `true`
 
 ### simplifiedFractionEquals
 
 __simplifiedFractionEquals__(_fraction1_, _fraction2_)
-* __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _fraction1:_ `<String>` - first fraction string to test
+  * _fraction2:_ `<String>` - second fraction string to test
+* __Result:__ `<Boolean>` - boolean indicating if the two fractions are equal and simplified
+* __Description:__ Returns a boolean testing whether _fraction1_ and _fraction2_ represent simplified equal fractions. It works by evauating the two fractions and comparing the results. So it performs the same computation as `simplifiedFraction(fraction1) && simplifiedFraction(fraction2) && fractionEquals(fraction1, fraction2)`.
 * __Usage Exaples:__
 
+  ```js
+  simplifiedFractionEquals("2/4", "1/2")
+  ```
+  => `false`
+
+  ```js
+  simplifiedFractionEquals("1 2/4", "1 2/4")
+  ```
+  => `false`
+
+  ```js
+  simplifiedFractionEquals("1/2", "1/2")
+  ```
+  => `true`
 
 ### rationalEquals
 
 __rationalEquals__(_number1_, _number2_)
 * __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _number1:_ `<Number>` or `<String>` - first number to test
+  * _number2:_ `<Number>` or `<String>` - second number to test
+* __Result:__ `<Boolean>` - boolean indicating if the two numbers are equal
+* __Description:__ Returns a boolean indicating whether the two numbers represent equal values. The number arguments could represent fraction strings, in which case they are first evaluated and then compared. The comparison is don with function __matchWithoutPrecision__.
 * __Usage Exaples:__
 
+  ```js
+  rationalEquals("2/4", 1/2)
+  ```
+  => `true`
+
+  ```js
+  rationalEquals("2/4", 0.5)
+  ```
+  => `true`
 
 ## Division Strings
 
@@ -686,6 +788,10 @@ __getDividend__(_expression_)
 * __Description:__ 
 * __Usage Exaples:__
 
+  ```js
+  ```
+  =>
+
 
 ### getDivisor
 
@@ -695,6 +801,10 @@ __getDivisor__(_expression_)
 * __Description:__ 
 * __Usage Exaples:__
 
+  ```js
+  ```
+  =>
+
 
 ### divEvaluate
 
@@ -703,6 +813,10 @@ __divEvaluate__(_expression_)
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
+
+  ```js
+  ```
+  =>
 
 
 ## Quantity Strings
@@ -715,6 +829,10 @@ __matchQuantNumber__(_quantity_, _value_, _precision_)
 * __Description:__ 
 * __Usage Exaples:__
 
+  ```js
+  ```
+  =>
+
 
 ### matchQuantUnit
 
@@ -723,6 +841,10 @@ __matchQuantUnit__(_quantity_, _units..._)
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
+
+  ```js
+  ```
+  =>
 
 
 ## Strings
@@ -749,6 +871,10 @@ __compact__(_string_)
 * __Description:__ 
 * __Usage Exaples:__
 
+  ```js
+  ```
+  =>
+
 
 ### equalsIgnoreCase
 
@@ -757,6 +883,10 @@ __equalsIgnoreCase__(_string1_, _string2_)
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
+
+  ```js
+  ```
+  =>
 
 
 ### replaceFirst
@@ -767,6 +897,10 @@ __replaceFirst__(_string_, _pattern_, _replacement_)
 * __Description:__ 
 * __Usage Exaples:__
 
+  ```js
+  ```
+  =>
+
 
 ### replaceAll
 
@@ -775,6 +909,10 @@ __replaceAll__(_string_, _pattern_, _replacement_)
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
+
+  ```js
+  ```
+  =>
 
 
 ### regExMatch
@@ -807,6 +945,10 @@ __rm1coeff__(_string_)
 * __Description:__ 
 * __Usage Exaples:__
 
+  ```js
+  ```
+  =>
+
 
 ## Sets
 
@@ -817,6 +959,10 @@ __setMatches__(_string1_, _string2_, _delimiter_)
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
+
+  ```js
+  ```
+  =>
 
 
 ## Point Strings
@@ -829,6 +975,10 @@ __pointInRange__(_point_, _x_, _y_, _xTolerance_, _yTolerance_)
 * __Description:__ 
 * __Usage Exaples:__
 
+  ```js
+  ```
+  =>
+
 
 ### hasPoint
 
@@ -837,6 +987,10 @@ __hasPoint__(_list_, _point_)
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
+
+  ```js
+  ```
+  =>
 
 
 ## Words
@@ -928,6 +1082,10 @@ __valueOrZero__(_values..._)
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
+
+  ```js
+  ```
+  =>
 
 
 ### hasValue
