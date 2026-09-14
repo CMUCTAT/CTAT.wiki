@@ -35,19 +35,20 @@ For more information on how to use functions, see [[Generalizing an example-trac
   * [getWhole](#getwhole)
   * [getNumerator](#getnumerator)
   * [getDenominator](#getdenominator)
-* [Others](#others)
+* [Value Lists](#value-lists)
+  * [last](#last)
   * [chooseRandomly](#chooserandomly)
-  * [concat](#concat)
-  * [equals](#equals)
   * [firstNonNull](#firstnonnull)
   * [hasValue](#hasvalue)
-  * [last](#last)
+* [Value Tests](#value-tests)
+  * [equals](#equals)
   * [memberOf](#memberof)
-  * [plural](#plural)
-  * [printf](#printf)
+* [Strings](#strings)
   * [quote](#quote)
+  * [concat](#concat)
   * [regExMatch](#regexmatch)
-  * [round](#round)
+* [Words](#words)
+  * [plural](#plural)
 * [Math and String functions](#math-and-string-functions)
 
 ## Numbers
@@ -476,14 +477,30 @@ __isVar__(_string_)
 
 ### makeFraction
 
-__makeFraction__(_sign_, _whole_, _numerator_, _demoninator_)
+__makeFraction__(_sign = ""_, _whole = 0_, _numerator_, _denominator = 1_)
 * __Arguments:__
-  * _sign:_
-  * _whole:_
-  * _numerator:_
-  * _denominator:_
-* __Result:__ `
-* __Description:__
+  * _sign:_ `<String>` - a sign string (one of `"+"`, `"-"`, `""`)
+  * _whole:_ `<Number>` or `<String>` - the whole (integer) part of a mixed fraction
+  * _numerator:_ `<Number>` or `<String>` - the numerator
+  * _denominator:_ `<Number>` or `<String>` - the denominator
+* __Result:__ `<String>` a string representing a fraction with the given components
+* __Description:__ Returns a string which represents the fraction composed of the given arguments. _sign_, _whole_, and _denominator_ are optional and default to `""`, `0`, and `1` respectively. _denominator_ can be missing only if _whole_ is also missing. So if only two numbers are provided, they are interpreted as numerator and denominator. If any of the arguments are not proper components of a fraction, it returns `null`.
+ __Usage Exaples:__
+
+  ```js
+  makeFraction("13", "687")
+  ```
+  => `"13/687"`
+
+  ```js
+  makeFraction("-", "13", "687")
+  ```
+  => `"-13/687"`
+
+  ```js
+  makeFraction("-", "3", "13", "687")
+  ```
+  => `"-3 13/687"`
 
 ### getSign
 
@@ -561,148 +578,7 @@ __getDenominator__(_fraction_)
   ```
   => "5".
 
-
-
-
-
-## Others
-
-### chooseRandomly
-
-__chooseRandomly__(_arg1_, _arg2_, ..., _argN_)
-* __Arguments:__
-  * _arg1_ ... _argN:_ Values from which to choose. At least one argument is required; additional arguments are optional.
-* __Result:__ The randomly chosen value.
-* __Description:__ Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
-* __Usage Exaples:__
-
-  ```js
-  chooseRandomly("x", "y", "z")
-  ```
-  => "x", "y", or "z".
-
-### concat
-
-__concat__(_arg1_, _arg2_, ..., _argN_)
-* __Arguments:__
-  * _arg1_ ... _argN:_ `<String>` Strings to concatenate. At least one argument is required; additional arguments are optional.
-* __Result:__ `<String>` - The result of concatenating all of the arguments as strings.
-* __Description:__ Concatenate two or more strings into one string.
-* __Usage Exaples:__
-
-  ```js
-  concat("You entered ", input, " pizzas.")
-  ```
-  => "You entered 3 pizzas" if the student input is 3.
-
-### equals
-
-__equals__(_arg1_, _arg2_, ..., _argN_)
-* __Arguments:__
-  * _arg1_ ... _argN:_ `<String>` or `<Number>` Values to compare. At least one argument is required; additional arguments are optional.
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Check if two or more values are equal. 
-* __Usage Exaples:__
-
-  ```js
-  equals(0, x, input)
-  ```
-  => false if the variable "x" is set to 0 but the student input is 1.
-
-  ```js
-  equals("addition", input)
-  ```
-  => true if the student input is "addition".
-
-
-### firstNonNull
-
-__firstNonNull__(_arg1_, ..., _argN_)
-* __Arguments:__
-  * _arg1_ ... _argN:_ Values to search. At least one argument is required; additional arguments are optional.
-* __Result:__ The left-most non-null argument value. If all values are null, null is returned.
-* __Description:__ Search one or more argument values for the first non-null value.
-* __Usage Exaples:__
-
-  ```js
-  firstNonNull(x, y, 0)
-  ```
-  => 5 if the variable "y" is set to 5 and the variable "x" has no value set.
-
-### hasValue
-
-__hasValue__(_arg1_, ..., _argN_)
-* __Arguments:__
-  * _arg1_ ... _argN:_ Variables to check. At least one argument is required; additional arguments are optional.
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Check if all arguments have a value set (are non-null).
-* __Usage Exaples:__
-
-  ```js
-  hasValue(link1.input, link3.input) 
-  ```
-  => true if the student has entered input for both link1 and link3.
-
-### last
-
-__last__(_arg1_, ..., _argN_)
-* __Arguments:__
-  * _arg1_ ... _argN:_ Arguments to evaluate. At least one argument is required; additional arguments are optional.
-* __Result:__ The evaluation of argument _argN_
-* __Description:__ Evaluates arguments sequentially and => the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
-* __Usage Exaples:__
-
-  ```js
-  last(assign("firstName", "fred"), input)
-  ```
-  assign the String value "fred" to variable firstName and return the student's input.
-
-### memberOf
-
-__memberOf__(_value_, _arg1_, ..., _argN_)
-* __Arguments:__
-  * _value:_ Value to check.
-  * _arg1_ ... _argN:_ Values to compare against the first argument. At least one argument is required; additional arguments are optional.
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Check if the first argument _value_ is equal to any of the other arguments.
-* __Usage Exaples:__
-
-  ```js
-  memberOf(input, x, y, z) 
-  ```
-  => true if the student input is "x", "y", or "z".
-
-### plural
-
-__plural__(_count_, _word_)
-* __Arguments:__
-  * _count:_ `<Integer>` A value specifying whether or not to pluralize word. If count &lt; 2, return _word_, otherwise return the plural form of _word_.
-  * _word:_ `<String>` A string 
-  * _suffixToStrip:_ `<String>` Characters to remove from the end of the word (__Optional__)
-  * _suffixToAdd:_ `<String>` Characters to add to the end of the word (__Optional__)
-* __Result:__ `<String>` - Singular or plural form of a word
-* __Description:__ Under control of a given count, return the singular or plural form of a word. If the given count is greater than one, make the given word plural by adding an "s". If the given count is greater than one and a suffix to remove and add are specified, make the given word plural by removing a given suffix and appending a different one.
-* __Usage Exaples:__
-
-  ```js
-  plural(2, "apple") 
-  ```
-  => "apples" as the plural form of "apple".
-
-  ```js
-  plural(2, "datum", "um", "a") 
-  ```
-  => "data" as the plural form of "datum".
-
-### printf
-
-Format a string with optional arguments inserted, using C-style "%" format specifiers.
-* __Usage Exaples:__
-
-  ```js
-  printf("You have %d %s.", value1+value2, "books") 
-  ```
-  => "You have 6 books." when value1 is 2 and value2 is 4.
+## Strings
 
 ### quote
 
@@ -740,19 +616,125 @@ __Flags__
   ```
   => true if the student input is "x", "X", "y", or "Y".
 
-### round
+## Words
 
-__round__(_n_)
+### plural
+
+__plural__(_count_, _word_)
 * __Arguments:__
-  * _n:_ `<Number>` A number.
-* __Result:__ `<Integer>` - An integer.
-* __Description:__ Round a number to the closest integer.
+  * _count:_ `<Integer>` A value specifying whether or not to pluralize word. If count &lt; 2, return _word_, otherwise return the plural form of _word_.
+  * _word:_ `<String>` A string 
+  * _suffixToStrip:_ `<String>` Characters to remove from the end of the word (__Optional__)
+  * _suffixToAdd:_ `<String>` Characters to add to the end of the word (__Optional__)
+* __Result:__ `<String>` - Singular or plural form of a word
+* __Description:__ Under control of a given count, return the singular or plural form of a word. If the given count is greater than one, make the given word plural by adding an "s". If the given count is greater than one and a suffix to remove and add are specified, make the given word plural by removing a given suffix and appending a different one.
 * __Usage Exaples:__
 
   ```js
-  round(input) 
+  plural(2, "apple") 
   ```
-  => 3 if the student input is 2.59.
+  => "apples" as the plural form of "apple".
+
+  ```js
+  plural(2, "datum", "um", "a") 
+  ```
+  => "data" as the plural form of "datum".
+
+## Value Lists
+
+### last
+
+__last__(_arg1_, ..., _argN_)
+* __Arguments:__
+  * _arg1_ ... _argN:_ Arguments to evaluate. At least one argument is required; additional arguments are optional.
+* __Result:__ The evaluation of argument _argN_
+* __Description:__ Evaluates arguments sequentially and => the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
+* __Usage Exaples:__
+
+  ```js
+  last(assign("firstName", "fred"), input)
+  ```
+  assign the String value "fred" to variable firstName and return the student's input.
+
+### chooseRandomly
+
+__chooseRandomly__(_arg1_, _arg2_, ..., _argN_)
+* __Arguments:__
+  * _arg1_ ... _argN:_ Values from which to choose. At least one argument is required; additional arguments are optional.
+* __Result:__ The randomly chosen value.
+* __Description:__ Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
+* __Usage Exaples:__
+
+  ```js
+  chooseRandomly("x", "y", "z")
+  ```
+  => "x", "y", or "z".
+
+### firstNonNull
+
+__firstNonNull__(_arg1_, ..., _argN_)
+* __Arguments:__
+  * _arg1_ ... _argN:_ Values to search. At least one argument is required; additional arguments are optional.
+* __Result:__ The left-most non-null argument value. If all values are null, null is returned.
+* __Description:__ Search one or more argument values for the first non-null value.
+* __Usage Exaples:__
+
+  ```js
+  firstNonNull(x, y, 0)
+  ```
+  => 5 if the variable "y" is set to 5 and the variable "x" has no value set.
+
+### hasValue
+
+__hasValue__(_arg1_, ..., _argN_)
+* __Arguments:__
+  * _arg1_ ... _argN:_ Variables to check. At least one argument is required; additional arguments are optional.
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Check if all arguments have a value set (are non-null).
+* __Usage Exaples:__
+
+  ```js
+  hasValue(link1.input, link3.input) 
+  ```
+  => true if the student has entered input for both link1 and link3.
+
+## Value Tests
+
+### equals
+
+__equals__(_arg1_, _arg2_, ..., _argN_)
+* __Arguments:__
+  * _arg1_ ... _argN:_ `<String>` or `<Number>` Values to compare. At least one argument is required; additional arguments are optional.
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Check if two or more values are equal. 
+* __Usage Exaples:__
+
+  ```js
+  equals(0, x, input)
+  ```
+  => false if the variable "x" is set to 0 but the student input is 1.
+
+  ```js
+  equals("addition", input)
+  ```
+  => true if the student input is "addition".
+
+### memberOf
+
+__memberOf__(_value_, _arg1_, ..., _argN_)
+* __Arguments:__
+  * _value:_ Value to check.
+  * _arg1_ ... _argN:_ Values to compare against the first argument. At least one argument is required; additional arguments are optional.
+* __Result:__ `<Boolean>` - TRUE or FALSE
+* __Description:__ Check if the first argument _value_ is equal to any of the other arguments.
+* __Usage Exaples:__
+
+  ```js
+  memberOf(input, x, y, z) 
+  ```
+  => true if the student input is "x", "y", or "z".
+
+
 
 ### Math and String functions
 CTAT supports basic Math and String functions commonly defined in Java and JavaScript. Properties and constants, such as `Math.PI`, are not generally supported, though some may work in JavaScript. For convenience, links to the Java documentation are provided below:
