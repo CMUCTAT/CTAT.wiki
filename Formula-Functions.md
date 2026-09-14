@@ -599,12 +599,12 @@ __getDenominator__(_fraction_)
   ```js
   getDenominator("13/687")
   ```
-  => "687".
+  => `"687"`.
 
   ```js
   getDenominator("-3 4/5")
   ```
-  => "5".
+  => `"5"`.
 
 ### convertToMixed
 
@@ -633,6 +633,7 @@ __convertToMixed__(_fraction_)
 ### convertToImproper
 
 __convertToImproper__(_fraction_)
+* __Arguments:__
   * _fraction:_ `<String>` - fraction string to convert
 * __Result:__ `<String>` - converted improper fraction string
 * __Description:__ Returns a string representing the same fraction value as _fraction_, but as a simple fraction (no whole part) even if its value is larger than 1.
@@ -656,6 +657,7 @@ __convertToImproper__(_fraction_)
 ### evaluateFraction
 
 __evaluateFraction__(_fraction_)
+* __Arguments:__
   * _fraction:_ `<String>` - fraction string to evaluate
 * __Result:__ `<Number>` - number representing the value of _fraction_
 * __Description:__ Returns a number that represents the value of the given _fraction_ string interpreted as a fraction.
@@ -765,7 +767,7 @@ __rationalEquals__(_number1_, _number2_)
   * _number1:_ `<Number>` or `<String>` - first number to test
   * _number2:_ `<Number>` or `<String>` - second number to test
 * __Result:__ `<Boolean>` - boolean indicating if the two numbers are equal
-* __Description:__ Returns a boolean indicating whether the two numbers represent equal values. The number arguments could represent fraction strings, in which case they are first evaluated and then compared. The comparison is don with function __matchWithoutPrecision__.
+* __Description:__ Returns a boolean indicating whether the two numbers represent equal values. The number arguments could represent fraction strings, in which case they are first evaluated and then compared. The comparison is done with function [matchWithoutPrecision](#matchwithoutprecision).
 * __Usage Exaples:__
 
   ```js
