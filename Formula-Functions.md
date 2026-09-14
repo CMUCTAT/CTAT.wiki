@@ -786,6 +786,7 @@ __rationalEquals__(_number1_, _number2_)
 
 __getDividend__(_expression_)
 * __Arguments:__
+  * _expression:_ `<String>` - 
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
@@ -1158,4 +1159,6 @@ CTAT supports basic Math and String functions commonly defined in Java and JavaS
   ```
   => "e" if the student input is "E".
 
-__[[Back to top|Formula Functions]]__
+[[Back to top|Formula Functions]]
+
+**[[Next >> Arithmetic Expressions|Arithmetic Expressions]]**
