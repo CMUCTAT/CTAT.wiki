@@ -578,119 +578,121 @@ __getDenominator__(_fraction_)
   ```
   => "5".
 
-###
+### convertToMixed
 
-____(__)
+__convertToMixed__(_fraction_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### convertToImproper
 
-____(__)
+__convertToImproper__(_fraction_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### evaluateFraction
 
-____(__)
+__evaluateFraction__(_fraction_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### simplifyFraction
 
-____(__)
+__simplifyFraction__(_fraction_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### simplifiedFraction
 
-____(__)
+__simplifiedFraction__(_fraction_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### fractionEquals
 
-____(__)
+__fractionEquals__(_fraction1_, _fraction2_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### simplifiedFractionEquals
 
-____(__)
+__simplifiedFractionEquals__(_fraction1_, _fraction2_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### rationalEquals
 
-____(__)
+__rationalEquals__(_number1_, _number2_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
+
 
 ## Division Strings
 
-###
+### getDividend
 
-____(__)
+__getDividend__(_expression_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### getDivisor
 
-____(__)
+__getDivisor__(_expression_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### divEvaluate
 
-____(__)
+__divEvaluate__(_expression_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
+
 
 ## Quantity Strings
 
-###
+### matchQuantNumber
 
-____(__)
+__matchQuantNumber__(_quantity_, _value_, _precision_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### matchQuantUnit
 
-____(__)
+__matchQuantUnit__(_quantity_, _units..._)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
@@ -701,9 +703,9 @@ ____(__)
 
 ### quote
 
-__quote__(_text_)
+__quote__(_string_)
 * __Arguments:__
-  * _text:_ `<String>` A string to quote
+  * _string:_ `<String>` A string to quote
 * __Result:__ `<String>` - Returns string, quoted. 
 * __Description:__ Quote a given string. Embedded double-quotes are escaped by backslashes.
 * __Usage Exaples:__
@@ -713,36 +715,36 @@ __quote__(_text_)
   ```
   => "How many "big" dogs?" when the student input is "big".
 
-###
+### compact
 
-____(__)
+__compact__(_string_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### equalsIgnoreCase
 
-____(__)
+__equalsIgnoreCase__(_string1_, _string2_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### replaceFirst
 
-____(__)
+__replaceFirst__(_string_, _pattern_, _replacement_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### replaceAll
 
-____(__)
+__replaceAll__(_string_, _pattern_, _replacement_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
@@ -751,10 +753,10 @@ ____(__)
 
 ### regExMatch
 
-__regExMatch__(_pattern_, _teststr_, _flags_)
+__regExMatch__(_pattern_, _string_, _flags_)
 * __Arguments:__
   * _pattern:_ `<String>` A regular expression
-  * _teststr:_ `<String>` A string to test
+  * _string:_ `<String>` A string to test
   * _flags:_ `<String>` Case-insensitive letters for flags for regular expression patterns (__Optional__)
 * __Result:__ `<Boolean>` - TRUE or FALSE. 
 * __Description:__ Test whether a regular expression accepts a test string.
@@ -771,38 +773,40 @@ __Flags__
   ```
   => true if the student input is "x", "X", "y", or "Y".
 
-###
+### rm1coeff
 
-____(__)
+__rm1coeff__(_string_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
+
 
 ## Sets
 
-###
+### setMatches
 
-____(__)
+__setMatches__(_string1_, _string2_, _delimiter_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
+
 
 ## Point Strings
 
-###
+### pointInRange
 
-____(__)
+__pointInRange__(_point_, _x_, _y_, _xTolerance_, _yTolerance_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
 * __Usage Exaples:__
 
 
-###
+### hasPoint
 
-____(__)
+__hasPoint__(_list_, _point_)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
@@ -813,12 +817,12 @@ ____(__)
 
 ### plural
 
-__plural__(_count_, _word_)
+__plural__(_count_, _word_, _strip_, _add_)
 * __Arguments:__
   * _count:_ `<Integer>` A value specifying whether or not to pluralize word. If count &lt; 2, return _word_, otherwise return the plural form of _word_.
   * _word:_ `<String>` A string 
-  * _suffixToStrip:_ `<String>` Characters to remove from the end of the word (__Optional__)
-  * _suffixToAdd:_ `<String>` Characters to add to the end of the word (__Optional__)
+  * _strip:_ `<String>` Characters to remove from the end of the word (__Optional__)
+  * _add:_ `<String>` Characters to add to the end of the word (__Optional__)
 * __Result:__ `<String>` - Singular or plural form of a word
 * __Description:__ Under control of a given count, return the singular or plural form of a word. If the given count is greater than one, make the given word plural by adding an "s". If the given count is greater than one and a suffix to remove and add are specified, make the given word plural by removing a given suffix and appending a different one.
 * __Usage Exaples:__
@@ -835,21 +839,26 @@ __plural__(_count_, _word_)
 
 ## Value Lists
 
-###
+### first
 
-____(__)
+__first__(_values..._)
 * __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _values...:_ Arguments to evaluate. At least one argument is required; additional arguments are optional.
+* __Result:__ evaluation of first argument in _values..._
+* __Description:__ Evaluates arguments sequentially and => the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
 * __Usage Exaples:__
 
+  ```js
+  last(assign("firstName", "fred"), input)
+  ```
+  assign the String value "fred" to variable firstName and return the student's input.
 
 ### last
 
-__last__(_arg1_, ..., _argN_)
+__last__(_values..._)
 * __Arguments:__
-  * _arg1_ ... _argN:_ Arguments to evaluate. At least one argument is required; additional arguments are optional.
-* __Result:__ The evaluation of argument _argN_
+  * _values...:_ Arguments to evaluate. At least one argument is required; additional arguments are optional.
+* __Result:__ evaluation of last argument in _values..._
 * __Description:__ Evaluates arguments sequentially and => the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
 * __Usage Exaples:__
 
@@ -860,9 +869,9 @@ __last__(_arg1_, ..., _argN_)
 
 ### chooseRandomly
 
-__chooseRandomly__(_arg1_, _arg2_, ..., _argN_)
+__chooseRandomly__(_values..._)
 * __Arguments:__
-  * _arg1_ ... _argN:_ Values from which to choose. At least one argument is required; additional arguments are optional.
+  * _values...:_ Values from which to choose. At least one argument is required; additional arguments are optional.
 * __Result:__ The randomly chosen value.
 * __Description:__ Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
 * __Usage Exaples:__
@@ -874,9 +883,9 @@ __chooseRandomly__(_arg1_, _arg2_, ..., _argN_)
 
 ### firstNonNull
 
-__firstNonNull__(_arg1_, ..., _argN_)
+__firstNonNull__(_values..._)
 * __Arguments:__
-  * _arg1_ ... _argN:_ Values to search. At least one argument is required; additional arguments are optional.
+  * _values...:_ Values to search. At least one argument is required; additional arguments are optional.
 * __Result:__ The left-most non-null argument value. If all values are null, null is returned.
 * __Description:__ Search one or more argument values for the first non-null value.
 * __Usage Exaples:__
@@ -886,9 +895,9 @@ __firstNonNull__(_arg1_, ..., _argN_)
   ```
   => 5 if the variable "y" is set to 5 and the variable "x" has no value set.
 
-###
+### valueOrZero
 
-____(__)
+__valueOrZero__(_values..._)
 * __Arguments:__
 * __Result:__ 
 * __Description:__ 
@@ -897,9 +906,9 @@ ____(__)
 
 ### hasValue
 
-__hasValue__(_arg1_, ..., _argN_)
+__hasValue__(_values..._)
 * __Arguments:__
-  * _arg1_ ... _argN:_ Variables to check. At least one argument is required; additional arguments are optional.
+  * _values...:_ Variables to check. At least one argument is required; additional arguments are optional.
 * __Result:__ `<Boolean>` - TRUE or FALSE
 * __Description:__ Check if all arguments have a value set (are non-null).
 * __Usage Exaples:__
@@ -913,9 +922,10 @@ __hasValue__(_arg1_, ..., _argN_)
 
 ### equals
 
-__equals__(_arg1_, _arg2_, ..., _argN_)
+__equals__(_value_, _values..._)
 * __Arguments:__
-  * _arg1_ ... _argN:_ `<String>` or `<Number>` Values to compare. At least one argument is required; additional arguments are optional.
+  * _value:_ `<String>` or `<Number>`
+  * _values...:_ `<String>` or `<Number>` Values to compare. At least one argument is required; additional arguments are optional.
 * __Result:__ `<Boolean>` - TRUE or FALSE
 * __Description:__ Check if two or more values are equal. 
 * __Usage Exaples:__
@@ -932,10 +942,10 @@ __equals__(_arg1_, _arg2_, ..., _argN_)
 
 ### memberOf
 
-__memberOf__(_value_, _arg1_, ..., _argN_)
+__memberOf__(_value_, _values..._)
 * __Arguments:__
   * _value:_ Value to check.
-  * _arg1_ ... _argN:_ Values to compare against the first argument. At least one argument is required; additional arguments are optional.
+  * _values...:_ Values to compare against the first argument. At least one argument is required; additional arguments are optional.
 * __Result:__ `<Boolean>` - TRUE or FALSE
 * __Description:__ Check if the first argument _value_ is equal to any of the other arguments.
 * __Usage Exaples:__
