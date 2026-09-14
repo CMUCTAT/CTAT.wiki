@@ -1403,3 +1403,7 @@ __logicFindAlwaysEqualCounterexample__(_expression1_, _expression2_)
   logicFindAlwaysEqualCounterexample('¬(¬P ∨ ¬Q)', 'P ∨ Q')
   ```
   => `{P: true, Q: false}`
+
+[[Back to top|Logic Expressions]]
+
+**[[Next >> Glossary|Glossary]]**
