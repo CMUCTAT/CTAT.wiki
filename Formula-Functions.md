@@ -444,7 +444,7 @@ __isInteger__(number, _stringOk = true_)
 
 ### isNumber
 
-__isNumber__(_number_, _stringOk_)
+__isNumber__(_number_, _stringOk = true_)
 * __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to test
   * _stringOk:_ `<Boolean>` - option to accept strings (defaults to `true`)
