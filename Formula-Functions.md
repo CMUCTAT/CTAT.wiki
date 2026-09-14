@@ -4,26 +4,30 @@ For more information on how to use functions, see [[Generalizing an example-trac
 
 ## Index
 
-* [Numbers](#Numbers)
+* [Numbers](#numbers)
   * [sum](#sum)
   * [mod](#mod)
-  * [isFactor](#isFactor)
-  * [isMultiple](#isMultiple)
-  * [isUnit](#isUnit)
-  * [isAny](#isAny)
+  * [isFactor](#isfactor)
+  * [isMultiple](#ismultiple)
+  * [isUnit](#isunit)
+  * [isAny](#isany)
   * [gcf](#gcf)
   * [lcm](#lcm)
-  * [inRange](#inRange)
-  * [integerInRange](#integerInRange)
-* [Number String Formatting](#Number-string-formatting)
-  * [fmtDecimal](#fmtDecimal)
-  * [fmtNormal](#fmtNormal)
-  * [fmtDollar](#fmtDollar)
+  * [inRange](#inrange)
+  * [integerInRange](#integerinrange)
+* [Number String Formatting](#number-string-formatting)
+  * [fmtDecimal](#fmtdecimal)
+  * [fmtNormal](#fmtnormal)
+  * [fmtDollar](#fmtdollar)
+* [Number String Tests](#Number-string-tests)
+  * [dollarEquals](#dollarequals)
+  * [matchWithPrecision](#matchwithprecision)
+  * [matchWithoutPrecision](#matchwithoutprecision)
+  * [constantsConform](#constantsconform)
+  * [constantsDollar](#constantsdollar)
 
 -   [chooseRandomly](#chooserandomly)
 -   [concat](#concat)
--   [constantsConform](#constantsconform)
--   [constantsDollar](#constantsdollar)
 -   [equals](#equals)
 -   [firstNonNull](#firstnonnull)
 -   [getDenominator](#getdenominator)
@@ -32,8 +36,6 @@ For more information on how to use functions, see [[Generalizing an example-trac
 -   [isInteger](#isinteger)
 -   [isNumber](#isnumber)
 -   [last](#last)
--   [matchWithoutPrecision](#matchwithoutprecision)
--   [matchWithPrecision](#matchwithprecision)
 -   [memberOf](#memberof)
 -   [plural](#plural)
 -   [printf](#printf)
@@ -267,6 +269,112 @@ __fmtDollar__(_number_, _flags = ""_)
   ```
   => `"You entered $3.00."`
 
+## NUmber String Tests
+
+### dollarEquals
+
+__dollarEquals__(_number_, _values..._)
+* __Arguments:__
+  * _number:_ `<Number>` or `<String>` - number to test
+  * _values...:_ `<Number>...`  or `<String>...` - numeric values to test against
+* __Result:__ `<Boolean>` - a boolean indicating whether the given _number_ is equal to any of the _values..._
+* __Description:__ Returns a boolean which indicates if the given _number_ formatted as a dollar amount is equal to any of the _values..._ formatted as dollar amounts.
+* __Usage Exaples:__
+
+  ```js
+  dollarEquals(9.99, 10)
+  ```
+  => `true`
+
+  ```js
+  dollarEquals(9.999, 10)
+  ```
+  => `true`
+
+### matchWithoutPrecision
+
+__matchWithoutPrecision__(_value_, _number_)
+* __Arguments:__
+  * _value:_ `<Number>` or `<String>` - numeric value to test
+  * _number:_ `<Number>` or `<String>` - number to match against
+* __Result:__ `<Boolean>` - boolean indicating if value matches number
+* __Description:__ Returns a boolean indicating if _value_ matches _number_; if _value_ is more precise than _number_, it will be rounded before it is compared to _number_.
+* __Usage Exaples:__
+
+  ```js
+  matchWithoutPrecision(9.99, 10) 
+  ```
+  => `true`
+
+  ```js
+  matchWithoutPrecision(9.99, 9.999) 
+  ```
+  => `false`
+
+### matchWithPrecision
+
+__matchWithPrecision__(_value_, _number_)
+* __Arguments:__
+  * _value:_ `<Number>` or `<String>` - numeric value to test
+  * _number:_ `<Number>` or `<String>` - number to match against
+* __Result:__ `<Boolean>` - boolean indicating if value matches number
+* __Description:__ Returns a boolean indicating if _value_ matches _number_ numerically and also has the same precision.
+* __Usage Exaples:__
+
+  ```js
+  matchWithPrecision(0.5, .5) 
+  ```
+  => `true`
+
+  ```js
+  matchWithPrecision(0.51, .5) 
+  ```
+  => `false`
+
+### constantsConform
+
+__constantsConform__(_expression_, _patterns..._)
+* __Arguments:__
+  * _expression:_ `<String>` - arithmetic expression
+  * _patterns...:_ `<String>` - regular expressions; At least one pattern is required; additional patterns are optional.
+* __Result:__ `<Boolean>` - boolean indicating if each number in the _expression_ matches at least one of the _patterns..._
+* __Description:__ Returns a boolean indicating if the numbers in the _expression_ conform to one or more of the _patterns..._. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts (d.dd).
+* __Usage Exaples:__
+
+  ```js
+  constantsConform("15 + 8 = x", "\\d+")
+  ```
+  => `true`
+
+  ```js
+  constantsConform("24-x = 7.50", "[0-9]+", "[0-9][.][0-9][0-9]")
+  ```
+  => `true`
+
+### constantsDollar
+
+__constantsDollar__(_expression_)
+* __Arguments:__
+  * _expression:_ `<String>`  - arithmetic expression
+* __Result:__ `<Boolean>` - boolean indicating if numbers are either integers or dollar amounts
+* __Description:__ Returns a boolean indicating if each number in _expression_ is either an integer or a dollars-and-cents (d.dd) value.
+* __Usage Exaples:__
+
+  ```js
+  constantsDollar("25.00")
+  ```
+  => `true`
+
+  ```js
+  constantsDollar("1.50 + 8")
+  ```
+  => `true`
+
+  ```js
+  constantsDollar("1.5 + 8")
+  ```
+  => `false`
+
 
 
 
@@ -276,7 +384,7 @@ __fmtDollar__(_number_, _flags = ""_)
 
 __chooseRandomly__(_arg1_, _arg2_, ..., _argN_)
 * __Arguments:__
-  * _arg1_ ... _argN_ - Values from which to choose. At least one argument is required; additional arguments are optional.
+  * _arg1_ ... _argN:_ Values from which to choose. At least one argument is required; additional arguments are optional.
 * __Result:__ The randomly chosen value.
 * __Description:__ Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
 * __Usage Exaples:__
@@ -290,7 +398,7 @@ __chooseRandomly__(_arg1_, _arg2_, ..., _argN_)
 
 __concat__(_arg1_, _arg2_, ..., _argN_)
 * __Arguments:__
-  * _arg1_ ... _argN_ - `<String>` Strings to concatenate. At least one argument is required; additional arguments are optional.
+  * _arg1_ ... _argN:_ `<String>` Strings to concatenate. At least one argument is required; additional arguments are optional.
 * __Result:__ `<String>` - The result of concatenating all of the arguments as strings.
 * __Description:__ Concatenate two or more strings into one string.
 * __Usage Exaples:__
@@ -300,55 +408,11 @@ __concat__(_arg1_, _arg2_, ..., _argN_)
   ```
   => "You entered 3 pizzas" if the student input is 3.
 
-### constantsConform
-
-__constantsConform__(_expr_, _pattern1_, ..., _patternN_)
-* __Arguments:__
-  * _expr_ - `<String>` An arithmetic expression with numbers
-  * _pattern1_ ... _patternN_ - `<String>` Regular expressions; each number should match one or more patterns. At least one pattern is required; additional patterns are optional.
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Check if the constants in an expression conform to one or more patterns. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts (d.dd).
-* __Usage Exaples:__
-
-  ```js
-  constantsConform("15 + 8 = x", "\d+")
-  ```
-
-  ```js
-  constantsConform("24-x = 7.50", "[0-9]+", "[0-9][.][0-9][0-9]")
-  ```
-  => true if the numeric constants in the expression conform to at least one of the patterns.
-
-
-### constantsDollar
-
-__constantsDollar__(_expr_)
-* __Arguments:__
-  * _expr_ - `<String>` An arithmetic expression
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Check that each number in an expression is either an integer or a dollars-and-cents (d.dd) value.
-* __Usage Exaples:__
-
-  ```js
-  constantsDollar("25.00")
-  ```
-  => true.
-
-  ```js
-  constantsDollar("1.50 + 8")
-  ```
-  => true.
-
-  ```js
-  constantsDollar("1.5 + 8")
-  ```
-  => false.
-
 ### equals
 
 __equals__(_arg1_, _arg2_, ..., _argN_)
 * __Arguments:__
-  * _arg1_ ... _argN_ - `<String>` or `<Number>` Values to compare. At least one argument is required; additional arguments are optional.
+  * _arg1_ ... _argN:_ `<String>` or `<Number>` Values to compare. At least one argument is required; additional arguments are optional.
 * __Result:__ `<Boolean>` - TRUE or FALSE
 * __Description:__ Check if two or more values are equal. 
 * __Usage Exaples:__
@@ -368,7 +432,7 @@ __equals__(_arg1_, _arg2_, ..., _argN_)
 
 __firstNonNull__(_arg1_, ..., _argN_)
 * __Arguments:__
-  * _arg1_ ... _argN_ - Values to search. At least one argument is required; additional arguments are optional.
+  * _arg1_ ... _argN:_ Values to search. At least one argument is required; additional arguments are optional.
 * __Result:__ The left-most non-null argument value. If all values are null, null is returned.
 * __Description:__ Search one or more argument values for the first non-null value.
 * __Usage Exaples:__
@@ -382,7 +446,7 @@ __firstNonNull__(_arg1_, ..., _argN_)
 
 __getDenominator__(_fraction_)
 * __Arguments:__
-  * _fraction_ - `<String>` A fraction string formatted as "nnn/ddd"
+  * _fraction:_ `<String>` A fraction string formatted as "nnn/ddd"
 * __Result:__ `<String>` - Returns the denominator in a fraction string.
 * __Description:__ Get the denominator from a fraction string.
 
@@ -400,7 +464,7 @@ __getDenominator__(_fraction_)
 
 __getNumerator__(_fraction_)
 * __Arguments:__
-  * _fraction_ - `<String>` A fraction string formatted as "nnn/ddd"
+  * _fraction:_ `<String>` A fraction string formatted as "nnn/ddd"
 * __Result:__ `<String>` - Returns the numerator in a fraction string.
 * __Description:__ Get the numerator from a fraction string.
 
@@ -418,7 +482,7 @@ __getNumerator__(_fraction_)
 
 __hasValue__(_arg1_, ..., _argN_)
 * __Arguments:__
-  * _arg1_ ... _argN_ - Variables to check. At least one argument is required; additional arguments are optional.
+  * _arg1_ ... _argN:_ Variables to check. At least one argument is required; additional arguments are optional.
 * __Result:__ `<Boolean>` - TRUE or FALSE
 * __Description:__ Check if all arguments have a value set (are non-null).
 * __Usage Exaples:__
@@ -432,8 +496,8 @@ __hasValue__(_arg1_, ..., _argN_)
 
 __isInteger__(_value_, _toStringOk_)
 * __Arguments:__
-  * _value_ - `<Number>` Number to test
-  * _toStringOk_ - `<Boolean>` Allow the value to be a string (e.g., "25"); if false, value must be numeric (__Optional__)
+  * _value:_ `<Number>` Number to test
+  * _toStringOk:_ `<Boolean>` Allow the value to be a string (e.g., "25"); if false, value must be numeric (__Optional__)
 * __Result:__ `<Boolean>` - TRUE or FALSE
 * __Description:__ Test if the argument is an integer. If _toStringOk_ is not specified, _toStringOk_ defaults to true. => true if the argument can be interpreted as an integer, false otherwise.
 * __Usage Exaples:__
@@ -452,8 +516,8 @@ __isInteger__(_value_, _toStringOk_)
 
 __isNumber__(_value_, _toStringOk_)
 * __Arguments:__
-  * _value_ - `<Number>` Number to test
-  * _toStringOk_ - `<Boolean>` Allow the value to be a string (e.g., "4.20"); if false, value must be numeric (__Optional__)
+  * _value:_ `<Number>` Number to test
+  * _toStringOk:_ `<Boolean>` Allow the value to be a string (e.g., "4.20"); if false, value must be numeric (__Optional__)
 * __Result:__ `<Boolean>` - TRUE or FALSE
 * __Description:__ Test if the argument is an number. If _toStringOk_ is not specified, _toStringOk_ defaults to true. => true if the argument can be interpreted as an number, false otherwise.
 * __Usage Exaples:__
@@ -472,7 +536,7 @@ __isNumber__(_value_, _toStringOk_)
 
 __last__(_arg1_, ..., _argN_)
 * __Arguments:__
-  * _arg1_ ... _argN_ - Arguments to evaluate. At least one argument is required; additional arguments are optional.
+  * _arg1_ ... _argN:_ Arguments to evaluate. At least one argument is required; additional arguments are optional.
 * __Result:__ The evaluation of argument _argN_
 * __Description:__ Evaluates arguments sequentially and => the evaluation of the last argument. This function can be used when you want to execute some other functions for their side effects but return an arbitrary value. 
 * __Usage Exaples:__
@@ -482,42 +546,12 @@ __last__(_arg1_, ..., _argN_)
   ```
   assign the String value "fred" to variable firstName and return the student's input.
 
-### matchWithoutPrecision
-
-__matchWithoutPrecision__(_value_, _number_)
-* __Arguments:__
-  * _value_ - `<Number>` Numeric value to test; if more precise than number, this value will be rounded before it is compared to number.
-  * _number_ - `<Number>` Number to match against
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Check if _value_ matches _number_ exactly or matches after rounding if _value_ is more precise than _number_.
-* __Usage Exaples:__
-
-  ```js
-  matchWithoutPrecision(input, 10) 
-  ```
-  => true if the student input is 9.99.
-
-### matchWithPrecision
-
-__matchWithPrecision__(_value_, _number_)
-* __Arguments:__
-  * _value_ - `<Number>` Numeric value to test; if more precise than number, this value will be rounded before it is compared to number.
-  * _number_ - `<Number>` Number to match against
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Check if _value_ matches _number_ numerically and also has the same precision.
-
-
-  ```js
-  matchWithPrecision(input, .5) 
-  ```
-  => true if student input is 0.5, and => false if student input is 0.51.
-
 ### memberOf
 
 __memberOf__(_value_, _arg1_, ..., _argN_)
 * __Arguments:__
-  * _value_ - Value to check.
-  * _arg1_ ... _argN_ - Values to compare against the first argument. At least one argument is required; additional arguments are optional.
+  * _value:_ Value to check.
+  * _arg1_ ... _argN:_ Values to compare against the first argument. At least one argument is required; additional arguments are optional.
 * __Result:__ `<Boolean>` - TRUE or FALSE
 * __Description:__ Check if the first argument _value_ is equal to any of the other arguments.
 * __Usage Exaples:__
@@ -531,10 +565,10 @@ __memberOf__(_value_, _arg1_, ..., _argN_)
 
 __plural__(_count_, _word_)
 * __Arguments:__
-  * _count_ - `<Integer>` A value specifying whether or not to pluralize word. If count &lt; 2, return _word_, otherwise return the plural form of _word_.
-  * _word_ - `<String>` A string 
-  * _suffixToStrip_ - `<String>` Characters to remove from the end of the word (__Optional__)
-  * _suffixToAdd_ - `<String>` Characters to add to the end of the word (__Optional__)
+  * _count:_ `<Integer>` A value specifying whether or not to pluralize word. If count &lt; 2, return _word_, otherwise return the plural form of _word_.
+  * _word:_ `<String>` A string 
+  * _suffixToStrip:_ `<String>` Characters to remove from the end of the word (__Optional__)
+  * _suffixToAdd:_ `<String>` Characters to add to the end of the word (__Optional__)
 * __Result:__ `<String>` - Singular or plural form of a word
 * __Description:__ Under control of a given count, return the singular or plural form of a word. If the given count is greater than one, make the given word plural by adding an "s". If the given count is greater than one and a suffix to remove and add are specified, make the given word plural by removing a given suffix and appending a different one.
 * __Usage Exaples:__
@@ -563,7 +597,7 @@ Format a string with optional arguments inserted, using C-style "%" format speci
 
 __quote__(_text_)
 * __Arguments:__
-  * _text_ - `<String>` A string to quote
+  * _text:_ `<String>` A string to quote
 * __Result:__ `<String>` - Returns string, quoted. 
 * __Description:__ Quote a given string. Embedded double-quotes are escaped by backslashes.
 * __Usage Exaples:__
@@ -577,9 +611,9 @@ __quote__(_text_)
 
 __regExMatch__(_pattern_, _teststr_, _flags_)
 * __Arguments:__
-  * _pattern_ - `<String>` A regular expression
-  * _teststr_ - `<String>` A string to test
-  * _flags_ - `<String>` Case-insensitive letters for flags for regular expression patterns (__Optional__)
+  * _pattern:_ `<String>` A regular expression
+  * _teststr:_ `<String>` A string to test
+  * _flags:_ `<String>` Case-insensitive letters for flags for regular expression patterns (__Optional__)
 * __Result:__ `<Boolean>` - TRUE or FALSE. 
 * __Description:__ Test whether a regular expression accepts a test string.
 
@@ -599,7 +633,7 @@ __Flags__
 
 __round__(_n_)
 * __Arguments:__
-  * _n_ - `<Number>` A number.
+  * _n:_ `<Number>` A number.
 * __Result:__ `<Integer>` - An integer.
 * __Description:__ Round a number to the closest integer.
 * __Usage Exaples:__
