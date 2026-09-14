@@ -25,6 +25,9 @@ For more information on how to use functions, see [[Generalizing an example-trac
   * [matchWithoutPrecision](#matchwithoutprecision)
   * [constantsConform](#constantsconform)
   * [constantsDollar](#constantsdollar)
+* [String Values]($string-values)
+-   [isInteger](#isinteger)
+-   [isNumber](#isnumber)
 
 -   [chooseRandomly](#chooserandomly)
 -   [concat](#concat)
@@ -33,8 +36,6 @@ For more information on how to use functions, see [[Generalizing an example-trac
 -   [getDenominator](#getdenominator)
 -   [getNumerator](#getnumerator)
 -   [hasValue](#hasvalue)
--   [isInteger](#isinteger)
--   [isNumber](#isnumber)
 -   [last](#last)
 -   [memberOf](#memberof)
 -   [plural](#plural)
@@ -214,7 +215,7 @@ __integerInRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
 __fmtDecimal__(_number_, _precision = 2_)
 * __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to format
-  * _precision:_ `<Number>` or `<String>` - number (integer) of decimal places (optional, defaults to 2)
+  * _precision:_ `<Number>` or `<String>` - number (integer) of decimal places (optional, defaults to `2`)
 * __Result:__ `<String>` - formatted number string
 * __Description:__ Returns a string representing a decimal number with the given precision. If precision is zero, omits the decimal point (i.e., rounds to integer). Precision defaults to 2.
 * __Usage Exaples:__
@@ -234,7 +235,7 @@ __fmtDecimal__(_number_, _precision = 2_)
 __fmtNormal__(_number_, _precision = 6_)
 * __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to format
-  * _precision:_ `<Number>` or `<String>` - number (integer) of significant digits (optional, defaults to 6)
+  * _precision:_ `<Number>` or `<String>` - number (integer) of significant digits (optional, defaults to `6`)
 * __Result:__ `<String>` - formatted number string
 * __Description:__ Returns a string representing a number formatted as a calculator would: as an integer if no fractional part; else with up to 6 decimals, but no trailing zeros.
 * __Usage Exaples:__
@@ -254,7 +255,7 @@ __fmtNormal__(_number_, _precision = 6_)
 __fmtDollar__(_number_, _flags = ""_)
 * __Arguments:__
   * _number:_ `<Number>` or `<String>` - number to format
-  * _flags:_ `<String>` - "i" or "d", or both (optional)
+  * _flags:_ `<String>` - "i" or "d", or both (optional, defaults to none)
 * __Result:__ `<String>` - formatted number string
 * __Description:__ Returns a string representing a decimal number with 2 digits to the right of the decimal. If the _flags_ argument contains an "i", then the string only has the integer dollar amount without the trailing ".00". If _flags_ contains a "d", then the string is prefixed with a dollar sign.
 * __Usage Exaples:__
@@ -293,12 +294,12 @@ __dollarEquals__(_number_, _values..._)
 
 ### matchWithoutPrecision
 
-__matchWithoutPrecision__(_value_, _number_)
+__matchWithoutPrecision__(_number_, _value_)
 * __Arguments:__
-  * _value:_ `<Number>` or `<String>` - numeric value to test
-  * _number:_ `<Number>` or `<String>` - number to match against
-* __Result:__ `<Boolean>` - boolean indicating if value matches number
-* __Description:__ Returns a boolean indicating if _value_ matches _number_; if _value_ is more precise than _number_, it will be rounded before it is compared to _number_.
+  * _number_:_ `<Number>` or `<String>` - number to test
+  * _value:_ `<Number>` or `<String>` - numeric value to match against
+* __Result:__ `<Boolean>` - boolean indicating if number matches value
+* __Description:__ Returns a boolean indicating if _number_ matches _value_; if _number_ is more precise than _value_, it will be rounded before it is compared to _value_.
 * __Usage Exaples:__
 
   ```js
@@ -313,12 +314,12 @@ __matchWithoutPrecision__(_value_, _number_)
 
 ### matchWithPrecision
 
-__matchWithPrecision__(_value_, _number_)
+__matchWithPrecision__(_number_, _value_)
 * __Arguments:__
-  * _value:_ `<Number>` or `<String>` - numeric value to test
-  * _number:_ `<Number>` or `<String>` - number to match against
-* __Result:__ `<Boolean>` - boolean indicating if value matches number
-* __Description:__ Returns a boolean indicating if _value_ matches _number_ numerically and also has the same precision.
+  * _number_:_ `<Number>` or `<String>` - number to test
+  * _value:_ `<Number>` or `<String>` - numeric value to match against
+* __Result:__ `<Boolean>` - boolean indicating if number matches value
+* __Description:__ Returns a boolean indicating if _number_ matches _value_ numerically and also has the same precision.
 * __Usage Exaples:__
 
   ```js
@@ -338,7 +339,7 @@ __constantsConform__(_expression_, _patterns..._)
   * _expression:_ `<String>` - arithmetic expression
   * _patterns...:_ `<String>` - regular expressions; At least one pattern is required; additional patterns are optional.
 * __Result:__ `<Boolean>` - boolean indicating if each number in the _expression_ matches at least one of the _patterns..._
-* __Description:__ Returns a boolean indicating if the numbers in the _expression_ conform to one or more of the _patterns..._. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts (d.dd).
+* __Description:__ Returns a boolean indicating if the numbers in the _expression_ conform to one or more of the _patterns..._. This can be used, e.g., to verify that all the numeric values in an equation are either integers or dollar amounts ("d.dd").
 * __Usage Exaples:__
 
   ```js
@@ -357,7 +358,7 @@ __constantsDollar__(_expression_)
 * __Arguments:__
   * _expression:_ `<String>`  - arithmetic expression
 * __Result:__ `<Boolean>` - boolean indicating if numbers are either integers or dollar amounts
-* __Description:__ Returns a boolean indicating if each number in _expression_ is either an integer or a dollars-and-cents (d.dd) value.
+* __Description:__ Returns a boolean indicating if each number in _expression_ is either an integer or a dollars-and-cents ("d.dd") value.
 * __Usage Exaples:__
 
   ```js
@@ -374,6 +375,99 @@ __constantsDollar__(_expression_)
   constantsDollar("1.5 + 8")
   ```
   => `false`
+
+## String Values
+
+### isInteger
+
+__isInteger__(number, _stringOk = true_)
+* __Arguments:__
+  * _number_:_ `<Number>` or `<String>` - number to test
+  * _stringOk:_ `<Boolean>` - option to accept strings (defaults to `true`)
+* __Result:__ `<Boolean>` - boolean indicating if _number_ is an integer
+* __Description:__ Returns a boolean that indicates if _number_ can be interpreted as an integer. _stringOk_ is an option to accept a numberic string as argument (defaults to `true`).
+* __Usage Exaples:__
+
+  ```js
+  isInteger(3.0)
+  ```
+  => `true`
+
+  ```js
+  isInteger(3.5)
+  ```
+  => `false`
+
+  ```js
+  isInteger(10, false)
+  ```
+  => `true`
+
+  ```js
+  isInteger("10", false)
+  ```
+  => `false`
+
+### isNumber
+
+__isNumber__(_number_, _stringOk_)
+* __Arguments:__
+  * _number_:_ `<Number>` or `<String>` - number to test
+  * _stringOk:_ `<Boolean>` - option to accept strings (defaults to `true`)
+* __Result:__ `<Boolean>` - boolean indicating if _number_ is a number
+* __Description:__ Returns a boolean that indicates if _number_ can be interpreted as a number. _stringOk_ is an option to accept a numberic string as argument (defaults to `true`).
+* __Usage Exaples:__
+
+  ```js
+  isNumber(34.56)
+  ```
+  => `true`
+
+  ```js
+  isNumber("34.56")
+  ```
+  => `true`
+
+  ```js
+  isNumber(6.5, false)
+  ```
+  => `true`
+
+  ```js
+  isNumber("6.5", false)
+  ```
+  => `false`
+
+### isVar
+
+__isVar__(_string__)
+* __Arguments:__
+  * _string_:_ `<String>` - string to test
+* __Result:__ `<Boolean>` - boolean indicating if _string_ is a variable
+* __Description:__ Returns a boolean that indicates if _string_ can be interpreted as a single letter variable. The string can be padded with spaces.
+* __Usage Exaples:__
+
+  ```js
+  isVar("x") 
+  ```
+  => `true`
+
+  ```js
+  isVar("xy")
+  ```
+  => `false`
+
+  ```js
+  isVar("2")
+  ```
+  => `false`
+
+  ```js
+  isVar("x2") 
+  ```
+  => `false`
+
+
 
 
 
@@ -491,46 +585,6 @@ __hasValue__(_arg1_, ..., _argN_)
   hasValue(link1.input, link3.input) 
   ```
   => true if the student has entered input for both link1 and link3.
-
-### isInteger
-
-__isInteger__(_value_, _toStringOk_)
-* __Arguments:__
-  * _value:_ `<Number>` Number to test
-  * _toStringOk:_ `<Boolean>` Allow the value to be a string (e.g., "25"); if false, value must be numeric (__Optional__)
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Test if the argument is an integer. If _toStringOk_ is not specified, _toStringOk_ defaults to true. => true if the argument can be interpreted as an integer, false otherwise.
-* __Usage Exaples:__
-
-  ```js
-  isInteger(input) 
-  ```
-  => true if the student input is 3.0; => false if the student input is 3.5.
-
-  ```js
-  isInteger(x, false) 
-  ```
-  => true if x is 10; => false if x is "10".
-
-### isNumber
-
-__isNumber__(_value_, _toStringOk_)
-* __Arguments:__
-  * _value:_ `<Number>` Number to test
-  * _toStringOk:_ `<Boolean>` Allow the value to be a string (e.g., "4.20"); if false, value must be numeric (__Optional__)
-* __Result:__ `<Boolean>` - TRUE or FALSE
-* __Description:__ Test if the argument is an number. If _toStringOk_ is not specified, _toStringOk_ defaults to true. => true if the argument can be interpreted as an number, false otherwise.
-* __Usage Exaples:__
-
-  ```js
-  isNumber(x) 
-  ```
-  => true if x is an integer or decimal value; => false otherwise.
-
-  ```js
-  isNumber(input, true) 
-  ```
-  => true if the student input is, for example, "6" or 6.5; => false if the student input is 12x.
 
 ### last
 
