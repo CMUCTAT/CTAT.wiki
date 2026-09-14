@@ -26,24 +26,25 @@ For more information on how to use functions, see [[Generalizing an example-trac
   * [constantsConform](#constantsconform)
   * [constantsDollar](#constantsdollar)
 * [String Values]($string-values)
--   [isInteger](#isinteger)
--   [isNumber](#isnumber)
+  * [isInteger](#isinteger)
+  * [isNumber](#isnumber)
+  * [isNumber](#isnumber)
 
--   [chooseRandomly](#chooserandomly)
--   [concat](#concat)
--   [equals](#equals)
--   [firstNonNull](#firstnonnull)
--   [getDenominator](#getdenominator)
--   [getNumerator](#getnumerator)
--   [hasValue](#hasvalue)
--   [last](#last)
--   [memberOf](#memberof)
--   [plural](#plural)
--   [printf](#printf)
--   [quote](#quote)
--   [regExMatch](#regexmatch)
--   [round](#round)
--   [Math and String functions](#math-and-string-functions)
+* [chooseRandomly](#chooserandomly)
+* [concat](#concat)
+* [equals](#equals)
+* [firstNonNull](#firstnonnull)
+* [getDenominator](#getdenominator)
+* [getNumerator](#getnumerator)
+* [hasValue](#hasvalue)
+* [last](#last)
+* [memberOf](#memberof)
+* [plural](#plural)
+* [printf](#printf)
+* [quote](#quote)
+* [regExMatch](#regexmatch)
+* [round](#round)
+* [Math and String functions](#math-and-string-functions)
 
 ## Numbers
 
@@ -270,7 +271,7 @@ __fmtDollar__(_number_, _flags = ""_)
   ```
   => `"You entered $3.00."`
 
-## NUmber String Tests
+## Number String Tests
 
 ### dollarEquals
 
@@ -440,7 +441,7 @@ __isNumber__(_number_, _stringOk_)
 
 ### isVar
 
-__isVar__(_string__)
+__isVar__(_string_)
 * __Arguments:__
   * _string_:_ `<String>` - string to test
 * __Result:__ `<Boolean>` - boolean indicating if _string_ is a variable
