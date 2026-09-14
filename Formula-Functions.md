@@ -28,7 +28,7 @@ For more information on how to use functions, see [[Generalizing an example-trac
 * [String Values]($string-values)
   * [isInteger](#isinteger)
   * [isNumber](#isnumber)
-  * [isNumber](#isnumber)
+  * [isVar](#isvar)
 * [chooseRandomly](#chooserandomly)
 * [concat](#concat)
 * [equals](#equals)
