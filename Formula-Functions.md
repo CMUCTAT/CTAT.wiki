@@ -30,6 +30,9 @@ For more information on how to use functions, see [[Generalizing an example-trac
   * [isNumber](#isnumber)
   * [isVar](#isvar)
 * [Fraction Strings](#fraction-strings)
+  * [makeFraction](#makefraction)
+  * [getSign](#getsign)
+  * [getWhole](#getwhole)
   * [getNumerator](#getnumerator)
   * [getDenominator](#getdenominator)
 * [Others](#others)
@@ -471,13 +474,63 @@ __isVar__(_string_)
 
 ## Fraction Strings
 
+### makeFraction
+
+__makeFraction__(_sign_, _whole_, _numerator_, _demoninator_)
+* __Arguments:__
+  * _sign:_
+  * _whole:_
+  * _numerator:_
+  * _denominator:_
+* __Result:__ `
+* __Description:__
+
+### getSign
+
+__getSign__(_fraction_)
+* __Arguments:__
+  * _fraction:_ `<String>` - fraction string formatted as "nnn/ddd" or "iii nnn/ddd"
+* __Result:__ `<String>` - the sign string
+* __Description:__ Returns a string representing the sign of _fraction_, which is expected to represent a simple fraction ("nnn/ddd") or a mixed fraction ("iii nnn/ddd"). Returns an empty string if the sign is missing, or `null` if the argument is not a valid fraction representation.
+* __Usage Exaples:__
+
+  ```js
+  getSign("13/687")
+  ```
+  => `""`
+
+  ```js
+  getSign("-3 4/5")
+  ```
+  => `"-"`
+
+### getWhole
+
+__getWhole__(_fraction_)
+* __Arguments:__
+  * _fraction:_ `<String>` - fraction string formatted as "nnn/ddd" or "iii nnn/ddd"
+* __Result:__ `<String>` - the whole string
+* __Description:__ Returns a string representing the whole part of _fraction_, which is expected to represent a simple fraction ("nnn/ddd") or a mixed fraction ("iii nnn/ddd"). Returns `"0"` if _fraction_ is a simple fraction, or `null` if the argument is not a valid fraction representation.
+* __Usage Exaples:__
+
+  ```js
+  getWhole("13/687")
+  ```
+  => `""`
+
+  ```js
+  getWhole("-3 4/5")
+  ```
+  => `"-3"`
+
 ### getNumerator
 
 __getNumerator__(_fraction_)
 * __Arguments:__
   * _fraction:_ `<String>` - fraction string formatted as "nnn/ddd" or "iii nnn/ddd"
 * __Result:__ `<String>` - the numerator string
-* __Description:__ Returns a string representing the numerator of _fraction_, which is expected to represent a fraction in "nnn/ddd" or "iii nnn/ddd" format. Returns `null` if the argument is not a valid fraction representation.
+* __Description:__ Returns a string representing the numerator of _fraction_, which is expected to represent a simple fraction ("nnn/ddd") or a mixed fraction ("iii nnn/ddd"). Returns `null` if the argument is not a valid fraction representation.
+* __Usage Exaples:__
 
   ```js
   getNumerator("13/687")
@@ -485,7 +538,7 @@ __getNumerator__(_fraction_)
   => `"13"`
 
   ```js
-  getNumerator("3 4/5")
+  getNumerator("-3 4/5")
   ```
   => `"4"`
 
@@ -495,7 +548,8 @@ __getDenominator__(_fraction_)
 * __Arguments:__
   * _fraction:_ `<String>` - fraction string formatted as "nnn/ddd" or "iii nnn/ddd"
 * __Result:__ `<String>` - the denominator string
-* __Description:__ Returns a string representing the denominator of _fraction_, which is expected to represent a fraction in "nnn/ddd" or "iii nnn/ddd" format. Returns `null` if the argument is not a valid fraction representation.
+* __Description:__ Returns a string representing the denominator of _fraction_, which is expected to represent a simple fraction ("nnn/ddd") or a mixed fraction ("iii nnn/ddd"). Returns `null` if the argument is not a valid fraction representation.
+* __Usage Exaples:__
 
   ```js
   getDenominator("13/687")
@@ -503,7 +557,7 @@ __getDenominator__(_fraction_)
   => "687".
 
   ```js
-  getDenominator("3 4/5")
+  getDenominator("-3 4/5")
   ```
   => "5".
 
