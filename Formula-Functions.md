@@ -1010,7 +1010,7 @@ __setMatches__(_string1_, _string2_, _delimiter = ";"_)
 
 ### pointInRange
 
-__pointInRange__(_point_, _x_, _y_, _xTolerance_, _yTolerance_) or  
+__pointInRange__(_point_, _x_, _y_, _xTolerance_, _yTolerance_) -or-  
 __pointInRange__(_point_, _point2_, _xTolerance_, _yTolerance_)
 - __Arguments:__
   * _point:_ `<String>` - string representing a point
@@ -1058,14 +1058,14 @@ __hasPoint__(_list_, _point_)
 
 ### plural
 
-__plural__(_count_, _word_, _strip_, _add_)
+__plural__(_count_, _word_, _strip_ = "", _add = ""_)
 - __Arguments:__
-  * _count:_ `<Integer>` A value specifying whether or not to pluralize word. If count &lt; 2, return _word_, otherwise return the plural form of _word_.
-  * _word:_ `<String>` A string 
-  * _strip:_ `<String>` Characters to remove from the end of the word (__Optional__)
-  * _add:_ `<String>` Characters to add to the end of the word (__Optional__)
-- __Result:__ `<String>` - Singular or plural form of a word
-- __Description:__ Under control of a given count, return the singular or plural form of a word. If the given count is greater than one, make the given word plural by adding an "s". If the given count is greater than one and a suffix to remove and add are specified, make the given word plural by removing a given suffix and appending a different one.
+  * _count:_ `<Integer>` - value specifying whether or not to pluralize word
+  * _word:_ `<String>` - word string 
+  * _strip:_ `<String>` - characters to remove from the end of the word (optional, defaults to "")
+  * _add:_ `<String>` Characters to add to the end of the word (optional, defaults to "")
+- __Result:__ `<String>` - singular or plural form of _word_
+- __Description:__ Under control of a given _count_, return the singular or plural form of _word_. If the given _count_ is greater than 1, make the given _word_ plural by adding an "s". If the given _count_ is greater than 1 and suffixes to remove and add are specified (_strip_ and _add_), make the given _word_ plural by removing _strip_ and appending _add_.
 - __Usage Exaples:__
 
   ```js
@@ -1078,62 +1078,74 @@ __plural__(_count_, _word_, _strip_, _add_)
   ```
   => `"data"`
 
+
 ## Value Lists
 
 ### chooseRandomly
 
 __chooseRandomly__(_values..._)
 - __Arguments:__
-  * _values...:_ Values from which to choose. At least one argument is required; additional arguments are optional.
-- __Result:__ The randomly chosen value.
-- __Description:__ Choose one of two or more argument values at random. Values can be strings, numbers, variables, etc.
+  * _values...:_ `<Any>` - values from which to choose; at least one argument is required; additional arguments are optional
+- __Result:__ `<Any>` - the randomly chosen value
+- __Description:__ Returns one of two or more argument values chosen at random. Values can be strings, numbers, variables, etc.
 - __Usage Exaples:__
 
   ```js
   chooseRandomly("x", "y", "z")
   ```
-  => "x", "y", or "z".
+  => `"y"`
 
 ### firstNonNull
 
 __firstNonNull__(_values..._)
 - __Arguments:__
-  * _values...:_ Values to search. At least one argument is required; additional arguments are optional.
-- __Result:__ The left-most non-null argument value. If all values are null, null is returned.
-- __Description:__ Search one or more argument values for the first non-null value.
+  * _values...:_ `<Any>` - values to search; at least one argument is required; additional arguments are optional
+- __Result:__ `<Any>` - the left-most non-null argument value
+- __Description:__ Returns the first of the argument values which is non-`null`. If all values are `null` or `undefined`, `null` is returned.
 - __Usage Exaples:__
 
   ```js
-  firstNonNull(x, y, 0)
+  firstNonNull(undefined, "5", 0)
   ```
-  => 5 if the variable "y" is set to 5 and the variable "x" has no value set.
+  => `"5"`
 
 ### valueOrZero
 
 __valueOrZero__(_values..._)
-- __Arguments:__
-- __Result:__ 
-- __Description:__ 
+  * _values...:_ `<Any>` - values to search; at least one argument is required; additional arguments are optional
+- __Result:__ `<Any>` - the left-most non-null argument value
+- __Description:__ Returns the first of the argument values which is non-`null`. If all values are `null` or `undefined`, `0` is returned.
 - __Usage Exaples:__
 
   ```js
+  valueOrZero(null, 5)
   ```
-  =>
+  => `5`
 
+  ```js
+  valueOrZero(null, undefined)
+  ```
+  => `0`
 
 ### hasValue
 
 __hasValue__(_values..._)
 - __Arguments:__
-  * _values...:_ Variables to check. At least one argument is required; additional arguments are optional.
-- __Result:__ `<Boolean>` - TRUE or FALSE
-- __Description:__ Check if all arguments have a value set (are non-null).
+  * _values...:_ `<Any>` - values to check; At least one argument is required; additional arguments are optional
+- __Result:__ `<Boolean>` - boolean indicating if all values are non-`null`
+- __Description:__ Returns a boolean testing whether all arguments have a value set (are non-null).
 - __Usage Exaples:__
 
   ```js
-  hasValue(link1.input, link3.input) 
+  hasValue("1", "2") 
   ```
-  => true if the student has entered input for both link1 and link3.
+  => `true`
+
+  ```js
+  hasValue("1", undefined) 
+  ```
+  => `false`
+
 
 ## Value Tests
 
@@ -1141,36 +1153,46 @@ __hasValue__(_values..._)
 
 __equals__(_value_, _values..._)
 - __Arguments:__
-  * _value:_ `<String>` or `<Number>`
-  * _values...:_ `<String>` or `<Number>` Values to compare. At least one argument is required; additional arguments are optional.
-- __Result:__ `<Boolean>` - TRUE or FALSE
-- __Description:__ Check if two or more values are equal. 
+  * _value:_ `<String>` or `<Number>`- value to check
+  * _values...:_ `<String>...` or `<Number>...` - values to compare against
+- __Result:__ `<Boolean>` - boolean indicating if _value_ is equal to all of _values..._
+- __Description:__ Returns a boolean testing whether _value_ is equal to all of the items in _values..._. If _value_ is a number or a string representing a number, the items in _values..._ are also interpreted as numbers.
 - __Usage Exaples:__
 
   ```js
-  equals(0, x, input)
+  equals(0, "0")
   ```
-  => false if the variable "x" is set to 0 but the student input is 1.
+  => `true`
 
   ```js
-  equals("addition", input)
+  equals(0, "0", 1)
   ```
-  => true if the student input is "addition".
+  => `false`
+
+  ```js
+  equals("addition", "addition")
+  ```
+  => `true`
 
 ### memberOf
 
 __memberOf__(_value_, _values..._)
 - __Arguments:__
-  * _value:_ Value to check.
-  * _values...:_ Values to compare against the first argument. At least one argument is required; additional arguments are optional.
-- __Result:__ `<Boolean>` - TRUE or FALSE
-- __Description:__ Check if the first argument _value_ is equal to any of the other arguments.
+  * _value:_ `<String>` or `<Number>`- value to check
+  * _values...:_ `<String>...` or `<Number>...` - values to compare against
+- __Result:__ `<Boolean>` - boolean indicating if _value_ is equal to any of _values..._
+- __Description:__ Returns a boolean testing whether _value_ is equal to any of the items in _values..._. If _value_ is a number or a string representing a number, the items in _values..._ are also interpreted as numbers.
 - __Usage Exaples:__
 
   ```js
-  memberOf(input, x, y, z) 
+  memberOf(0, "0", 1) 
   ```
-  => true if the student input is "x", "y", or "z".
+  => `true`
+
+  ```js
+  memberOf(2, "0", 1)
+  ```
+  => `false`
 
 
 
