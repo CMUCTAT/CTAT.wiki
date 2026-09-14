@@ -1010,7 +1010,7 @@ __setMatches__(_string1_, _string2_, _delimiter = ";"_)
 
 ### pointInRange
 
-__pointInRange__(_point_, _x_, _y_, _xTolerance_, _yTolerance_) or
+__pointInRange__(_point_, _x_, _y_, _xTolerance_, _yTolerance_) or  
 __pointInRange__(_point_, _point2_, _xTolerance_, _yTolerance_)
 - __Arguments:__
   * _point:_ `<String>` - string representing a point
