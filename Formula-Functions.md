@@ -4,6 +4,7 @@ Many of the functions below return `null` if any of their arguments are not prop
 
 For more information on how to use functions in example-tracing tutors, see [[Generalizing an example-tracing tutor with formulas|using-formulas]]. Below are the functions provided by CTAT:
 
+
 ## Index
 
 - [Numbers](#numbers)
@@ -78,6 +79,7 @@ For more information on how to use functions in example-tracing tutors, see [[Ge
    * [equals](#equals)
    * [memberOf](#memberof)
 - [Math and String functions](#math-and-string-functions)
+
 
 ## Numbers
 
@@ -242,6 +244,7 @@ __integerInRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
   ```
   => `true`
 
+
 ## Number String Formatting
 
 ### fmtDecimal
@@ -303,6 +306,7 @@ __fmtDollar__(_number_, _flags = ""_)
   concat("You entered ", fmtDollar("3", "d"), ".") 
   ```
   => `"You entered $3.00."`
+
 
 ## Number String Tests
 
@@ -410,6 +414,7 @@ __constantsDollar__(_expression_)
   ```
   => `false`
 
+
 ## String Values
 
 ### isInteger
@@ -500,6 +505,7 @@ __isVar__(_string_)
   isVar("x2") 
   ```
   => `false`
+
 
 ## Fraction Strings
 
@@ -780,6 +786,7 @@ __rationalEquals__(_number1_, _number2_)
   ```
   => `true`
 
+
 ## Division Strings
 
 ### getDividend
@@ -864,32 +871,54 @@ __divEvaluate__(_expression_)
   ```
   => `null`
 
+
 ## Quantity Strings
 
 ### matchQuantNumber
 
 __matchQuantNumber__(_quantity_, _value_, _precision_)
 * __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _quantity:_ `<Number>` or `<String>` - number or string representing a quantity, possibly having a unit
+  * _value:_ `<Number>` - target value to match
+  * _precision:_ `<Number>` - match precision
+* __Result:__ `<Boolean>` - boolean testing whether the _quantity_ number is in the range _value_ ± _precision_
+* __Description:__ The _quantity_ argument can be a number or a string representing a number alone or followed by a unit. Returns a boolean indicating whether the number prefix in _quantity_ is in the range _value_ ± _precision_.
 * __Usage Exaples:__
 
   ```js
+  matchQuantNumber("3.5l", 3, 0.5)
   ```
-  =>
+  => `true`
 
+  ```js
+  matchQuantNumber("3.5m3", 3.2, 0.2)
+  ```
+  => `false`
 
 ### matchQuantUnit
 
 __matchQuantUnit__(_quantity_, _units..._)
 * __Arguments:__
-* __Result:__ 
-* __Description:__ 
+  * _quantity:_ `<Number>` or `<String>` - number or string representing a quantity, possibly having a unit
+  * _units...:_ `<String>...` - unit strings to compare against
+* __Result:__ `<Boolean>` - boolean testing whether the unit part of _quantity_ matches any of the given _units..._
+* __Description:__ The _quantity_ argument can be a number or a string representing a number alone or followed by a unit. Returns a boolean indicating whether the unit suffix in _quantity_ matches any of the unit strings given by _units..._. If the unit part is missing it will return `false`.
 * __Usage Exaples:__
 
   ```js
+  matchQuantUnit(3.5, 'l', 'm3')
   ```
-  =>
+  => `false`
+
+  ```js
+  matchQuantUnit("3.5l", 'l', 'm3')
+  ```
+  => `true`
+
+  ```js
+  matchQuantUnit("3.5m3", 'l', 'm3')
+  ```
+  => `true`
 
 
 ## Strings
