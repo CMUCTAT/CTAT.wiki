@@ -330,7 +330,7 @@ __dollarEquals__(_number_, _values..._)
 
 __matchWithoutPrecision__(_number_, _value_)
 * __Arguments:__
-  * _number_:_ `<Number>` or `<String>` - number to test
+  * _number:_ `<Number>` or `<String>` - number to test
   * _value:_ `<Number>` or `<String>` - numeric value to match against
 * __Result:__ `<Boolean>` - boolean indicating if number matches value
 * __Description:__ Returns a boolean indicating if _number_ matches _value_; if _number_ is more precise than _value_, it will be rounded before it is compared to _value_.
@@ -350,7 +350,7 @@ __matchWithoutPrecision__(_number_, _value_)
 
 __matchWithPrecision__(_number_, _value_)
 * __Arguments:__
-  * _number_:_ `<Number>` or `<String>` - number to test
+  * _number:_ `<Number>` or `<String>` - number to test
   * _value:_ `<Number>` or `<String>` - numeric value to match against
 * __Result:__ `<Boolean>` - boolean indicating if number matches value
 * __Description:__ Returns a boolean indicating if _number_ matches _value_ numerically and also has the same precision.
@@ -416,7 +416,7 @@ __constantsDollar__(_expression_)
 
 __isInteger__(number, _stringOk = true_)
 * __Arguments:__
-  * _number_:_ `<Number>` or `<String>` - number to test
+  * _number:_ `<Number>` or `<String>` - number to test
   * _stringOk:_ `<Boolean>` - option to accept strings (defaults to `true`)
 * __Result:__ `<Boolean>` - boolean indicating if _number_ is an integer
 * __Description:__ Returns a boolean that indicates if _number_ can be interpreted as an integer. _stringOk_ is an option to accept a numberic string as argument (defaults to `true`).
@@ -446,7 +446,7 @@ __isInteger__(number, _stringOk = true_)
 
 __isNumber__(_number_, _stringOk_)
 * __Arguments:__
-  * _number_:_ `<Number>` or `<String>` - number to test
+  * _number:_ `<Number>` or `<String>` - number to test
   * _stringOk:_ `<Boolean>` - option to accept strings (defaults to `true`)
 * __Result:__ `<Boolean>` - boolean indicating if _number_ is a number
 * __Description:__ Returns a boolean that indicates if _number_ can be interpreted as a number. _stringOk_ is an option to accept a numberic string as argument (defaults to `true`).
@@ -476,7 +476,7 @@ __isNumber__(_number_, _stringOk_)
 
 __isVar__(_string_)
 * __Arguments:__
-  * _string_:_ `<String>` - string to test
+  * _string:_ `<String>` - string to test
 * __Result:__ `<Boolean>` - boolean indicating if _string_ is a variable
 * __Description:__ Returns a boolean that indicates if _string_ can be interpreted as a single letter variable. The string can be padded with spaces.
 * __Usage Exaples:__
