@@ -578,6 +578,125 @@ __getDenominator__(_fraction_)
   ```
   => "5".
 
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+## Division Strings
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+## Quantity Strings
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
 ## Strings
 
 ### quote
@@ -593,6 +712,42 @@ __quote__(_text_)
   concat("How many ", quote(input), " dogs?") 
   ```
   => "How many "big" dogs?" when the student input is "big".
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
 
 ### regExMatch
 
@@ -615,6 +770,44 @@ __Flags__
   regExMatch("x|y", input, "i") 
   ```
   => true if the student input is "x", "X", "y", or "Y".
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+## Sets
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+## Point Strings
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
 
 ## Words
 
@@ -641,6 +834,15 @@ __plural__(_count_, _word_)
   => "data" as the plural form of "datum".
 
 ## Value Lists
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
 
 ### last
 
@@ -683,6 +885,15 @@ __firstNonNull__(_arg1_, ..., _argN_)
   firstNonNull(x, y, 0)
   ```
   => 5 if the variable "y" is set to 5 and the variable "x" has no value set.
+
+###
+
+____(__)
+* __Arguments:__
+* __Result:__ 
+* __Description:__ 
+* __Usage Exaples:__
+
 
 ### hasValue
 
