@@ -1280,13 +1280,13 @@ __memberOf__(_value_, _values..._)
 
 CTAT supports directly all constants and functions defined in Javascript in classes String, Number, and Math. For a reference of these functions see links below:
 
-[W3Schools JS String Reference](https://www.w3schools.com/JS/js_string_reference.asp)
-[W3Schools JS Number Reference](https://www.w3schools.com/JS/js_number_reference.asp)
-[W3Schools JS Math Reference](https://www.w3schools.com/JS/js_math_reference.asp)
+[W3Schools JS String Reference](https://www.w3schools.com/JS/js_string_reference.asp) 
+[W3Schools JS Number Reference](https://www.w3schools.com/JS/js_number_reference.asp)  
+[W3Schools JS Math Reference](https://www.w3schools.com/JS/js_math_reference.asp)  
 
-- [MDN String Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)
-- [MDN Number Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)
-- [MDN Math Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math)
+[MDN String Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String) 
+[MDN Number Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number) 
+[MDN Math Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math)  
 
 - __Usage Exaples:__
 
