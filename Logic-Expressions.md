@@ -1406,4 +1406,4 @@ __logicFindAlwaysEqualCounterexample__(_expression1_, _expression2_)
 
 [[Back to top|Logic Expressions]]
 
--*[[Next >> Glossary|Glossary]]**
+__[[Next >> Glossary|Glossary]]__
