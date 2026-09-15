@@ -1,11 +1,103 @@
 CTAT also comes with a module that allows manipulation of propositional logic expressions. The module consists of a grammar and a library of functions for parsing, generating, evaluating, searching, testing, comparing, and performing various transformations on logic expressions. 
 
-## Top Index
+## Index
 
+- [Top Index](#top-index)
 - [Logic Language](#logic-language)
+  * [Operator precedence and associativity](#operator-precedence-and-associativity)
+  * [Language/parser options](#languageparser-options)
 - [Transformation Rules](#transformation-rules)
+  * [Transformation Rules Index](#transformation-rules-index)
+  * [truthValues](#truthvalues)
+  * [domination](#domination)
+  * [complement](#complement)
+  * [identity](#identity)
+  * [idempotence](#idempotence)
+  * [absorption](#absorption)
+  * [inverseAbsorption](#inverseabsorption)
+  * [commutativity](#commutativity)
+  * [associativity](#associativity)
+  * [distributivity](#distributivity)
+  * [deMorgan](#demorgan)
+  * [doubleNegation](#doublenegation)
+  * [negativeConjunction](#negativeconjunction)
+  * [negativeDisjunction](#negativedisjunction)
+  * [implication](#implication)
+  * [negativeImplication](#negativeimplication)
+  * [negativeImplicationToImplication](#negativeimplicationtoimplication)
+  * [biimplication](#biimplication)
+  * [biimplicationToImplication](#biimplicationtoimplication)
+  * [exclusiveDisjunction](#exclusivedisjunction)
+  * [exclusiveDisjunctionToImplication](#exclusivedisjunctiontoimplication)
 - [Tests](#tests)
+  * [Test Index](#test-index)
+  * [atomic](#atomic)
+  * [constant](#constant)
+  * [negationOperator](#negationoperator)
+  * [conjunctionOperator](#conjunctionoperator)
+  * [disjunctionOperator](#disjunctionoperator)
+  * [negativeConjunctionOperator](#negativeconjunctionoperator)
+  * [negativeDisjunctionOperator](#negativedisjunctionoperator)
+  * [junctionOperator](#junctionoperator)
+  * [negativeJunctionOperator](#negativejunctionoperator)
+  * [implicationOperator](#implicationoperator)
+  * [negativeImplicationOperator](#negativeimplicationoperator)
+  * [biimplicationOperator](#biimplicationoperator)
+  * [exclusiveDisjunctionOperator](#exclusivedisjunctionoperator)
+  * [binaryOperator](#binaryoperator)
+  * [normalFormOperators](#normalformoperators)
+  * [atomicNegation](#atomicnegation)
+  * [atomicConjunction](#atomicconjunction)
+  * [atomicDisjunction](#atomicdisjunction)
 - [Functions](#functions)
+  * [Function Index](#function-index)
+- [Basic Functions](#basic-functions)
+  * [logicSetOptions](#logicsetoptions)
+  * [logicParse](#logicparse)
+  * [logicGetError](#logicgeterror)
+  * [logicStringify](#logicstringify)
+  * [logicEvaluate](#logicevaluate)
+  * [logicSort](#logicsort)
+- [Expression Inspection](#expression-inspection)
+  * [logicGetOperators](#logicgetoperators)
+  * [logicGetVariables](#logicgetvariables)
+  * [logicGetOperands](#logicgetoperands)
+  * [logicGetExpression](#logicgetexpression)
+- [Expression Search](#expression-search)
+  * [logicFindOperator](#logicfindoperator)
+  * [logicFindExpression](#logicfindexpression)
+  * [logicFindRuleApplications](#logicfindruleapplications)
+- [Expression Transformations](#expression-transformations)
+  * [logicApplyRule](#logicapplyrule)
+  * [logicApplyRules](#logicapplyrules)
+  * [logicCreateExpression](#logiccreateexpression)
+  * [logicReplaceExpression](#logicreplaceexpression)
+  * [logicDeleteExpression](#logicdeleteexpression)
+- [Expression Simplifications](#expression-simplifications)
+  * [logicSimplifyNNF](#logicsimplifynnf)
+  * [logicSimplifyCNF](#logicsimplifycnf)
+  * [logicSimplifyDNF](#logicsimplifydnf)
+  * [logicSimplify](#logicsimplify)
+- [Basic Expression Tests](#basic-expression-tests)
+  * [logicValid](#logicvalid)
+  * [logicValued](#logicvalued)
+  * [logicSorted](#logicsorted)
+- [Expression Normal Form Tests](#expression-normal-form-tests)
+  * [logicCheckTests](#logicchecktests)
+  * [logicCheckNNF](#logicchecknnf)
+  * [logicCheckCNF](#logiccheckcnf)
+  * [logicCheckDNF](#logiccheckdnf)
+- [Expression Simplification Tests](#expression-simplification-tests)
+  * [logicSimplifiedNNF](#logicsimplifiednnf)
+  * [logicSimplifiedCNF](#logicsimplifiedcnf)
+  * [logicSimplifiedDNF](#logicsimplifieddnf)
+  * [logicSimplified](#logicsimplified)
+- [Expression Comparison Tests](#expression-comparison-tests)
+  * [logicIdentical](#logicidentical)
+  * [logicEqual](#logicequal)
+  * [logicEquivalent](#logicequivalent)
+  * [logicAlwaysEqual](#logicalwaysequal)
+  * [logicFindAlwaysEqualCounterexample](#logicfindalwaysequalcounterexample)
 
 ## Logic Language
 
@@ -27,7 +119,7 @@ The logic expressions accepted by the logic grammar consist of a set of operands
 
 For generated expressions, the grammar will use the first symbol in each group by default. This can be changed through the use of language options, see below.
 
-#### Examples of propositional logic expressions
+__Examples of propositional logic expressions__
 
 ```
 ¬(¬P ∨ ¬Q)
@@ -58,14 +150,14 @@ The accepted language can be customized through a number of options set with the
 
 - __strictParentheses__: In strict parentheses mode all binary operator subexpressions need to be enclosed in parentheses when used as operands in other expressions. In non-strict parentheses mode there's no such requirement, the parser using usual rules of precedence and associativity to interpret the expression. The default is `false`.
 
-  #### Examples of strict parentheses mode expressions
+  __Examples of strict parentheses mode expressions__
 
   ```
   ¬P ∨ (¬R ∧ Q)
   (P ∨ R) ∨ Q
   ```
 
-  #### Examples of non-strict parentheses mode expressions
+  __Examples of non-strict parentheses mode expressions__
 
   ```
   ¬P ∨ ¬R ∧ Q
