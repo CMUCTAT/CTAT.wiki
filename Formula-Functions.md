@@ -70,7 +70,7 @@ For more information on how to use functions in example-tracing tutors, see [[Ge
   * [hasValue](#hasvalue)
   * [equals](#equals)
   * [memberOf](#memberof)
-- [Math and String functions](#math-and-string-functions)
+- [String, Number, and Math functions](#string-number-and-math-functions)
 
 
 ## Numbers
@@ -1276,7 +1276,7 @@ __memberOf__(_value_, _values..._)
   => `false`
 
 
-### Math and String functions
+### String, Number, and Math functions
 
 CTAT supports directly all constants and functions defined in Javascript in classes String, Number, and Math. For a reference of these functions see links below:
 
@@ -1286,9 +1286,9 @@ CTAT supports directly all constants and functions defined in Javascript in clas
 
 [MDN String Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String)  
 [MDN Number Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number)  
-[MDN Math Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math)  
+[MDN Math Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math)     
 
-- __Usage Exaples:__
+- __Usage Examples:__
 
   ```js
   equals("5", sqrt(25)) 
