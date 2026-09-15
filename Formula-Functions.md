@@ -1276,21 +1276,21 @@ __memberOf__(_value_, _values..._)
   => `false`
 
 
-
 ### Math and String functions
-CTAT supports basic Math and String functions commonly defined in Java and JavaScript. Properties and constants, such as `Math.PI`, are not generally supported, though some may work in JavaScript. For convenience, links to the Java documentation are provided below:
--   <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/Math.html" class="ext-link"><span class="icon"> </span>java.lang.Math</a>
--   <a href="http://docs.oracle.com/javase/7/docs/api/java/lang/String.html" class="ext-link"><span class="icon"> </span>java.lang.String</a>
+
+CTAT supports directly all constants and functions defined in Javascript in classes String, Number, and Math. For a reference of these functions see links below:
+
 - __Usage Exaples:__
-  ```js
-  equals(input, Math.sqrt(value1)) 
-  ```
-  => true if the student input is "5" and value1 is 25.
 
   ```js
-  String.toLowerCase(input) 
+  equals("5", sqrt(25)) 
   ```
-  => "e" if the student input is "E".
+  => `true`
+
+  ```js
+  toLowerCase("E") 
+  ```
+  => `"e"`
 
 [[Back to top|Formula Functions]]
 
