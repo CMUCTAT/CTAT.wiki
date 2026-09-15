@@ -1,84 +1,92 @@
-CTAT defines functions can be used in formulas to match student input and customize hint and error messages in example-tracing tutors. These formulas can be used in the CTAT link editor.
+CTAT defines functions that can be used in JS formulas to match student input and customize hint and error messages in example-tracing tutors. These formulas can be used in the CTAT link editor. The functions can also be used on the right-hand side of Nools rules.
 
-Many of the functions below return `null` if any of their arguments are not proper values for the function.
-
-For more information on how to use functions in example-tracing tutors, see [[Generalizing an example-tracing tutor with formulas|using-formulas]]. Below are the functions provided by CTAT:
+For more information on how to use functions in example-tracing tutors, see [[Generalizing an example-tracing tutor with formulas|using-formulas]]. Below are the functions provided by CTAT. Many of the functions below return `null` if any of their arguments are not proper values for the function.
 
 
 ## Index
 
 - [Numbers](#numbers)
-   * [sum](#sum)
-   * [mod](#mod)
-   * [isFactor](#isfactor)
-   * [isMultiple](#ismultiple)
-   * [isUnit](#isunit)
-   * [isAny](#isany)
-   * [gcf](#gcf)
-   * [lcm](#lcm)
-   * [inRange](#inrange)
-   * [integerInRange](#integerinrange)
+  * [sum](#sum)
+  * [mod](#mod)
+  * [isFactor](#isfactor)
+  * [isMultiple](#ismultiple)
+  * [isUnit](#isunit)
+  * [isAny](#isany)
+  * [gcf](#gcf)
+  * [lcm](#lcm)
+  * [inRange](#inrange)
+  * [integerInRange](#integerinrange)
 - [Number String Formatting](#number-string-formatting)
-   * [fmtDecimal](#fmtdecimal)
-   * [fmtNormal](#fmtnormal)
-   * [fmtDollar](#fmtdollar)
+  * [fmtDecimal](#fmtdecimal)
+  * [fmtNormal](#fmtnormal)
+  * [fmtDollar](#fmtdollar)
 - [Number String Tests](#number-string-tests)
-   * [dollarEquals](#dollarequals)
-   * [matchWithoutPrecision](#matchwithoutprecision)
-   * [matchWithPrecision](#matchwithprecision)
-   * [constantsConform](#constantsconform)
-   * [constantsDollar](#constantsdollar)
+  * [dollarEquals](#dollarequals)
+  * [matchWithoutPrecision](#matchwithoutprecision)
+  * [matchWithPrecision](#matchwithprecision)
+  * [constantsConform](#constantsconform)
+  * [constantsDollar](#constantsdollar)
 - [String Values](#string-values)
-   * [isInteger](#isinteger)
-   * [isNumber](#isnumber)
-   * [isVar](#isvar)
+  * [isInteger](#isinteger)
+  * [isNumber](#isnumber)
+  * [isVar](#isvar)
 - [Fraction Strings](#fraction-strings)
-   * [makeFraction](#makefraction)
-   * [getSign](#getsign)
-   * [getWhole](#getwhole)
-   * [getNumerator](#getnumerator)
-   * [getDenominator](#getdenominator)
-   * [convertToMixed](#converttomixed)
-   * [convertToImproper](#converttoimproper)
-   * [evaluateFraction](#evaluatefraction)
-   * [simplifyFraction](#simplifyfraction)
-   * [simplifiedFraction](#simplifiedfraction)
-   * [fractionEquals](#fractionequals)
-   * [simplifiedFractionEquals](#simplifiedfractionequals)
-   * [rationalEquals](#rationalequals)
+  * [makeFraction](#makefraction)
+  * [getSign](#getsign)
+  * [getWhole](#getwhole)
+  * [getNumerator](#getnumerator)
+  * [getDenominator](#getdenominator)
+  * [convertToMixed](#converttomixed)
+  * [convertToImproper](#converttoimproper)
+  * [evaluateFraction](#evaluatefraction)
+  * [simplifyFraction](#simplifyfraction)
+  * [simplifiedFraction](#simplifiedfraction)
+  * [fractionEquals](#fractionequals)
+  * [simplifiedFractionEquals](#simplifiedfractionequals)
+  * [rationalEquals](#rationalequals)
 - [Division Strings](#division-strings)
-   * [getDividend](#getdividend)
-   * [getDivisor](#getdivisor)
-   * [divEvaluate](#divevaluate)
+  * [getDividend](#getdividend)
+  * [getDivisor](#getdivisor)
+  * [divEvaluate](#divevaluate)
 - [Quantity Strings](#quantity-strings)
-   * [matchQuantNumber](#matchquantnumber)
-   * [matchQuantUnit](#matchquantunit)
+  * [matchQuantNumber](#matchquantnumber)
+  * [matchQuantUnit](#matchquantunit)
 - [Strings](#strings)
-   * [quote](#quote)
-   * [compact](#compact)
-   * [equalsIgnoreCase](#equalsignorecase)
-   * [rm1coeff](#rm1coeff)
+  * [quote](#quote)
+  * [compact](#compact)
+  * [equalsIgnoreCase](#equalsignorecase)
+  * [rm1coeff](#rm1coeff)
 - [Sets](#sets)
-   * [setMatches](#setmatches)
+  * [setMatches](#setmatches)
 - [Point Strings](#point-strings)
-   * [pointInRange](#pointinrange)
-   * [hasPoint](#haspoint)
+  * [pointInRange](#pointinrange)
+  * [hasPoint](#haspoint)
 - [Words](#words)
-   * [plural](#plural)
+  * [plural](#plural)
 - [Value Lists](#value-lists)
-   * [chooseRandomly](#chooserandomly)
-   * [firstNonNull](#firstnonnull)
-   * [valueOrZero](#valueorzero)
-   * [hasValue](#hasvalue)
-- [Value Tests](#value-tests)
-   * [equals](#equals)
-   * [memberOf](#memberof)
+  * [chooseRandomly](#chooserandomly)
+  * [firstNonNull](#firstnonnull)
+  * [valueOrZero](#valueorzero)
+  * [hasValue](#hasvalue)
+  * [equals](#equals)
+  * [memberOf](#memberof)
 - [Math and String functions](#math-and-string-functions)
 
 
 ## Numbers
 
-These functions perform additional usual operations or tests on numbers.
+These functions perform additional usual operations or tests on numbers. They usually can take either numbers or numeric strings as arguments and return numbers or booleans.
+
+- [sum](#sum)
+- [mod](#mod)
+- [isFactor](#isfactor)
+- [isMultiple](#ismultiple)
+- [isUnit](#isunit)
+- [isAny](#isany)
+- [gcf](#gcf)
+- [lcm](#lcm)
+- [inRange](#inrange)
+- [integerInRange](#integerinrange)
 
 ### sum
 
@@ -242,6 +250,12 @@ __integerInRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
 
 ## Number String Formatting
 
+These functions generate strings representing numbers in specific formats.
+
+- [fmtDecimal](#fmtdecimal)
+- [fmtNormal](#fmtnormal)
+- [fmtDollar](#fmtdollar)
+
 ### fmtDecimal
 
 __fmtDecimal__(_number_, _precision = 2_)
@@ -304,6 +318,14 @@ __fmtDollar__(_number_, _flags = ""_)
 
 
 ## Number String Tests
+
+These functions test whether their arguments represent numbers of specific formats or are equal to specific values.
+
+- [dollarEquals](#dollarequals)
+- [matchWithoutPrecision](#matchwithoutprecision)
+- [matchWithPrecision](#matchwithprecision)
+- [constantsConform](#constantsconform)
+- [constantsDollar](#constantsdollar)
 
 ### dollarEquals
 
@@ -412,6 +434,12 @@ __constantsDollar__(_expression_)
 
 ## String Values
 
+These functions test input strings for formats representing constants or variables.
+
+- [isInteger](#isinteger)
+- [isNumber](#isnumber)
+- [isVar](#isvar)
+
 ### isInteger
 
 __isInteger__(number, _stringOk = true_)
@@ -503,6 +531,22 @@ __isVar__(_string_)
 
 
 ## Fraction Strings
+
+These functions perform operations and tests on strings representing simple and mixed fractions.
+
+- [makeFraction](#makefraction)
+- [getSign](#getsign)
+- [getWhole](#getwhole)
+- [getNumerator](#getnumerator)
+- [getDenominator](#getdenominator)
+- [convertToMixed](#converttomixed)
+- [convertToImproper](#converttoimproper)
+- [evaluateFraction](#evaluatefraction)
+- [simplifyFraction](#simplifyfraction)
+- [simplifiedFraction](#simplifiedfraction)
+- [fractionEquals](#fractionequals)
+- [simplifiedFractionEquals](#simplifiedfractionequals)
+- [rationalEquals](#rationalequals)
 
 ### makeFraction
 
@@ -784,6 +828,12 @@ __rationalEquals__(_number1_, _number2_)
 
 ## Division Strings
 
+These functions work with expression strings that represent a division.
+
+- [getDividend](#getdividend)
+- [getDivisor](#getdivisor)
+- [divEvaluate](#divevaluate)
+
 ### getDividend
 
 __getDividend__(_expression_)
@@ -869,6 +919,11 @@ __divEvaluate__(_expression_)
 
 ## Quantity Strings
 
+These functions deal with strings representing quantities, that is they are values followed by units.
+
+- [matchQuantNumber](#matchquantnumber)
+- [matchQuantUnit](#matchquantunit)
+
 ### matchQuantNumber
 
 __matchQuantNumber__(_quantity_, _value_, _precision_)
@@ -917,6 +972,13 @@ __matchQuantUnit__(_quantity_, _units..._)
 
 
 ## Strings
+
+These are some generic functions on strings.
+
+- [quote](#quote)
+- [compact](#compact)
+- [equalsIgnoreCase](#equalsignorecase)
+- [rm1coeff](#rm1coeff)
 
 ### quote
 
@@ -984,6 +1046,10 @@ __rm1coeff__(_string_)
 
 ## Sets
 
+These functions perform operations on strings representing sets of values separated by a delimiter.
+
+- [setMatches](#setmatches)
+
 ### setMatches
 
 __setMatches__(_string1_, _string2_, _delimiter = ";"_)
@@ -1007,6 +1073,11 @@ __setMatches__(_string1_, _string2_, _delimiter = ";"_)
 
 
 ## Point Strings
+
+These functions work with strings or objects that represent 2-dimensional points.
+
+- [pointInRange](#pointinrange)
+- [hasPoint](#haspoint)
 
 ### pointInRange
 
@@ -1056,6 +1127,10 @@ __hasPoint__(_list_, _point_)
 
 ## Words
 
+These functions work on strings representing language words.
+
+- [plural](#plural)
+
 ### plural
 
 __plural__(_count_, _word_, _strip_ = "", _add = ""_)
@@ -1079,7 +1154,16 @@ __plural__(_count_, _word_, _strip_ = "", _add = ""_)
   => `"data"`
 
 
-## Value Lists
+## Value Lists 
+
+These functions perform operations on lists of general values.
+
+- [chooseRandomly](#chooserandomly)
+- [firstNonNull](#firstnonnull)
+- [valueOrZero](#valueorzero)
+- [hasValue](#hasvalue)
+- [equals](#equals)
+- [memberOf](#memberof)
 
 ### chooseRandomly
 
@@ -1146,9 +1230,6 @@ __hasValue__(_values..._)
   ```
   => `false`
 
-
-## Value Tests
-
 ### equals
 
 __equals__(_value_, _values..._)
@@ -1213,4 +1294,4 @@ CTAT supports basic Math and String functions commonly defined in Java and JavaS
 
 [[Back to top|Formula Functions]]
 
--*[[Next >> Arithmetic Expressions|Arithmetic Expressions]]**
+__[[Next >> Arithmetic Expressions|Arithmetic Expressions]]__
