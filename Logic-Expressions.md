@@ -2,7 +2,6 @@ CTAT also comes with a module that allows manipulation of propositional logic ex
 
 ## Index
 
-- [Top Index](#top-index)
 - [Logic Language](#logic-language)
   * [Operator precedence and associativity](#operator-precedence-and-associativity)
   * [Language/parser options](#languageparser-options)
