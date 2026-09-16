@@ -1302,4 +1302,4 @@ CTAT supports directly all constants and functions defined in Javascript in clas
 
 [[Back to top|Formula Functions]]
 
-__[[Next >> Arithmetic Expressions|Arithmetic Expressions]]__
+__[[Next >> Formula Actions|Formula Actions]]__
