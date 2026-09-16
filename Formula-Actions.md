@@ -17,7 +17,7 @@ __goToState__(_state_)
 ### goToStartState
 
 __goToStartState__()
-- __Arguments:__
+- __Arguments:__ - none
 - __Result:__ - none
 - __Description:__ Returns the behavior graph to the start state.
 
