@@ -1,4 +1,4 @@
-These functions are performing actions on the current CTAT behaviour graph as side effects.
+These functions are performing actions on the current CTAT behavior graph as side effects.
 
 ## Index
 
@@ -12,14 +12,14 @@ __goToState__(_state_)
 - __Arguments:__
   * _state:_ `<String>` - state name
 - __Result:__ - none
-- __Description:__ Moves the graph to the specified state.
+- __Description:__ Moves the behavior graph to the specified state.
 
 ### goToStartState
 
 __goToStartState__()
 - __Arguments:__
 - __Result:__ - none
-- __Description:__ Returns the graph to the start state.
+- __Description:__ Returns the behavior graph to the start state.
 
 ### performInterfaceAction
 
