@@ -29,7 +29,7 @@ __performInterfaceAction(_selection_, _action_, _input_)__
   * _action:_ `<String>` - action name
   * _input:_ `<String>` - input value
 - __Result:__ - none
-- __Description:__ Simulates the student preforming an interface action specified by _selection_, _action_, _input_. For more information on SAI's see .
+- __Description:__ Simulates the student preforming an interface action specified by _selection_, _action_, _input_. For more information on SAI's see [[CTAT Behavior Graphs|CTAT Behavior Graphs]].
 
 [[Back to top|Formula Actions]]
 
