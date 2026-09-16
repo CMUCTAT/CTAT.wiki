@@ -7,20 +7,27 @@
 ### goToState
 
 __goToState__(_state_)
-
-Move the graph to the specified state.
+- __Arguments:__
+  * _state:_ `<String>` - state name
+- __Result:__ - none
+- __Description:__ Moves the graph to the specified state.
 
 ### goToStartState
 
 __goToStartState__()
-
-Return the graph to the start state.
+- __Arguments:__
+- __Result:__ - none
+- __Description:__ Returns the graph to the start state.
 
 ### performInterfaceAction
 
 __performInterfaceAction(_selection_, _action_, _input_)__
-
-Send any delayed feedback messages.
+- __Arguments:__
+  * _selection:_ `<String>` - selection name
+  * _action:_ `<String>` - action name
+  * _input:_ `<String>` - input value
+- __Result:__ - none
+- __Description:__ Simulates the student preforming an interface action specified by _selection_, _action_, _input_. For more information on SAI's see .
 
 [[Back to top|Formula Actions]]
 
