@@ -1,3 +1,5 @@
+These functions are performing actions on the current CTAT behaviour graph as side effects.
+
 ## Index
 
 - [goToState](#gotostate)
