@@ -23,7 +23,7 @@ __goToStartState__()
 
 ### performInterfaceAction
 
-__performInterfaceAction(_selection_, _action_, _input_)__
+__performInterfaceAction__(_selection_, _action_, _input_)
 - __Arguments:__
   * _selection:_ `<String>` - selection name
   * _action:_ `<String>` - action name
