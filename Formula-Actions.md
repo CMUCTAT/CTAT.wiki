@@ -1,18 +1,27 @@
--   [deliverDelayedFeedback](#deliverdelayedfeedback)
--   [goToStartState](#gotostartstate)
--   [runProcess](#runprocess)
+## Index
 
-deliverDelayedFeedback
-----------------------
+- [goToState](#gotostate)
+- [goToStartState](#gotostartstate)
+- [performInterfaceAction](#performinterfaceaction)
 
-Send any delayed feedback messages.
+### goToState
 
-goToStartState
---------------
+__goToState__(_state_)
+
+Move the graph to the specified state.
+
+### goToStartState
+
+__goToStartState__()
 
 Return the graph to the start state.
 
-runProcess
-----------
+### performInterfaceAction
 
-Experimental class for running an external process.
+__performInterfaceAction(_selection_, _action_, _input_)__
+
+Send any delayed feedback messages.
+
+[[Back to top|Formula Actions]]
+
+__[[Next >> Arithmetic Expressions|Arithmetic Expressions]]__
