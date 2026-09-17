@@ -1,4 +1,5 @@
-CTAT also comes with a module that allows manipulation of propositional logic expressions. The module consists of a grammar and a library of functions for parsing, generating, evaluating, searching, testing, comparing, and performing various transformations on logic expressions. 
+CTAT also comes with a module that allows manipulation of propositional logic expressions. Similarly to the algebra expressions module, this module consists of a grammar and a library of functions for parsing, generating, evaluating, searching, testing, comparing, and performing various transformations on logic expressions. 
+
 
 ## Index
 
@@ -96,23 +97,26 @@ CTAT also comes with a module that allows manipulation of propositional logic ex
     + [logicAlwaysEqual](#logicalwaysequal)
     + [logicFindAlwaysEqualCounterexample](#logicfindalwaysequalcounterexample)
 
+
 ## Logic Language
 
 The logic expressions accepted by the logic grammar consist of a set of operands connected with operators specific to propositional logic. Parentheses can also be used to group subexpressions inside larger expressions (or even around the whole expression, although it won't have any effect in this case).
 
 - Operands can be either logic variables (representing propositions) or logic constants (_true_ and _false_).
-  * Logic variables are represented by single letters, either upper case or lower case, optionally followed by one or more digits.
-  * Logic constants are represented by the symbols `⊤`, `TRUE`, `true`, `T`, `1` for _true_, and `⊥`, `FALSE`, `false`, `F`, `0` for _false_.
+  * Logic variables as single letters, either upper case or lower case, optionally followed by one or more digits.
+  * Logic constants as the symbols `⊤`, `TRUE`, `true`, `T`, `1` for _true_, and `⊥`, `FALSE`, `false`, `F`, `0` for _false_.
 - Operators are any of the following list, in precedence order (with the associated accepted representations):
-  * _NOT_: negation, unary operator represented by one of: `¬`, `~`, `!`, `-`
-  * _NAND_: negated conjunction, binary operator represented by one of: `⊼`, `↑`, `~/\`, `~&`, `~&&`, `!/\`, `!&`, `!&&`, `-/\`, `-&`, `-&&`
-  * _AND_: conjunction, binary operator represented by one of: `∧`, `/\`, `&`, `&&`, `*`, `.`
-  * _NOR_: negated disjunction, binary operator represented by one of: `⊽`, `↓`, `~\/`, `~|`, `~||`, `!\/`, `!|`, `!||`, `-\/`, `-|`, `-||`
-  * _OR_: disjunction, binary operator represented by one of: `∨`, `\/`, `|`, `||`, `+`
-  * _NIF_: negated implication, binary operator represented by one of: `↛`, `⇏`, `⊅`, `≠>`, `~>`
-  * _IF_: implication, binary operator represented by one of: `→`, `⇒`, `⊃`, `=>`, `->`
-  * _XOR_: exclusive disjunction, binary operator represented by one of: `⊕`, `≠`, `≢`, `⊻`, `^`, `<~>`
-  * _IFF_: bi-implication, binary operator represented by one of: `↔`, `⇔`, `≡`, `⊙`, `<=>`, `<->`, `=`
+  * _LPAREN_: left parenthesis, unary operator: `(`
+  * _RPAREN_: right parenthesis, unary operator: `)`
+  * _NOT_: negation, unary operator: `¬`, `~`, `!`, `-`
+  * _NAND_: negated conjunction, binary operator: `⊼`, `↑`, `~/\`, `~&`, `~&&`, `!/\`, `!&`, `!&&`, `-/\`, `-&`, `-&&`
+  * _AND_: conjunction, binary operator: `∧`, `/\`, `&`, `&&`, `*`, `.`
+  * _NOR_: negated disjunction, binary operator: `⊽`, `↓`, `~\/`, `~|`, `~||`, `!\/`, `!|`, `!||`, `-\/`, `-|`, `-||`
+  * _OR_: disjunction, binary operator: `∨`, `\/`, `|`, `||`, `+`
+  * _NIF_: negated implication, binary operator: `↛`, `⇏`, `⊅`, `≠>`, `~>`
+  * _IF_: implication, binary operator: `→`, `⇒`, `⊃`, `=>`, `->`
+  * _XOR_: exclusive disjunction, binary operator: `⊕`, `≠`, `≢`, `⊻`, `^`, `<~>`
+  * _IFF_: bi-implication, binary operator: `↔`, `⇔`, `≡`, `⊙`, `<=>`, `<->`, `=`
 
 For generated expressions, the grammar will use the first symbol in each group by default. This can be changed through the use of language options, see below.
 
@@ -170,6 +174,7 @@ The accepted language can be customized through a number of options set with the
 - __strictConstants__: In strict constants mode the grammar will only accept constants represented as one of the symbols in the list given as the _constantSymbols_ option. In non-strict constants mode the grammar will accept all constant symbols listed above. The default is `false`.
 
 - __parseErrors__: When set to `true`, it lets functions raise an exception on errors like ungrammatical expressions. When `false`, in case of an error these functions return `null`.
+
 
 ## Transformation Rules
 
@@ -376,6 +381,7 @@ Some of the functions below take one or a list of transformation rules, and they
   * _reverse:_  
   `(P → ¬Q) ∧ (¬Q → P)` => `P ⊕ Q`
 
+
 ## Tests
 
 Function [logicCheckTests](#logicchecktests) below can take a list of tests to apply to a given expression. The section lists the tests currently implemented. The last four tests are used in specific normal form tests.
@@ -454,6 +460,7 @@ Function [logicCheckTests](#logicchecktests) below can take a list of tests to a
 
 ### atomicDisjunction
 - __Description:__ Verifies whether all disjunctions are at the atomic level, as it would result from repeated application of the [distributivity](#distributivity)  transformation rule of disjunction over conjunction.
+
 
 ## Functions
 
