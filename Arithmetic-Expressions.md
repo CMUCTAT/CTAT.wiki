@@ -1,10 +1,75 @@
--   [algEquiv, algEquivalent](#algequiv-algEquivalent)
--   [algEquivTerms](#algequivterms)
--   [algEquivTermsSameOrder](#algequivtermssameorder)
--   [algEval](#algeval)
--   [eval](#eval)
--   [expressionMatches](#expressionMatches)
--   [isAlgValid](#isalgvalid)
+CTAT comes with a module that allows manipulation of algebra expressions. The module consists of a grammar and a library of functions for parsing, generating, searching, testing, comparing, and performing transformations on algebra expressions.
+
+## Index
+
+
+## Algebra Language
+
+The algebra expressions accepted by the grammar consist of a set of operands connected with algebra operators. Parentheses can be used to group operands and operators. 
+
+- The grammar supports the following operands:
+  * Variables as single letters, upper or lower case (e.g., `x`, `y`, `z`)
+  * Numbers as decimals (e.g., `1`, `2.5`, `-3`, `4e+10`), binary (e.g. `0b101`), octal (e.g., `0o77`), or hexadecimal (e.g., `0xFF`)
+  * Constants (e.g., `pi`, `E`)
+  * Unknown (`?`)
+- The grammar supports the following operators, with their representations, in precedence order from highest to lowest:
+  * _LPAREN_: left parenthesis, unary operator: `(`
+  * _RPAREN_: right parenthesis, unary operator: `)`
+  * _EXP_: exponentiation, binary operator: `^`, `**`
+  * _SQRT_: square root, unary operator: `|`, `√`
+  * _CURT_: cube root, unary operator: `∛`
+  * _UPLUS_: positive sign, unary operator: `+`
+  * _UMINUS_: negative sign, unary operator: `-`
+  * _TIMES_: multiplication, binary operator: `*`, `×`, `·`, `` (empty operator)
+  * _DIVIDE_: division, binary operator: `/`, `÷`
+  * _IDIVIDE_: integer division, binary operator: `//`
+  * _REM_: remainder, binary operator: `%`
+  * _PLUS_: addition, binary operator: `+`
+  * _MINUS_: subtraction, binary operator: `-`
+  * _LESS_: less than, binary operator: `<`
+  * _LESSEQUAL_: less than or equal to, binary operator: `<=`, `≤`
+  * _GREATER_: greater than, binary operator: `>`
+  * _GREATEREQUAL_: greater than or equal to, binary operator: `>=`, `≥`
+  * _EQUAL_: equal to, binary operator: `=`, `==`
+  * _NOTEQUAL_: not equal to, binary operator: `!=`, `/=`, `<>`, `≠`
+
+For generated expressions, the grammar will use the first symbol in each group by default.
+
+__Examples of algebra expressions__
+
+```
+2x^2 + 3x - 5
+7x > 5y
+2x + |3 = 5
+```
+
+### Operator precedence and associativity
+
+The grammar applies the following precedence and associativity to the accepted operators, where lower numbers mean greater precedence.
+
+| Operator | Precedence | Associativity |
+| -------- | ---------- | ------------- |
+| EXP | 1 | right |
+| SQRT | 1 | right |
+| UPLUS | 2 | none |
+| UMINUS | 2 | none |
+| TIMES | 4 | left |
+| DIVIDE | 4 | left |
+| IDIVIDE | 4 | left |
+| REM | 4 | left |
+| PLUS | 5 | left |
+| MINUS | 6 | left |
+| LESS | 7 | none |
+| LESSEQUAL | 8 | none |
+| GREATER | 9 | none |
+| GREATEREQUAL | 9 | none |
+| EQUAL | 10 | none |
+| NOTEQUAL | 10 | none |
+
+
+## Transformation Rules
+
+
 
 algEquiv, algEquivalent
 -----------------------
