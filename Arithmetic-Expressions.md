@@ -74,34 +74,32 @@ Some of the functions below take one or a list of transformation rules, and they
 ### flatten
 - __Description:__ Flatten an expression by removing redundant parentheses and converting negation and division to addition and multiplication respectively.
 - __Formulas:__
-  `a + (b + c)` => `a + b + c`
-  `a - (b + c)` => `a + -b + -c`
-  `a * (b * c)` => `a * b * c`
+  `a + (b + c)` => `a + b + c` 
+  `a - (b + c)` => `a + -b + -c`  
+  `a * (b * c)` => `a * b * c`  
   `a / (b * c)` => `a * 1/b * 1/c`
 
 ### removeIdentity
 - __Description:__ Remove identity elements from an expression.
 - __Formulas:__
-  `a + 0` => `a`
-  `a - 0` => `a`
-  `a * 1` => `a`
-  `a / 1` => `a`
-  `a^0` => `1`
+  `a + 0` => `a`  
+  `a - 0` => `a`  
+  `a * 1` => `a`  
+  `a / 1` => `a`  
+  `a^0` => `1`  
   `a^1` => `a`
 
 
-algEquiv, algEquivalent
------------------------
+### algEquivalent
 
-**algEquiv**(_expression1_, _expression2_[, _sameOrder_]) or **algEquivalent**(_expression1_, _expression2_[, _sameOrder_])
-  * **Arguments**:
+__algEquivalent__(_expression1_, _expression2_[, _sameOrder_])
+- __Arguments:__
     * _expression1_ - `<String>` An algebraic expression
     * _expression2_ - `<String>` An algebraic expression
     * _sameOrder_ - `<Boolean>` Whether to require terms to be in the same order [optional, default is false]
-  * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Determine whether 2 algebraic expressions are equivalent when fully simplified. 
-
-**Example Usage**
+- __Returns:__ `<Boolean>` - TRUE or FALSE
+- __Description:__ Determine whether 2 algebraic expressions are equivalent when fully simplified. 
+  __Usage Examples:__
 
 ``` wiki
 algEquiv(input, "4x+9")
@@ -121,17 +119,15 @@ More examples of behavior, where == and != indicate that the function returns tr
 | 2(x + x - 3) + 5\*2 | ==  | 5\*2 + (x + x + (-3))2    |
 
 
-algEquivTerms
--------------
+### algEquivTerms
 
-**algEquivTerms**(_expression1_, _expression2_)
-  * **Arguments**:
+__algEquivTerms__(_expression1_, _expression2_)
+- __Arguments:__
     * _expression1_ - `<String>` An algebraic expression
     * _expression2_ - `<String>` An algebraic expression
-  * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative operands, redundant parentheses and notational variants (2\*x and 2x). 
-
-**Example Usage**
+- __Returns:__ `<Boolean>` - TRUE or FALSE
+- __Description:__ Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative operands, redundant parentheses and notational variants (2\*x and 2x). 
+  __Usage Examples:__
 
 ``` wiki
 algEquivTerms(input, "4x+9")
@@ -151,17 +147,15 @@ More examples of behavior, where == and != indicate that the function returns tr
 | 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
 | 2(x + x - 3) + 5\*2 | ==  | 5\*2 + (x + x + (-3))2    |
 
-algEquivTermsSameOrder
-----------------------
+### algEquivTermsSameOrder
 
-**algEquivTermsSameOrder**(_expression1_, _expression2_)
-  * **Arguments**:
+__algEquivTermsSameOrder__(_expression1_, _expression2_)
+- __Arguments:__
     * _expression1_ - `<String>` An algebraic expression
     * _expression2_ - `<String>` An algebraic expression
-  * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative factor, redundant parentheses and notational variants (2\*x and 2x). Unlike algEquivTerms, it will require that addends be in the same order. 
-
-**Example Usage**
+- __Returns:__ `<Boolean>` - TRUE or FALSE
+- __Description:__ Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative factor, redundant parentheses and notational variants (2\*x and 2x). Unlike algEquivTerms, it will require that addends be in the same order. 
+  __Usage Examples:__
 
 ``` wiki
 algEquivTermsSameOrder(input, "4x+9")
@@ -181,16 +175,14 @@ More examples of behavior, where == and != indicate that the function returns tr
 | 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
 | 2(x + x - 3) + 5\*2 | !=  | 5\*2 + (x + x + (-3))2    |
 
-algEval
--------
+### algEval
 
-**algEval**(_expression1_)
-  * **Arguments**:
+__algEval__(_expression1_)
+- __Arguments:__
     * _expression1_ - `<String>` An algebraic expression
-  * **Returns**: `<Number>` - Result of evaluating the expression
-  * **Description**: Attempt to evaluate an expression given the variable table and BRD-specific settings. 
-
-**Example Usage**
+- __Returns:__ `<Number>` - Result of evaluating the expression
+- __Description:__ Attempt to evaluate an expression given the variable table and BRD-specific settings. 
+  __Usage Examples:__
 
 ``` wiki
 algEval("4x+9")
@@ -198,14 +190,12 @@ algEval("4x+9")
 
 returns 41 if x=8 in the variable table.
 
-eval
-----
+### eval
 
 Simplify an expression. 
 
 > In most cases, it is unnecessary to use the eval function explicitly in formulas. Instead, you can use the expression itself as the formula, e.g., "input/2".
-
-**Example Usage**
+  __Usage Examples:__
 
 ``` wiki
 eval(input/2)
@@ -213,21 +203,18 @@ eval(input/2)
 
 returns 5 if the student input is 10.
 
-expressionMatches
------------------
+### expressionMatches
 
-Same as **algEquivalent**(_expression1_, _expression2_, true); see [algequiv, algEquivalent](#algequiv-algequivalent)
+Same as __algEquivalent__(_expression1_, _expression2_, true); see [algequiv, algEquivalent](#algequiv-algequivalent)
 
-isAlgValid
-----------
+### isAlgValid
 
-**isAlgValid**(_expression_)
-  * **Arguments**:
+__isAlgValid__(_expression_)
+- __Arguments:__
     * _expression_ - `<String>` An algebraic expression
-  * **Returns**: `<Boolean>` - TRUE or FALSE
-  * **Description**: Determine whether the argument is a valid algebraic expression.
-
-**Example Usage**
+- __Returns:__ `<Boolean>` - TRUE or FALSE
+- __Description:__ Determine whether the argument is a valid algebraic expression.
+  __Usage Examples:__
 
 ``` wiki
 isAlgValid(input) 
@@ -237,4 +224,4 @@ returns true if the student input is "3y+2x+4"; returns false if the student inp
 
 [[Back to top|Arithmetic Expressions]]
 
-**[[Next >> Logic Expressions|Logic Expressions]]**
+__[[Next >> Logic Expressions|Logic Expressions]]__
