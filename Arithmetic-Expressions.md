@@ -69,7 +69,7 @@ The grammar applies the following precedence and associativity to the accepted o
 
 ## Transformation Rules
 
-Some of the functions below take one or a list of transformation rules, and they apply those rules to expressions given as arguments. These rules correspond to algebra axioms or theorems. Here's a list of the rules that can be applied to expressions. The transformation formulas below are considered formula schemas, in that the variables can be consistently substituted with any other expressions.
+Some of the functions below take one or a list of transformation rules, and they apply those rules to expressions given as arguments. Transformations are also useful in expression simplification. These rules correspond to algebra axioms or theorems. Here's a list of the rules that can be applied to expressions. The transformation formulas below are considered formula schemas, in that the variables can be consistently substituted with any other expressions.
 
 ### flatten
 - __Description:__ Flatten an expression by removing redundant parentheses and converting negation and division to addition and multiplication respectively.
