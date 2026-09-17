@@ -17,10 +17,9 @@ The algebra expressions accepted by the grammar consist of a set of operands con
   * _RPAREN_: right parenthesis, unary operator: `)`
   * _EXP_: exponentiation, binary operator: `^`, `**`
   * _SQRT_: square root, unary operator: `|`, `√`
-  * _CURT_: cube root, unary operator: `∛`
   * _UPLUS_: positive sign, unary operator: `+`
   * _UMINUS_: negative sign, unary operator: `-`
-  * _TIMES_: multiplication, binary operator: `*`, `×`, `·`, `` (empty operator)
+  * _TIMES_: multiplication, binary operator: `*`, `×`, `·`, ` ` (empty operator)
   * _DIVIDE_: division, binary operator: `/`, `÷`
   * _IDIVIDE_: integer division, binary operator: `//`
   * _REM_: remainder, binary operator: `%`
@@ -47,28 +46,48 @@ __Examples of algebra expressions__
 
 The grammar applies the following precedence and associativity to the accepted operators, where lower numbers mean greater precedence.
 
-| Operator | Precedence | Associativity |
-| -------- | ---------- | ------------- |
-| EXP | 1 | right |
-| SQRT | 1 | right |
-| UPLUS | 2 | none |
-| UMINUS | 2 | none |
-| TIMES | 4 | left |
-| DIVIDE | 4 | left |
-| IDIVIDE | 4 | left |
-| REM | 4 | left |
-| PLUS | 5 | left |
-| MINUS | 6 | left |
-| LESS | 7 | none |
-| LESSEQUAL | 8 | none |
-| GREATER | 9 | none |
-| GREATEREQUAL | 9 | none |
-| EQUAL | 10 | none |
-| NOTEQUAL | 10 | none |
+| Operator     | Precedence | Associativity |
+| ------------ | ---------- | ------------- |
+| EXP          | 1          | right         |
+| SQRT         | 1          | right         |
+| CURT         | 1          | right         |
+| UPLUS        | 2          | none          |
+| UMINUS.      | 2          | none          |
+| TIMES        | 4          | left          |
+| DIVIDE.      | 4          | left          |
+| IDIVIDE      | 4          | left          |
+| REM          | 4          | left          |
+| PLUS         | 5          | left          |
+| MINUS        | 6          | left          |
+| LESS         | 7          | none          |
+| LESSEQUAL    | 8          | none          |
+| GREATER      | 9          | none          |
+| GREATEREQUAL | 9          | none          |
+| EQUAL        | 10         | none          |
+| NOTEQUAL     | 10         | none          |
 
 
 ## Transformation Rules
 
+Some of the functions below take one or a list of transformation rules, and they apply those rules to expressions given as arguments. These rules correspond to algebra axioms or theorems. Here's a list of the rules that can be applied to expressions. The transformation formulas below are considered formula schemas, in that the variables can be consistently substituted with any other expressions.
+
+### flatten
+- __Description:__ Flatten an expression by removing redundant parentheses and converting negation and division to addition and multiplication respectively.
+- __Formulas:__
+  `a + (b + c)` => `a + b + c`
+  `a - (b + c)` => `a + -b + -c`
+  `a * (b * c)` => `a * b * c`
+  `a / (b * c)` => `a * 1/b * 1/c`
+
+### removeIdentity
+- __Description:__ Remove identity elements from an expression.
+- __Formulas:__
+  `a + 0` => `a`
+  `a - 0` => `a`
+  `a * 1` => `a`
+  `a / 1` => `a`
+  `a^0` => `1`
+  `a^1` => `a`
 
 
 algEquiv, algEquivalent
