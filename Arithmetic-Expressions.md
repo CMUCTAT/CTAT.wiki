@@ -73,15 +73,15 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ### flatten
 - __Description:__ Flatten an expression by removing redundant parentheses and converting negation and division to addition and multiplication respectively.
-- __Formulas:__
-  `a + (b + c)` => `a + b + c` 
+- __Formulas:__  
+  `a + (b + c)` => `a + b + c`  
   `a - (b + c)` => `a + -b + -c`  
   `a * (b * c)` => `a * b * c`  
   `a / (b * c)` => `a * 1/b * 1/c`
 
 ### removeIdentity
 - __Description:__ Remove identity elements from an expression.
-- __Formulas:__
+- __Formulas:__  
   `a + 0` => `a`  
   `a - 0` => `a`  
   `a * 1` => `a`  
