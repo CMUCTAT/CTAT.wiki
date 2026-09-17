@@ -89,6 +89,36 @@ Some of the functions below take one or a list of transformation rules, and they
   `a^0` => `1`  
   `a^1` => `a`
 
+### computeConstants
+- __Description:__ Compute the value of constant expressions.
+- __Formulas:__  
+  `a + b` => `c` if a and b are constants and c is the sum of a and b  
+  `a - b` => `c` if a and b are constants and c is the difference of a and b  
+  `a * b` => `c` if a and b are constants and c is the product of a and b  
+  `a / b` => `c` if a and b are constants and c is the quotient of a and b  
+  `a^b` => `c` if a and b are constants and c is the power of a to b
+
+### combineSimilar
+- __Description:__ Combine terms that have same variables.
+- __Formulas:__  
+  `ax + bx` => `cx` if a and b are constants and c is the sum of a and b  
+  `a^x * b^x` => `c^x` if a and b are constants and c is the product of a and b
+
+### expand
+- __Description:__ Expand an expression by applying the distributive property.
+- __Formulas:__  
+  `(a + b)^c` => `(a + b)(a + b)^(c - 1)` if c is an integer greater than 1  
+
+### distribute
+- __Description:__ Apply the distributive property to an expression.
+- __Formulas:__  
+  `a * (b + c)` => `a * b + a * c`  
+  `(a + b) * (c + d)` => `a * c + a * d + b * c + b * d`
+  `a^(b + c)` => `a^b * a^c`  
+  `(a * b)^c` => `a^c * b^c`
+
+
+## Functions
 
 ### algEquivalent
 
