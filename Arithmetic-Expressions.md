@@ -113,7 +113,7 @@ Some of the functions below take one or a list of transformation rules, and they
 - __Description:__ Apply the distributive property to an expression.
 - __Formulas:__  
   `a * (b + c)` => `a * b + a * c`  
-  `(a + b) * (c + d)` => `a * c + a * d + b * c + b * d`
+  `(a + b) * (c + d)` => `a * c + a * d + b * c + b * d`  
   `a^(b + c)` => `a^b * a^c`  
   `(a * b)^c` => `a^c * b^c`
 
