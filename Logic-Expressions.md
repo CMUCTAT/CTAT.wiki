@@ -619,7 +619,6 @@ __logicStringify__(_expression_)
 - __Description:__ Generates a logic expression string representing the same expression as the input parse tree. When _strictParentheses_ language option is `false`, the generated expression will only have the minimum number of parentheses necessary to keep the original expression structure. If _strictParentheses_ is `true`, each binary operator will have its subexpression enclosed in parentheses. If the input expression is a string it is returned unchanged.
 - __Usage Examples:__
 
-
   ```js
   logicStringify(tree)
   ```
