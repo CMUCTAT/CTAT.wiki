@@ -120,6 +120,20 @@ Some of the functions below take one or a list of transformation rules, and they
 
 ## Functions
 
+Functions in this module are used to manipulate algebra expressions. They can be used in matching formulas to determine whether a student's input is correct.
+
+Expressions are passed to functions either as parse trees or as strings. The functions return values of both types, depending on what kind of expressions they received as arguments.
+
+Some functions take a list of transformation rules, and they apply those rules to expressions given as arguments. Transformations are also useful in expression simplification.
+
+[//]: # Some functions take a variable table, which is a mapping of variable names to values. The variable table is used to evaluate expressions that contain variables.
+
+[//]: # Some functions take a list of variable names, which is used to determine which variables are considered "free" in an expression. Free variables are those that are not bound by a quantifier or a function.
+
+Some functions can take options that control how the function behaves. The options are passed as an object with key-value pairs. The keys are the option names, and the values are the option values.
+
+When functions run into errors, they return `null`.
+
 ### algEquivalent
 
 __algEquivalent__(_expression1_, _expression2_[, _sameOrder_])
