@@ -92,7 +92,7 @@ These functions perform additional usual operations or tests on numbers. They us
 
 __sum__(_numbers_...)
 - __Arguments:__
-  * _numbers...:_ `<Number>` or `<String>` - values to add, either as numbers or as strings; at least one argument is required; additional arguments are optional
+  * _numbers...:_ `<Number|String>` - values to add, either as numbers or as strings; at least one argument is required; additional arguments are optional
 - __Result:__ `<Number>` - the sum of all arguments
 - __Description:__ Adds two or more values and returns the result.
 - __Usage Exaples:__
@@ -106,8 +106,8 @@ __sum__(_numbers_...)
 
 __mod__(_number1_, _number2_)
 - __Arguments:__
-  * _number1:_ `<Number>` or `<String>` - dividend; if not an integer, will be converted to integer by rounding
-  * _number2:_ `<Number>` or `<String>` - divisor (i.e. modulus); if not an integer, will be converted to integer by rounding
+  * _number1:_ `<Number|String>` - dividend; if not an integer, will be converted to integer by rounding
+  * _number2:_ `<Number|String>` - divisor (i.e. modulus); if not an integer, will be converted to integer by rounding
 - __Result:__ `<Number>` - the remainder of _number1_ divided by _number2_
 - __Description:__ Returns the remainder of _number1_ divided by _number2_, after rounding them to integers. Similar to remainder function.
 - __Usage Exaples:__
@@ -121,8 +121,8 @@ __mod__(_number1_, _number2_)
 
 __isFactor__(_number1_, _number2_)
 - __Arguments:__
-  * _number1:_ `<Number>` or `<String>` - factor
-  * _number2:_ `<Number>` or `<String>` - whole
+  * _number1:_ `<Number|String>` - factor
+  * _number2:_ `<Number|String>` - whole
 - __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a factor of _number2_
 - __Description:__ Returns a boolean value that tests whether _number1_ is a factor of _number2_, that is whether `number2 % number1 == 0`.
 - __Usage Exaples:__
@@ -136,8 +136,8 @@ __isFactor__(_number1_, _number2_)
 
 __isMultiple__(_number1_, _number2_)
 - __Arguments:__
-  * _number1:_ `<Number>` or `<String>` - whole
-  * _number2:_ `<Number>` or `<String>` - factor
+  * _number1:_ `<Number|String>` - whole
+  * _number2:_ `<Number|String>` - factor
 - __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is a multiple of _number2_
 - __Description:__ Returns a boolean value that tests whether _number1_ is a multiple of _number2_, that is whether `number1 % number2 == 0`.
 - __Usage Exaples:__
@@ -151,7 +151,7 @@ __isMultiple__(_number1_, _number2_)
 
 __isUnit__(_number_)
 - __Arguments:__
-  * _number:_ `<Number>` or `<String>` - number to test
+  * _number:_ `<Number|String>` - number to test
 - __Result:__ `<Boolean>` - a boolean value indicating whether _number_ is equal to 1
 - __Description:__ Returns a boolean value that tests whether _number_ is equal to 1.
 - __Usage Exaples:__
@@ -165,8 +165,8 @@ __isUnit__(_number_)
 
 __isAny__(_number1_, _number2_)
 - __Arguments:__
-  * _number1:_ `<Number>` or `<String>` - first number
-  * _number2:_ `<Number>` or `<String>` - second number
+  * _number1:_ `<Number|String>` - first number
+  * _number2:_ `<Number|String>` - second number
 - __Result:__ `<Boolean>` - a boolean value indicating whether _number1_ is either a factor or a multiple of _number2_, or is a unit
 - __Description:__ Returns a boolean value that tests whether _number1_ is either a factor or a multiple of _number2_, or is a unit. So it performs `isFactor(number1, number2) || isMultiple(number1, number2) || isUnit(number1)`.
 - __Usage Exaples:__
@@ -190,8 +190,8 @@ __isAny__(_number1_, _number2_)
 
 __gcf__(_number1_, _number2_)
 - __Arguments:__
-  * _number1:_ `<Number>` or `<String>` - first number
-  * _number2:_ `<Number>` or `<String>` - second number
+  * _number1:_ `<Number|String>` - first number
+  * _number2:_ `<Number|String>` - second number
 - __Result:__ `<Number>` - the the greatest common factor of _number1_ and _number2_
 - __Description:__ Returns the largest number that divides evenly into both _number1_ and _number2_. 
 
@@ -204,8 +204,8 @@ __gcf__(_number1_, _number2_)
 
 __lcm__(_number1_, _number2_)
 - __Arguments:__
-  * _number1:_ `<Number>` or `<String>` - first number
-  * _number2:_ `<Number>` or `<String>` - second number
+  * _number1:_ `<Number|String>` - first number
+  * _number2:_ `<Number|String>` - second number
 - __Result:__ `<Number>` - the least common multiple of _number1_ and _number2_
 - __Description:__ Returns the smallest number that is a multiple of both _number1_ and _number2_. 
 - __Usage Exaples:__
@@ -219,9 +219,9 @@ __lcm__(_number1_, _number2_)
 
 __inRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
 - __Arguments:__
-  * _number:_ `<Number>` or `<String>` - number to test
-  * _floor:_ `<Number>` or `<String>` - low end of the range
-  * _ceiling:_ `<Number>` or `<String>` - high end of the range
+  * _number:_ `<Number|String>` - number to test
+  * _floor:_ `<Number|String>` - low end of the range
+  * _ceiling:_ `<Number|String>` - high end of the range
 - __Result:__ `<Boolean>` - boolean indicating if the _number_ is in the given range
 - __Description:__ Checks whether a number is within the range specified by the arguments, inclusive. Returns `false` if _number_ is null. Returns `true` if _number_ is greater than or equal to _floor_ and _number_ is less than or equal to _ceiling_.
 - __Usage Exaples:__
@@ -235,9 +235,9 @@ __inRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
 
 __integerInRange__(_number_, _floor = -Infinity_, _ceiling = Infinity_)
 - __Arguments:__
-  * _number:_ `<Number>` or `<String>` - number to test; will be rounded to integer
-  * _floor:_ `<Number>` or `<String>` - low end of the range; will be rounded to integer
-  * _ceiling:_ `<Number>` or `<String>` - high end of the range; will be rounded to integer
+  * _number:_ `<Number|String>` - number to test; will be rounded to integer
+  * _floor:_ `<Number|String>` - low end of the range; will be rounded to integer
+  * _ceiling:_ `<Number|String>` - high end of the range; will be rounded to integer
 - __Result:__ `<Boolean>` - boolean indicating if the _number_ is in the given integer range
 - __Description:__ Checks whether an integer is within the range specified by the arguments, inclusive. Returns `false` if _number_ is null. Returns `true` if _number_ is greater than or equal to _floor_ and _number_ is less than or equal to _ceiling_, after rounding all arguments to integers.
 - __Usage Exaples:__
@@ -260,8 +260,8 @@ These functions generate strings representing numbers in specific formats.
 
 __fmtDecimal__(_number_, _precision = 2_)
 - __Arguments:__
-  * _number:_ `<Number>` or `<String>` - number to format
-  * _precision:_ `<Number>` or `<String>` - number (integer) of decimal places (optional, defaults to `2`)
+  * _number:_ `<Number|String>` - number to format
+  * _precision:_ `<Number|String>` - number (integer) of decimal places (optional, defaults to `2`)
 - __Result:__ `<String>` - formatted number string
 - __Description:__ Returns a string representing a decimal number with the given precision. If precision is zero, omits the decimal point (i.e., rounds to integer). Precision defaults to 2.
 - __Usage Exaples:__
@@ -280,8 +280,8 @@ __fmtDecimal__(_number_, _precision = 2_)
 
 __fmtNormal__(_number_, _precision = 6_)
 - __Arguments:__
-  * _number:_ `<Number>` or `<String>` - number to format
-  * _precision:_ `<Number>` or `<String>` - number (integer) of significant digits (optional, defaults to `6`)
+  * _number:_ `<Number|String>` - number to format
+  * _precision:_ `<Number|String>` - number (integer) of significant digits (optional, defaults to `6`)
 - __Result:__ `<String>` - formatted number string
 - __Description:__ Returns a string representing a number formatted as a calculator would: as an integer if no fractional part; else with up to 6 decimals, but no trailing zeros.
 - __Usage Exaples:__
@@ -300,7 +300,7 @@ __fmtNormal__(_number_, _precision = 6_)
 
 __fmtDollar__(_number_, _flags = ""_)
 - __Arguments:__
-  * _number:_ `<Number>` or `<String>` - number to format
+  * _number:_ `<Number|String>` - number to format
   * _flags:_ `<String>` - "i" or "d", or both (optional, defaults to none)
 - __Result:__ `<String>` - formatted number string
 - __Description:__ Returns a string representing a decimal number with 2 digits to the right of the decimal. If the _flags_ argument contains an "i", then the string only has the integer dollar amount without the trailing ".00". If _flags_ contains a "d", then the string is prefixed with a dollar sign.
@@ -331,7 +331,7 @@ These functions test whether their arguments represent numbers of specific forma
 
 __dollarEquals__(_number_, _values..._)
 - __Arguments:__
-  * _number:_ `<Number>` or `<String>` - number to test
+  * _number:_ `<Number|String>` - number to test
   * _values...:_ `<Number>...`  or `<String>...` - numeric values to test against
 - __Result:__ `<Boolean>` - a boolean indicating whether the given _number_ is equal to any of the _values..._
 - __Description:__ Returns a boolean which indicates if the given _number_ formatted as a dollar amount is equal to any of the _values..._ formatted as dollar amounts.
@@ -351,8 +351,8 @@ __dollarEquals__(_number_, _values..._)
 
 __matchWithoutPrecision__(_number_, _value_)
 - __Arguments:__
-  * _number:_ `<Number>` or `<String>` - number to test
-  * _value:_ `<Number>` or `<String>` - numeric value to match against
+  * _number:_ `<Number|String>` - number to test
+  * _value:_ `<Number|String>` - numeric value to match against
 - __Result:__ `<Boolean>` - boolean indicating if number matches value
 - __Description:__ Returns a boolean indicating if _number_ matches _value_; if _number_ is more precise than _value_, it will be rounded before it is compared to _value_.
 - __Usage Exaples:__
@@ -371,8 +371,8 @@ __matchWithoutPrecision__(_number_, _value_)
 
 __matchWithPrecision__(_number_, _value_)
 - __Arguments:__
-  * _number:_ `<Number>` or `<String>` - number to test
-  * _value:_ `<Number>` or `<String>` - numeric value to match against
+  * _number:_ `<Number|String>` - number to test
+  * _value:_ `<Number|String>` - numeric value to match against
 - __Result:__ `<Boolean>` - boolean indicating if number matches value
 - __Description:__ Returns a boolean indicating if _number_ matches _value_ numerically and also has the same precision.
 - __Usage Exaples:__
@@ -444,7 +444,7 @@ These functions test input strings for formats representing constants or variabl
 
 __isInteger__(number, _stringOk = true_)
 - __Arguments:__
-  * _number:_ `<Number>` or `<String>` - number to test
+  * _number:_ `<Number|String>` - number to test
   * _stringOk:_ `<Boolean>` - option to accept strings (defaults to `true`)
 - __Result:__ `<Boolean>` - boolean indicating if _number_ is an integer
 - __Description:__ Returns a boolean that indicates if _number_ can be interpreted as an integer. _stringOk_ is an option to accept a numberic string as argument (defaults to `true`).
@@ -474,7 +474,7 @@ __isInteger__(number, _stringOk = true_)
 
 __isNumber__(_number_, _stringOk = true_)
 - __Arguments:__
-  * _number:_ `<Number>` or `<String>` - number to test
+  * _number:_ `<Number|String>` - number to test
   * _stringOk:_ `<Boolean>` - option to accept strings (defaults to `true`)
 - __Result:__ `<Boolean>` - boolean indicating if _number_ is a number
 - __Description:__ Returns a boolean that indicates if _number_ can be interpreted as a number. _stringOk_ is an option to accept a numberic string as argument (defaults to `true`).
@@ -553,9 +553,9 @@ These functions perform operations and tests on strings representing simple and 
 __makeFraction__(_sign = ""_, _whole = 0_, _numerator_, _denominator = 1_)
 - __Arguments:__
   * _sign:_ `<String>` - a sign string (one of `"+"`, `"-"`, `""`)
-  * _whole:_ `<Number>` or `<String>` - the whole (integer) part of a mixed fraction
-  * _numerator:_ `<Number>` or `<String>` - the numerator
-  * _denominator:_ `<Number>` or `<String>` - the denominator
+  * _whole:_ `<Number|String>` - the whole (integer) part of a mixed fraction
+  * _numerator:_ `<Number|String>` - the numerator
+  * _denominator:_ `<Number|String>` - the denominator
 - __Result:__ `<String>` a string representing a fraction with the given components
 - __Description:__ Returns a string which represents the fraction composed of the given arguments. _sign_, _whole_, and _denominator_ are optional and default to `""`, `0`, and `1` respectively. _denominator_ can be missing only if _whole_ is also missing. So if only two numbers are provided, they are interpreted as numerator and denominator.
  __Usage Exaples:__
@@ -809,8 +809,8 @@ __simplifiedFractionEquals__(_fraction1_, _fraction2_)
 
 __rationalEquals__(_number1_, _number2_)
 - __Arguments:__
-  * _number1:_ `<Number>` or `<String>` - first number to test
-  * _number2:_ `<Number>` or `<String>` - second number to test
+  * _number1:_ `<Number|String>` - first number to test
+  * _number2:_ `<Number|String>` - second number to test
 - __Result:__ `<Boolean>` - boolean indicating if the two numbers are equal
 - __Description:__ Returns a boolean indicating whether the two numbers represent equal values. The number arguments could represent fraction strings, in which case they are first evaluated and then compared. The comparison is done with function [matchWithoutPrecision](#matchwithoutprecision).
 - __Usage Exaples:__
@@ -928,7 +928,7 @@ These functions deal with strings representing quantities, that is they are valu
 
 __matchQuantNumber__(_quantity_, _value_, _precision_)
 - __Arguments:__
-  * _quantity:_ `<Number>` or `<String>` - number or string representing a quantity, possibly having a unit
+  * _quantity:_ `<Number|String>` - number or string representing a quantity, possibly having a unit
   * _value:_ `<Number>` - target value to match
   * _precision:_ `<Number>` - match precision
 - __Result:__ `<Boolean>` - boolean testing whether the _quantity_ number is in the range _value_ ± _precision_
@@ -949,7 +949,7 @@ __matchQuantNumber__(_quantity_, _value_, _precision_)
 
 __matchQuantUnit__(_quantity_, _units..._)
 - __Arguments:__
-  * _quantity:_ `<Number>` or `<String>` - number or string representing a quantity, possibly having a unit
+  * _quantity:_ `<Number|String>` - number or string representing a quantity, possibly having a unit
   * _units...:_ `<String>...` - unit strings to compare against
 - __Result:__ `<Boolean>` - boolean testing whether the unit part of _quantity_ matches any of the given _units..._
 - __Description:__ The _quantity_ argument can be a number or a string representing a number alone or followed by a unit. Returns a boolean indicating whether the unit suffix in _quantity_ matches any of the unit strings given by _units..._. If the unit part is missing it will return `false`.
@@ -1234,8 +1234,8 @@ __hasValue__(_values..._)
 
 __equals__(_value_, _values..._)
 - __Arguments:__
-  * _value:_ `<String>` or `<Number>`- value to check
-  * _values...:_ `<String>...` or `<Number>...` - values to compare against
+  * _value:_ `<Number|String>`- value to check
+  * _values...:_ `<Number|String>...` - values to compare against
 - __Result:__ `<Boolean>` - boolean indicating if _value_ is equal to all of _values..._
 - __Description:__ Returns a boolean testing whether _value_ is equal to all of the items in _values..._. If _value_ is a number or a string representing a number, the items in _values..._ are also interpreted as numbers.
 - __Usage Exaples:__
@@ -1259,8 +1259,8 @@ __equals__(_value_, _values..._)
 
 __memberOf__(_value_, _values..._)
 - __Arguments:__
-  * _value:_ `<String>` or `<Number>`- value to check
-  * _values...:_ `<String>...` or `<Number>...` - values to compare against
+  * _value:_ `<Number|String>`- value to check
+  * _values...:_ `<Number|String>...` - values to compare against
 - __Result:__ `<Boolean>` - boolean indicating if _value_ is equal to any of _values..._
 - __Description:__ Returns a boolean testing whether _value_ is equal to any of the items in _values..._. If _value_ is a number or a string representing a number, the items in _values..._ are also interpreted as numbers.
 - __Usage Exaples:__
