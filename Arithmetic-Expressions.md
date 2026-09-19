@@ -540,7 +540,7 @@ __algDeleteExpression__(_expression_, _subexpression_, _locator = null_)
 
 ### algApplyRulesSelectively
 
-__algApplyRulesSelectively__(_expression_, _rules_, _indices..._, {_global = true_, _index = undefined_})
+__algApplyRulesSelectively__(_expression_, _rules_, {_global = true_, _index = null, _indices = []_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to transform, as a string or a tree
   * _rules:_ `<String|Array>` - a rule name string or an array of rule names to apply
@@ -857,7 +857,7 @@ __algEquivalent__(_expression1_, _expression2_, {_sameOrder = false_})
 - __Description:__ Determine whether 2 algebraic expressions are equivalent when fully simplified. 
   __Usage Examples:__
 
-``` wiki
+```js
 algEquiv(input, "4x+9")
 ```
 returns true if the student input is "9 + 4x" or "9+2x+2x"
@@ -882,7 +882,7 @@ __algEquivTerms__(_expression1_, _expression2_)
 - __Description:__ Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative operands, redundant parentheses and notational variants (2\*x and 2x). 
   __Usage Examples:__
 
-``` wiki
+```js
 algEquivTerms(input, "4x+9")
 ```
 
@@ -908,7 +908,7 @@ __algEquivTermsSameOrder__(_expression1_, _expression2_)
 - __Description:__ Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative factor, redundant parentheses and notational variants (2\*x and 2x). Unlike algEquivTerms, it will require that addends be in the same order. 
   __Usage Examples:__
 
-``` wiki
+```js
 algEquivTermsSameOrder(input, "4x+9")
 ```
 
