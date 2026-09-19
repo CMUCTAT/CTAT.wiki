@@ -181,6 +181,7 @@ The accepted language can be customized through a number of options set with the
 Some of the functions below take one or a list of transformation rules, and they apply those rules to expressions given as arguments. These rules correspond to propositional logic axioms or theorems. Most rules can be applied in two different directions, as indicated below. The forward direction is taken to be the direction that is useful in the process of reducing an expression to one of the normal forms, even if it results in a more complex expression. Here's a list of the rules that can be applied to expressions. The transformation formulas below are considered formula schemas, in that the variables can be consistently substituted with any other expressions.
 
 ### Transformation Rules Index
+
 - [truthValues](#truthValues)
 - [domination](#domination)
 - [negation](#negation)
@@ -778,7 +779,7 @@ __logicGetOperands__(_expression_)
 
 ### logicGetExpression
 
-__logicGetExpression__(_expression_, _{start = 0, end = Infinity}_)
+__logicGetExpression__(_expression_, {_start = 0_, _end = Infinity_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to search, as a string or a tree
   * _start:_ `<Integer>` - an option integer representing the start index in the expression string (defaulting to 0)
@@ -827,7 +828,7 @@ These functions search a given expression for occurrences of specific elements a
 
 ### logicFindOperator
 
-__logicFindOperator__(_expression_, _operator_, _{paths = false}_)
+__logicFindOperator__(_expression_, _operator_, {_paths = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to search, as a string or a tree
   * _operator:_ `<String>` - an operator string representing the name of the operator to search for
@@ -859,7 +860,7 @@ If _paths_ is set to `true`, the result will include location information in the
 
 ### logicFindExpression
 
-__logicFindExpression__(_expression_, _subexpression_, _{paths = false}_)
+__logicFindExpression__(_expression_, _subexpression_, {_paths = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to search, as a string or a tree
   * _subexpression:_ `<String|Tree>` - a logic subexpression to search for, as a string or a tree
@@ -881,7 +882,7 @@ If _paths_ is set to `true`, the result will include location information in the
 
 ### logicFindRuleApplications
 
-__logicFindRuleApplications__(_expression_, _rule_, _{reverse = false, paths = false}_)
+__logicFindRuleApplications__(_expression_, _rule_, {_reverse = false_, _paths = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to search, as a string or a tree
   * _rule:_ `<String>` - a rule name string to search for
@@ -924,7 +925,7 @@ These functions perform specific transformations on given expressions.
 
 ### logicApplyRule
 
-__logicApplyRule__(_expression_, _rule_, _subexpression = null_, _{reverse = false, index = undefined}_)
+__logicApplyRule__(_expression_, _rule_, _subexpression = null_, {_reverse = false_, _index = undefined_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to transform, as a string or a tree
   * _rule:_ `<String>` - a rule name string to apply
@@ -977,7 +978,7 @@ __logicApplyRule__(_expression_, _rule_, _subexpression = null_, _{reverse = fal
 
 ### logicApplyRules
 
-__logicApplyRules__(_expression_, _rules = []_, _{reverse = false, local = false}_)
+__logicApplyRules__(_expression_, _rules = []_, {_reverse = false_, _local = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to transform, as a string or a tree
   * _rules:_ `<String|Array>` - a rule name string or an array of rule names to apply
@@ -1030,7 +1031,7 @@ __logicCreateExpression__(_operator_, _expression_, _expressions..._)
 
 ### logicReplaceExpression
 
-__logicReplaceExpression__(_expression_, _oldsubexpression_, _newsubexpression_, _{index = undefined}_)
+__logicReplaceExpression__(_expression_, _oldsubexpression_, _newsubexpression_, {_index = undefined_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to change, as a string or a tree
   * _oldsubexpression:_ `<String|Tree>` - a logic subexpression to replace, as a string or a tree
@@ -1057,7 +1058,7 @@ __logicReplaceExpression__(_expression_, _oldsubexpression_, _newsubexpression_,
 
 ### logicDeleteExpression
 
-__logicDeleteExpression__(_expression_, _subexpression_, _{index = undefined}_)
+__logicDeleteExpression__(_expression_, _subexpression_, {_index = undefined_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to change, as a string or a tree
   * _subexpression:_ `<String|Tree>` - a logic subexpression to delete, as a string or a tree
@@ -1092,7 +1093,7 @@ These functions perform normalization of the given expressions to one of the thr
 
 ### logicSimplifyNNF
 
-__logicSimplifyNNF__(_expression_, _{steps = false}_)
+__logicSimplifyNNF__(_expression_, {_steps = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to simplify as a string or a tree
   * _steps:_ `<Boolean>` - an option boolean indicating whether the result should include the number of steps
@@ -1112,7 +1113,7 @@ __logicSimplifyNNF__(_expression_, _{steps = false}_)
 
 ### logicSimplifyCNF
 
-__logicSimplifyCNF__(_expression_, _{steps = false}_)
+__logicSimplifyCNF__(_expression_, {_steps = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to simplify as a string or a tree
   * _steps:_ `<Boolean>` - an option boolean indicating whether the result should include the number of steps
@@ -1132,7 +1133,7 @@ __logicSimplifyCNF__(_expression_, _{steps = false}_)
 
 ### logicSimplifyDNF
 
-__logicSimplifyDNF__(_expression_, _{steps = false}_)
+__logicSimplifyDNF__(_expression_, {_steps = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to simplify as a string or a tree
   * _steps:_ `<Boolean>` - an option boolean indicating whether the result should include the number of steps
@@ -1152,7 +1153,7 @@ __logicSimplifyDNF__(_expression_, _{steps = false}_)
 
 ### logicSimplify
 
-__logicSimplify__(_expression_, _{steps = false, flat = false}_)
+__logicSimplify__(_expression_, {_steps = false_, _flat = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to simplify as a string or a tree
   * _steps:_ `<Boolean>` - an option boolean indicating whether the result should include the number of steps
@@ -1396,7 +1397,7 @@ __logicSimplifiedDNF__(_expression_)
 
 ### logicSimplified
 
-__logicSimplified__(_expression_, _{flat = false}_)
+__logicSimplified__(_expression_, {_flat = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to test as a string or a tree
   * _flat:_ `<Boolean>` - an option boolean indicating whether flat expressions should be preferred over shorter ones
@@ -1497,7 +1498,7 @@ __logicEquivalent__(_expression1_, _expression2_)
 
 ### logicAlwaysEqual
 
-__logicAlwaysEqual__(_expression1_, _expression2_, _{counterexample = false}_)
+__logicAlwaysEqual__(_expression1_, _expression2_, {_counterexample = false_})
 - __Arguments:__
   * _expression1:_ `<String|Tree>` - a logic expression to compare as a string or a tree
   * _expression2:_ `<String|Tree>` - a logic expression to compare as a string or a tree
