@@ -834,7 +834,7 @@ __logicFindOperator__(_expression_, _operator_, {_paths = false_})
   * _operator:_ `<String>` - an operator string representing the name of the operator to search for
   * _paths:_ `<Boolean>` - an option boolean indicating whether to return location information in the result
 - __Result:__ `<Array<String|Tree>>` - an array of expressions as (possibly boxed) strings or trees, representing subexpressions with the given operator
-- __Description:__ Returns a list of subexpressions of the given _expression_ (including possibly the whole expression) that have the given _operator_ as its main operator. The _operator_ is one of the string names in the list of operators above. The list is sorted by the order of the subexpression operators in the _expression_ (inorder tree traversal).
+- __Description:__ Returns a list of subexpressions of the given _expression_ (including possibly the whole expression) that have the given _operator_ as its main operator. The _operator_ is one of the string names in the list of operators listed in [Logic Language](#logic-language). The result list is sorted by the order of the subexpression operators in the _expression_ (inorder tree traversal).
 If _paths_ is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 - __Usage Examples:__
 
@@ -1013,10 +1013,10 @@ __logicApplyRules__(_expression_, _rules = []_, {_reverse = false_, _local = fal
 __logicCreateExpression__(_operator_, _expression_, _expressions..._)
 - __Arguments:__
   * _operator:_ `<String>` - an operator string to use in new expression
-  * _expression_: `<String|Tree>` - an expression specified as a string or a tree
+  * _expression_: `<String|Tree>` - a logic expression specified as a string or a tree
   * _expressions...:_ `<String|Tree>...` - a sequence of one or more logic expressions, each specified as a string or a tree
-- __Result:__ `<String|Tree>` - a new expression as a string or tree, representing the result of creating a new expression with the given operator and operands
-- __Description:__ Returns a new expression created by using the given _operator_ as the main operator, the given _expression_ as the first or only operand, and the other given _expressions..._ as the rest of the operands. Returns `null` if not enough operands are provided. Ignores any extra operands (but "AND" and "OR" operators can take any number of operands higher or equal than 2). The _operator_ is one of the string names in the list of operators above.
+- __Result:__ `<String|Tree>` - a new logic expression as a string or tree, representing the result of creating a new expression with the given operator and operands
+- __Description:__ Returns a new expression created by using the given _operator_ as the main operator, the given _expression_ as the first or only operand, and the other given _expressions..._ as the rest of the operands. Returns `null` if not enough operands are provided. Ignores any extra operands (but "AND" and "OR" operators can take any number of operands higher or equal than 2). The _operator_ is one of the string names in the list of operators listed in [Logic Language](#logic-language).
 - __Usage Examples:__
 
   ```js
