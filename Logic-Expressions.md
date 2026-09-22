@@ -1064,7 +1064,7 @@ __logicDeleteExpression__(_expression_, _subexpression_, {_index = undefined_})
   * _subexpression:_ `<String|Tree>` - a logic subexpression to delete, as a string or a tree
   * _index:_ `<Integer>` - an option integer representing the subexpression index
 - __Result:__ `<String|Tree>` - an expression as a string or tree, representing the result of the deletion
-- __Description:__ Returns a new expression that is the result of deleting the _subexpression_, together with its corresponding operators, from the given _expression_. The _index_ parameter can be a 0-based index used to select among multiple occurrences of the given _subexpression_. If the _index_ parameter is missing and _subexpression_ is obtained through a previous _logicFind..._ call with a _paths_ option of `true`, it already contains location information allowing for its efficient retrieval within _expression_.  If _subexpression_ does not include location information and _index_ is undefined, the function will delete all occurrences of the _subexpression_.
+- __Description:__ Returns a new expression that is the result of deleting the _subexpression_, together with its corresponding operators, from the given _expression_. The _index_ parameter can be a 0-based index used to select among multiple occurrences of the given _subexpression_. If the _index_ parameter is missing and _subexpression_ is obtained through a previous _logicFind..._ call with a _paths_ option of `true`, it already contains location information allowing for its efficient retrieval within _expression_.  If _subexpression_ does not include location information and _index_ is undefined, the function will delete all occurrences of the _subexpression_ in _expression_.
 - __Usage Examples:__
 
   ```js
