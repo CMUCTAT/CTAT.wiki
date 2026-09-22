@@ -118,9 +118,9 @@ Some of the functions below take one or a list of transformation rules, and they
 - __Description:__ Flatten an expression by removing redundant parentheses and converting negation and division to addition and multiplication respectively.
 - __Formulas:__  
   `a + (b + c)` => `a + b + c`  
-  `a - (b + c)` => `a + -b + -c`  
+  `a - (b + c)` => `a - b - c`  
   `a * (b * c)` => `a * b * c`  
-  `a / (b * c)` => `a * 1/b * 1/c`
+  `a / (b * c)` => `a / b / c`
 
 ### removeIdentity
 - __Description:__ Remove identity elements from an expression.
@@ -545,84 +545,53 @@ __algApplyRulesSelectively__(_expression_, _rules_, {_global = true_, _index = n
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to transform, as a string or a tree
   * _rules:_ `<String|Array>` - a rule name string or an array of rule names to apply
-  * _subexpression:_ `<String|Tree>` - a subexpression occurrence as a string or tree
-  * _reverse:_ `<Boolean>` - an option boolean indicating direction
+  * _global_:_ `<Boolean>` - an option boolean indicating application scope
   * _index:_ `<Integer>` - an option integer representing the rule occurrence or subexpression index
-- __Result:__ `<String|Tree>` - an expression as a string or tree, representing the result of applying the given rule to one or more subexpressions in the given expression
-- __Description:__ Returns an expression that is the result of applying the rule in the given second argument to the expression in the first argument. _reverse_ indicates whether the rule is applied in the 'reverse' direction. If _subexpression_ is present, the rule will be applied on occurrences of it as long as it is a proper subexpression of the given _expression_. If _index_ is also present, it selects the occurrence of _subexpression_ to apply the rule to. If _index_ is missing, the _subexpression_ can contain _path_ information to select which occurrence to target. If neither _index_ or a _path_ are present, all occurrences of the _subexpression_ in the given _expression_ will have the rule applied to them. If _subexpression_ is missing, _index_ indicates which occurrence of the rule in the given _expression_ should be replaced. If _index_ and _subexpression_ are both missing, all occurrences of the rule are replaced. If _rule_ is missing or the rule cannot be found, or the _subexpression_ cannot be found, it returns the given expression unchanged.
+  * _indices:_ `<Array<Integer>>` - an option array of integers representing the rule occurrence or subexpression index
+- __Result:__ `<String|Tree>` - an expression as a string or tree, representing the result of applying the given rules to one or more subexpressions in the given expression
+- __Description:__ Returns an expression that is the result of applying the rules in the given second argument to the expression in the first argument. _reverse_ indicates whether the rule is applied in the 'reverse' direction. If _subexpression_ is present, the rule will be applied on occurrences of it as long as it is a proper subexpression of the given _expression_. If _index_ is also present, it selects the occurrence of _subexpression_ to apply the rule to. If _index_ is missing, the _subexpression_ can contain _path_ information to select which occurrence to target. If neither _index_ or a _path_ are present, all occurrences of the _subexpression_ in the given _expression_ will have the rule applied to them. If _subexpression_ is missing, _index_ indicates which occurrence of the rule in the given _expression_ should be replaced. If _index_ and _subexpression_ are both missing, all occurrences of the rule are replaced. If _rule_ is missing or the rule cannot be found, or the _subexpression_ cannot be found, it returns the given expression unchanged.
 - __Usage Examples:__
 
   ```js
-  algApplyRule("P → Q → R ↔ P ∧ Q → R", "implication")
+  algApplyRulesSelectively("a / (b * c)", ["flatten"])
   ```
-  => `"¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R"`
+  => `"a / b / c"`
 
   ```js
-  algApplyRule("P → Q → R ↔ P ∧ Q → R", "implication", {index: 0})
+  algApplyRulesSelectively("2(x + 1x - 3) + 2 * 5", ["removeIdentity"])
   ```
-  => `"¬P ∨ (Q → R) ↔ P ∧ Q → R"`
+  => `"2(x + x - 3) + 2 * 5"`
 
   ```js
-  algApplyRule("P → Q → R ↔ P ∧ Q → R", "implication", {index: 1})
+  algApplyRulesSelectively("2(x + 1x - 3) + 2 * 5", ["combineSimilar"])
   ```
-  => `"P → ¬Q ∨ R ↔ P ∧ Q → R"`
-
-  ```js
-  algApplyRule("P → Q → R ↔ P ∧ Q → R", "implication", {index: 2})
-  ```
-  => `"P → Q → R ↔ ¬(P ∧ Q) ∨ R"`
-
-  ```js
-  algApplyRule("P → Q → R ↔ Q → R", "implication", "Q → R")
-  ```
-  => `"P → ¬Q ∨ R ↔ ¬Q ∨ R"`
-
-  ```js
-  algApplyRule("P → Q → R ↔ Q → R", "implication", "Q → R", {index: 0})
-  ```
-  => `"P → ¬Q ∨ R ↔ Q → R"`
-
-  ```js
-  algApplyRule("P → Q → R ↔ Q → R", "implication", "Q → R", {index: 1})
-  ```
-  => `"P → Q → R ↔ ¬Q ∨ R"`
-
-  ```js
-  algApplyRule("P → Q → R ↔ Q → R", "implication", [String: "Q → R"] {path: ...})
-  ```
-  => `"P → ¬Q ∨ R ↔ Q → R"`
+  => `"2(2x - 3) + 10"`
 
 ### algApplyRules
 
-__algApplyRules__(_expression_, _rules = []_, {_global = true_})
+__algApplyRules__(_expression_, _rules_, {_global = true_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to transform, as a string or a tree
   * _rules:_ `<String|Array>` - a rule name string or an array of rule names to apply
-  * _reverse:_ `<Boolean>` - an option boolean indicating direction
-  * _local:_ `<Boolean>` - an option boolean indicating transformation scope
+  * _global:_ `<Boolean>` - an option boolean indicating application scope
 - __Result:__ `<String|Tree>` - an expression as a string or tree, representing the result of applying the given rules to the given expression
-- __Description:__ Returns an expression that is the result of applying the rule or rules in the given second argument to the expression in the first argument. _reverse_ indicates whether the rules are applied in the 'reverse' direction. _local_ indicates whether the rules are applied only to the main operator in the expression rather than to the whole expression. So if it is missing, the rules are applied to the whole expression. If _rules_ is missing or empty, it returns the expression unchanged.
+- __Description:__ Returns an expression that is the result of applying the rule or rules in the given second argument to the expression in the first argument. _global_ indicates whether the rules are applied to the whole expression or rather only to the main operator in the expression. So if it is missing, the rules are applied to the whole expression. If _rules_ is missing or empty, it returns the expression unchanged.
 - __Usage Examples:__
 
   ```js
-  algApplyRules("¬(¬P ∨ ¬Q)", "deMorgan")
+  algApplyRules("a / (b * c)", ["flatten"])
   ```
-  => `"¬¬P ∧ ¬¬Q"`
+  => `"a / b / c"`
 
   ```js
-  algApplyRules("¬(¬P ∨ ¬Q)", "deMorgan", {reverse: true, global: true})
+  algApplyRules("2(x + 1x - 3) + 2 * 5", ["removeIdentity"])
   ```
-  => `"¬¬(P ∧ Q)"`
+  => `"2(x + x - 3) + 2 * 5"`
 
   ```js
-  algApplyRules("¬(¬P ∨ ¬Q)", ["deMorgan", "doubleNegation"], {global: true})
+  algApplyRules("2(x + 1x - 3) + 2 * 5", ["combineSimilar"])
   ```
-  => `"P ∧ Q"`
-
-  ```js
-  algApplyRules("P → Q → R ↔ P ∧ Q → R", "implication", {global: true})
-  ```
-  => `"¬P ∨ (¬Q ∨ R) ↔ ¬(P ∧ Q) ∨ R"`
+  => `"2(2x - 3) + 10"`
 
 ### algPartiallySimplify
 
