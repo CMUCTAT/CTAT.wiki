@@ -24,12 +24,12 @@ CTAT comes with a module that allows manipulation of algebra expressions. The mo
     + [algGetVariables](#alggetvariables)
     + [algGetOperands](#alggetoperands)
     + [algGetExpression](#alggetexpression)
-  * [Expression Transformations](#expression-transformations)
+  * [Expression Manipulation](#expression-manipulation)
     + [algFindExpression](#algfindexpression)
     + [algCreateExpression](#algcreateexpression)
     + [algReplaceExpression](#algreplaceexpression)
     + [algDeleteExpression](#algdeleteexpression)
-  * [Expression Manipulation](#expression-manipulation)
+  * [Expression Simplification](#expression-simplification)
     + [algApplyRulesSelectively](#algapplyrulesselectively)
     + [algApplyRules](#algapplyrules)
     + [algPartiallySimplify](#algpartiallysimplify)
@@ -402,7 +402,7 @@ __algGetExpression__(_expression_, _{start = 0, end = Infinity}_)
   ```
   => `"5 * 2 + (x + x + (-3)) * 2"`
 
-  ```js
+  <!-- ```js
   algGetExpression("5 * 2 + (x + x + (-3)) * 2", {start: 5})
   ```
   => `"¬Q ∨ (R ∧ S)"`
@@ -425,9 +425,9 @@ __algGetExpression__(_expression_, _{start = 0, end = Infinity}_)
   ```js
   algGetExpression("¬R ∧ Q ∧ ¬P", {start: 5, end: 9})
   ```
-  => `null`
+  => `null` -->
 
-## Expression Transformations
+## Expression Manipulations
 
 These functions perform specific transformations on given expressions.
 
@@ -438,100 +438,101 @@ These functions perform specific transformations on given expressions.
 
 ### algFindExpression
 
-__algFindExpression__(_expression_, _subexpression_)
+__algFindExpression__(_expression_, _subexpression_, {_paths = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to search, as a string or a tree
-  * _subexpression:_ `<String|Tree>` - a logic subexpression to search for, as a string or a tree
+  * _subexpression:_ `<String|Tree>` - an algebra subexpression to search for, as a string or a tree
+  * _paths:_ `<Boolean>` - an option boolean indicating whether to return location information in the result
 - __Result:__ `<Array<String|Tree>>` - an array of expressions as strings or trees, representing subexpressions equal to the given subexpression
 - __Description:__ Returns a list of subexpressions of the given expression (including possibly the whole expression) that are equal to the given subexpression. The test is done at the parse tree level, not at the string level. The list is sorted by the order of the subexpression operators in the expression (inorder tree traversal).
 If _paths_ is set to `true`, the result will include location information in the form of paths that can be used subsequently in transformation operations. If the results are strings, they will be boxed in objects of String type, so path information can be attached.
 - __Usage Examples:__
 
   ```js
-  algFindExpression("P → Q → R ↔ P ∧ Q → R", "Q → R")
+  algFindExpression("5 * 2 + (x + x + (-3)) * 2", "5 * 2")
   ```
-  => `["Q → R"]`
+  => `["5 * 2"]`
 
   ```js
-  algFindExpression("P ∨ Q ∨ R ∨ S", "Q ∨ R", {paths: true})
+  algFindExpression("5 * 2 + (x + x + (-3)) * 2", "x", {paths: true})
   ```
-  => `[String: "Q ∨ R"] {path: ...}`
+  => `["x", "x"] {path: ...}`
 
 ### algCreateExpression
 
 __algCreateExpression__(_operator_, _expression_, _expressions..._)
 - __Arguments:__
   * _operator:_ `<String>` - an operator string to use in new expression
-  * _expression_: `<String|Tree>` - an expression specified as a string or a tree
-  * _expressions...:_ `<String|Tree>...` - a sequence of one or more logic expressions, each specified as a string or a tree
-- __Result:__ `<String|Tree>` - a new expression as a string or tree, representing the result of creating a new expression with the given operator and operands
-- __Description:__ Returns a new expression created by using the given _operator_ as the main operator, the given _expression_ as the first or only operand, and the other given _expressions..._ as the rest of the operands. Returns `null` if not enough operands are provided. Ignores any extra operands (but "AND" and "OR" operators can take any number of operands higher or equal than 2). The _operator_ is one of the string names in the list of operators above.
+  * _expression_: `<String|Tree>` - an algebra expression specified as a string or a tree
+  * _expressions...:_ `<String|Tree>...` - a sequence of one or more algebra expressions, each specified as a string or a tree
+- __Result:__ `<String|Tree>` - a new algebra expression as a string or tree, representing the result of creating a new expression with the given operator and operands
+- __Description:__ Returns a new expression created by using the given _operator_ as the main operator, the given _expression_ as the first or only operand, and the other given _expressions..._ as the rest of the operands. Returns `null` if not enough operands are provided. Ignores any extra operands (but "PLUS" and "MINUS" operators can take any number of operands higher or equal than 2). The _operator_ is one of the string names in the list of operators listed in [Algebra Language](#algebra-language).
 - __Usage Examples:__
 
   ```js
-  algCreateExpression("OR", "P", "Q ∨ P ∧ S")
+  algCreateExpression("PLUS", "5 * 2", "(x + x + (-3)) * 2")
   ```
-  => `"P ∨ (Q ∨ P ∧ S)"`
+  => `"5 * 2 + (x + x + (-3)) * 2"`
 
   ```js
-  algCreateExpression("AND", "P ∨ Q ∨ P ∧ S", "Q")
+  algCreateExpression("EXP", "(x * y)", "3")
   ```
-  => `"(P ∨ Q ∨ P ∧ S) ∧ Q"`
+  => `"(x * y) ^ 3"`
 
 ### algReplaceExpression
 
 __algReplaceExpression__(_expression_, _oldsubexpression_, _newsubexpression_, _locator = null_)
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to change, as a string or a tree
-  * _oldsubexpression:_ `<String|Tree>` - a logic subexpression to replace, as a string or a tree
-  * _newsubexpression:_ `<String|Tree>` - a logic subexpression to replace with, as a string or a tree
-  * _locator:_ `<Integer>` - an option integer representing the old subexpression index
+  * _oldsubexpression:_ `<String|Tree>` - an algebra subexpression to replace, as a string or a tree
+  * _newsubexpression:_ `<String|Tree>` - an algebra subexpression to replace with, as a string or a tree
+  * _locator:_ `<Array|Number|String>` - an option object representing the old subexpression location
 - __Result:__ `<String|Tree>` - an expression as a string or tree, representing the result of the replacement
-- __Description:__ Returns a new expression that is the result of replacing the _oldsubexpression_ with the _newsubexpression_ in the given _expression_. The _index_ parameter can be an index used to select among multiple occurrences of the given _oldsubexpression_. If the _index_ parameter is missing and _oldsubexpression_ is obtained through a previous _algFind..._ call with a _paths_ option of `true`, it already contains location information allowing for its efficient retrieval within _expression_. If _subexpression_ does not include location information and _index_ is undefined, the function will replace all occurrences of the _oldsubexpression_ with _newsubexpression_.
+- __Description:__ Returns a new expression that is the result of replacing the _oldsubexpression_ with the _newsubexpression_ in the given _expression_. The _locator_ parameter can be an object used to select among multiple occurrences of the given _oldsubexpression_. It can be a path array, an index number, or a string representing the path of the _subexpression_ in the whole _expression_'s parse tree. If the _location_ parameter is missing and _oldsubexpression_ is obtained through a previous _algFindExpression_ call with a _paths_ option of `true`, it already contains location information allowing for its efficient retrieval within _expression_. If _subexpression_ does not include location information and _location_ is undefined, the function will replace the first occurrence of the _oldsubexpression_ with _newsubexpression_.
 - __Usage Examples:__
 
   ```js
-  algReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", {index: 0})
+  algReplaceExpression("(x * x) ^ 3", "x", "z")
   ```
-  => `"V ∧ W ∨ Q ∨ P ∧ S"`
+  => `"(z * x) ^ 3"`
 
   ```js
-  algReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W", {index: 1})
+  algReplaceExpression("(x * x) ^ 3", "x", "z", ["base"])
   ```
-  => `"P ∨ Q ∨ (V ∧ W) ∧ S"`
+  => `"z ^ 3"`
 
   ```js
-  algReplaceExpression("P ∨ Q ∨ P ∧ S", "P", "V ∧ W")
+  algReplaceExpression("(x * x) ^ 3", "x", "z", ["exp"])
   ```
-  => `"V ∧ W ∨ Q ∨ (V ∧ W) ∧ S"`
+  => `null`
 
 ### algDeleteExpression
 
 __algDeleteExpression__(_expression_, _subexpression_, _locator = null_)
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to change, as a string or a tree
-  * _subexpression:_ `<String|Tree>` - a logic subexpression to delete, as a string or a tree
-  * _locator:_ `<Integer>` - an option integer representing the subexpression index
+  * _subexpression:_ `<String|Tree>` - an algebra subexpression to delete, as a string or a tree
+  * _locator:_ ``<Array|Number|String>` - an option object representing the old subexpression location
 - __Result:__ `<String|Tree>` - an expression as a string or tree, representing the result of the deletion
-- __Description:__ Returns a new expression that is the result of deleting the _subexpression_, together with its corresponding operators, from the given _expression_. The _index_ parameter can be a 0-based index used to select among multiple occurrences of the given _subexpression_. If the _index_ parameter is missing and _subexpression_ is obtained through a previous _algFind..._ call with a _paths_ option of `true`, it already contains location information allowing for its efficient retrieval within _expression_.  If _subexpression_ does not include location information and _index_ is undefined, the function will delete all occurrences of the _subexpression_.
+- __Description:__ Returns a new expression that is the result of deleting the _subexpression_, together with its corresponding operators, from the given _expression_. The _locator_ parameter can be an object used to select among multiple occurrences of the given _oldsubexpression_. It can be a path array, an index number, or a string representing the path of the _subexpression_ in the whole _expression_'s parse tree. If the _locator_ parameter is missing and _subexpression_ is obtained through a previous _algFindExpression_ call with a _paths_ option of `true`, it already contains location information allowing for its efficient retrieval within _expression_.  If _subexpression_ does not include location information and _location_ is undefined, the function will delete the first occurrence of the _subexpression_ in _expression_.
 - __Usage Examples:__
 
   ```js
-  algDeleteExpression("P ∨ Q ∨ P ∧ S", "P", {index: 0})
+  algDeleteExpression("(x * x) ^ 3", "x")
   ```
-  => `"Q ∨ P ∧ S"`
+  => `"x ^ 3"`
 
   ```js
-  algDeleteExpression("P ∨ Q ∨ P ∧ S", "P", {index: 1})
+  algDeleteExpression("(x * x) ^ 3", "x", ["base"])
   ```
-  => `"P ∨ Q ∨ S"`
+  => `"3"`
 
   ```js
-  algDeleteExpression("P ∨ Q ∨ P ∧ S", "P")
+  algDeleteExpression("(x * x) ^ 3", "x", ["exp"])
   ```
-  => `"Q ∨ S"`
+  => `null`
 
-## Expression Manipulation
+## Expression Simplification
 
 - [algApplyRulesSelectively](#algapplyrulesselectively)
 - [algApplyRules](#algapplyrules)
