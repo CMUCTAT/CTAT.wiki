@@ -33,4 +33,4 @@ __performInterfaceAction__(_selection_, _action_, _input_)
 
 [[Back to top|Formula Actions]]
 
-__[[Next >> Arithmetic Expressions|Arithmetic Expressions]]__
+__[[Next >> Algebra Expressions|Algebra Expressions]]__
