@@ -29,7 +29,7 @@
   + [[Generalizing an example-tracing tutor with formulas|Using Formulas]]
   + [[Formula Functions]]
   + [[Formula Actions]]
-  + [[Arithmetic Expressions]]
+  + [[Algebra Expressions]]
   + [[Logic Expressions]]
   + [[Glossary]]
 - [[CTAT HTML Editor]]
