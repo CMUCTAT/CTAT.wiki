@@ -48,32 +48,43 @@ CTAT comes with a module that allows manipulation of algebra expressions. The mo
 
 ## Algebra Language
 
-The algebra expressions accepted by the grammar consist of a set of operands connected with algebra operators. Parentheses can be used to group operands and operators. 
+The algebra grammar accepts expressions that cover the needs of middle-school algebra and more. An algebra expression consists of operands connected by usual math operators. Parentheses can also be used to group subexpressions together.
 
 - The grammar supports the following operands:
   * Variables as single letters, upper or lower case (e.g., `x`, `y`, `z`)
-  * Numbers as decimals (e.g., `1`, `2.5`, `-3`, `4e+10`), binary (e.g. `0b101`), octal (e.g., `0o77`), or hexadecimal (e.g., `0xFF`)
-  * Constants (e.g., `pi`, `E`)
+  * Numbers in one of the following formats:
+    + Decimal integers, as a sequence of digits optionally preceded by a sign (`1234`, `-5678`)
+    + Real decimal numbers, as a sequence of digits including a decimal dot, and optionally preceded by a sign (`3.456`, `-0.678`)
+    + Real decimal numbers in scientific notation, as a real or integer number followed by the character `E` or `e` and by an (optionally signed) integer representing the 10-based exponent (`1.234E+10`, `-0.056e-5`)
+    + Integers in bases 2, 8, or 16, as a `0` followed by a `B` or `b` for binary, `O` or `o` for octal, `X` or `x` for hexadecimal, and by a sequence of digits in the corresponding base (`0B010001101`, `0o1234567`, `0X1234abc`)
+  * Symbolic constants (e.g., `pi`, `E`)
   * Unknown (`?`)
 - The grammar supports the following operators, with their representations, in precedence order from highest to lowest:
-  * _LPAREN_: left parenthesis, unary operator: `(`
-  * _RPAREN_: right parenthesis, unary operator: `)`
-  * _EXP_: exponentiation, binary operator: `^`, `**`
-  * _SQRT_: square root, unary operator: `|`, `√`
-  * _UPLUS_: positive sign, unary operator: `+`
-  * _UMINUS_: negative sign, unary operator: `-`
-  * _TIMES_: multiplication, binary operator: `*`, `×`, `·`, ` ` (empty operator)
-  * _DIVIDE_: division, binary operator: `/`, `÷`
-  * _IDIVIDE_: integer division, binary operator: `//`
-  * _REM_: remainder, binary operator: `%`
-  * _PLUS_: addition, binary operator: `+`
-  * _MINUS_: subtraction, binary operator: `-`
-  * _LESS_: less than, binary operator: `<`
-  * _LESSEQUAL_: less than or equal to, binary operator: `<=`, `≤`
-  * _GREATER_: greater than, binary operator: `>`
-  * _GREATEREQUAL_: greater than or equal to, binary operator: `>=`, `≥`
-  * _EQUAL_: equal to, binary operator: `=`, `==`
-  * _NOTEQUAL_: not equal to, binary operator: `!=`, `/=`, `<>`, `≠`
+  * Paretheses:
+    + _LPAREN_: left parenthesis, unary operator: `(`
+    + _RPAREN_: right parenthesis, unary operator: `)`
+  * Power operators:
+    + _EXP_: exponentiation, binary operator: `^`, `**`
+    + _SQRT_: square root, unary operator: `|`, `√`
+  * Unary sign operators:
+    + _UPLUS_: positive sign, unary operator: `+`
+    + _UMINUS_: negative sign, unary operator: `-`
+  * Multiplication operators:
+    + _TIMES_: multiplication, binary operator: `*`, `×`, `·`
+    + _DIVIDE_: division, binary operator: `/`, `÷`
+    + _ITIMES_: implicit multiplication, binary operator: ` ` (empty operator)
+    + _IDIVIDE_: integer division, binary operator: `//`
+    + _REM_: remainder, binary operator: `%`
+  * Addition operators:
+    + _PLUS_: addition, binary operator: `+`
+    + _MINUS_: subtraction, binary operator: `-`
+  * Relational operators:
+    + _LESS_: less than, binary operator: `<`
+    + _LESSEQUAL_: less than or equal to, binary operator: `<=`, `≤`
+    + _GREATER_: greater than, binary operator: `>`
+    + _GREATEREQUAL_: greater than or equal to, binary operator: `>=`, `≥`
+    + _EQUAL_: equal to, binary operator: `=`, `==`
+    + _NOTEQUAL_: not equal to, binary operator: `!=`, `/=`, `<>`, `≠`
 
 For generated expressions, the grammar will use the first symbol in each group by default.
 
@@ -93,21 +104,20 @@ The grammar applies the following precedence and associativity to the accepted o
 | ------------ | ---------- | ------------- |
 | EXP          | 1          | right         |
 | SQRT         | 1          | right         |
-| CURT         | 1          | right         |
 | UPLUS        | 2          | none          |
 | UMINUS       | 2          | none          |
-| TIMES        | 4          | left          |
-| DIVIDE       | 4          | left          |
-| IDIVIDE      | 4          | left          |
-| REM          | 4          | left          |
-| PLUS         | 5          | left          |
-| MINUS        | 6          | left          |
-| LESS         | 7          | none          |
-| LESSEQUAL    | 8          | none          |
-| GREATER      | 9          | none          |
-| GREATEREQUAL | 9          | none          |
-| EQUAL        | 10         | none          |
-| NOTEQUAL     | 10         | none          |
+| TIMES        | 3          | left          |
+| DIVIDE       | 3          | left          |
+| IDIVIDE      | 3          | left          |
+| REM          | 3          | left          |
+| PLUS         | 4          | left          |
+| MINUS        | 4          | left          |
+| LESS         | 5          | none          |
+| LESSEQUAL    | 5          | none          |
+| GREATER      | 5          | none          |
+| GREATEREQUAL | 5          | none          |
+| EQUAL        | 5          | none          |
+| NOTEQUAL     | 5          | none          |
 
 
 ## Transformation Rules
