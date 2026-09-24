@@ -906,6 +906,6 @@ More examples of behavior, where == and != indicate that the function returns tr
 | 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
 | 2(x + x - 3) + 5\*2 | !=  | 5\*2 + (x + x + (-3))2    |
 
-[[Back to top|Arithmetic Expressions]]
+[[Back to top|Algebra Expressions]]
 
 __[[Next >> Logic Expressions|Logic Expressions]]__
