@@ -238,8 +238,10 @@ __algParse__(_expression_, {_order = false_, _removeParentheses = false_})
 
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to parse, as a string or a tree
+  * _order:_ `<Boolean>` - an option boolean indicating whether the result be sorted
+  * _removeParentheses:_ `<Boolean>` - an option boolean indicating whether to remove unnecessary parentheses
 - __Result:__ `<Tree>` a parse tree representing the given expression
-- __Description:__ Parses the given expression and returns the parse tree. If the expression cannot be parsed, it returns `null`. If the expression is already a parse tree  a deep copy of it is returned.
+- __Description:__ Parses the given expression and returns the parse tree. If the expression cannot be parsed, it returns `null`. If the expression is already a parse tree  a deep copy of it is returned. If _order_ is `true`, the result is sorted structurally, moving more complex subexpressions towards the end of the expression. If _removeParentheses_ is `true`, unnecessary parentheses are removed from the result.
 - __Usage Examples:__
 
   ```js
@@ -282,14 +284,20 @@ __algStringify__(_expression_)
 __algEvaluate__(_expression_, _bindings = null_)
 - __Arguments:__
     * _expression:_ `<String|Tree>` - an algebra expression to evaluate
+    * _bindings:_ `<Object>` - an option object representing the variable bindings to use in the evaluation
 - __Returns:__ `<Number>` - result of evaluating the expression
-- __Description:__ Attempt to evaluate an expression given the variable table and BRD-specific settings. 
+- __Description:__ Attempt to evaluate an expression given the variable table and BRD-specific settings. If _bindings_ is given, the function will use the values specified in the argument; otherwise it uses the default variable table. If the expression contains variables that are not in the variable table, it returns `null`. If the expression is already a parse tree, it evaluates it directly. If the expression is a string, it parses it first and then evaluates the resulting parse tree.
   __Usage Examples:__
 
-```js
-algEvaluate("4x + 9")
-```
-=> `41`if x=8 in the variable table.
+  ```js
+  algEvaluate("4x + 9")
+  ```
+  => `41`if x=8 in the variable table.
+
+  ```js
+  algEvaluate("4x + 9", {x: 4})
+  ```
+  => `25`
 
 ### algSort
 
@@ -655,7 +663,7 @@ __algSimplify__(_expression_, {_order = false_})
 
 ## Single Expression Tests
 
-These functions perform basic tests corresponding to some of the functions in section [Basic Functions](#basic-functions), that is they test whether the given expression would return a valid result or the same result when one of the basic functions is called on it.
+These functions perform basic tests corresponding to some of the functions in previous sections, that is they test whether the given expression would return a valid result or the same result when one of the functions is called on it.
 
 - [algValid](#algvalid)
 - [algValued](#algvalued)
@@ -667,17 +675,18 @@ These functions perform basic tests corresponding to some of the functions in se
 __algValid__(_expression_, {_ordered = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to test as a string or a tree
+  * _ordered:_ `<Boolean>` - an option boolean indicating whether the expression is sorted
 - __Result:__ `<Boolean>` - a boolean value indication whether the given expression is valid or not
-- __Description:__ Returns a boolean value that indicates whether the given expression is valid or not. Expression validity is checked by attempting to parse it. It corresponds to function [algParse](#algparse).
+- __Description:__ Returns a boolean value that indicates whether the given expression is valid or not. Expression validity is checked by attempting to parse it. It corresponds to function [algParse](#algparse). If _ordered_ is `true`, the function also checks whether the expression is sorted structurally, moving more complex subexpressions towards the start of the expression. It corresponds to function [algSort](#algsort).
 - __Usage Examples:__
 
   ```js
-  algValid("3y + 2x + 4") 
+  algValid("3y + 2x + 4")
   ```
   => `true`
 
   ```js
-  algValid("3y * + 2x + 4") 
+  algValid("3y * + 2x + 4")
   ```
   => `false`
 
