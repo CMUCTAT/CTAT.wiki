@@ -556,26 +556,36 @@ __algApplyRulesSelectively__(_expression_, _rules_, {_global = true_, _index = n
   * _expression:_ `<String|Tree>` - an algebra expression to transform, as a string or a tree
   * _rules:_ `<String|Array>` - a rule name string or an array of rule names to apply
   * _global_:_ `<Boolean>` - an option boolean indicating application scope
-  * _index:_ `<Integer>` - an option integer representing the rule occurrence or subexpression index
-  * _indices:_ `<Array<Integer>>` - an option array of integers representing the rule occurrence or subexpression index
+  * _index:_ `<Integer>` - an option integer representing the position of the result of the rules application
+  * _indices:_ `<Array<Integer>>` - an option array of integers representing the subset of operands to which the rules should be applied
 - __Result:__ `<String|Tree>` - an expression as a string or tree, representing the result of applying the given rules to one or more subexpressions in the given expression
-- __Description:__ Returns an expression that is the result of applying the rules in the given second argument to the expression in the first argument. _reverse_ indicates whether the rule is applied in the 'reverse' direction. If _subexpression_ is present, the rule will be applied on occurrences of it as long as it is a proper subexpression of the given _expression_. If _index_ is also present, it selects the occurrence of _subexpression_ to apply the rule to. If _index_ is missing, the _subexpression_ can contain _path_ information to select which occurrence to target. If neither _index_ or a _path_ are present, all occurrences of the _subexpression_ in the given _expression_ will have the rule applied to them. If _subexpression_ is missing, _index_ indicates which occurrence of the rule in the given _expression_ should be replaced. If _index_ and _subexpression_ are both missing, all occurrences of the rule are replaced. If _rule_ is missing or the rule cannot be found, or the _subexpression_ cannot be found, it returns the given expression unchanged.
+- __Description:__ Returns an expression that is the result of applying the rules in the given second argument to subexpression of the first argument specified by the rest of the arguments. This function is useful for expressions with an additive or multiplicative operator, which could have multiple operands. On other expressions it performs the same change as [algApplyRules](#algapplyrules). If _index_ is present, it selects the first operand to apply the rule to, which is also the place of the result if some of the rules results in combining multiple operands. If _indices_ is present, it selects the rest subset  of operands to apply the rules to. If both _index_ and _indices_ are missing, the rules are applied to all operands. _global_ indicates whether the rules are applied to the whole expression or rather only to the main operator in the expression. So if it is missing, the rules are applied to the whole expression. If _rules_ is missing or empty, it returns the expression unchanged.
 - __Usage Examples:__
 
   ```js
-  algApplyRulesSelectively("a / (b * c)", ["flatten"])
-  ```
-  => `"a / b / c"`
-
-  ```js
-  algApplyRulesSelectively("2(x + 1x - 3) + 2 * 5", ["removeIdentity"])
+  algApplyRulesSelectively("2(1x + 1x - 3) + 2 * 5", ["removeIdentity"], 0)
   ```
   => `"2(x + x - 3) + 2 * 5"`
 
   ```js
-  algApplyRulesSelectively("2(x + 1x - 3) + 2 * 5", ["combineSimilar"])
+  algApplyRulesSelectively("2(1x + 1x - 3) + 2 * 5", ["removeIdentity"], 1)
   ```
-  => `"2(2x - 3) + 10"`
+  => `"2(1x + 1x - 3) + 2 * 5"`
+
+  ```js
+  algApplyRulesSelectively("1x + 1x - 3", ["removeIdentity"], 1)
+  ```
+  => `"1x + x - 3"`
+
+  ```js
+  algApplyRulesSelectively("1x + 1x - 3", ["removeIdentity"], 0, [1])
+  ```
+  => `"x + x - 3"`
+
+  ```js
+  algApplyRulesSelectively("2(x + 1x - 3) + 2 * 5", ["combineSimilar"], 0)
+  ```
+  => `"2(2x - 3) + 2 * 5"`
 
 ### algApplyRules
 
@@ -608,50 +618,40 @@ __algApplyRules__(_expression_, _rules_, {_global = true_})
 __algPartiallySimplify__(_expression_, {_order = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to simplify as a string or a tree
-  * _order:_ `<Boolean>` - an option boolean indicating whether the result should include the number of steps
-- __Result:__ `<String|Tree>` - a normal form expression equivalent to the given expression, as a string or tree
-- __Description:__ Returns an expression that represents the given expression reduced to one of the normal forms and simplified. The chosen normal form is the 'simplest' one, where 'simplest' is defined as having the lowest number of binary operators. However if _flat_ is `true` a flatter DNF or CNF expression will be preferred over a deeper NNF expression. If _steps_ is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
+  * _order:_ `<Boolean>` - an option boolean indicating whether the result be sorted
+- __Result:__ `<String|Tree>` - a partially simplified expression equivalent to the given expression, as a string or tree
+- __Description:__ Returns an expression that represents the given expression simplified by applying the transformation rules of `flatten` and `removeIdentity`. If _order_ is `true`, the result will be sorted structurally, moving more complex subexpressions towards the start of the expression.
 - __Usage Examples:__
 
   ```js
-  algPartiallySimplify("¬((P ∨ Q) ∧ ¬R) ∧ S")
+  algPartiallySimplify("2 * 5 + 2(x + (1x - 3))")
   ```
-  => `"S ∧ (R ∨ ¬P ∧ ¬Q)"`
+  => `"2 * 5 + 2(x + x - 3)"`
 
   ```js
-  algPartiallySimplify("¬((P ∨ Q) ∧ ¬R) ∧ S", {flat: true})
+  algPartiallySimplify("2 * 5 + 2(x + (1x - 3))", {order: true})
   ```
-  => `"R ∧ S ∨ ¬P ∧ ¬Q ∧ S"`
-
-  ```js
-  algPartiallySimplify("¬((P ∨ Q) ∧ ¬R) ∧ S", {steps: true, flat: true})
-  ```
-  => `[String: "R ∧ S ∨ ¬P ∧ ¬Q ∧ S"] {steps: 16}`
+  => `"2(x + x - 3) + 2 * 5"`
 
 ### algSimplify
 
 __algSimplify__(_expression_, {_order = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to simplify as a string or a tree
-  * _order:_ `<Boolean>` - an option boolean indicating whether the result should include the number of steps
-- __Result:__ `<String|Tree>` - a normal form expression equivalent to the given expression, as a string or tree
-- __Description:__ Returns an expression that represents the given expression reduced to one of the normal forms and simplified. The chosen normal form is the 'simplest' one, where 'simplest' is defined as having the lowest number of binary operators. However if _flat_ is `true` a flatter DNF or CNF expression will be preferred over a deeper NNF expression. If _steps_ is `true`, then the result will add a `steps` field that counts the number of steps in the simplification process.
+  * _order:_ `<Boolean>` - an option boolean indicating whether the result be sorted
+- __Result:__ `<String|Tree>` - a simplified expression equivalent to the given expression, as a string or tree
+- __Description:__ Returns an expression that represents the given expression simplified by applying all transformation rules. If _order_ is `true`, the result will be sorted structurally, moving more complex subexpressions towards the start of the expression.
 - __Usage Examples:__
 
   ```js
-  algSimplify("¬((P ∨ Q) ∧ ¬R) ∧ S")
+  algSimplify("2 * 5 + 2(x + (1x - 3))")
   ```
-  => `"S ∧ (R ∨ ¬P ∧ ¬Q)"`
+  => `"4 + 4x"`
 
   ```js
-  algSimplify("¬((P ∨ Q) ∧ ¬R) ∧ S", {flat: true})
+  algSimplify("2 * 5 + 2(x + (1x - 3))", {order: true})
   ```
-  => `"R ∧ S ∨ ¬P ∧ ¬Q ∧ S"`
-
-  ```js
-  algSimplify("¬((P ∨ Q) ∧ ¬R) ∧ S", {steps: true, flat: true})
-  ```
-  => `[String: "R ∧ S ∨ ¬P ∧ ¬Q ∧ S"] {steps: 16}`
+  => `"4x + 4"`
 
 ## Single Expression Tests
 
