@@ -755,6 +755,11 @@ __algSimplified__(_expression_, {_ordered = false_})
   ```
   => `false`
 
+  ```js
+  algSimplified("4x + 4", {ordered: true})
+  ```
+  => `true`
+
 ## Expression Comparison Tests
 
 These functions perform comparison tests on two given expressions to determine if they are 'equivalent' from a specific point of view. They mostly work by applying one of the previous functions on the two expressions and comparing the results.
