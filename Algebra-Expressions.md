@@ -835,44 +835,26 @@ __algPartiallyEquivalent__(_expression1_, _expression2_, {_sameOrder = false_})
 - __Result:__ `<Boolean>` - a boolean value indicating whether the given expressions are partially equivalent
 - __Description:__ Returns a boolean value that indicates whether the two given expressions are partially equivalent. The test is performed by partially simplifying the two expressions and comparing the results. It uses function `algPartiallySimplify` for simplification. If _sameOrder_ is true, the expressions must also be ordered the same way, so they are not sorted before being compared. It uses the function `algSort` for sorting. It corresponds to function [algPartiallySimplify](#algpartiallysimplify).
 - __Usage Examples:__
-
-  In the table below '==' and '!=' indicate whether the function returns `true` or `false`, respectively:
-
-  |  _expression1_      |     |  _expression2_            |
-  |---------------------|-----|---------------------------|
-  | 2x + x - 3 + 5      | ==  | 2 * x + x + (-3) + 5       |
-  | 2x + x - 3 + 5      | ==  | x * 2 + 1x + 5 - 3         |
-  | 2x + x - 3 + 5      | !=  | 3x + 2                    |
-  | 2(x + x - 3) + 5\*2 | ==  | 2(x + 1x - 3) + 2\*5      |
-  | 2(x + x - 3) + 5\*2 | ==  | (x + 1x - 3)2 + 2\*5      |
-  | 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
-  | 2(x + x - 3) + 5\*2 | ==  | 5\*2 + (x + x + (-3))2    |
-
-__algEquivTermsSameOrder__(_expression1_, _expression2_)
-- __Arguments:__
-    * _expression1_ - `<String>` An algebraic expression
-    * _expression2_ - `<String>` An algebraic expression
-- __Returns:__ `<Boolean>` - TRUE or FALSE
-- __Description:__ Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative factor, redundant parentheses and notational variants (2\*x and 2x). Unlike algEquivTerms, it will require that addends be in the same order. 
-  __Usage Examples:__
-
-```js
-algEquivTermsSameOrder(input, "4x+9")
-```
-
-returns true if the student input is "x\*4 + 9" but false if it's "9+4x" or "2x+2x+9"
-
-More examples of behavior, where == and != indicate that the function returns true or false, respectively:
-
-|  _expression1_      |     |  _expression2_            |
-|---------------------|-----|---------------------------|
-| 2x + x - 3 + 5      | ==  | 2\*x + x + (-3) + 5       |
-| 2x + x - 3 + 5      | !=  | x\*2 + 1x + 5 - 3         |
-| 2x + x - 3 + 5      | !=  | 3x + 2                    |
-| 2(x + x - 3) + 5\*2 | ==  | 2(x + 1x - 3) + 2\*5      |
-| 2(x + x - 3) + 5\*2 | ==  | (x + 1x - 3)2 + 2\*5      |
-| 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
-| 2(x + x - 3) + 5\*2 | !=  | 5\*2 + (x + x + (-3))2    |
+  The following table shows examples of results for the function call `algPartiallyEquivalent(expression1, expression2)`:
+  |  _expression1_       |  _expression2_               | __Result__ |
+  |----------------------|------------------------------|------------|
+  | 2x + x - 3 + 5       | 2 * x + x + (-3) + 5         | true       |
+  | 2x + x - 3 + 5       | x * 2 + 1x + 5 - 3           | true       |
+  | 2x + x - 3 + 5       | 3x + 2                       | false      |
+  | 2(x + x - 3) + 5 * 2 | 2(x + 1x - 3) + 2 * 5        | true       |
+  | 2(x + x - 3) + 5 * 2 | (x + 1x - 3)2 + 2 * 5        | true       |
+  | 2(x + x - 3) + 5 * 2 | (x + x * 1 - 3 * 1)2 + 2 * 5 | true       |
+  | 2(x + x - 3) + 5 * 2 | 5 * 2 + (x + x + (-3))2      | true       |
+  The following table shows examples of results for the function call `algPartiallyEquivalent(expression1, expression2, {sameOrder: true})`:
+  |  _expression1_       |  _expression2_               | __Result__ |
+  |----------------------|------------------------------|------------|
+  | 2x + x - 3 + 5       | 2 * x + x + (-3) + 5         | true       |
+  | 2x + x - 3 + 5       | x * 2 + 1x + 5 - 3           | false      |
+  | 2x + x - 3 + 5       | 3x + 2                       | false      |
+  | 2(x + x - 3) + 5 * 2 | 2(x + 1x - 3) + 2 * 5        | false      |
+  | 2(x + x - 3) + 5 * 2 | (x + 1x - 3)2 + 2 * 5        | false      |
+  | 2(x + x - 3) + 5 * 2 | (x + x * 1 - 3 * 1)2 + 2 * 5 | false      |
+  | 2(x + x - 3) + 5 * 2 | 5 * 2 + (x + x + (-3))2      | false      |
 
 ### algEquivalent
 
@@ -884,23 +866,26 @@ __algEquivalent__(_expression1_, _expression2_, {_sameOrder = false_})
 - __Returns:__ `<Boolean>` - TRUE or FALSE
 - __Description:__ Determine whether 2 algebraic expressions are equivalent when fully simplified. 
   __Usage Examples:__
-
-```js
-algEquiv(input, "4x+9")
-```
-returns true if the student input is "9 + 4x" or "9+2x+2x"
-
-More examples of behavior, where == and != indicate that the function returns true or false, respectively:
-
-|  _expression1_      |     |  _expression2_            |
-|---------------------|-----|---------------------------|
-| 2x + x - 3 + 5      | ==  | 2\*x + x + (-3) + 5       |
-| 2x + x - 3 + 5      | ==  | x\*2 + 1x + 5 - 3         |
-| 2x + x - 3 + 5      | ==  | 3x + 2                    |
-| 2(x + x - 3) + 5\*2 | ==  | 2(x + 1x - 3) + 2\*5      |
-| 2(x + x - 3) + 5\*2 | ==  | (x + 1x - 3)2 + 2\*5      |
-| 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
-| 2(x + x - 3) + 5\*2 | ==  | 5\*2 + (x + x + (-3))2    |
+  The following table shows examples of results for the function call `algEquivalent(expression1, expression2)`:
+  |  _expression1_       |  _expression2_               | __Result__ |
+  |----------------------|------------------------------|------------|
+  | 2x + x - 3 + 5       | 2 * x + x + (-3) + 5         | true       |
+  | 2x + x - 3 + 5       | x * 2 + 1x + 5 - 3           | true       |
+  | 2x + x - 3 + 5       | 3x + 2                       | true       |
+  | 2(x + x - 3) + 5 * 2 | 2(x + 1x - 3) + 2 * 5        | true       |
+  | 2(x + x - 3) + 5 * 2 | (x + 1x - 3)2 + 2 * 5        | true       |
+  | 2(x + x - 3) + 5 * 2 | (x + x * 1 - 3 * 1)2 + 2 * 5 | true       |
+  | 2(x + x - 3) + 5 * 2 | 5 * 2 + (x + x + (-3))2      | true       |
+  The following table shows examples of results for the function call `algEquivalent(expression1, expression2, {sameOrder: true})`:
+  |  _expression1_       |  _expression2_               | __Result__ |
+  |----------------------|------------------------------|------------|
+  | 2x + x - 3 + 5       | 2 * x + x + (-3) + 5         | true       |
+  | 2x + x - 3 + 5       | x * 2 + 1x + 5 - 3           | true       |
+  | 2x + x - 3 + 5       | 3x + 2                       | true       |
+  | 2(x + x - 3) + 5 * 2 | 2(x + 1x - 3) + 2 * 5        | true       |
+  | 2(x + x - 3) + 5 * 2 | (x + 1x - 3)2 + 2 * 5        | true       |
+  | 2(x + x - 3) + 5 * 2 | (x + x * 1 - 3 * 1)2 + 2 * 5 | true       |
+  | 2(x + x - 3) + 5 * 2 | 5 * 2 + (x + x + (-3))2      | false      |
 
 [[Back to top|Algebra Expressions]]
 
