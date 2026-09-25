@@ -835,6 +835,7 @@ __algPartiallyEquivalent__(_expression1_, _expression2_, {_sameOrder = false_})
 - __Result:__ `<Boolean>` - a boolean value indicating whether the given expressions are partially equivalent
 - __Description:__ Returns a boolean value that indicates whether the two given expressions are partially equivalent. The test is performed by partially simplifying the two expressions and comparing the results. It uses function `algPartiallySimplify` for simplification. If _sameOrder_ is true, the expressions must also be ordered the same way, so they are not sorted before being compared. It uses the function `algSort` for sorting. It corresponds to function [algPartiallySimplify](#algpartiallysimplify).
 - __Usage Examples:__
+
   The following table shows examples of results for the function call `algPartiallyEquivalent(expression1, expression2)`:
   |  _expression1_       |  _expression2_               | __Result__ |
   |----------------------|------------------------------|------------|
@@ -845,6 +846,7 @@ __algPartiallyEquivalent__(_expression1_, _expression2_, {_sameOrder = false_})
   | 2(x + x - 3) + 5 * 2 | (x + 1x - 3)2 + 2 * 5        | true       |
   | 2(x + x - 3) + 5 * 2 | (x + x * 1 - 3 * 1)2 + 2 * 5 | true       |
   | 2(x + x - 3) + 5 * 2 | 5 * 2 + (x + x + (-3))2      | true       |
+
   The following table shows examples of results for the function call `algPartiallyEquivalent(expression1, expression2, {sameOrder: true})`:
   |  _expression1_       |  _expression2_               | __Result__ |
   |----------------------|------------------------------|------------|
@@ -863,9 +865,10 @@ __algEquivalent__(_expression1_, _expression2_, {_sameOrder = false_})
     * _expression1:_ - `<String>` An algebraic expression
     * _expression2:_ - `<String>` An algebraic expression
     * _sameOrder:_ - `<Boolean>` Whether to require terms to be in the same order [optional, default is false]
-- __Returns:__ `<Boolean>` - TRUE or FALSE
-- __Description:__ Determine whether 2 algebraic expressions are equivalent when fully simplified. 
-  __Usage Examples:__
+- __Returns:__ `<Boolean>` - a boolean value indicating whether the given expressions are equivalent
+- __Description:__ Returns a boolean value that indicates whether the two given expressions are equivalent. The test is performed by simplifying the two expressions and comparing the results. It uses function `algSimplify` for simplification. If _sameOrder_ is true, the expressions must also be ordered the same way, so they are not sorted before being compared. It uses the function `algSort` for sorting. It corresponds to function [algSimplify](#algsimplify).
+- __Usage Examples:__
+
   The following table shows examples of results for the function call `algEquivalent(expression1, expression2)`:
   |  _expression1_       |  _expression2_               | __Result__ |
   |----------------------|------------------------------|------------|
@@ -876,6 +879,7 @@ __algEquivalent__(_expression1_, _expression2_, {_sameOrder = false_})
   | 2(x + x - 3) + 5 * 2 | (x + 1x - 3)2 + 2 * 5        | true       |
   | 2(x + x - 3) + 5 * 2 | (x + x * 1 - 3 * 1)2 + 2 * 5 | true       |
   | 2(x + x - 3) + 5 * 2 | 5 * 2 + (x + x + (-3))2      | true       |
+
   The following table shows examples of results for the function call `algEquivalent(expression1, expression2, {sameOrder: true})`:
   |  _expression1_       |  _expression2_               | __Result__ |
   |----------------------|------------------------------|------------|
