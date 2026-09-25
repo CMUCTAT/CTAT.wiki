@@ -179,9 +179,7 @@ Expressions are passed to functions either as parse trees or as strings. The fun
 
 Some functions take a list of transformation rules, and they apply those rules to expressions given as arguments. Transformations are also useful in expression simplification.
 
-<!-- Some functions take a variable table, which is a mapping of variable names to values. The variable table is used to evaluate expressions that contain variables. -->
-
-<!-- Some functions take a list of variable names, which is used to determine which variables are considered "free" in an expression. Free variables are those that are not bound by a quantifier or a function. -->
+Some functions take a _bindings_ argument. It should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. The bindings are used to evaluate expressions that contain variables. If the _bindings_ argument is not given, the function uses values from the tutor's variable table.
 
 Some functions can take options that control how the function behaves. The options are passed as an object with key-value pairs. The keys are the option names, and the values are the option values.
 
@@ -286,7 +284,7 @@ __algEvaluate__(_expression_, _bindings = null_)
     * _expression:_ `<String|Tree>` - an algebra expression to evaluate
     * _bindings:_ `<Object|null>` - an option object representing the variable bindings to use in the evaluation
 - __Returns:__ `<Number>` - result of evaluating the expression
-- __Description:__ Attempt to evaluate an expression given the variable table and BRD-specific settings. The _bindings_ object, if given, should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Missing variables are considered unknown, in which case the function returns `false`. If _bindings_ is given, the function will use the values specified in it; otherwise it uses values from the tutor's variable table. If the expression contains variables that don't have a value in either place, it returns `null`. If the expression is already a parse tree, the function evaluates it directly. If the expression is a string, it parses it first and then evaluates the resulting parse tree.
+- __Description:__ Attempt to evaluate an expression given the variable table and BRD-specific settings. The _bindings_ object, if given, should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Missing variables are considered unknown, in which case the function returns `false`. If _bindings_ is given, the function will use the values specified in it; otherwise it uses values from the tutor's variable table. If the expression contains variables that don't have a value in either place, it returns `NaN`. If the expression is already a parse tree, the function evaluates it directly. If the expression is a string, it parses it first and then evaluates the resulting parse tree.
   __Usage Examples:__
 
   ```js
@@ -481,8 +479,8 @@ If _paths_ is set to `true`, the result will include location information in the
 __algCreateExpression__(_operator_, _expression_, _expressions..._)
 - __Arguments:__
   * _operator:_ `<String>` - an operator string to use in new expression
-  * _expression_: `<String|Tree>` - an algebra expression specified as a string or a tree
-  * _expressions...:_ `<String|Tree>...` - a sequence of one or more algebra expressions, each specified as a string or a tree
+  * _expression_: `<String|Tree>` - an algebra expression, as a string or a tree
+  * _expressions...:_ `<String|Tree>...` - a sequence of one or more algebra expressions, each as a string or a tree
 - __Result:__ `<String|Tree>` - a new algebra expression as a string or tree, representing the result of creating a new expression with the given operator and operands
 - __Description:__ Returns a new expression created by using the given _operator_ as the main operator, the given _expression_ as the first or only operand, and the other given _expressions..._ as the rest of the operands. Returns `null` if not enough operands are provided. Ignores any extra operands (but "PLUS" and "MINUS" operators can take any number of operands higher or equal than 2). The _operator_ is one of the string names in the list of operators listed in [Algebra Language](#algebra-language).
 - __Usage Examples:__
@@ -625,7 +623,7 @@ __algApplyRules__(_expression_, _rules_, {_global = true_})
 
 __algPartiallySimplify__(_expression_, {_order = false_})
 - __Arguments:__
-  * _expression:_ `<String|Tree>` - an algebra expression to simplify as a string or a tree
+  * _expression:_ `<String|Tree>` - an algebra expression to simplify, as a string or a tree
   * _order:_ `<Boolean>` - an option boolean indicating whether the result be sorted
 - __Result:__ `<String|Tree>` - a partially simplified expression equivalent to the given expression, as a string or tree
 - __Description:__ Returns an expression that represents the given expression simplified by applying the transformation rules of `flatten` and `removeIdentity`. If _order_ is `true`, the result will be sorted structurally, moving more complex subexpressions towards the start of the expression.
@@ -645,7 +643,7 @@ __algPartiallySimplify__(_expression_, {_order = false_})
 
 __algSimplify__(_expression_, {_order = false_})
 - __Arguments:__
-  * _expression:_ `<String|Tree>` - an algebra expression to simplify as a string or a tree
+  * _expression:_ `<String|Tree>` - an algebra expression to simplify, as a string or a tree
   * _order:_ `<Boolean>` - an option boolean indicating whether the result be sorted
 - __Result:__ `<String|Tree>` - a simplified expression equivalent to the given expression, as a string or tree
 - __Description:__ Returns an expression that represents the given expression simplified by applying all transformation rules. If _order_ is `true`, the result will be sorted structurally, moving more complex subexpressions towards the start of the expression.
@@ -674,7 +672,7 @@ These functions perform basic tests corresponding to some of the functions in pr
 
 __algValid__(_expression_, {_ordered = false_})
 - __Arguments:__
-  * _expression:_ `<String|Tree>` - an algebra expression to test as a string or a tree
+  * _expression:_ `<String|Tree>` - an algebra expression to test, as a string or a tree
   * _ordered:_ `<Boolean>` - an option boolean indicating whether the expression is sorted
 - __Result:__ `<Boolean>` - a boolean value indication whether the given expression is valid or not
 - __Description:__ Returns a boolean value that indicates whether the given expression is valid or not. Expression validity is checked by attempting to parse it. It corresponds to function [algParse](#algparse). If _ordered_ is `true`, the function also checks whether the expression is sorted structurally, moving more complex subexpressions towards the start of the expression. It corresponds to function [algSort](#algsort).
@@ -694,7 +692,7 @@ __algValid__(_expression_, {_ordered = false_})
 
 __algValued__(_expression_, _bindings = null_)
 - __Arguments:__
-  * _expression:_ `<String|Tree>` - an algebra expression to test as a string or a tree
+  * _expression:_ `<String|Tree>` - an algebra expression to test, as a string or a tree
   * _bindings:_ `<Object|null>` - an optional object representing a list of variable bindings
 - __Result:__ `<Boolean>` - a boolean value indicating whether the given expression has a value or is unknown
 - __Description:__ Returns a boolean value that indicates whether the given expression can be evaluated to number or not (because some variables might not have a value). The test is performed by attempting to evaluate the expression using function `algEvaluate`. The _bindings_ object, if given, should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Variables in the expression are evaluated against their values in the _bindings_ object, if present, otherwise in the tutor's variable table. Missing variables are considered unknown, in which case the function returns `false`. It corresponds to function [algEvaluate](#algevaluate).
@@ -706,7 +704,7 @@ __algValued__(_expression_, _bindings = null_)
   => `true`if x has a value in the variable table, `false` otherwise
 
   ```js
-  algEvaluate("4x + 9", {x: 4})
+  algValued("4x + 9", {x: 4})
   ```
   => `true`
 
@@ -714,7 +712,7 @@ __algValued__(_expression_, _bindings = null_)
 
 __algpartiallySimplified__(_expression_, {_ordered = false_})
 - __Arguments:__
-  * _expression:_ `<String|Tree>` - an algebra expression to test as a string or a tree
+  * _expression:_ `<String|Tree>` - an algebra expression to test, as a string or a tree
   * _ordered:_ `<Boolean>` - an option boolean indicating whether order should matter for the test
 - __Result:__ `<Boolean>` - a boolean value indicating if the given expression is partially simplified
 - __Description:__ Returns a boolean value that indicates whether the given expression is partially simplified. The test is done by applying the `algPartiallySimplify` function to the given expression, and comparing the result against the original parsed expression. It corresponds to function [algPartiallySimplify](#algpartiallysimplify).
@@ -734,7 +732,7 @@ __algpartiallySimplified__(_expression_, {_ordered = false_})
 
 __algSimplified__(_expression_, {_ordered = false_})
 - __Arguments:__
-  * _expression:_ `<String|Tree>` - an algebra expression to test as a string or a tree
+  * _expression:_ `<String|Tree>` - an algebra expression to test, as a string or a tree
   * _ordered:_ `<Boolean>` - an option boolean indicating whether order should matter for the test
 - __Result:__ `<Boolean>` - a boolean value indicating if the given expression is simplified
 - __Description:__ Returns a boolean value that indicates whether the given expression is fully simplified. The test is done by applying the `algSimplify` function to the given expression, and comparing the result against the original parsed expression. It corresponds to function [algSimplify](#algsimplify).
@@ -773,54 +771,67 @@ These functions perform comparison tests on two given expressions to determine i
 
 __algIdentical__(_expression1_, _expression2_, {_sameOrder = false_, _ignoreParentheses = false_})
 - __Arguments:__
-  * _expression1:_ `<String|Tree>` - an algebra expression to compare as a string or a tree
-  * _expression2:_ `<String|Tree>` - an algebra expression to compare as a string or a tree
+  * _expression1:_ `<String|Tree>` - an algebra expression to compare, as a string or a tree
+  * _expression2:_ `<String|Tree>` - an algebra expression to compare, as a string or a tree
+  * _sameOrder:_ `<Boolean>` - an option boolean indicating whether order should matter for the test
+  * _ignoreParentheses:_ `<Boolean>` - an option boolean indicating whether parentheses should be ignored for the test
 - __Result:__ `<Boolean>` - a boolean value indicating whether the given expressions are identical
-- __Description:__ Returns a boolean value that indicates whether the two given expressions are identical. Identity is tested by parsing and sorting the two expressions and comparing the results, so two expressions ordered differently are still considered identical. It uses the function [algSort](#algsort).
+- __Description:__ Returns a boolean value that indicates whether the two given expressions are identical. Identity is tested by parsing and sorting the two expressions and comparing the results, so two expressions ordered differently are still considered identical. If _sameOrder_ is true, the expressions must also be ordered the same way, so they are not sorted before being compared. It uses the function `algSort` for sorting. If _ignoreParentheses_ is true, the expressions are compared ignoring parentheses.
 - __Usage Examples:__
 
   ```js
-  algIdentical("(P ∨ Q) ∧ ¬R", "¬R ∧ (P ∨ Q)")
+  algIdentical("2 * 5 + 2(x + x - 3)", "2(x + x - 3) + 2 * 5")
   ```
   => `true`
 
   ```js
-  algIdentical("(P ∨ Q) ∧ ¬R", "P ∨ Q ∧ ¬R")
+  algIdentical("2 * 5 + 2(x + x - 3)", "2(x + x - 3) + 2 * 5", {sameOrder: true})
   ```
   => `false`
+
+  ```js
+  algIdentical("2 * 5 + 2(x + x - 3)", "2(x + (x - 3)) + 2 * 5")
+  ```
+  => `false`
+
+  ```js
+  algIdentical("2 * 5 + 2(x + x - 3)", "2(x + (x - 3)) + 2 * 5", {ignoreParentheses: true})
+  ```
+  => `true`
 
 ### algEqual
 
 __algEqual__(_expression1_, _expression2_, _bindings = null_)
 - __Arguments:__
-  * _expression1:_ `<String|Tree>` - an algebra expression to compare as a string or a tree
-  * _expression2:_ `<String|Tree>` - an algebra expression to compare as a string or a tree
+  * _expression1:_ `<String|Tree>` - an algebra expression to compare, as a string or a tree
+  * _expression2:_ `<String|Tree>` - an algebra expression to compare, as a string or a tree
   * _bindings:_ `<Object|null>` - an optional object representing a list of variable bindings
 - __Result:__ `<Boolean>` - a boolean value indicating whether the given expressions have the same value
-- __Description:__ Returns a boolean value that indicates whether the two given expressions evaluate to the same logic value. The test is performed by evaluating the two expressions using function `algEvaluate`, and comparing the results. Variables in the expression are evaluated against their values in the _bindings_ object, if present, otherwise in the tutor's variable table. The _bindings_ object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. If one of the two expressions evaluates to `undefined`, the comparison result is also `undefined`.
+- __Description:__ Returns a boolean value that indicates whether the two given expressions evaluate to the same numeric value. The test is performed by evaluating the two expressions using function `algEvaluate`, and comparing the results. Variables in the expression are evaluated against their values in the _bindings_ object, if present, otherwise in the tutor's variable table. The _bindings_ object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. If one of the expressions cannot be evaluated to a number, the function returns `false`.
 - __Usage Examples:__
 
   ```js
-  algEqual("P", "Q", {P: true, Q: true})
+  algEqual("4x + 9", "3x + 14")
+  ```
+  => `true` if x has a value of `5` in the variable table, `false` otherwise
+
+  ```js
+  algEqual("4x + 9", "3x + 14", {x: 5})
   ```
   => `true`
 
   ```js
-  algEqual("P", "Q", {P: true, Q: false})
+  algEqual("4x + 9", "3x + 14", {x: 4})
   ```
   => `false`
-
-  ```js
-  algEqual("P", "Q")
-  ```
-  => `undefined`
 
 ### algPartiallyEquivalent
 
 __algPartiallyEquivalent__(_expression1_, _expression2_, {_sameOrder = false_})
 - __Arguments:__
-  * _expression1:_ `<String|Tree>` - an algebra expression to compare as a string or a tree
-  * _expression2:_ `<String|Tree>` - an algebra expression to compare as a string or a tree
+  * _expression1:_ `<String|Tree>` - an algebra expression to compare, as a string or a tree
+  * _expression2:_ `<String|Tree>` - an algebra expression to compare, as a string or a tree
+  * _sameOrder:_ `<Boolean>` - an option boolean indicating whether order should matter for the test
 - __Result:__ `<Boolean>` - a boolean value indicating whether the given expressions are equivalent
 - __Description:__ Returns a boolean value that indicates whether the two given expressions are equivalent. The test is performed by reducing the two expressions to one of the simplified normal forms and comparing the results. It uses functions [algSimplifyCNF](#algsimplifycnf) and [algSimplifyDNF](#algsimplifydnf).
 - __Usage Examples:__
@@ -834,34 +845,6 @@ __algPartiallyEquivalent__(_expression1_, _expression2_, {_sameOrder = false_})
   algPartiallyEquivalent("¬(¬P ∨ ¬Q)", "P ∨ Q")
   ```
   => `false`
-
-### algEquivalent
-
-__algEquivalent__(_expression1_, _expression2_, {_sameOrder = false_})
-- __Arguments:__
-    * _expression1:_ - `<String>` An algebraic expression
-    * _expression2:_ - `<String>` An algebraic expression
-    * _sameOrder:_ - `<Boolean>` Whether to require terms to be in the same order [optional, default is false]
-- __Returns:__ `<Boolean>` - TRUE or FALSE
-- __Description:__ Determine whether 2 algebraic expressions are equivalent when fully simplified. 
-  __Usage Examples:__
-
-```js
-algEquiv(input, "4x+9")
-```
-returns true if the student input is "9 + 4x" or "9+2x+2x"
-
-More examples of behavior, where == and != indicate that the function returns true or false, respectively:
-
-|  _expression1_      |     |  _expression2_            |
-|---------------------|-----|---------------------------|
-| 2x + x - 3 + 5      | ==  | 2\*x + x + (-3) + 5       |
-| 2x + x - 3 + 5      | ==  | x\*2 + 1x + 5 - 3         |
-| 2x + x - 3 + 5      | ==  | 3x + 2                    |
-| 2(x + x - 3) + 5\*2 | ==  | 2(x + 1x - 3) + 2\*5      |
-| 2(x + x - 3) + 5\*2 | ==  | (x + 1x - 3)2 + 2\*5      |
-| 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
-| 2(x + x - 3) + 5\*2 | ==  | 5\*2 + (x + x + (-3))2    |
 
 __algEquivTerms__(_expression1_, _expression2_)
 - __Arguments:__
@@ -914,6 +897,34 @@ More examples of behavior, where == and != indicate that the function returns tr
 | 2(x + x - 3) + 5\*2 | ==  | (x + 1x - 3)2 + 2\*5      |
 | 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
 | 2(x + x - 3) + 5\*2 | !=  | 5\*2 + (x + x + (-3))2    |
+
+### algEquivalent
+
+__algEquivalent__(_expression1_, _expression2_, {_sameOrder = false_})
+- __Arguments:__
+    * _expression1:_ - `<String>` An algebraic expression
+    * _expression2:_ - `<String>` An algebraic expression
+    * _sameOrder:_ - `<Boolean>` Whether to require terms to be in the same order [optional, default is false]
+- __Returns:__ `<Boolean>` - TRUE or FALSE
+- __Description:__ Determine whether 2 algebraic expressions are equivalent when fully simplified. 
+  __Usage Examples:__
+
+```js
+algEquiv(input, "4x+9")
+```
+returns true if the student input is "9 + 4x" or "9+2x+2x"
+
+More examples of behavior, where == and != indicate that the function returns true or false, respectively:
+
+|  _expression1_      |     |  _expression2_            |
+|---------------------|-----|---------------------------|
+| 2x + x - 3 + 5      | ==  | 2\*x + x + (-3) + 5       |
+| 2x + x - 3 + 5      | ==  | x\*2 + 1x + 5 - 3         |
+| 2x + x - 3 + 5      | ==  | 3x + 2                    |
+| 2(x + x - 3) + 5\*2 | ==  | 2(x + 1x - 3) + 2\*5      |
+| 2(x + x - 3) + 5\*2 | ==  | (x + 1x - 3)2 + 2\*5      |
+| 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
+| 2(x + x - 3) + 5\*2 | ==  | 5\*2 + (x + x + (-3))2    |
 
 [[Back to top|Algebra Expressions]]
 
