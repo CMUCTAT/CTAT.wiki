@@ -1,5 +1,5 @@
 CTAT comes with a module that allows manipulation of algebra expressions. The module consists of a grammar and a library of functions for parsing, generating, searching, testing, comparing, and performing transformations on algebra expressions.
-
+  
 ## Index
 
 - [Algebra Language](#algebra-language)
