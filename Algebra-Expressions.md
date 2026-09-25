@@ -284,9 +284,9 @@ __algStringify__(_expression_)
 __algEvaluate__(_expression_, _bindings = null_)
 - __Arguments:__
     * _expression:_ `<String|Tree>` - an algebra expression to evaluate
-    * _bindings:_ `<Object>` - an option object representing the variable bindings to use in the evaluation
+    * _bindings:_ `<Object|null>` - an option object representing the variable bindings to use in the evaluation
 - __Returns:__ `<Number>` - result of evaluating the expression
-- __Description:__ Attempt to evaluate an expression given the variable table and BRD-specific settings. If _bindings_ is given, the function will use the values specified in the argument; otherwise it uses the default variable table. If the expression contains variables that are not in the variable table, it returns `null`. If the expression is already a parse tree, it evaluates it directly. If the expression is a string, it parses it first and then evaluates the resulting parse tree.
+- __Description:__ Attempt to evaluate an expression given the variable table and BRD-specific settings. The _bindings_ object, if given, should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Missing variables are considered unknown, in which case the function returns `false`. If _bindings_ is given, the function will use the values specified in it; otherwise it uses values from the tutor's variable table. If the expression contains variables that don't have a value in either place, it returns `null`. If the expression is already a parse tree, the function evaluates it directly. If the expression is a string, it parses it first and then evaluates the resulting parse tree.
   __Usage Examples:__
 
   ```js
@@ -686,7 +686,7 @@ __algValid__(_expression_, {_ordered = false_})
   => `true`
 
   ```js
-  algValid("3y * + 2x + 4")
+  algValid("3y * / 2x + 4")
   ```
   => `false`
 
@@ -697,16 +697,16 @@ __algValued__(_expression_, _bindings = null_)
   * _expression:_ `<String|Tree>` - an algebra expression to test as a string or a tree
   * _bindings:_ `<Object|null>` - an optional object representing a list of variable bindings
 - __Result:__ `<Boolean>` - a boolean value indicating whether the given expression has a value or is unknown
-- __Description:__ Returns a boolean value that indicates whether the given expression can be evaluated to a logic value or not (because some variables might be unknown). The test is performed by attempting to evaluate the expression using function `algEvaluate`. Variables in the expression are evaluated against their values in the _bindings_ object, if present, otherwise in the tutor's variable table. The _bindings_ object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Missing variables are considered unknown, in which case the function returns `false`. It corresponds to function [algEvaluate](#algevaluate).
+- __Description:__ Returns a boolean value that indicates whether the given expression can be evaluated to number or not (because some variables might not have a value). The test is performed by attempting to evaluate the expression using function `algEvaluate`. The _bindings_ object, if given, should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. Variables in the expression are evaluated against their values in the _bindings_ object, if present, otherwise in the tutor's variable table. Missing variables are considered unknown, in which case the function returns `false`. It corresponds to function [algEvaluate](#algevaluate).
 - __Usage Examples:__
 
   ```js
-  algValued("¬(¬P ∨ ¬Q)")
+  algValued("4x + 9")
   ```
-  => `false`
+  => `true`if x has a value in the variable table, `false` otherwise
 
   ```js
-  algValued("¬(¬P ∨ ¬Q)", {P: true, Q: false})
+  algEvaluate("4x + 9", {x: 4})
   ```
   => `true`
 
@@ -716,22 +716,17 @@ __algpartiallySimplified__(_expression_, {_ordered = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to test as a string or a tree
   * _ordered:_ `<Boolean>` - an option boolean indicating whether flat expressions should be preferred over shorter ones
-- __Result:__ `<Boolean>` - a boolean value indicating if the given expression is simplified
-- __Description:__ Returns a boolean value that indicates whether the given expression is in one of the simplified normal forms. The test is done by reducing the expression to one of the normal forms, simplifying it, and comparing the result against the original parsed expression. It corresponds to function [algSimplify](#algsimplify).
+- __Result:__ `<Boolean>` - a boolean value indicating if the given expression is partially simplified
+- __Description:__ Returns a boolean value that indicates whether the given expression is partially simplified. The test is done by applying the `algPartiallySimplify` function to the given expression, and comparing the result against the original parsed expression. It corresponds to function [algPartiallySimplify](#algpartiallysimplify).
 - __Usage Examples:__
 
   ```js
-  algSimplified("S ∧ (R ∨ ¬P ∧ ¬Q)")
-  ```
-  => `true`
-
-  ```js
-  algSimplified("S ∧ (R ∨ ¬P ∧ ¬Q)", {flat: true})
+  algPartiallySimplified("2 * 5 + 2(x + (1x - 3))")
   ```
   => `false`
 
   ```js
-  algSimplified("R ∧ S ∨ ¬P ∧ ¬Q ∧ S", {flat: true})
+  algPartiallySimplified("2 * 5 + 2(x + x - 3)")
   ```
   => `true`
 
@@ -742,23 +737,23 @@ __algSimplified__(_expression_, {_ordered = false_})
   * _expression:_ `<String|Tree>` - an algebra expression to test as a string or a tree
   * _ordered:_ `<Boolean>` - an option boolean indicating whether flat expressions should be preferred over shorter ones
 - __Result:__ `<Boolean>` - a boolean value indicating if the given expression is simplified
-- __Description:__ Returns a boolean value that indicates whether the given expression is in one of the simplified normal forms. The test is done by reducing the expression to one of the normal forms, simplifying it, and comparing the result against the original parsed expression. It corresponds to function [algSimplify](#algsimplify).
+- __Description:__ Returns a boolean value that indicates whether the given expression is fully simplified. The test is done by applying the `algSimplify` function to the given expression, and comparing the result against the original parsed expression. It corresponds to function [algSimplify](#algsimplify).
 - __Usage Examples:__
 
   ```js
-  algSimplified("S ∧ (R ∨ ¬P ∧ ¬Q)")
-  ```
-  => `true`
-
-  ```js
-  algSimplified("S ∧ (R ∨ ¬P ∧ ¬Q)", {flat: true})
+  algSimplified("2 * 5 + 2(x + x - 3)")
   ```
   => `false`
 
   ```js
-  algSimplified("R ∧ S ∨ ¬P ∧ ¬Q ∧ S", {flat: true})
+  algSimplified("4 + 4x")
   ```
   => `true`
+
+  ```js
+  algSimplified("4 + 4x", {ordered: true})
+  ```
+  => `false`
 
 ## Expression Comparison Tests
 
@@ -795,7 +790,7 @@ __algEqual__(_expression1_, _expression2_, _bindings = null_)
 - __Arguments:__
   * _expression1:_ `<String|Tree>` - an algebra expression to compare as a string or a tree
   * _expression2:_ `<String|Tree>` - an algebra expression to compare as a string or a tree
-  * _bindings:_ `<Object>` - an optional object representing a list of variable bindings
+  * _bindings:_ `<Object|null>` - an optional object representing a list of variable bindings
 - __Result:__ `<Boolean>` - a boolean value indicating whether the given expressions have the same value
 - __Description:__ Returns a boolean value that indicates whether the two given expressions evaluate to the same logic value. The test is performed by evaluating the two expressions using function `algEvaluate`, and comparing the results. Variables in the expression are evaluated against their values in the _bindings_ object, if present, otherwise in the tutor's variable table. The _bindings_ object should be either a generic object whose properties are the variable names, or an object that implements a `get` method, taking a variable name as an argument. If one of the two expressions evaluates to `undefined`, the comparison result is also `undefined`.
 - __Usage Examples:__
