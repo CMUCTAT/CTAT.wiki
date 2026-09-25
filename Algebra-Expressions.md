@@ -715,7 +715,7 @@ __algValued__(_expression_, _bindings = null_)
 __algpartiallySimplified__(_expression_, {_ordered = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to test as a string or a tree
-  * _ordered:_ `<Boolean>` - an option boolean indicating whether flat expressions should be preferred over shorter ones
+  * _ordered:_ `<Boolean>` - an option boolean indicating whether order should matter for the test
 - __Result:__ `<Boolean>` - a boolean value indicating if the given expression is partially simplified
 - __Description:__ Returns a boolean value that indicates whether the given expression is partially simplified. The test is done by applying the `algPartiallySimplify` function to the given expression, and comparing the result against the original parsed expression. It corresponds to function [algPartiallySimplify](#algpartiallysimplify).
 - __Usage Examples:__
@@ -735,7 +735,7 @@ __algpartiallySimplified__(_expression_, {_ordered = false_})
 __algSimplified__(_expression_, {_ordered = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to test as a string or a tree
-  * _ordered:_ `<Boolean>` - an option boolean indicating whether flat expressions should be preferred over shorter ones
+  * _ordered:_ `<Boolean>` - an option boolean indicating whether order should matter for the test
 - __Result:__ `<Boolean>` - a boolean value indicating if the given expression is simplified
 - __Description:__ Returns a boolean value that indicates whether the given expression is fully simplified. The test is done by applying the `algSimplify` function to the given expression, and comparing the result against the original parsed expression. It corresponds to function [algSimplify](#algsimplify).
 - __Usage Examples:__
