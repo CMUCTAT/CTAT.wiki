@@ -832,45 +832,21 @@ __algPartiallyEquivalent__(_expression1_, _expression2_, {_sameOrder = false_})
   * _expression1:_ `<String|Tree>` - an algebra expression to compare, as a string or a tree
   * _expression2:_ `<String|Tree>` - an algebra expression to compare, as a string or a tree
   * _sameOrder:_ `<Boolean>` - an option boolean indicating whether order should matter for the test
-- __Result:__ `<Boolean>` - a boolean value indicating whether the given expressions are equivalent
-- __Description:__ Returns a boolean value that indicates whether the two given expressions are equivalent. The test is performed by reducing the two expressions to one of the simplified normal forms and comparing the results. It uses functions [algSimplifyCNF](#algsimplifycnf) and [algSimplifyDNF](#algsimplifydnf).
+- __Result:__ `<Boolean>` - a boolean value indicating whether the given expressions are partially equivalent
+- __Description:__ Returns a boolean value that indicates whether the two given expressions are partially equivalent. The test is performed by partially simplifying the two expressions and comparing the results. It uses function `algPartiallySimplify` for simplification. If _sameOrder_ is true, the expressions must also be ordered the same way, so they are not sorted before being compared. It uses the function `algSort` for sorting. It corresponds to function [algPartiallySimplify](#algpartiallysimplify).
 - __Usage Examples:__
 
-  ```js
-  algPartiallyEquivalent("(P ∨ Q) ∧ ¬R", "P ∧ ¬R ∨ Q ∧ ¬R")
-  ```
-  => `true`
+  In the table below '==' and '!=' indicate whether the function returns `true` or `false`, respectively:
 
-  ```js
-  algPartiallyEquivalent("¬(¬P ∨ ¬Q)", "P ∨ Q")
-  ```
-  => `false`
-
-__algEquivTerms__(_expression1_, _expression2_)
-- __Arguments:__
-    * _expression1_ - `<String>` An algebraic expression
-    * _expression2_ - `<String>` An algebraic expression
-- __Returns:__ `<Boolean>` - TRUE or FALSE
-- __Description:__ Determine whether 2 algebraic expressions are equivalent when simplified to discrete terms. This function will declare 2 expressions equivalent if their differences are limited to order of commutative operands, redundant parentheses and notational variants (2\*x and 2x). 
-  __Usage Examples:__
-
-```js
-algEquivTerms(input, "4x+9")
-```
-
-returns true if the student input is "9 + 4x" but false if it's "9+2x+2x".
-
-More examples of behavior, where == and != indicate that the function returns true or false, respectively:
-
-|  _expression1_      |     |  _expression2_            |
-|---------------------|-----|---------------------------|
-| 2x + x - 3 + 5      | ==  | 2\*x + x + (-3) + 5       |
-| 2x + x - 3 + 5      | ==  | x\*2 + 1x + 5 - 3         |
-| 2x + x - 3 + 5      | !=  | 3x + 2                    |
-| 2(x + x - 3) + 5\*2 | ==  | 2(x + 1x - 3) + 2\*5      |
-| 2(x + x - 3) + 5\*2 | ==  | (x + 1x - 3)2 + 2\*5      |
-| 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
-| 2(x + x - 3) + 5\*2 | ==  | 5\*2 + (x + x + (-3))2    |
+  |  _expression1_      |     |  _expression2_            |
+  |---------------------|-----|---------------------------|
+  | 2x + x - 3 + 5      | ==  | 2 * x + x + (-3) + 5       |
+  | 2x + x - 3 + 5      | ==  | x * 2 + 1x + 5 - 3         |
+  | 2x + x - 3 + 5      | !=  | 3x + 2                    |
+  | 2(x + x - 3) + 5\*2 | ==  | 2(x + 1x - 3) + 2\*5      |
+  | 2(x + x - 3) + 5\*2 | ==  | (x + 1x - 3)2 + 2\*5      |
+  | 2(x + x - 3) + 5\*2 | ==  | (x + x\*1 - 3\*1)2 + 2\*5 |
+  | 2(x + x - 3) + 5\*2 | ==  | 5\*2 + (x + x + (-3))2    |
 
 __algEquivTermsSameOrder__(_expression1_, _expression2_)
 - __Arguments:__
