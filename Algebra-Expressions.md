@@ -61,30 +61,30 @@ The algebra grammar accepts expressions that cover the needs of middle-school al
   * Unknown (`?`)
 - The grammar supports the following operators, with their representations, in precedence order from highest to lowest:
   * Paretheses:
-    + _LPAREN_: left parenthesis, unary operator: `(`
-    + _RPAREN_: right parenthesis, unary operator: `)`
+    + _LPAREN:_ left parenthesis, unary operator: `(`
+    + _RPAREN:_ right parenthesis, unary operator: `)`
   * Power operators:
-    + _EXP_: exponentiation, binary operator: `^`, `**`
-    + _SQRT_: square root, unary operator: `|`, `√`
+    + _EXP:_ exponentiation, binary operator: `^`, `**`
+    + _SQRT:_ square root, unary operator: `|`, `√`
   * Unary sign operators:
-    + _UPLUS_: positive sign, unary operator: `+`
-    + _UMINUS_: negative sign, unary operator: `-`
+    + _UPLUS:_ positive sign, unary operator: `+`
+    + _UMINUS:_ negative sign, unary operator: `-`
   * Multiplication operators:
-    + _TIMES_: multiplication, binary operator: `*`, `×`, `·`
-    + _DIVIDE_: division, binary operator: `/`, `÷`
-    + _ITIMES_: implicit multiplication, binary operator: ` ` (empty operator)
-    + _IDIVIDE_: integer division, binary operator: `//`
-    + _REM_: remainder, binary operator: `%`
+    + _TIMES:_ multiplication, binary operator: `*`, `×`, `·`
+    + _DIVIDE:_ division, binary operator: `/`, `÷`
+    + _ITIMES:_ implicit multiplication, binary operator: ` ` (empty operator)
+    + _IDIVIDE:_ integer division, binary operator: `//`
+    + _REM:_ remainder, binary operator: `%`
   * Addition operators:
-    + _PLUS_: addition, binary operator: `+`
-    + _MINUS_: subtraction, binary operator: `-`
+    + _PLUS:_ addition, binary operator: `+`
+    + _MINUS:_ subtraction, binary operator: `-`
   * Relational operators:
-    + _LESS_: less than, binary operator: `<`
-    + _LESSEQUAL_: less than or equal to, binary operator: `<=`, `≤`
-    + _GREATER_: greater than, binary operator: `>`
-    + _GREATEREQUAL_: greater than or equal to, binary operator: `>=`, `≥`
-    + _EQUAL_: equal to, binary operator: `=`, `==`
-    + _NOTEQUAL_: not equal to, binary operator: `!=`, `/=`, `<>`, `≠`
+    + _LESS:_ less than, binary operator: `<`
+    + _LESSEQUAL:_ less than or equal to, binary operator: `<=`, `≤`
+    + _GREATER:_ greater than, binary operator: `>`
+    + _GREATEREQUAL:_ greater than or equal to, binary operator: `>=`, `≥`
+    + _EQUAL:_ equal to, binary operator: `=`, `==`
+    + _NOTEQUAL:_ not equal to, binary operator: `!=`, `/=`, `<>`, `≠`
 
 For generated expressions, the grammar will use the first symbol in each group by default.
 
@@ -479,7 +479,7 @@ If _paths_ is set to `true`, the result will include location information in the
 __algCreateExpression__(_operator_, _expression_, _expressions..._)
 - __Arguments:__
   * _operator:_ `<String>` - an operator string to use in new expression
-  * _expression_: `<String|Tree>` - an algebra expression, as a string or a tree
+  * _expression:_ `<String|Tree>` - an algebra expression, as a string or a tree
   * _expressions...:_ `<String|Tree>...` - a sequence of one or more algebra expressions, each as a string or a tree
 - __Result:__ `<String|Tree>` - a new algebra expression as a string or tree, representing the result of creating a new expression with the given operator and operands
 - __Description:__ Returns a new expression created by using the given _operator_ as the main operator, the given _expression_ as the first or only operand, and the other given _expressions..._ as the rest of the operands. Returns `null` if not enough operands are provided. Ignores any extra operands (but "PLUS" and "MINUS" operators can take any number of operands higher or equal than 2). The _operator_ is one of the string names in the list of operators listed in [Algebra Language](#algebra-language).
@@ -557,13 +557,12 @@ __algDeleteExpression__(_expression_, _subexpression_, _locator = null_)
 
 ### algApplyRulesSelectively
 
-__algApplyRulesSelectively__(_expression_, _rules_, {_global = true_, _index = null, _indices = []_})
+__algApplyRulesSelectively__(_expression_, _rules_, _indices..._, {_global = true_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to transform, as a string or a tree
   * _rules:_ `<String|Array>` - a rule name string or an array of rule names to apply
-  * _global_:_ `<Boolean>` - an option boolean indicating application scope
-  * _index:_ `<Integer>` - an option integer representing the position of the result of the rules application
   * _indices:_ `<Array<Integer>>` - an option array of integers representing the subset of operands to which the rules should be applied
+  * _global:_ `<Boolean>` - an option boolean indicating application scope
 - __Result:__ `<String|Tree>` - an expression as a string or tree, representing the result of applying the given rules to one or more subexpressions in the given expression
 - __Description:__ Returns an expression that is the result of applying the rules in the given second argument to subexpression of the first argument specified by the rest of the arguments. This function is useful for expressions with an additive or multiplicative operator, which could have multiple operands. On other expressions it performs the same change as [algApplyRules](#algapplyrules). If _index_ is present, it selects the first operand to apply the rule to, which is also the place of the result if some of the rules results in combining multiple operands. If _indices_ is present, it selects the rest subset  of operands to apply the rules to. If both _index_ and _indices_ are missing, the rules are applied to all operands. _global_ indicates whether the rules are applied to the whole expression or rather only to the main operator in the expression. So if it is missing, the rules are applied to the whole expression. If _rules_ is missing or empty, it returns the expression unchanged.
 - __Usage Examples:__
@@ -584,7 +583,7 @@ __algApplyRulesSelectively__(_expression_, _rules_, {_global = true_, _index = n
   => `"1x + x - 3"`
 
   ```js
-  algApplyRulesSelectively("1x + 1x - 3", ["removeIdentity"], 0, [1])
+  algApplyRulesSelectively("1x + 1x - 3", ["removeIdentity"], 0, 1)
   ```
   => `"x + x - 3"`
 
