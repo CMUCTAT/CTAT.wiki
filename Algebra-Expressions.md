@@ -374,7 +374,7 @@ __algGetVariables__(_expression_)
 - __Usage Examples:__
 
   ```js
-  algGetVariables("2(x + 1x - 3) + 2 * / 5")
+  algGetVariables("2(x + 1x - 3) + 2 * 5")
   ```
   => `["x", "x"]`
 
@@ -636,7 +636,7 @@ __algPartiallySimplify__(_expression_, {_order = false_})
   ```js
   algPartiallySimplify("2 * 5 + 2(x + (1x - 3))", {order: true})
   ```
-  => `"2(x + x - 3) + 2 * 5"`
+  => `"2(x + x - 3) + 5 * 2"`
 
 ### algSimplify
 
