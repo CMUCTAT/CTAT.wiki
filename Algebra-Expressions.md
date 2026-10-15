@@ -557,14 +557,14 @@ __algDeleteExpression__(_expression_, _subexpression_, _locator = null_)
 
 ### algApplyRulesSelectively
 
-__algApplyRulesSelectively__(_expression_, _rules_, _indices..._, {_global = true_})
+__algApplyRulesSelectively__(_expression_, _rules_, _indices..._, {_local = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to transform, as a string or a tree
   * _rules:_ `<String|Array>` - a rule name string or an array of rule names to apply
   * _indices:_ `<Array<Integer>>` - an option array of integers representing the subset of operands to which the rules should be applied
-  * _global:_ `<Boolean>` - an option boolean indicating application scope
+  * _local:_ `<Boolean>` - an option boolean indicating application scope
 - __Result:__ `<String|Tree>` - an expression as a string or tree, representing the result of applying the given rules to one or more subexpressions in the given expression
-- __Description:__ Returns an expression that is the result of applying the rules in the given second argument to subexpression of the first argument specified by the rest of the arguments. This function is useful for expressions with an additive or multiplicative operator, which could have multiple operands. On other expressions it performs the same change as [algApplyRules](#algapplyrules). If _index_ is present, it selects the first operand to apply the rule to, which is also the place of the result if some of the rules results in combining multiple operands. If _indices_ is present, it selects the rest subset  of operands to apply the rules to. If both _index_ and _indices_ are missing, the rules are applied to all operands. _global_ indicates whether the rules are applied to the whole expression or rather only to the main operator in the expression. So if it is missing, the rules are applied to the whole expression. If _rules_ is missing or empty, it returns the expression unchanged.
+- __Description:__ Returns an expression that is the result of applying the rules in the given second argument to subexpression of the first argument specified by the rest of the arguments. This function is useful for expressions with an additive or multiplicative operator, which could have multiple operands. On other expressions it performs the same change as [algApplyRules](#algapplyrules). If _index_ is present, it selects the first operand to apply the rule to, which is also the place of the result if some of the rules results in combining multiple operands. If _indices_ is present, it selects the rest subset  of operands to apply the rules to. If both _index_ and _indices_ are missing, the rules are applied to all operands. _local_ indicates whether the rules are applied only to the main operator in the expression or rather to the whole expression. So if it is missing, the rules are applied to the whole expression. If _rules_ is missing or empty, it returns the expression unchanged.
 - __Usage Examples:__
 
   ```js
@@ -594,13 +594,13 @@ __algApplyRulesSelectively__(_expression_, _rules_, _indices..._, {_global = tru
 
 ### algApplyRules
 
-__algApplyRules__(_expression_, _rules_, {_global = true_})
+__algApplyRules__(_expression_, _rules_, {_local = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - an algebra expression to transform, as a string or a tree
   * _rules:_ `<String|Array>` - a rule name string or an array of rule names to apply
-  * _global:_ `<Boolean>` - an option boolean indicating application scope
+  * _local:_ `<Boolean>` - an option boolean indicating application scope
 - __Result:__ `<String|Tree>` - an expression as a string or tree, representing the result of applying the given rules to the given expression
-- __Description:__ Returns an expression that is the result of applying the rule or rules in the given second argument to the expression in the first argument. _global_ indicates whether the rules are applied to the whole expression or rather only to the main operator in the expression. So if it is missing, the rules are applied to the whole expression. If _rules_ is missing or empty, it returns the expression unchanged.
+- __Description:__ Returns an expression that is the result of applying the rule or rules in the given second argument to the expression in the first argument. _local_ indicates whether the rules are applied only to the main operator in the expression or rather to the whole expression. So if it is missing, the rules are applied to the whole expression. If _rules_ is missing or empty, it returns the expression unchanged.
 - __Usage Examples:__
 
   ```js
