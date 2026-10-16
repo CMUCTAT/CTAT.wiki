@@ -569,27 +569,27 @@ __algApplyRulesSelectively__(_expression_, _rules_, _indices..._, {_local = fals
 - __Usage Examples:__
 
   ```js
-  algApplyRulesSelectively("2(1x + 1x - 3) + 2 * 5", ["removeIdentity"], 0)
+  algApplyRulesSelectively("2(1x + 1x - 3) + 2 * 5", "removeIdentity", 0)
   ```
   => `"2(x + x - 3) + 2 * 5"`
 
   ```js
-  algApplyRulesSelectively("2(1x + 1x - 3) + 2 * 5", ["removeIdentity"], 1)
+  algApplyRulesSelectively("2(1x + 1x - 3) + 2 * 5", "removeIdentity", 1)
   ```
   => `"2(1x + 1x - 3) + 2 * 5"`
 
   ```js
-  algApplyRulesSelectively("1x + 1x - 3", ["removeIdentity"], 1)
+  algApplyRulesSelectively("1x + 1x - 3", "removeIdentity", 1)
   ```
   => `"1x + x - 3"`
 
   ```js
-  algApplyRulesSelectively("1x + 1x - 3", ["removeIdentity"], 0, 1)
+  algApplyRulesSelectively("1x + 1x - 3", "removeIdentity", 0, 1)
   ```
   => `"x + x - 3"`
 
   ```js
-  algApplyRulesSelectively("2(x + 1x - 3) + 2 * 5", ["combineSimilar"], 0)
+  algApplyRulesSelectively("2(x + 1x - 3) + 2 * 5", "combineSimilar", 0)
   ```
   => `"2(2x - 3) + 2 * 5"`
 
@@ -605,17 +605,17 @@ __algApplyRules__(_expression_, _rules_, {_local = false_})
 - __Usage Examples:__
 
   ```js
-  algApplyRules("a / (b * c)", ["flatten"])
+  algApplyRules("a / (b * c)", "flatten")
   ```
   => `"a / b / c"`
 
   ```js
-  algApplyRules("2(x + 1x - 3) + 2 * 5", ["removeIdentity"])
+  algApplyRules("2(x + 1x - 3) + 2 * 5", "removeIdentity")
   ```
   => `"2(x + x - 3) + 2 * 5"`
 
   ```js
-  algApplyRules("2(x + 1x - 3) + 2 * 5", ["combineSimilar"])
+  algApplyRules("2(x + 1x - 3) + 2 * 5", "combineSimilar")
   ```
   => `"2(2x - 3) + 10"`
 
