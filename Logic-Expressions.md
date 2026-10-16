@@ -978,7 +978,7 @@ __logicApplyRule__(_expression_, _rule_, _subexpression = null_, {_reverse = fal
 
 ### logicApplyRules
 
-__logicApplyRules__(_expression_, _rules = []_, {_reverse = false_, _local = false_})
+__logicApplyRules__(_expression_, _rules_, {_reverse = false_, _local = false_})
 - __Arguments:__
   * _expression:_ `<String|Tree>` - a logic expression to transform, as a string or a tree
   * _rules:_ `<String|Array>` - a rule name string or an array of rule names to apply
