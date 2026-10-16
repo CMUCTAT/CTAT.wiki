@@ -1,5 +1,6 @@
 CTAT comes with a module that allows manipulation of algebra expressions. The module consists of a grammar and a library of functions for parsing, generating, searching, testing, comparing, and performing transformations on algebra expressions.
 
+
 ## Index
 
 - [Algebra Language](#algebra-language)
@@ -24,12 +25,12 @@ CTAT comes with a module that allows manipulation of algebra expressions. The mo
     + [algGetVariables](#alggetvariables)
     + [algGetOperands](#alggetoperands)
     + [algGetExpression](#alggetexpression)
-  * [Expression Manipulation](#expression-manipulation)
+  * [Expression Manipulations](#expression-manipulations)
     + [algFindExpression](#algfindexpression)
     + [algCreateExpression](#algcreateexpression)
     + [algReplaceExpression](#algreplaceexpression)
     + [algDeleteExpression](#algdeleteexpression)
-  * [Expression Simplification](#expression-simplification)
+  * [Expression Simplifications](#expression-simplifications)
     + [algApplyRulesSelectively](#algapplyrulesselectively)
     + [algApplyRules](#algapplyrules)
     + [algPartiallySimplify](#algpartiallysimplify)
@@ -548,7 +549,7 @@ __algDeleteExpression__(_expression_, _subexpression_, _locator = null_)
   ```
   => `null`
 
-## Expression Simplification
+## Expression Simplifications
 
 - [algApplyRulesSelectively](#algapplyrulesselectively)
 - [algApplyRules](#algapplyrules)
