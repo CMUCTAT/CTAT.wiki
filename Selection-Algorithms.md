@@ -1,4 +1,6 @@
-Mastery Learning means choose the problem that could advance the student furthest toward completion. If the problem set's skills of interest is the set S and the student has mastered no skills in S, the algo should select first the problem having the most opportunities to demonstrate all skills in S.
+TutorShop has a number of built-in problem selection algorithms an author could choose from. Besides that it also allows authors to implement their own custom selection algorithms and link it to the system in one of several ways.
+
+Mastery Learning means choosing the problem that could advance the student furthest toward completion. If the problem set's skills of interest is the set S and the student has mastered no skills in S, the algo should select first the problem having the most opportunities to demonstrate all skills in S.
 
 Mastery Learning - Easier First means choose the problem closest to the student's current skills. If the problem set's skills of interest is the set S and the student has mastered no skills in S, the algo should select first the problem having opportunities to demonstrate the fewest skills from S, and, of those, the skill(s) the student is already closest to mastering. 
 
