@@ -1,4 +1,8 @@
-TutorShop has a number of built-in problem selection algorithms an author could choose from. Besides that it also allows authors to implement their own custom selection algorithms and link it to the system in one of several ways.
+TutorShop has a number of built-in problem selection algorithms an author could choose from. Besides that it also allows authors to implement their own custom selection algorithms and link them to the system in one of several ways.
+
+One factor that plays into the problem selection is the number of times each problem has already been run, in case problem repeating is allowed. All built-in algorithms have a preference for selecting problems that have been repeated fewer times.
+
+The built-in algorithms can be classified into 3 main groups: ordering algorithms, mastery algorithms, and custom algorithms.
 
 Mastery Learning means choosing the problem that could advance the student furthest toward completion. If the problem set's skills of interest is the set S and the student has mastered no skills in S, the algo should select first the problem having the most opportunities to demonstrate all skills in S.
 
