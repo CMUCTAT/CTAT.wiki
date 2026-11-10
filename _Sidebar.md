@@ -76,6 +76,7 @@
 <details>
   <summary><b>TutorShop</b></summary>
 
+- [[Selection Algorithms]]
 - [[Custom Problem Selectors | TutorShop Interface to Custom Problem Selectors]]
 </details>
 
