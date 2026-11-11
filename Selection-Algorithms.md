@@ -9,8 +9,8 @@ The built-in algorithms can be classified into 3 main groups: simple ordering al
 These algorithms are based on the order of the problems in the problem set. They only choose among problems in the problem set that have not been attempted yet, or among problems that have been attempted the fewest times. 
 
 The algorithms are:
-- **First**: choose the first problem from the subset mentioned above.
-- **Random**: choose a problem randomly from the subset mentioned above.
+- **Sequential Order**: choose the first problem from the subset mentioned above.
+- **Random* Order*: choose a problem randomly from the subset mentioned above.
 
 ## Mastery Algorithms
 
