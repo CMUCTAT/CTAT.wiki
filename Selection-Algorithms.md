@@ -28,6 +28,13 @@ The algorithms are:
 
 ## Custom Selection Algorithms
 
-TutorShop also provides a way for authors to customize the problem selection algorithm, by replacing the standard ones with their own. This could be implemented either as a script running on the same server, or an internet service running on any other server. Tutorshop would send to this service the student model and some data about the problems to choose from in JSON format, and the service would return the next problem choice using whatever strategy it wants.
+TutorShop also provides a way for authors to customize the problem selection, by replacing the built-in ones with their own. This could be implemented either as a script running in the browser or on the same server, or an internet service running on any other server. 
 
-For details about the TutorShop interface to custom problem selectors see [[Interface to Custom Problem Selectors]].
+Tutorshop defines an API for communicating with the custom problem selection service. TutorShop sends a POST request with the student model and some data about the problems to choose from in JSON format, and the service returns a JSON object containing the next problem choice using whatever strategy it wants, together with an updated student model.
+
+The 3 types of custom problem selection algorithms are:
+- **Custom Selection Algorithm - Browser**: the custom selection algorithm is implemented as a script running in the browser, and is loaded by the TutorShop client when the problem set is loaded. The script is executed in the browser when a problem needs to be selected, and it returns the next problem choice and an updated student model to the TutorShop client.
+- **Custom Selection Algorithm - Server**: the custom selection algorithm is implemented as a script running on the same server as TutorShop, and is loaded by the TutorShop server when the problem set is loaded. The script is executed on the server when a problem needs to be selected, and it returns the next problem choice and an updated student model to the TutorShop server, which then sends it to the TutorShop client.
+- **Custom Selection Algorithm - Internet Service**: the custom selection algorithm is implemented as an internet service running on any server, and is called by the TutorShop server when a problem needs to be selected. The service receives a POST request with the student model and some data about the problems to choose from in JSON format, and it returns a JSON object containing the next problem choice and an updated student model to the TutorShop server, which then sends it to the TutorShop client.
+
+For details about the TutorShop API to custom problem selectors see [[Interface to Custom Problem Selectors]].
