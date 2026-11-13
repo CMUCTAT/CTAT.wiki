@@ -26,7 +26,8 @@ A sample request and response are shown below. First, the JSON request from Tuto
         "school_id":14,"standard_id":101,"user_role_id":8,"first_name":"student","last_name":"0","middle_name":"",
         "username":"stu0","email_address":"","date_of_birth":"1998-08-23","status":"Active"
       }
-    },{
+    },
+    {
       "skill_id":412,"p_initial":0.93,"p_known":0.93,"initial_opportunity_count":1,"opportunity_count":4,"history":13,
       "user":{
         "school_id":14,"standard_id":101,"user_role_id":8,"first_name":"student","last_name":"0","middle_name":"",
@@ -46,11 +47,13 @@ A sample request and response are shown below. First, the JSON request from Tuto
       "package_id":264,"name":"foraddasm_s1","label":"foraddasm_s1","description":"For with Add Assignment",
       "problem_file":"foraddasm_itgt_s1.brd","student_interface":"foraddasm_s1.html","student_interface_class":null,
       "interface_type":"html","tutor_flag":"tutor","selection_features":"","completed_count":0
-    },{
+    },
+    {
       "package_id":264,"name":"foraddasm_s2","label":"foraddasm_s2","description":"For with Add Assignment",
       "problem_file":"foraddasm_itgt_s2.brd","student_interface":"foraddasm_s2.html","student_interface_class":null,
       "interface_type":"html","tutor_flag":"tutor","selection_features":"","completed_count":0
-    },{
+    },
+    {
       "package_id":264,"name":"foraddasm_s3","label":"foraddasm_s3","description":"foraddasm_s3",
       "problem_file":"foraddasm_itgt_s3.brd","student_interface":"foraddasm_s3.html","student_interface_class":null,
       "interface_type":"html","tutor_flag":"tutor","selection_features":"","completed_count":0
@@ -73,9 +76,9 @@ And second the expected response from the custom problem selector to the TutorSh
 ### Skills array ###
 A skill, also called a knowledge component, represents the student's mastery of a concept or procedure in the problem.  Skills are typically assigned to individual problem steps; a step can be associated with any number of different skills, and a skill can be associated with any number of steps, across problems, problem sets and packages. The mastery is expressed as a probability.
 
-The array includes an element for each skill whose value might have been recalculated in the most recent problem set. Each array element includes a skill identifier and a number **p_known**, the most-recently-calculated probability that the student has mastered the skill. The **initial_probability** property is the value of that probability at the beginning of the problem set.
+The array includes an element for each skill whose value might have been recalculated in the most recent problem set. Each array element includes a skill identifier and a number _p_known_, the most-recently-calculated probability that the student has mastered the skill. The _initial_probability_ property is the value of that probability at the beginning of the problem set.
 
-The **history** property's value is an integer which encodes a bit vector recording the student's performance on that skill. The bit vector is revised only on a student's _first_ attempt on a new step associated with that skill; second and later attempts on the step will not change the bit vector. A 1 bit records a correct answer, a 0 bit records a hint request or incorrect answer. The latest result is in the vector's least significant bit (LSB). Each time the tutor revises the history, it shifts prior results leftward by 1 bit position. The **opportunity_count** property is incremented once each time a new bit is appended to the vector: hence the difference between the count at the end of a problem and the count at the end of the prior problem is the number of updates in the most recent problem. (_N.B._: the **initial_opportunity_count** property is different; it changes only at the start of a problem set, not on each problem).
+The _history_ property's value is an integer which encodes a bit vector recording the student's performance on that skill. The bit vector is revised only on a student's _first_ attempt on a new step associated with that skill; second and later attempts on the step will not change the bit vector. A 1 bit records a correct answer, a 0 bit records a hint request or incorrect answer. The latest result is in the vector's least significant bit (LSB). Each time the tutor revises the history, it shifts prior results leftward by 1 bit position. The _opportunity_count_ property is incremented once each time a new bit is appended to the vector: hence the difference between the count at the end of a problem and the count at the end of the prior problem is the number of updates in the most recent problem. (_N.B._: the _initial_opportunity_count_ property is different; it changes only at the start of a problem set, not on each problem).
 
 For example, using the 2nd skill in the sample request above,
 ```JSON
