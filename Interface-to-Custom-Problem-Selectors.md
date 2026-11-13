@@ -24,13 +24,13 @@ A sample request and response are shown below. First, the JSON request from Tuto
       "skill_id":414,"p_initial":1.0,"p_known":1.0,"initial_opportunity_count":3,"opportunity_count":12,"history":3555,
       "user":{
         "school_id":14,"standard_id":101,"user_role_id":8,"first_name":"student","last_name":"0","middle_name":"",
-            "username":"stu0","email_address":"","date_of_birth":"1998-08-23","status":"Active"
+        "username":"stu0","email_address":"","date_of_birth":"1998-08-23","status":"Active"
       }
     },{
       "skill_id":412,"p_initial":0.93,"p_known":0.93,"initial_opportunity_count":1,"opportunity_count":4,"history":13,
       "user":{
         "school_id":14,"standard_id":101,"user_role_id":8,"first_name":"student","last_name":"0","middle_name":"",
-            "username":"stu0","email_address":"","date_of_birth":"1998-08-23","status":"Active"
+        "username":"stu0","email_address":"","date_of_birth":"1998-08-23","status":"Active"
       }
     }
   ],
@@ -38,22 +38,22 @@ A sample request and response are shown below. First, the JSON request from Tuto
   "dynamic_model":{"+=":0.01,"for":0.02},
   "problem_set": {
     "package_id":264,"name":"For Loop Test3","label":"For Loop Test3","description":"For Loop Test3","picture":null,
-        "selection_algorithm":"remote_selection","selection_command":"http://pawscomp2.sis.pitt.edu/bn/GetNextProblem",
-        "max_count":1000,"max_repeat":1,"initial_sequence":0,"team_size":1,"status":"Active"
+    "selection_algorithm":"remote_selection","selection_command":"http://pawscomp2.sis.pitt.edu/bn/GetNextProblem",
+    "max_count":1000,"max_repeat":1,"initial_sequence":0,"team_size":1,"status":"Active"
   },
   "problems":[
     {
       "package_id":264,"name":"foraddasm_s1","label":"foraddasm_s1","description":"For with Add Assignment",
-          "problem_file":"foraddasm_itgt_s1.brd","student_interface":"foraddasm_s1.html","student_interface_class":null,
-          "interface_type":"html","tutor_flag":"tutor","selection_features":"","completed_count":0
+      "problem_file":"foraddasm_itgt_s1.brd","student_interface":"foraddasm_s1.html","student_interface_class":null,
+      "interface_type":"html","tutor_flag":"tutor","selection_features":"","completed_count":0
     },{
       "package_id":264,"name":"foraddasm_s2","label":"foraddasm_s2","description":"For with Add Assignment",
-          "problem_file":"foraddasm_itgt_s2.brd","student_interface":"foraddasm_s2.html","student_interface_class":null,
-          "interface_type":"html","tutor_flag":"tutor","selection_features":"","completed_count":0
+      "problem_file":"foraddasm_itgt_s2.brd","student_interface":"foraddasm_s2.html","student_interface_class":null,
+      "interface_type":"html","tutor_flag":"tutor","selection_features":"","completed_count":0
     },{
       "package_id":264,"name":"foraddasm_s3","label":"foraddasm_s3","description":"foraddasm_s3",
-          "problem_file":"foraddasm_itgt_s3.brd","student_interface":"foraddasm_s3.html","student_interface_class":null,
-          "interface_type":"html","tutor_flag":"tutor","selection_features":"","completed_count":0
+      "problem_file":"foraddasm_itgt_s3.brd","student_interface":"foraddasm_s3.html","student_interface_class":null,
+      "interface_type":"html","tutor_flag":"tutor","selection_features":"","completed_count":0
     }
   ],
   "condition":""
