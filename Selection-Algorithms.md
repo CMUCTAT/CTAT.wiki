@@ -11,8 +11,8 @@ The built-in algorithms can be classified into 3 main groups: simple ordering al
 These algorithms are based on the order of the problems in the problem set. They only choose among problems in the problem set that have not been attempted yet, or among problems that have been attempted the fewest times. 
 
 The algorithms are:
-- __Sequential Order:__ choose the first problem from the subset mentioned above.
-- __Random Order:__ choose a problem randomly from the subset mentioned above.
+- __Sequential Order:__ choose the first problem from the subset of problems that have been attempted the fewest times.
+- __Random Order:__ choose a problem randomly from the subset of problems that have been attempted the fewest times.
 
 ## Mastery Selection Algorithms
 
@@ -21,7 +21,7 @@ These algorithms aim to select the problem that could advance the student furthe
 The computed score is further adjusted by dividing it by the number of times the problem has already been attempted plus 1 (to avoid division by zero). This gives a preference to problems that have been attempted fewer times.
 
 The algorithms are:
-- __Sequential Mastery Learning - Harder First:__ choose the first problem from the subset of problems with the highest score,
+- __Sequential Mastery Learning - Harder First:__ choose the first problem from the subset of problems with the highest score.
 - __Sequential Mastery Learning - Easier First:__ choose the first problem from the subset of problems with the lowest score.
 - __Random Mastery Learning - Harder First:__ choose a problem randomly from the subset of problems with the highest score.
 - __Random Mastery Learning - Easier First:__ choose a problem randomly from the subset of problems with the lowest score.
